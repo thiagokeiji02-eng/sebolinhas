@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+  Paleta do sebo
+  pano     verde de capa de biblioteca (fundo da sala)
+  sombra   o canto da sala, longe da luminária
+  papel    folha envelhecida
+  grafite  lápis de marcar preço
+  latao    metal da luminária, usado só para foco e detalhes
+  madeira  a prateleira
+*/
+@theme {
+  --color-pano: #22372d;
+  --color-sombra: #16241d;
+  --color-papel: #e8dfc9;
+  --color-grafite: #3f3d39;
+  --color-latao: #c29a5b;
+  --color-madeira: #5b3b25;
+}
+
+@theme inline {
+  --font-serif: var(--font-alegreya);
+  --font-sans: var(--font-alegreya-sans);
+  --font-lapis: var(--font-kalam);
+}
+
+html {
+  background: var(--color-sombra);
+}
+
+body {
+  color: var(--color-papel);
+  font-family: var(--font-alegreya-sans), system-ui, sans-serif;
+  /* A luminária: luz quente caindo sobre a estante. */
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, rgb(242 205 140 / 0.16), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 0%, var(--color-pano), var(--color-sombra) 85%);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-latao);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Fileira deslizante no celular, sem barra de rolagem aparente. */
+.sem-barra {
+  scrollbar-width: none;
+}
+.sem-barra::-webkit-scrollbar {
+  display: none;
+}
+
+/* Brilho e vinco da lombada, para a capa parecer um objeto e não uma imagem chapada. */
+.capa-volume::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.28) 0%,
+      rgb(255 255 255 / 0.18) 2.5%,
+      rgb(0 0 0 / 0.12) 5%,
+      transparent 9%
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06), transparent 30%);
+}
