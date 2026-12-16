@@ -1,38 +1,32 @@
 import type { Metadata } from "next";
-import { Alegreya, Alegreya_Sans, Kalam } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const alegreya = Alegreya({
-  variable: "--font-alegreya",
+// Fraunces: títulos, título do livro, slogan, citações e o logo provisório.
+// Variável, com os eixos SOFT (usado em 100) e opsz (tamanho óptico automático).
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
 });
 
-const alegreyaSans = Alegreya_Sans({
-  variable: "--font-alegreya-sans",
+// DM Sans: todo o resto da interface (400 texto, 500 rótulos, 600 botões e preços).
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-// Letra de lápis: é assim que os sebos marcam o preço na primeira página.
-const kalam = Kalam({
-  variable: "--font-kalam",
-  subsets: ["latin"],
-  weight: ["300", "400"],
 });
 
 export const metadata: Metadata = {
-  title: "Sebo",
-  description: "Livros usados, escolhidos um a um. Folheie as primeiras páginas antes de levar.",
+  title: "sebolinhas",
+  description:
+    "sebolinhas, onde a realidade e a imaginação se encontram. Livros do meu acervo pessoal, com o estado de cada exemplar descrito, preço justo e entrega em casa.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${alegreya.variable} ${alegreyaSans.variable} ${kalam.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="pt-BR" className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

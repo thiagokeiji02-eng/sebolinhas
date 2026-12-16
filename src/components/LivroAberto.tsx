@@ -3,9 +3,12 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { formatarPreco, type Livro } from "@/data/livros";
+import { formatarPreco, separarEstado, type Livro } from "@/data/livros";
 import { Capa } from "./Capa";
 import { BotaoSacola } from "./BotaoSacola";
+import { SeloEstado } from "./SeloEstado";
+import { IconeFechar, IconeLivroAberto } from "./Icones";
+import { ABRIR, EASE_MARCA } from "./movimento";
 
 // O folheador mexe direto no DOM, então só carrega no navegador.
 const Previa = dynamic(() => import("./Previa"), { ssr: false });
@@ -17,6 +20,11 @@ type Props = {
   onFechar: () => void;
 };
 
+/**
+ * A ficha do exemplar, num modal branco sobre a página. A capa chega voando da
+ * estante (layoutId compartilhado); o resto só aparece com fade, para não
+ * atrapalhar a medição do voo.
+ */
 export function LivroAberto({ livro, naSacola, onAdicionar, onFechar }: Props) {
   const [modo, setModo] = useState<"detalhes" | "previa">("detalhes");
   const botaoFechar = useRef<HTMLButtonElement>(null);
@@ -41,52 +49,85 @@ export function LivroAberto({ livro, naSacola, onAdicionar, onFechar }: Props) {
   }, [modo, onFechar]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="titulo-livro" className="fixed inset-0 z-50 overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-livro"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
+    >
       <motion.div
         aria-hidden
         onClick={onFechar}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        className="fixed inset-0 bg-sombra/85 backdrop-blur-md"
+        transition={ABRIR}
+        className="fixed inset-0 bg-tinta/55"
       />
 
-      <motion.button
-        ref={botaoFechar}
-        type="button"
-        onClick={onFechar}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed top-4 right-4 z-10 rounded-full px-4 py-2 text-papel/80 transition hover:bg-papel/10 hover:text-papel"
-      >
-        Fechar
-      </motion.button>
+      <div className="pointer-events-none relative flex min-h-full items-center justify-center px-4 py-6 md:px-8 md:py-12">
+        <div className="pointer-events-auto relative w-full max-w-[1000px]">
+          {/* Fundo do cartão separado do conteúdo: só ele faz fade, e a capa voa por cima. */}
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.2, ease: EASE_MARCA } }}
+            transition={ABRIR}
+            className="absolute inset-0 rounded-g bg-superficie shadow-3"
+          />
 
-      <div className="pointer-events-none relative flex min-h-full items-center justify-center px-4 py-20">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {modo === "detalhes" ? (
-            <div
-              key="detalhes"
-              className="pointer-events-auto grid items-center gap-10 md:grid-cols-[auto_minmax(0,24rem)] md:gap-16"
-            >
-              <Capa
-                livro={livro}
-                className="mx-auto aspect-[472/684] h-[min(46vh,400px)] shadow-[0_40px_60px_-20px_rgb(0_0_0/0.8)] md:h-[min(68vh,540px)]"
-              />
-              <Detalhes livro={livro} naSacola={naSacola} onAdicionar={onAdicionar} onFolhear={() => setModo("previa")} />
-            </div>
-          ) : (
-            <div key="previa" className="pointer-events-auto flex w-full justify-center">
-              <Previa livro={livro} naSacola={naSacola} onAdicionar={onAdicionar} onVoltar={() => setModo("detalhes")} />
-            </div>
-          )}
-        </AnimatePresence>
+          <motion.button
+            ref={botaoFechar}
+            type="button"
+            onClick={onFechar}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            className="pressionavel absolute top-3 right-3 z-10 inline-flex h-11 items-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2"
+          >
+            <IconeFechar />
+            Fechar
+          </motion.button>
+
+          <div className="relative px-5 pt-16 pb-6 md:px-12 md:pt-14 md:pb-12">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {modo === "detalhes" ? (
+                <div
+                  key="detalhes"
+                  className="grid items-center gap-8 md:grid-cols-[auto_minmax(0,26rem)] md:gap-14"
+                >
+                  <Capa livro={livro} className="mx-auto aspect-[472/684] h-[min(44vh,380px)] md:h-[min(64vh,520px)]" />
+                  <Detalhes
+                    livro={livro}
+                    naSacola={naSacola}
+                    onAdicionar={onAdicionar}
+                    onFolhear={() => setModo("previa")}
+                  />
+                </div>
+              ) : (
+                <div key="previa" className="flex w-full justify-center">
+                  <Previa
+                    livro={livro}
+                    naSacola={naSacola}
+                    onAdicionar={onAdicionar}
+                    onVoltar={() => setModo("detalhes")}
+                  />
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
+
+const entrada = {
+  oculto: { opacity: 0, x: 12 },
+  visivel: { opacity: 1, x: 0 },
+};
 
 function Detalhes({
   livro,
@@ -99,39 +140,62 @@ function Detalhes({
   onAdicionar: () => void;
   onFolhear: () => void;
 }) {
+  const { descricao } = separarEstado(livro.estado);
   return (
     <motion.div
-      initial={{ opacity: 0, x: 18 }}
-      animate={{ opacity: 1, x: 0, transition: { delay: 0.18, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] } }}
+      initial="oculto"
+      animate="visivel"
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
-      className="text-center md:text-left"
+      transition={{ staggerChildren: 0.04, delayChildren: 0.12 }}
+      className="text-left"
     >
-      <h2 id="titulo-livro" className="font-serif text-4xl leading-tight md:text-5xl">
+      <motion.h2
+        id="titulo-livro"
+        variants={entrada}
+        transition={{ duration: 0.35, ease: EASE_MARCA }}
+        className="titulo text-[32px] leading-10 md:text-[44px] md:leading-[52px]"
+      >
         {livro.titulo}
-      </h2>
-      <p className="mt-2 text-lg text-papel/70">{livro.autor}</p>
+      </motion.h2>
+      <motion.p variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mt-2 text-lg text-texto-2">
+        {livro.autor}
+      </motion.p>
 
-      <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-left text-papel/85">
-        <dt className="text-papel/50">Editora</dt>
-        <dd>{livro.editora}</dd>
-        <dt className="text-papel/50">Ano</dt>
-        <dd>{livro.ano}</dd>
-        <dt className="text-papel/50">Estado</dt>
-        <dd>{livro.estado}</dd>
-      </dl>
+      <motion.p
+        variants={entrada}
+        transition={{ duration: 0.35, ease: EASE_MARCA }}
+        className="mt-6 text-[28px] leading-9 font-semibold tabular-nums"
+      >
+        {formatarPreco(livro.preco)}
+      </motion.p>
 
-      <p className="mt-6 -rotate-2 font-lapis text-4xl font-light">{formatarPreco(livro.preco)}</p>
+      <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mt-4 rounded-m bg-superficie-2 p-4">
+        <SeloEstado estado={livro.estado} />
+        {descricao && <p className="mt-2 text-texto-2">{descricao}</p>}
+      </motion.div>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+      <motion.dl
+        variants={entrada}
+        transition={{ duration: 0.35, ease: EASE_MARCA }}
+        className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 border-t border-borda text-sm"
+      >
+        <dt className="border-b border-borda py-2.5 text-texto-3">Editora</dt>
+        <dd className="border-b border-borda py-2.5">{livro.editora}</dd>
+        <dt className="py-2.5 text-texto-3">Ano</dt>
+        <dd className="py-2.5 tabular-nums">{livro.ano}</dd>
+      </motion.dl>
+
+      <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mt-8 flex flex-wrap gap-3">
+        <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} />
         <button
           type="button"
           onClick={onFolhear}
-          className="rounded-full border border-latao/70 px-5 py-2.5 text-papel transition hover:border-latao hover:bg-latao/10"
+          className="pressionavel inline-flex h-12 items-center gap-2 rounded-m border-[1.5px] border-verde-acao bg-superficie px-5 font-semibold text-verde-acao hover:bg-verde-suave"
         >
-          Folhear as primeiras páginas
+          <IconeLivroAberto />
+          Folhear o livro
         </button>
-        <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} />
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

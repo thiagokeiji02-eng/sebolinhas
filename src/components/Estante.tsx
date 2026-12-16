@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -12,17 +11,24 @@ import {
 } from "motion/react";
 import { formatarPreco, type Livro } from "@/data/livros";
 import { Capa } from "./Capa";
+import { SeloEstado } from "./SeloEstado";
 
 /** Quanto o livro sob o mouse cresce em relação ao tamanho de repouso. */
 const AUMENTO = 1.85;
 /** Distância (px) em que os vizinhos ainda sentem o efeito de lupa. */
-const ALCANCE = 240;
+const ALCANCE = 260;
 /** Altura de repouso no computador; encolhe se a tela for estreita. */
 const ALTURA_BASE_MAX = 138;
 /** Altura fixa no celular, onde o efeito vem da rolagem e não do mouse. */
 const ALTURA_TOQUE = 170;
 const ESPACO = 12;
-const MOLA = { mass: 0.12, stiffness: 190, damping: 17 };
+/** Padding lateral da fileira no computador (px-6). */
+const MARGEM = 24;
+/**
+ * Mola sem quique (amortecimento acima do crítico): segue o mouse com suavidade,
+ * é interrompível a qualquer momento e nunca passa do ponto.
+ */
+const MOLA = { stiffness: 320, damping: 42, mass: 1 };
 
 /** true em telas de toque, onde não existe "passar o mouse". */
 function useToque() {
@@ -37,6 +43,35 @@ function useToque() {
   return toque;
 }
 
+/** Curva em sino: 1 no centro do mouse, 0 a partir de ALCANCE. */
+function sino(d: number) {
+  const a = Math.abs(d);
+  return a >= ALCANCE ? 0 : (Math.cos((Math.PI * a) / ALCANCE) + 1) / 2;
+}
+
+type Geometria = { larguras: number[]; centros: number[] };
+
+/**
+ * Lupa só com transform: cada livro mantém o tamanho de repouso no layout e cresce
+ * com scale (a partir da base); os vizinhos abrem espaço com translateX. Assim
+ * nada de largura/altura é animado e o navegador não refaz o layout a cada quadro.
+ */
+function lupa(x: number, k: number, g: Geometria, i: number) {
+  let antes = 0;
+  let total = 0;
+  let proprio = 0;
+  for (let j = 0; j < g.larguras.length; j++) {
+    const extra = g.larguras[j] * (AUMENTO - 1) * k * sino(x - g.centros[j]);
+    total += extra;
+    if (j < i) antes += extra;
+    if (j === i) proprio = extra;
+  }
+  return {
+    escala: 1 + proprio / g.larguras[i],
+    x: antes + proprio / 2 - total / 2,
+  };
+}
+
 type Props = {
   livros: Livro[];
   abertoId: string | null;
@@ -46,11 +81,19 @@ type Props = {
 export function Estante({ livros, abertoId, onAbrir }: Props) {
   const toque = useToque();
   const reduzir = useReducedMotion() ?? false;
-  const focoX = useMotionValue(Infinity);
   const [destaque, setDestaque] = useState<Livro | null>(null);
   const [base, setBase] = useState(ALTURA_BASE_MAX);
   const area = useRef<HTMLDivElement>(null);
   const fileira = useRef<HTMLDivElement>(null);
+
+  // Computador: posição do mouse (relativa à fileira) e intensidade da lupa (0 a 1), ambas com mola.
+  const focoAlvo = useMotionValue(0);
+  const foco = useSpring(focoAlvo, MOLA);
+  const intensidadeAlvo = useMotionValue(0);
+  const intensidade = useSpring(intensidadeAlvo, MOLA);
+
+  // Celular: centro da fileira em coordenadas da tela.
+  const focoToque = useMotionValue(Infinity);
 
   // No computador: ajusta o tamanho de repouso para a estante caber na tela,
   // deixando folga para o livro aumentado.
@@ -70,17 +113,29 @@ export function Estante({ livros, abertoId, onAbrir }: Props) {
     return () => ro.disconnect();
   }, [toque, livros]);
 
+  // Centros de repouso de cada livro, calculados (não medidos): o layout nunca muda com a lupa.
+  const geometria = useMemo<Geometria>(() => {
+    const larguras = livros.map((l) => base * l.altura * l.proporcao);
+    const centros: number[] = [];
+    let x = MARGEM;
+    for (const w of larguras) {
+      centros.push(x + w / 2);
+      x += w + ESPACO;
+    }
+    return { larguras, centros };
+  }, [livros, base]);
+
   // No celular: o "foco" é o centro da fileira, e o livro mais próximo dele cresce.
   useEffect(() => {
     const el = fileira.current;
     if (!toque || !el) {
-      focoX.set(Infinity);
+      focoToque.set(Infinity);
       return;
     }
     const atualizar = () => {
       const r = el.getBoundingClientRect();
       const centro = r.left + r.width / 2;
-      focoX.set(centro);
+      focoToque.set(centro);
       let maisPerto: string | undefined;
       let menor = Infinity;
       el.querySelectorAll<HTMLElement>("[data-livro]").forEach((b) => {
@@ -100,23 +155,33 @@ export function Estante({ livros, abertoId, onAbrir }: Props) {
       el.removeEventListener("scroll", atualizar);
       window.removeEventListener("resize", atualizar);
     };
-  }, [toque, livros, focoX]);
+  }, [toque, livros, focoToque]);
 
   const lupaAtiva = !toque && !reduzir;
+
+  /** Leva a lupa até x. Se ela estava apagada, pula direto para lá em vez de varrer a fileira. */
+  const mirar = (x: number) => {
+    if (intensidade.get() < 0.02) foco.jump(x);
+    focoAlvo.set(x);
+    intensidadeAlvo.set(1);
+  };
 
   return (
     <section aria-label="Estante" ref={area} className="w-full">
       <div className={toque ? "relative -mx-6" : "relative mx-auto w-fit"}>
         <div
           ref={fileira}
-          onMouseMove={(e) => lupaAtiva && focoX.set(e.clientX)}
+          onMouseMove={(e) => {
+            if (!lupaAtiva || !fileira.current) return;
+            mirar(e.clientX - fileira.current.getBoundingClientRect().left);
+          }}
           onMouseLeave={() => {
-            focoX.set(Infinity);
+            intensidadeAlvo.set(0);
             if (!toque) setDestaque(null);
           }}
           className={
             toque
-              ? "sem-barra flex snap-x snap-mandatory items-end gap-6 overflow-x-auto pt-20"
+              ? "sem-barra flex snap-x snap-mandatory items-end gap-6 overflow-x-auto pt-16 pb-1"
               : "flex items-end px-6"
           }
           style={
@@ -125,21 +190,28 @@ export function Estante({ livros, abertoId, onAbrir }: Props) {
               : { gap: ESPACO, height: base * AUMENTO + 8 }
           }
         >
-          {livros.map((livro) => (
+          {livros.map((livro, i) => (
             <LivroNaEstante
               key={livro.id}
               livro={livro}
-              focoX={focoX}
+              indice={i}
+              geometria={geometria}
+              foco={foco}
+              intensidade={intensidade}
+              focoToque={focoToque}
               base={base}
               toque={toque}
               lupaAtiva={lupaAtiva}
               oculto={abertoId === livro.id}
               onAbrir={onAbrir}
               onDestaque={setDestaque}
+              onFoco={() => lupaAtiva && mirar(geometria.centros[i])}
+              onSaida={() => intensidadeAlvo.set(0)}
             />
           ))}
         </div>
-        <Prateleira />
+        {/* A base da fileira: uma faixa neutra no lugar da antiga prateleira de madeira. */}
+        <div aria-hidden className="-mx-3 h-1 rounded-pilula bg-borda" />
       </div>
       <Etiqueta livro={destaque} toque={toque} />
     </section>
@@ -148,42 +220,61 @@ export function Estante({ livros, abertoId, onAbrir }: Props) {
 
 type ItemProps = {
   livro: Livro;
-  focoX: MotionValue<number>;
+  indice: number;
+  geometria: Geometria;
+  foco: MotionValue<number>;
+  intensidade: MotionValue<number>;
+  focoToque: MotionValue<number>;
   base: number;
   toque: boolean;
   lupaAtiva: boolean;
   oculto: boolean;
   onAbrir: Props["onAbrir"];
   onDestaque: (livro: Livro) => void;
+  onFoco: () => void;
+  onSaida: () => void;
 };
 
-function LivroNaEstante({ livro, focoX, base, toque, lupaAtiva, oculto, onAbrir, onDestaque }: ItemProps) {
+function LivroNaEstante({
+  livro,
+  indice,
+  geometria,
+  foco,
+  intensidade,
+  focoToque,
+  base,
+  toque,
+  lupaAtiva,
+  oculto,
+  onAbrir,
+  onDestaque,
+  onFoco,
+  onSaida,
+}: ItemProps) {
   const ref = useRef<HTMLButtonElement>(null);
 
-  const distancia = useTransform(focoX, (x) => {
+  // Computador: escala e deslocamento saem direto das duas molas, sem medir nada por quadro.
+  const escalaLupa = useTransform([foco, intensidade], ([x, k]: number[]) =>
+    indice < geometria.larguras.length ? lupa(x, k, geometria, indice).escala : 1,
+  );
+  const xLupa = useTransform([foco, intensidade], ([x, k]: number[]) =>
+    indice < geometria.larguras.length ? lupa(x, k, geometria, indice).x : 0,
+  );
+
+  // Celular: escala pela distância ao centro da fileira, para não brigar com a rolagem.
+  const distancia = useTransform(focoToque, (x) => {
     const r = ref.current?.getBoundingClientRect();
     return r ? x - (r.left + r.width / 2) : Infinity;
   });
+  const escalaToqueAlvo = useTransform(distancia, [-180, 0, 180], [0.86, 1.12, 0.86]);
+  const escalaToque = useSpring(escalaToqueAlvo, MOLA);
 
-  // Computador: a altura (e a largura junto) cresce como no Dock do Mac.
-  const alturaAlvo = useTransform(distancia, [-ALCANCE, 0, ALCANCE], [base, base * AUMENTO, base]);
-  const alturaMola = useSpring(alturaAlvo, MOLA);
-  const altura = useTransform(alturaMola, (a) => a * livro.altura);
-  const largura = useTransform(altura, (a) => a * livro.proporcao);
-
-  // Celular: escala sem mudar o layout, para não brigar com a rolagem.
-  const escalaAlvo = useTransform(distancia, [-180, 0, 180], [0.86, 1.12, 0.86]);
-  const escala = useSpring(escalaAlvo, MOLA);
-
-  const estilo = toque
-    ? {
-        height: ALTURA_TOQUE * livro.altura,
-        width: ALTURA_TOQUE * livro.altura * livro.proporcao,
-        scale: escala,
-      }
-    : lupaAtiva
-      ? { height: altura, width: largura }
-      : { height: base * livro.altura, width: base * livro.altura * livro.proporcao };
+  const alturaRepouso = (toque ? ALTURA_TOQUE : base) * livro.altura;
+  const estilo = {
+    height: alturaRepouso,
+    width: alturaRepouso * livro.proporcao,
+    ...(toque ? { scale: escalaToque } : lupaAtiva ? { scale: escalaLupa, x: xLupa } : {}),
+  };
 
   return (
     <motion.button
@@ -195,69 +286,56 @@ function LivroNaEstante({ livro, focoX, base, toque, lupaAtiva, oculto, onAbrir,
       onMouseEnter={() => onDestaque(livro)}
       onFocus={() => {
         onDestaque(livro);
-        const r = ref.current?.getBoundingClientRect();
-        if (lupaAtiva && r) focoX.set(r.left + r.width / 2);
+        onFoco();
       }}
+      onBlur={onSaida}
       style={{ ...estilo, transformOrigin: "50% 100%" }}
-      className={`relative shrink-0 cursor-pointer rounded-r-[4px] ${toque ? "snap-center" : ""}`}
+      className={`relative shrink-0 cursor-pointer rounded-p will-change-transform ${toque ? "snap-center" : ""}`}
     >
       {oculto ? (
-        <span aria-hidden className="block h-full w-full rounded-r-[4px] bg-black/25" />
+        <span aria-hidden className="block h-full w-full rounded-p border border-dashed border-borda-campo bg-superficie-2" />
       ) : (
-        <Capa
-          livro={livro}
-          className="h-full w-full shadow-[0_14px_22px_-10px_rgb(0_0_0/0.75),0_2px_4px_rgb(0_0_0/0.35)]"
-        />
+        <Capa livro={livro} raio={6} className="h-full w-full" />
       )}
     </motion.button>
   );
 }
 
-function Prateleira() {
-  return (
-    <div aria-hidden className="relative -mx-3 h-4">
-      <div className="absolute inset-0 rounded-[2px] bg-madeira shadow-[0_18px_30px_-8px_rgb(0_0_0/0.7)]" />
-      <div className="absolute inset-x-0 top-0 h-[3px] rounded-t-[2px] bg-[#7a5236]" />
-      <div className="absolute inset-x-0 bottom-0 h-1 bg-black/25" />
-    </div>
-  );
-}
-
 function Etiqueta({ livro, toque }: { livro: Livro | null; toque: boolean }) {
+  // Sem AnimatePresence "wait": cada troca só remonta com um fade curto, então passar
+  // o mouse rápido por vários livros nunca acumula animações na fila.
   return (
-    <div aria-live="polite" className="mx-auto mt-10 flex h-28 max-w-md flex-col items-center text-center">
-      <AnimatePresence mode="wait" initial={false}>
-        {livro ? (
-          <motion.div
-            key={livro.id}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -2 }}
-            transition={{ duration: 0.14 }}
-          >
-            <p className="font-serif text-2xl leading-tight">{livro.titulo}</p>
-            <p className="mt-1 text-papel/60">
-              {livro.autor}, {livro.ano}
-            </p>
-            <p className="mt-2 -rotate-2 font-lapis text-2xl font-light text-papel/85">
-              {formatarPreco(livro.preco)}
-            </p>
-          </motion.div>
-        ) : (
-          <motion.p
-            key="dica"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
-            className="pt-3 text-papel/55"
-          >
-            {toque
-              ? "Deslize pela estante e toque num livro para abrir."
-              : "Passe o mouse pelos livros e clique num deles para abrir."}
-          </motion.p>
-        )}
-      </AnimatePresence>
+    <div aria-live="polite" className="mx-auto mt-8 flex min-h-32 max-w-md flex-col items-center text-center">
+      {livro ? (
+        <motion.div
+          key={livro.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+          className="flex flex-col items-center"
+        >
+          <p className="titulo text-[22px] leading-[30px] md:text-2xl md:leading-8">{livro.titulo}</p>
+          <p className="mt-1 text-sm text-texto-2">
+            {livro.autor}, {livro.ano}
+          </p>
+          <div className="mt-3 flex items-center gap-3">
+            <SeloEstado estado={livro.estado} />
+            <p className="text-lg font-semibold tabular-nums">{formatarPreco(livro.preco)}</p>
+          </div>
+        </motion.div>
+      ) : (
+        <motion.p
+          key="dica"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.18 }}
+          className="pt-3 text-texto-3"
+        >
+          {toque
+            ? "Deslize pela estante e toque num livro para abrir."
+            : "Passe o mouse pelos livros e clique num deles para abrir."}
+        </motion.p>
+      )}
     </div>
   );
 }

@@ -28,7 +28,7 @@ const PAGINAS_EXEMPLO: Livro["paginas"] = [
 ];
 
 const base = [
-  { estado: "Ótimo, parece novo", preco: 42, altura: 1 },
+  { estado: "Ótimo, sem marcas de uso", preco: 42, altura: 1 },
   { estado: "Bom, com marcas leves na capa", preco: 28, altura: 0.9 },
   { estado: "Bom, páginas amareladas pelo tempo", preco: 24, altura: 0.96 },
   { estado: "Ótimo, com dedicatória na folha de rosto", preco: 55, altura: 0.86 },
@@ -59,4 +59,17 @@ export const livros: Livro[] = base.map((b, i) => {
 
 export function formatarPreco(valor: number) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+/**
+ * "Bom, páginas amareladas pelo tempo" → categoria "Bom" (Novo, Ótimo, Bom, Regular)
+ * e a frase que descreve o exemplar: "Páginas amareladas pelo tempo."
+ */
+export function separarEstado(estado: string) {
+  const [categoria, ...resto] = estado.split(",");
+  const frase = resto.join(",").trim();
+  return {
+    categoria: categoria.trim(),
+    descricao: frase ? `${frase[0].toUpperCase()}${frase.slice(1)}.` : "",
+  };
 }

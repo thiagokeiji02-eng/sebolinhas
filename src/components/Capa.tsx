@@ -3,19 +3,20 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import type { Livro } from "@/data/livros";
-
-export const MOLA_CAPA = { type: "spring", stiffness: 210, damping: 27, mass: 0.9 } as const;
+import { VOO_CAPA } from "./movimento";
 
 /**
- * A capa do livro. O mesmo `layoutId` aparece na estante e na janela aberta,
+ * A capa do livro. O mesmo `layoutId` aparece na estante e na ficha aberta,
  * então o Motion faz o livro "voar" de um lugar para o outro.
  */
-export function Capa({ livro, className = "" }: { livro: Livro; className?: string }) {
+export function Capa({ livro, className = "", raio = 10 }: { livro: Livro; className?: string; raio?: number }) {
   return (
     <motion.div
       layoutId={`capa-${livro.id}`}
-      transition={MOLA_CAPA}
-      className={`capa-volume relative overflow-hidden rounded-l-[2px] rounded-r-[4px] bg-papel ${className}`}
+      transition={VOO_CAPA}
+      // borderRadius no style para o Motion corrigir o canto durante o voo (sem distorcer).
+      style={{ borderRadius: raio }}
+      className={`relative overflow-hidden bg-superficie-2 shadow-1 ${className}`}
     >
       <Image
         src={livro.capa}

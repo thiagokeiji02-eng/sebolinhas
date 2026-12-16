@@ -1,0 +1,9 @@
+<!-- PROVISÓRIO: símbolo do sebolinhas desenhado à mão a partir dos posts, até chegarem os arquivos oficiais (pasta sebolinhas-logo). Versão cor. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 58 114" width="58" height="114">
+  <g fill="none" stroke="#3D8B37" stroke-width="8" stroke-linecap="round">
+    <path d="M25 4 V92"/>
+    <path d="M22.5 90 C20 66 14 42 7 18"/>
+    <path d="M27.5 90 C30 66 36 42 43 18"/>
+  </g>
+  <path d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z" fill="#1C2B22"/>
+</svg>

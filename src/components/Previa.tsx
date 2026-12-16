@@ -4,8 +4,10 @@ import Image from "next/image";
 import HTMLFlipBook from "react-pageflip";
 import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { formatarPreco, type Livro } from "@/data/livros";
+import type { Livro } from "@/data/livros";
 import { BotaoSacola } from "./BotaoSacola";
+import { IconeSeta } from "./Icones";
+import { EASE_MARCA } from "./movimento";
 
 // Índices das folhas: 0 capa, 1 a 4 páginas, 5 contracapa.
 const ULTIMA = 5;
@@ -62,12 +64,12 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
+      initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+      exit={{ opacity: 0, transition: { duration: 0.15 } }}
+      transition={{ duration: 0.3, ease: EASE_MARCA }}
       // Limita pela altura também, para os controles caberem na tela.
-      className="flex w-full max-w-[min(820px,calc((100svh-200px)*1.38))] flex-col items-center"
+      className="flex w-full max-w-[min(820px,calc((100svh-260px)*1.38))] flex-col items-center"
     >
       <h2 id="titulo-livro" className="sr-only">
         Prévia de {livro.titulo}
@@ -75,8 +77,9 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
 
       <motion.div
         animate={{ x: deslocamento }}
-        transition={{ type: "spring", stiffness: 120, damping: 20 }}
-        className="w-full drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)]"
+        // Desliza junto com a virada da capa: mesma duração, curva de saída suave.
+        transition={{ duration: reduzir ? 0 : 0.7, ease: EASE_MARCA }}
+        className="w-full will-change-transform"
       >
         <HTMLFlipBook
           ref={livroRef}
@@ -91,11 +94,11 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
           minHeight={290}
           maxHeight={580}
           drawShadow
-          flippingTime={reduzir ? 300 : 900}
+          flippingTime={reduzir ? 250 : 700}
           usePortrait
           startZIndex={0}
           autoSize
-          maxShadowOpacity={0.45}
+          maxShadowOpacity={0.25}
           showCover
           mobileScrollSupport
           clickEventForward
@@ -112,69 +115,57 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
           }}
         >
           <Folha dura>
-            <div className="capa-volume absolute inset-0">
+            <div className="absolute inset-0 bg-superficie-2">
               <Image src={livro.capa} alt={`Capa de ${livro.titulo}`} fill sizes="420px" className="object-cover" />
             </div>
           </Folha>
 
           {livro.paginas.map((src, i) => (
             <Folha key={i}>
-              <div className="absolute inset-0 bg-papel">
+              <div className="absolute inset-0 bg-superficie">
                 <Image src={src} alt={`Página ${i + 1}`} fill sizes="420px" className="object-cover" />
-                {/* Vinco do miolo: escurece a borda que encosta na lombada. */}
-                <div
-                  aria-hidden
-                  className={`absolute inset-y-0 w-10 ${
-                    i % 2 === 0
-                      ? "right-0 bg-gradient-to-l from-black/20 to-transparent"
-                      : "left-0 bg-gradient-to-r from-black/20 to-transparent"
-                  }`}
-                />
-                {i === 0 && (
-                  <p className="absolute top-4 right-6 -rotate-6 font-lapis text-2xl font-light text-grafite/80">
-                    {formatarPreco(livro.preco)}
-                  </p>
-                )}
               </div>
             </Folha>
           ))}
 
           <Folha dura>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-pano p-8 text-center">
-              <p className="font-serif text-2xl text-papel">A prévia termina aqui.</p>
-              <p className="max-w-[16rem] text-papel/65">O resto do livro vai com você para casa.</p>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-tinta p-8 text-center">
+              <p className="titulo text-2xl text-gelo">A prévia termina aqui.</p>
+              <p className="max-w-[16rem] text-gelo">O resto do livro vai com você para casa.</p>
             </div>
           </Folha>
         </HTMLFlipBook>
       </motion.div>
 
-      <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4">
-        <div className="flex items-center gap-2">
+      <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={anterior}
             disabled={pagina <= 0}
-            className="rounded-full px-4 py-2 text-papel/80 transition hover:bg-papel/10 disabled:opacity-30"
+            className="pressionavel inline-flex h-11 items-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2 disabled:pointer-events-none disabled:text-texto-3"
           >
+            <IconeSeta direcao="esquerda" />
             Anterior
           </button>
-          <p className="min-w-[11rem] text-center font-serif text-lg tabular-nums" aria-live="polite">
+          <p className="min-w-[11rem] text-center text-sm font-medium text-texto-2 tabular-nums" aria-live="polite">
             {rotulo(pagina, retrato)}
           </p>
           <button
             type="button"
             onClick={proxima}
             disabled={pagina >= ULTIMA}
-            className="rounded-full px-4 py-2 text-papel/80 transition hover:bg-papel/10 disabled:opacity-30"
+            className="pressionavel inline-flex h-11 items-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2 disabled:pointer-events-none disabled:text-texto-3"
           >
             Próxima
+            <IconeSeta />
           </button>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={onVoltar}
-            className="rounded-full border border-papel/25 px-5 py-2.5 transition hover:border-papel/60"
+            className="pressionavel inline-flex h-12 items-center rounded-m border-[1.5px] border-verde-acao bg-superficie px-5 font-semibold text-verde-acao hover:bg-verde-suave"
           >
             Ver detalhes
           </button>

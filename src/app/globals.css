@@ -1,47 +1,197 @@
 @import "tailwindcss";
 
 /*
-  Paleta do sebo
-  pano     verde de capa de biblioteca (fundo da sala)
-  sombra   o canto da sala, longe da luminária
-  papel    folha envelhecida
-  grafite  lápis de marcar preço
-  latao    metal da luminária, usado só para foco e detalhes
-  madeira  a prateleira
+  sebolinhas: tokens de interface
+  Fonte: "Sebolinhas — Guia de marca para UI (site e dashboard)", seção Tokens em CSS.
+  Os tokens de interface ainda são proposta e dependem do aval da dona da marca.
+  Use só estas cores; nada de hex solto nos componentes.
 */
 @theme {
-  --color-pano: #22372d;
-  --color-sombra: #16241d;
-  --color-papel: #e8dfc9;
-  --color-grafite: #3f3d39;
-  --color-latao: #c29a5b;
-  --color-madeira: #5b3b25;
+  /* Marca */
+  --color-verde-cebolinha: #3d8b37;
+  --color-tinta: #1c2b22;
+  --color-gelo: #eef1ee;
+  --color-broto: #7dba5e;
+
+  /* Interface */
+  --color-fundo: #eef1ee;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #f6f8f6;
+  --color-texto: #1c2b22;
+  --color-texto-2: #3b4a40;
+  --color-texto-3: #5c6b61;
+  --color-verde-acao: #2f6b2b;
+  --color-verde-acao-hover: #24521f;
+  --color-verde-suave: #ddebd8;
+  --color-borda: #d3dad3;
+  --color-borda-campo: #7a877e;
+  --color-foco: #2f6b2b;
+
+  /* Estados: texto e fundo */
+  --color-sucesso: #2f6b2b;
+  --color-sucesso-fundo: #e3efe0;
+  --color-aviso: #8a5a00;
+  --color-aviso-fundo: #fdf1d8;
+  --color-erro: #b3261e;
+  --color-erro-fundo: #fbe4e2;
+  --color-info: #1f5f8b;
+  --color-info-fundo: #e1eef7;
+
+  /* Cantos: rounded-p, rounded-m, rounded-g, rounded-pilula */
+  --radius-p: 6px;
+  --radius-m: 10px;
+  --radius-g: 16px;
+  --radius-pilula: 999px;
+
+  /* Sombras na cor da tinta, nunca preto puro: shadow-1, shadow-2, shadow-3 */
+  --shadow-1: 0 1px 2px rgb(28 43 34 / 0.06), 0 1px 3px rgb(28 43 34 / 0.08);
+  --shadow-2: 0 4px 12px rgb(28 43 34 / 0.1);
+  --shadow-3: 0 12px 32px rgb(28 43 34 / 0.16);
+
+  /* Movimento: curto e sem quique */
+  --ease-marca: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme inline {
-  --font-serif: var(--font-alegreya);
-  --font-sans: var(--font-alegreya-sans);
-  --font-lapis: var(--font-kalam);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-titulo: var(--font-fraunces), Georgia, serif;
+}
+
+/* Os mesmos tokens com os nomes do guia, para quem preferir var(--fundo) etc. */
+:root {
+  --verde-cebolinha: var(--color-verde-cebolinha);
+  --tinta: var(--color-tinta);
+  --gelo: var(--color-gelo);
+  --broto: var(--color-broto);
+  --fundo: var(--color-fundo);
+  --superficie: var(--color-superficie);
+  --superficie-2: var(--color-superficie-2);
+  --texto: var(--color-texto);
+  --texto-2: var(--color-texto-2);
+  --texto-3: var(--color-texto-3);
+  --verde-acao: var(--color-verde-acao);
+  --verde-acao-hover: var(--color-verde-acao-hover);
+  --verde-suave: var(--color-verde-suave);
+  --borda: var(--color-borda);
+  --borda-campo: var(--color-borda-campo);
+  --foco: var(--color-foco);
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --esp-8: 64px;
+  --esp-9: 96px;
+  --raio-p: var(--radius-p);
+  --raio-m: var(--radius-m);
+  --raio-g: var(--radius-g);
+  --raio-pilula: var(--radius-pilula);
+  --sombra-1: var(--shadow-1);
+  --sombra-2: var(--shadow-2);
+  --sombra-3: var(--shadow-3);
+}
+
+/* Fraunces: peso 500, eixo SOFT em 100, tamanho óptico automático. Nunca abaixo de 18px. */
+@utility titulo {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 100;
+}
+
+@utility citacao {
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100;
+}
+
+/* Rótulo acima de títulos ("SEBO ONLINE"). Única exceção à regra de não usar caixa-alta. */
+@utility sobretitulo {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 html {
-  background: var(--color-sombra);
+  background: var(--color-fundo);
 }
 
 body {
-  color: var(--color-papel);
-  font-family: var(--font-alegreya-sans), system-ui, sans-serif;
-  /* A luminária: luz quente caindo sobre a estante. */
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 38%, rgb(242 205 140 / 0.16), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 0%, var(--color-pano), var(--color-sombra) 85%);
-  background-attachment: fixed;
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-latao);
-  outline-offset: 4px;
-  border-radius: 2px;
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Em fundo escuro (rodapé) o anel vira broto; na faixa verde, branco. */
+.fundo-escuro :focus-visible {
+  outline-color: var(--color-broto);
+}
+.fundo-verde :focus-visible {
+  outline-color: var(--color-superficie);
+}
+
+/*
+  Movimento (guia: 150 ms para hover e foco, curva cubic-bezier(0.2, 0, 0, 1), sem quique).
+  Só cor, opacidade e transform são animados.
+*/
+@utility pressionavel {
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-marca);
+  &:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/*
+  Cartão que sobe 2 px no hover e troca a sombra 1 pela 2. A sombra maior fica numa
+  camada própria e só a opacidade dela muda: box-shadow animado custaria repintura.
+*/
+@utility elevavel {
+  position: relative;
+  box-shadow: var(--shadow-1);
+  transition: transform 200ms var(--ease-marca);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-marca);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+  &:focus-visible::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
 }
 
 /* Fileira deslizante no celular, sem barra de rolagem aparente. */
@@ -50,21 +200,4 @@ body {
 }
 .sem-barra::-webkit-scrollbar {
   display: none;
-}
-
-/* Brilho e vinco da lombada, para a capa parecer um objeto e não uma imagem chapada. */
-.capa-volume::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to right,
-      rgb(0 0 0 / 0.28) 0%,
-      rgb(255 255 255 / 0.18) 2.5%,
-      rgb(0 0 0 / 0.12) 5%,
-      transparent 9%
-    ),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06), transparent 30%);
 }
