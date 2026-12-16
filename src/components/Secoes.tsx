@@ -158,9 +158,10 @@ export function ComoFunciona() {
       <RevelarGrupo como="ol" className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
         {PASSOS.map((p, i) => (
           <RevelarItem como="li" key={p.titulo} className="flex gap-4 md:flex-col">
+            {/* Número em Fraunces itálico cobre-texto (5,6:1 no gelo): acento editorial. */}
             <span
               aria-hidden
-              className="flex size-10 shrink-0 items-center justify-center rounded-pilula border-2 border-verde-cebolinha font-semibold text-texto tabular-nums"
+              className="citacao w-8 shrink-0 text-[36px] leading-10 text-cobre-texto tabular-nums md:w-auto"
             >
               {i + 1}
             </span>
@@ -200,11 +201,17 @@ export function Convite() {
   );
 }
 
-/** 8. Rodapé em negativo sobre a tinta, com o fio broto de borda a borda no topo. */
+/**
+ * 8. Rodapé em negativo sobre a tinta, com o fio broto de borda a borda no topo.
+ * O trecho final do fio é cobre: dois segmentos chapados, sem gradiente.
+ */
 export function Rodape() {
   return (
     <footer className="fundo-escuro mt-auto bg-tinta text-gelo">
-      <div aria-hidden className="h-1 bg-broto" />
+      <div aria-hidden className="flex h-1">
+        <div className="flex-1 bg-broto" />
+        <div className="w-16 bg-cobre md:w-24" />
+      </div>
       <div className={`${CONTEUDO} grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-end md:py-16`}>
         <div>
           <Logo versao="negativo" className="text-[32px]" />

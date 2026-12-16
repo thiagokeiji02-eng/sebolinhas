@@ -16,6 +16,8 @@ export type Livro = {
   proporcao: number;
   /** Altura em relação ao livro mais alto da estante (0 a 1). */
   altura: number;
+  /** Chegou ao acervo há pouco: ganha o selo "Chegou agora" (acento cobre). */
+  novidade?: boolean;
 };
 
 // Enquanto só existe um livro fotografado, a estante é preenchida com
@@ -33,8 +35,8 @@ const base = [
   { estado: "Bom, páginas amareladas pelo tempo", preco: 24, altura: 0.96 },
   { estado: "Ótimo, com dedicatória na folha de rosto", preco: 55, altura: 0.86 },
   { estado: "Regular, lombada vincada", preco: 18, altura: 0.93 },
-  { estado: "Bom, nome do antigo dono a lápis", preco: 32, altura: 1 },
-  { estado: "Ótimo, edição de capa dura", preco: 64, altura: 0.88 },
+  { estado: "Bom, nome do antigo dono a lápis", preco: 32, altura: 1, novidade: true },
+  { estado: "Ótimo, edição de capa dura", preco: 64, altura: 0.88, novidade: true },
   { estado: "Bom, cantos levemente gastos", preco: 26, altura: 0.95 },
   { estado: "Regular, grifos a lápis em alguns capítulos", preco: 15, altura: 0.9 },
   { estado: "Ótimo, guardado longe do sol", preco: 38, altura: 0.97 },
@@ -54,6 +56,7 @@ export const livros: Livro[] = base.map((b, i) => {
     paginas: PAGINAS_EXEMPLO,
     proporcao: 472 / 684,
     altura: b.altura,
+    novidade: b.novidade,
   };
 });
 

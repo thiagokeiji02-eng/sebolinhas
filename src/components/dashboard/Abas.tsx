@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { LayoutGroup, motion } from "motion/react";
 import { MOLA } from "./movimento";
+import { Roleta } from "./Numeros";
 
 export type Aba<T extends string> = { id: T; rotulo: string; contador?: number };
 
@@ -23,6 +24,12 @@ export function Abas<T extends string>({
   rotulo: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  // O fundo só desliza quando a pessoa está mexendo nas abas (ponteiro ou foco nelas).
+  // Assim, ao voltar para a tela, ele não "corrige" a posição enquanto o cartão sobe na entrada.
+  const [armado, setArmado] = useState(false);
+  const desarmar = (e: FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setArmado(false);
+  };
 
   const teclar = (e: KeyboardEvent, i: number) => {
     let alvo = -1;
@@ -38,7 +45,14 @@ export function Abas<T extends string>({
 
   return (
     <LayoutGroup id={grupo}>
-      <div className="abas" role="tablist" aria-label={rotulo}>
+      <div
+        className="abas"
+        role="tablist"
+        aria-label={rotulo}
+        onPointerDown={() => setArmado(true)}
+        onFocus={() => setArmado(true)}
+        onBlur={desarmar}
+      >
         {abas.map((a, i) => {
           const eAtiva = a.id === ativa;
           return (
@@ -57,10 +71,17 @@ export function Abas<T extends string>({
               onKeyDown={(e) => teclar(e, i)}
             >
               {eAtiva && (
-                <motion.span layoutId="aba-ativa" className="abas__fundo" transition={MOLA} aria-hidden="true" />
+                <motion.span
+                  layoutId={armado ? "aba-ativa" : undefined}
+                  className="abas__fundo"
+                  transition={MOLA}
+                  aria-hidden="true"
+                />
               )}
               <span className="abas__texto">{a.rotulo}</span>
-              {a.contador !== undefined && <span className="abas__contador">{a.contador}</span>}
+              {a.contador !== undefined && <span className="abas__contador">
+                  <Roleta valor={a.contador} />
+                </span>}
             </button>
           );
         })}

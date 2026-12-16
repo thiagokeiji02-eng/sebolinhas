@@ -1,22 +1,62 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { AnimatePresence, motion, useSpring } from "motion/react";
+import { AnimatePresence, animate, motion, useReducedMotion, useSpring } from "motion/react";
 import { ChartLine, Table2 } from "lucide-react";
 import { vendasPorMes } from "@/data/dashboard";
+import { Abas, type Aba } from "./Abas";
 import { emReais } from "./formato";
-import { CURVA } from "./movimento";
+import { CURVA, MOLA, SAIDA, linhaTabela, trocaVista } from "./movimento";
+import { Numero, Roleta } from "./Numeros";
 
 const ALTURA = 248;
 const M = { topo: 16, dir: 16, base: 28, esq: 64 };
 const MAXIMO = 5000;
 const MARCAS = [0, 1000, 2000, 3000, 4000, 5000];
 const LARG_DICA = 168;
+const N = vendasPorMes.length;
+
+type Janela = "6" | "12";
+const JANELAS: Aba<Janela>[] = [
+  { id: "6", rotulo: "6 meses" },
+  { id: "12", rotulo: "12 meses" },
+];
 
 const rotuloEixo = (v: number) => (v === 0 ? "R$ 0" : `R$ ${v / 1000} mil`);
 
+/** Escalas do gráfico para uma largura e uma janela (quantos meses aparecem). */
+function escalas(largura: number, meses: number) {
+  const areaL = largura - M.esq - M.dir;
+  const areaA = ALTURA - M.topo - M.base;
+  return {
+    areaL,
+    areaA,
+    px: (i: number) => M.esq + (areaL * i) / (meses - 1),
+    py: (v: number) => M.topo + areaA * (1 - v / MAXIMO),
+  };
+}
+
+/**
+ * Sempre 12 pontos, um por mês, para a linha poder morfar entre as janelas:
+ * os meses fora da janela ficam empilhados no primeiro ponto visível.
+ */
+function pontosPara(largura: number, meses: number): [number, number][] {
+  const { px, py } = escalas(largura, meses);
+  const inicio = N - meses;
+  return vendasPorMes.map((m, k) =>
+    k < inicio ? [px(0), py(vendasPorMes[inicio].valor)] : [px(k - inicio), py(m.valor)],
+  );
+}
+
+const caminhoDe = (pts: [number, number][]) =>
+  pts.map(([x, y], k) => `${k ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+
 export function GraficoVendasMes({ ordem = 0 }: { ordem?: number }) {
   const [tabela, setTabela] = useState(false);
+  const [janela, setJanela] = useState<Janela>("12");
+  const meses = Number(janela);
+  const visiveis = vendasPorMes.slice(-meses);
+  const total = visiveis.reduce((s, m) => s + m.valor, 0);
 
   return (
     <section
@@ -29,43 +69,53 @@ export function GraficoVendasMes({ ordem = 0 }: { ordem?: number }) {
           <h2 id="titulo-vendas-mes" className="cartao__titulo">
             Vendas por mês
           </h2>
-          <p className="cartao__sub">Últimos 12 meses, em reais. Dezembro vai até hoje.</p>
+          <p className="cartao__sub">
+            R$ <Numero valor={total} formato="reais-inteiro" id="vendas-janela" /> em{" "}
+            <Roleta valor={meses} /> meses. Dezembro vai até hoje.
+          </p>
         </div>
-        <button
-          type="button"
-          className="botao botao--discreto botao--p"
-          aria-pressed={tabela}
-          onClick={() => setTabela((t) => !t)}
-        >
-          {tabela ? (
-            <ChartLine size={16} strokeWidth={1.75} aria-hidden="true" />
-          ) : (
-            <Table2 size={16} strokeWidth={1.75} aria-hidden="true" />
-          )}
-          {tabela ? "Ver como gráfico" : "Ver como tabela"}
-        </button>
+        <div className="cartao__ferramentas">
+          <Abas
+            grupo="vendas-janela"
+            rotulo="Período do gráfico"
+            controla="painel-vendas-mes"
+            ativa={janela}
+            aoTrocar={setJanela}
+            abas={JANELAS}
+          />
+          <button
+            type="button"
+            className="botao botao--discreto botao--p"
+            aria-pressed={tabela}
+            onClick={() => setTabela((t) => !t)}
+          >
+            {tabela ? (
+              <ChartLine size={16} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Table2 size={16} strokeWidth={1.75} aria-hidden="true" />
+            )}
+            {tabela ? "Ver como gráfico" : "Ver como tabela"}
+          </button>
+        </div>
       </header>
 
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
-          key={tabela ? "tabela" : "grafico"}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: CURVA }}
-        >
-          {tabela ? <TabelaVendas /> : <Linha />}
-        </motion.div>
-      </AnimatePresence>
+      <div id="painel-vendas-mes" role="tabpanel">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div key={tabela ? "tabela" : "grafico"} {...trocaVista}>
+            {tabela ? <TabelaVendas meses={meses} /> : <Linha meses={meses} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 }
 
-function TabelaVendas() {
+function TabelaVendas({ meses }: { meses: number }) {
+  const visiveis = vendasPorMes.slice(-meses);
   return (
     <div className="tabela-rolagem tabela-rolagem--baixa">
       <table className="tabela tabela--compacta">
-        <caption className="sr-only">Vendas por mês, últimos 12 meses</caption>
+        <caption className="sr-only">Vendas por mês, últimos {meses} meses</caption>
         <thead>
           <tr>
             <th scope="col">Mês</th>
@@ -75,24 +125,39 @@ function TabelaVendas() {
           </tr>
         </thead>
         <tbody>
-          {vendasPorMes.map((m) => (
-            <tr key={m.mes}>
-              <td className="capitalizar">{m.mesLongo}</td>
-              <td className="num">{emReais(m.valor)}</td>
-            </tr>
-          ))}
+          <AnimatePresence initial={false}>
+            {visiveis.map((m, i) => (
+              <motion.tr key={m.mes} {...linhaTabela(i)}>
+                <td className="capitalizar">{m.mesLongo}</td>
+                <td className="num">{emReais(m.valor)}</td>
+              </motion.tr>
+            ))}
+          </AnimatePresence>
         </tbody>
       </table>
     </div>
   );
 }
 
-function Linha() {
+function Linha({ meses }: { meses: number }) {
   const caixa = useRef<HTMLDivElement>(null);
+  const serie = useRef<SVGPathElement>(null);
+  const atual = useRef<[number, number][] | null>(null);
+  const janelaAnterior = useRef(meses);
+  const reduzir = useReducedMotion();
   const [largura, setLargura] = useState(640);
   const [indice, setIndice] = useState<number | null>(null);
+  const [mesesVistos, setMesesVistos] = useState(meses);
+  // O "d" inicial vai no HTML; depois quem desenha a linha é o efeito abaixo (sem re-render por quadro).
+  const [dInicial] = useState(() => caminhoDe(pontosPara(640, meses)));
   const x = useSpring(0, { duration: 0.28, bounce: 0 });
   const xDica = useSpring(0, { duration: 0.28, bounce: 0 });
+
+  // Trocou a janela: a dica de leitura fecha (o índice antigo não vale mais).
+  if (mesesVistos !== meses) {
+    setMesesVistos(meses);
+    setIndice(null);
+  }
 
   useEffect(() => {
     const el = caixa.current;
@@ -102,17 +167,38 @@ function Linha() {
     return () => obs.disconnect();
   }, []);
 
-  const n = vendasPorMes.length;
-  const areaL = largura - M.esq - M.dir;
-  const areaA = ALTURA - M.topo - M.base;
-  const px = (i: number) => M.esq + (areaL * i) / (n - 1);
-  const py = (v: number) => M.topo + areaA * (1 - v / MAXIMO);
-  const caminho = vendasPorMes
-    .map((m, i) => `${i ? "L" : "M"}${px(i).toFixed(1)} ${py(m.valor).toFixed(1)}`)
-    .join(" ");
+  // A linha morfa da forma anterior para a nova, ponto a ponto (spring sem quique).
+  // Interrompível: a próxima troca parte da forma que está na tela.
+  useEffect(() => {
+    const path = serie.current;
+    if (!path) return;
+    const alvo = pontosPara(largura, meses);
+    const desenha = (pts: [number, number][]) => {
+      atual.current = pts;
+      path.setAttribute("d", caminhoDe(pts));
+    };
+    const de = atual.current;
+    const trocouJanela = janelaAnterior.current !== meses;
+    janelaAnterior.current = meses;
+    if (!de || !trocouJanela || reduzir) {
+      desenha(alvo);
+      return;
+    }
+    const controle = animate(0, 1, {
+      ...MOLA,
+      duration: 0.55,
+      onUpdate: (t) =>
+        desenha(de.map(([x0, y0], k) => [x0 + (alvo[k][0] - x0) * t, y0 + (alvo[k][1] - y0) * t])),
+    });
+    return () => controle.stop();
+  }, [largura, meses, reduzir]);
 
-  // Rótulos do eixo: no celular, um mês sim, outro não.
-  const passo = largura < 480 ? 2 : 1;
+  const visiveis = vendasPorMes.slice(-meses);
+  const n = visiveis.length;
+  const { areaL, areaA, px, py } = escalas(largura, meses);
+
+  // Rótulos do eixo: no celular, com 12 meses, um mês sim, outro não.
+  const passo = largura < 480 && meses > 6 ? 2 : 1;
 
   const mostrar = (i: number, pular: boolean) => {
     const alvo = px(i);
@@ -136,17 +222,17 @@ function Linha() {
   };
 
   const aoTeclar = (e: KeyboardEvent<SVGSVGElement>) => {
-    const atual = indice ?? n - 1;
-    if (e.key === "ArrowRight") mostrar(Math.min(n - 1, atual + 1), indice === null);
-    else if (e.key === "ArrowLeft") mostrar(Math.max(0, atual - 1), indice === null);
+    const atualI = indice ?? n - 1;
+    if (e.key === "ArrowRight") mostrar(Math.min(n - 1, atualI + 1), indice === null);
+    else if (e.key === "ArrowLeft") mostrar(Math.max(0, atualI - 1), indice === null);
     else if (e.key === "Home") mostrar(0, indice === null);
     else if (e.key === "End") mostrar(n - 1, indice === null);
     else return;
     e.preventDefault();
   };
 
-  const ponto = indice !== null ? vendasPorMes[indice] : null;
-  const ultimo = vendasPorMes[n - 1];
+  const ponto = indice !== null ? visiveis[indice] : null;
+  const ultimo = visiveis[n - 1];
 
   return (
     <div className="linha" ref={caixa}>
@@ -155,7 +241,7 @@ function Linha() {
         height={ALTURA}
         viewBox={`0 0 ${largura} ${ALTURA}`}
         role="img"
-        aria-label={`Vendas por mês: de ${emReais(vendasPorMes[0].valor)} em janeiro a ${emReais(ultimo.valor)} em dezembro até agora. Use as setas para ler cada mês.`}
+        aria-label={`Vendas por mês: de ${emReais(visiveis[0].valor)} em ${visiveis[0].mesLongo} a ${emReais(ultimo.valor)} em dezembro até agora. Use as setas para ler cada mês.`}
         tabIndex={0}
         onPointerMove={aoMover}
         onPointerLeave={() => setIndice(null)}
@@ -173,14 +259,24 @@ function Linha() {
             </g>
           ))}
         </g>
-        <g className="linha__meses">
-          {vendasPorMes.map((m, i) =>
-            i % passo === (n - 1) % passo ? (
-              <text key={m.mes} x={px(i)} y={ALTURA - 8} textAnchor="middle">
-                {m.mes}
-              </text>
-            ) : null,
-          )}
+        <g className="linha__eixo-x">
+          <AnimatePresence initial={false}>
+            <motion.g
+              key={meses}
+              className="linha__meses"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.3, ease: CURVA, delay: 0.08 } }}
+              exit={{ opacity: 0, transition: SAIDA }}
+            >
+              {visiveis.map((m, i) =>
+                i % passo === (n - 1) % passo ? (
+                  <text key={m.mes} x={px(i)} y={ALTURA - 8} textAnchor="middle">
+                    {m.mes}
+                  </text>
+                ) : null,
+              )}
+            </motion.g>
+          </AnimatePresence>
         </g>
 
         <motion.line
@@ -195,9 +291,19 @@ function Linha() {
           transition={{ duration: 0.15, ease: CURVA }}
         />
 
-        <path className="linha__serie" d={caminho} pathLength={1} />
+        <path ref={serie} className="linha__serie" d={dInicial} pathLength={1} />
 
-        <circle className="linha__fim" cx={px(n - 1)} cy={py(ultimo.valor)} r={4} />
+        <circle className="linha__fim" cx={px(n - 1)} cy={py(ultimo.valor)} r={5} />
+        <text
+          className="linha__atual"
+          x={px(n - 1)}
+          y={py(ultimo.valor) - 12}
+          textAnchor="end"
+          aria-hidden="true"
+          data-oculto={ponto ? "sim" : "nao"}
+        >
+          {emReais(ultimo.valor)}
+        </text>
 
         <motion.circle
           className="linha__ponto"

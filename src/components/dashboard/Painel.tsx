@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { LayoutGroup, MotionConfig, motion } from "motion/react";
 import {
   Bell,
+  CalendarDays,
   ChartColumn,
   ExternalLink,
   LayoutDashboard,
@@ -29,6 +30,7 @@ const itens = [
   { href: "/dashboard", rotulo: "Visão geral", Icone: LayoutDashboard },
   { href: "/dashboard/acervo", rotulo: "Acervo", Icone: LibraryBig },
   { href: "/dashboard/pedidos", rotulo: "Pedidos", Icone: ShoppingBag, contador: paraEnviar },
+  { href: "/dashboard/conteudo", rotulo: "Conteúdo", Icone: CalendarDays },
   { href: "/dashboard/clientes", rotulo: "Clientes", Icone: Users },
   { href: "/dashboard/relatorios", rotulo: "Relatórios", Icone: ChartColumn },
   { href: "/dashboard/configuracoes", rotulo: "Configurações", Icone: Settings },
@@ -41,6 +43,21 @@ export function Painel({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState<Menu>("auto");
   const [gaveta, setGaveta] = useState(false);
   const [entrada, setEntrada] = useState(true);
+  // Para onde o menu mandou: enquanto a tela nova não chega, a atual sai (120 ms).
+  const [destino, setDestino] = useState<string | null>(null);
+  const [caminhoVisto, setCaminhoVisto] = useState(caminho);
+  if (caminhoVisto !== caminho) {
+    // Chegou (ou voltou pelo navegador): a tela nova assume no mesmo render, sem piscar.
+    setCaminhoVisto(caminho);
+    setDestino(null);
+  }
+  const saindo = destino !== null && destino !== caminho;
+
+  const irPara = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    setGaveta(false);
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (href !== caminho) setDestino(href);
+  };
 
   // A cascata de entrada (CSS) só vale para a primeira carga da sessão.
   useEffect(() => {
@@ -100,7 +117,7 @@ export function Painel({ children }: { children: ReactNode }) {
 
         <aside className="menu" aria-label="Menu do painel">
           <div className="menu__topo">
-            <Link href="/dashboard" className="menu__logo" onClick={() => setGaveta(false)}>
+            <Link href="/dashboard" className="menu__logo" onClick={(e) => irPara(e, "/dashboard")}>
               <LogoProvisorio />
             </Link>
             <button
@@ -126,7 +143,7 @@ export function Painel({ children }: { children: ReactNode }) {
                         className="menu__item"
                         aria-current={eAtivo ? "page" : undefined}
                         title={rotulo}
-                        onClick={() => setGaveta(false)}
+                        onClick={(e) => irPara(e, href)}
                       >
                         {eAtivo && (
                           <motion.span
@@ -219,7 +236,7 @@ export function Painel({ children }: { children: ReactNode }) {
             </div>
           </header>
 
-          <main id="conteudo" className="conteudo">
+          <main id="conteudo" className="conteudo" data-saindo={saindo ? "sim" : undefined}>
             {children}
           </main>
         </motion.div>

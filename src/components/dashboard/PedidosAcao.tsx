@@ -7,12 +7,19 @@ import { ArrowRight, CircleCheck, MessageCircle, Truck, X } from "lucide-react";
 import { livroPorId, pedidos } from "@/data/dashboard";
 import { Abas } from "./Abas";
 import { diaMes, emReais, relativo, totalPedido } from "./formato";
-import { CURVA, MOLA_RAPIDA } from "./movimento";
+import { MOLA_RAPIDA, SAIDA, linhaTabela } from "./movimento";
 
 type Filtro = "enviar" | "pagamento";
 
 export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
-  const [filtro, setFiltro] = useState<Filtro>("enviar");
+  const [filtro, setFiltroBruto] = useState<Filtro>("enviar");
+  // Na primeira montagem as linhas chegam com o cartão; depois de trocar de aba, em cascata.
+  const [trocas, setTrocas] = useState(0);
+  const setFiltro = (f: Filtro) => {
+    if (f === filtro) return;
+    setTrocas((t) => t + 1);
+    setFiltroBruto(f);
+  };
   const [enviados, setEnviados] = useState<number[]>([]);
   const [aviso, setAviso] = useState<number | null>(null);
 
@@ -64,10 +71,11 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={filtro}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: CURVA }}
+            // O quadro (cabeçalho da tabela) troca seco; quem entra em cascata são as linhas.
+            // O antigo sai em 120 ms com 4 px para cima, já fora do fluxo (popLayout).
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4, transition: SAIDA }}
           >
             {lista.length === 0 ? (
               <p className="vazio-curto">
@@ -98,16 +106,15 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
                   </tr>
                 </thead>
                 <tbody>
-                  <AnimatePresence initial={false}>
-                    {lista.map((p) => {
+                  <AnimatePresence initial={trocas > 0}>
+                    {lista.map((p, i) => {
                       const data = filtro === "enviar" ? p.pagoEm! : p.data;
                       const antigo = relativo(data) !== "hoje" && relativo(data) !== "ontem";
                       return (
                         <motion.tr
                           key={p.numero}
-                          layout="position"
-                          exit={{ opacity: 0, x: 12 }}
-                          transition={MOLA_RAPIDA}
+                          {...linhaTabela(i)}
+                          exit={{ opacity: 0, x: 12, transition: MOLA_RAPIDA }}
                         >
                           <td>
                             <span className="data-col">

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChartBarBig, Table2 } from "lucide-react";
 import { vendasPorCategoria } from "@/data/dashboard";
 import { emReais, emReaisInteiro } from "./formato";
-import { CURVA } from "./movimento";
+import { trocaVista } from "./movimento";
 
 // Ordenadas da maior para a menor; "Outros" sempre por último.
 const dados = [...vendasPorCategoria].sort((a, b) =>
@@ -48,10 +48,7 @@ export function GraficoCategorias({ ordem = 0 }: { ordem?: number }) {
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={tabela ? "t" : "g"}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: CURVA }}
+          {...trocaVista}
         >
           {tabela ? (
             <table className="tabela tabela--compacta">

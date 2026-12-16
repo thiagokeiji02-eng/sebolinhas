@@ -168,9 +168,9 @@ export const semana = {
 };
 
 export const perguntas = [
-  { id: "q1", leitor: "Fernanda Rocha", livro: "b07", texto: "Qual é a edição? Vem com o glossário no final?", quando: "há 2 h" },
-  { id: "q2", leitor: "Lucas Pimenta", livro: "b17", texto: "As páginas estão muito amareladas? Tem anotação a lápis?", quando: "há 5 h" },
-  { id: "q3", leitor: "Marta Quintino", livro: "b12", texto: "Vocês enviam para Manaus? Quanto fica o frete?", quando: "ontem" },
+  { id: "q1", leitor: "Fernanda Rocha", livro: "b07", texto: "Qual é a edição? Vem com o glossário no final?", quando: "há 2 h", nova: true },
+  { id: "q2", leitor: "Lucas Pimenta", livro: "b17", texto: "As páginas estão muito amareladas? Tem anotação a lápis?", quando: "há 5 h", nova: true },
+  { id: "q3", leitor: "Marta Quintino", livro: "b12", texto: "Vocês enviam para Manaus? Quanto fica o frete?", quando: "ontem", nova: true },
 ];
 
 export const livroPorId = (id: string) => livros.find((l) => l.id === id)!;

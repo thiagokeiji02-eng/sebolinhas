@@ -15,3 +15,18 @@ export function SeloEstado({ estado, className = "" }: { estado: string; classNa
     </span>
   );
 }
+
+/**
+ * Selo "Chegou agora" para os exemplares recém-chegados ao acervo. Acento cobre:
+ * fundo cobre-suave com texto cobre-texto (5,31:1) e um ponto cobre só gráfico.
+ */
+export function SeloNovidade({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex h-6 items-center gap-1.5 rounded-p bg-cobre-suave px-2 text-[13px] leading-[18px] font-medium text-cobre-texto ${className}`}
+    >
+      <span aria-hidden className="size-1.5 rounded-pilula bg-cobre" />
+      Chegou agora
+    </span>
+  );
+}

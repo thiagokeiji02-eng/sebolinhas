@@ -8,7 +8,8 @@ import { Abas } from "./Abas";
 import { CapaMini } from "./CapaMini";
 import { ChipSituacao, SeloEstado } from "./Selos";
 import { diaMes, diasAtras, emNumero, emReais } from "./formato";
-import { CURVA } from "./movimento";
+import { linhaTabela } from "./movimento";
+import { Roleta } from "./Numeros";
 import { Periodo, dentroDoPeriodo, type PeriodoId } from "./Periodo";
 
 type Aba = "todos" | "disponiveis" | "reservados" | "vendidos" | "semfoto";
@@ -158,16 +159,12 @@ export function TabelaAcervo() {
             </thead>
             <tbody>
               <AnimatePresence initial={false}>
-                {lista.map((l) => {
+                {lista.map((l, i) => {
                   const dias = diasAtras(l.entrada);
                   return (
                     <motion.tr
                       key={l.id}
-                      layout="position"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                      transition={{ duration: 0.2, ease: CURVA }}
+                      {...linhaTabela(i)}
                     >
                       <td className="col-capa">
                         <CapaMini livro={l} />
@@ -216,7 +213,7 @@ export function TabelaAcervo() {
 
       <footer className="paginacao">
         <p className="texto-2">
-          Mostrando {lista.length} de {emNumero(TOTAL_ACERVO)} exemplares
+          Mostrando <Roleta valor={lista.length} /> de {emNumero(TOTAL_ACERVO)} exemplares
         </p>
         <div className="paginacao__botoes">
           <button type="button" className="botao botao--discreto botao--p" disabled>

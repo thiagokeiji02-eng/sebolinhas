@@ -18,7 +18,7 @@ import { Abas } from "./Abas";
 import { CapaMini } from "./CapaMini";
 import { ChipSituacao, SeloEstado } from "./Selos";
 import { diaMes, emReais, relativo, subtotal, totalPedido } from "./formato";
-import { CURVA, MOLA } from "./movimento";
+import { MOLA, linhaTabela } from "./movimento";
 import { Periodo, dentroDoPeriodo, type PeriodoId } from "./Periodo";
 
 type Aba = "todos" | SituacaoPedido;
@@ -121,14 +121,10 @@ export function PedidosTela() {
               </thead>
               <tbody>
                 <AnimatePresence initial={false}>
-                  {lista.map((p) => (
+                  {lista.map((p, i) => (
                     <motion.tr
                       key={p.numero}
-                      layout="position"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                      transition={{ duration: 0.2, ease: CURVA }}
+                      {...linhaTabela(i)}
                       data-selecionado={p.numero === selecionado ? "sim" : undefined}
                       onClick={() => abrir(p.numero)}
                     >

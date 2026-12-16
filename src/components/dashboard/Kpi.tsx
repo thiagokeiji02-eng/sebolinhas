@@ -1,23 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import { animate, useReducedMotion } from "motion/react";
+import type { CSSProperties } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { Variacao } from "@/data/dashboard";
-import { sessao } from "./movimento";
-
-type Formato = "reais" | "reais-inteiro" | "numero";
-
-const fmt = (v: number, formato: Formato) =>
-  new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: formato === "reais" ? 2 : 0,
-    maximumFractionDigits: formato === "reais" ? 2 : 0,
-  }).format(v);
-
-/** Quártica de saída: o número já se lê em ~400 ms e assenta sem quique. */
-const quartica = (t: number) => 1 - Math.pow(1 - t, 4);
+import { Numero, type Formato } from "./Numeros";
 
 export function Kpi({
+  id,
   rotulo,
   valor,
   formato,
@@ -25,31 +14,12 @@ export function Kpi({
   ordem = 0,
 }: {
   ordem?: number;
+  id?: string;
   rotulo: string;
   valor: number;
   formato: Formato;
   variacao: Variacao;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduzir = useReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    // Conta só na primeira carga da sessão e nunca com "reduzir movimento".
-    if (!el || reduzir || sessao.entrou) return;
-    const controle = animate(0, valor, {
-      duration: 0.65,
-      ease: quartica,
-      onUpdate: (v) => {
-        el.textContent = fmt(v, formato);
-      },
-    });
-    return () => {
-      controle.stop();
-      el.textContent = fmt(valor, formato);
-    };
-  }, [valor, formato, reduzir]);
-
   const subiu = variacao.valor >= 0;
   const bom = subiu === (variacao.melhorQuando === "subir");
   const Seta = subiu ? ArrowUpRight : ArrowDownRight;
@@ -61,7 +31,7 @@ export function Kpi({
       <p className="kpi__rotulo">{rotulo}</p>
       <p className="kpi__valor">
         {formato !== "numero" && <span className="kpi__unidade">R$</span>}
-        <span ref={ref}>{fmt(valor, formato)}</span>
+        <Numero valor={valor} formato={formato} id={id ? `kpi-${id}` : undefined} />
       </p>
       <p className={`kpi__variacao ${bom ? "kpi__variacao--bom" : "kpi__variacao--ruim"}`}>
         <Seta size={16} strokeWidth={2} aria-hidden="true" />

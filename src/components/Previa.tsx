@@ -124,6 +124,14 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
             <Folha key={i}>
               <div className="absolute inset-0 bg-superficie">
                 <Image src={src} alt={`Página ${i + 1}`} fill sizes="420px" className="object-cover" />
+                {/* Fitinha marcadora em cobre na última página da prévia: é aqui que ela para. */}
+                {i === livro.paginas.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute top-0 right-6 h-14 w-3 bg-cobre"
+                    style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%)" }}
+                  />
+                )}
               </div>
             </Folha>
           ))}

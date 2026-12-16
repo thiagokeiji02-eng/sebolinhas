@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { formatarPreco, separarEstado, type Livro } from "@/data/livros";
 import { Capa } from "./Capa";
 import { BotaoSacola } from "./BotaoSacola";
-import { SeloEstado } from "./SeloEstado";
+import { SeloEstado, SeloNovidade } from "./SeloEstado";
 import { IconeFechar, IconeLivroAberto } from "./Icones";
 import { ABRIR, EASE_MARCA } from "./movimento";
 
@@ -149,6 +149,11 @@ function Detalhes({
       transition={{ staggerChildren: 0.04, delayChildren: 0.12 }}
       className="text-left"
     >
+      {livro.novidade && (
+        <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mb-3">
+          <SeloNovidade />
+        </motion.div>
+      )}
       <motion.h2
         id="titulo-livro"
         variants={entrada}

@@ -25,20 +25,31 @@ export function ChegaramAoAcervo({ ordem = 0 }: { ordem?: number }) {
         </div>
       </header>
       <ul className="lista-densa">
-        {recentes.map((l) => (
-          <li key={l.id} className="lista-densa__item">
-            <span className="data-col">
-              <span className="data-col__dia">{diaMes(l.entrada)}</span>
-              <span className="data-col__rel">{diaSemana(l.entrada)}</span>
-            </span>
-            <CapaMini livro={l} />
-            <span className="celula-dupla lista-densa__texto">
-              <span className="truncar" title={l.titulo}>{l.titulo}</span>
-              <span className="texto-2 truncar">{l.autor}</span>
-            </span>
-            <span className="num lista-densa__preco">{emReais(l.preco)}</span>
-          </li>
-        ))}
+        {recentes.map((l) => {
+          const deHoje = diasAtras(l.entrada) === 0;
+          return (
+            <li key={l.id} className="lista-densa__item">
+              <span className="data-col">
+                <span className="data-col__dia">{diaMes(l.entrada)}</span>
+                <span className="data-col__rel">{deHoje ? "hoje" : diaSemana(l.entrada)}</span>
+              </span>
+              <CapaMini livro={l} />
+              <span className="celula-dupla lista-densa__texto">
+                <span className="lista-densa__titulo">
+                  {deHoje && (
+                    <>
+                      <span className="ponto-novo" aria-hidden="true" />
+                      <span className="sr-only">Novo: </span>
+                    </>
+                  )}
+                  <span className="truncar" title={l.titulo}>{l.titulo}</span>
+                </span>
+                <span className="texto-2 truncar">{l.autor}</span>
+              </span>
+              <span className="num lista-densa__preco">{emReais(l.preco)}</span>
+            </li>
+          );
+        })}
       </ul>
       <Link href="/dashboard/acervo" className="botao botao--discreto botao--p lista-cartao__mais">
         Abrir o acervo
@@ -115,7 +126,15 @@ export function PerguntasLeitores({ ordem = 0 }: { ordem?: number }) {
           return (
             <li key={q.id} className="pergunta">
               <p className="pergunta__topo">
-                <span className="pergunta__leitor">{q.leitor}</span>
+                <span className="pergunta__leitor">
+                  {q.nova && (
+                    <>
+                      <span className="ponto-novo" aria-hidden="true" />
+                      <span className="sr-only">Não lida: </span>
+                    </>
+                  )}
+                  {q.leitor}
+                </span>
                 <span className="texto-3">{q.quando}</span>
               </p>
               <p className="pergunta__livro texto-2">sobre {livro.titulo}</p>

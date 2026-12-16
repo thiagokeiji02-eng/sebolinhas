@@ -12,14 +12,40 @@ export function CabecalhoPagina({
   descricao?: ReactNode;
   acoes?: ReactNode;
 }) {
+  // Revelação de texto: cada palavra do título sobe de dentro de uma máscara, em cascata curta;
+  // a linha de cima, a descrição e as ações seguem no mesmo fôlego (tudo em menos de 450 ms).
+  const palavras = titulo.split(" ");
+  const passo = (p: number) => ({ "--p": Math.min(p, 5) }) as CSSProperties;
+  const depois = palavras.length + 1;
   return (
-    <div className="cabecalho entra" style={{ "--i": 0 } as CSSProperties}>
+    <div className="cabecalho">
       <div className="cabecalho__texto">
-        {antes && <p className="cabecalho__antes">{antes}</p>}
-        <h1 className="titulo-pagina">{titulo}</h1>
-        {descricao && <p className="cabecalho__descricao">{descricao}</p>}
+        {antes && (
+          <p className="cabecalho__antes revela" style={passo(0)}>
+            {antes}
+          </p>
+        )}
+        <h1 className="titulo-pagina">
+          {palavras.map((palavra, i) => (
+            <span key={i}>
+              {i > 0 && " "}
+              <span className="revela revela--palavra" style={passo(i + 1)}>
+                {palavra}
+              </span>
+            </span>
+          ))}
+        </h1>
+        {descricao && (
+          <p className="cabecalho__descricao revela" style={passo(depois)}>
+            {descricao}
+          </p>
+        )}
       </div>
-      {acoes && <div className="cabecalho__acoes">{acoes}</div>}
+      {acoes && (
+        <div className="cabecalho__acoes revela revela--fade" style={passo(depois)}>
+          {acoes}
+        </div>
+      )}
     </div>
   );
 }

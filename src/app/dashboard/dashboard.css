@@ -42,6 +42,12 @@
   /* Gráficos, em ordem fixa */
   --serie-1: #3d8b37;
 
+  /* Cobre polido: acento pequeno (no máximo ~5% da tela). Nunca em botões,
+     foco, estados nem como série inteira de gráfico. */
+  --cobre: #c2783f; /* só detalhe gráfico: 3,5:1 no branco, 3,1:1 no gelo */
+  --cobre-texto: #8e4f26; /* quando o cobre é texto: 6,4:1 no branco, 5,6:1 no gelo */
+  --cobre-suave: #f6e8dc; /* fundo de chip, com texto cobre-texto (5,3:1) */
+
   /* Tipografia */
   --fonte-titulo: var(--fonte-fraunces), "Fraunces", Georgia, serif;
   --fonte-texto: var(--fonte-dmsans), "DM Sans", system-ui, sans-serif;
@@ -480,7 +486,8 @@
     height: 18px;
     padding: 0 5px;
     border-radius: var(--raio-pilula);
-    background: var(--verde-acao);
+    /* número branco pede o cobre escuro: 6,4:1 */
+    background: var(--cobre-texto);
     border: 2px solid var(--superficie);
     color: #fff;
     font-size: 11px;
@@ -535,21 +542,87 @@
     padding: 32px;
   }
 
-  /* ---------- Entrada da página (só na primeira carga) ---------- */
-  &[data-entrada="sim"] .entra {
-    animation: painel-entra 420ms var(--curva) both;
+  /* ---------- Troca de tela ----------
+     A tela antiga sai em 120 ms (fade + 4 px) assim que o menu é clicado; a nova monta dentro
+     de .troca (template.tsx) e entra: título palavra a palavra, cartões em cascata curta,
+     linha que se desenha, barras que crescem, grade e eixos em fade. Tudo transform, opacity,
+     clip-path e traço do SVG. Na primeira carga da sessão valem os tempos mais longos abaixo
+     (mesmos keyframes, então trocar de regra não reinicia nada). */
+  .conteudo[data-saindo="sim"] > .troca {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 120ms var(--curva),
+      transform 120ms var(--curva);
+    pointer-events: none;
+  }
+  .revela {
+    animation: painel-revela 340ms var(--curva) both;
+    animation-delay: calc(var(--p, 0) * 28ms);
+  }
+  .revela--palavra {
+    display: inline-block;
+  }
+  .revela--fade {
+    animation-name: painel-aparece;
+  }
+  .troca .entra {
+    animation: painel-entra 340ms var(--curva) both;
+    animation-delay: calc(60ms + min(var(--i, 0), 8) * 20ms);
+  }
+  .troca .linha__serie {
+    animation: painel-desenha 700ms var(--curva) 160ms both;
+  }
+  .troca .linha__grade,
+  .troca .linha__eixo-x {
+    animation: painel-aparece 300ms var(--curva) 80ms both;
+  }
+  .troca .barras__barra {
+    animation: painel-cresce-x 480ms var(--curva) both;
+    animation-delay: calc(120ms + var(--j, 0) * 30ms);
+  }
+  .troca .mini-barras__barra {
+    animation: painel-cresce-y 480ms var(--curva) both;
+    animation-delay: calc(140ms + var(--j, 0) * 30ms);
+  }
+  .troca .vazio-curto {
+    animation: painel-aparece 240ms var(--curva) both;
+  }
+
+  /* Primeira carga da sessão: a mesma coreografia, com mais fôlego. */
+  &[data-entrada="sim"] .troca .entra {
+    animation-duration: 420ms;
     animation-delay: calc(var(--i, 0) * 35ms);
   }
-  &[data-entrada="sim"] .linha__serie {
-    animation: painel-desenha 900ms var(--curva) 320ms both;
+  &[data-entrada="sim"] .troca .linha__serie {
+    animation-duration: 900ms;
+    animation-delay: 320ms;
   }
-  &[data-entrada="sim"] .barras__barra {
-    animation: painel-cresce-x 600ms var(--curva) both;
+  &[data-entrada="sim"] .troca .barras__barra {
+    animation-duration: 600ms;
     animation-delay: calc(320ms + var(--j, 0) * 40ms);
   }
-  &[data-entrada="sim"] .mini-barras__barra {
-    animation: painel-cresce-y 600ms var(--curva) both;
+  &[data-entrada="sim"] .troca .mini-barras__barra {
+    animation-duration: 600ms;
     animation-delay: calc(360ms + var(--j, 0) * 40ms);
+  }
+  &[data-entrada="sim"] .barra__ponto {
+    animation: painel-surge 280ms var(--curva) 480ms both;
+  }
+
+  /* Números que recontam e rótulos em roleta: largura estável, sem empurrar o vizinho. */
+  .numero {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+  .roleta {
+    position: relative;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    clip-path: inset(0 -4px);
+  }
+  .roleta__valor {
+    display: inline-block;
   }
 
   /* ---------- Botões ---------- */
@@ -708,6 +781,16 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 16px;
+  }
+  .cartao__ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .grafico .cartao__cabeca {
+    flex-wrap: wrap;
   }
   .cartao__titulo {
     font-size: 16px;
@@ -944,8 +1027,21 @@
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
   }
+  /* Mês atual: ponto e rótulo em cobre; a linha continua verde. */
   .linha__fim {
-    fill: var(--serie-1);
+    fill: var(--cobre);
+    stroke: var(--superficie);
+    stroke-width: 2;
+  }
+  .linha__atual {
+    fill: var(--cobre-texto);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: opacity var(--rapido) var(--curva);
+    &[data-oculto="sim"] {
+      opacity: 0;
+    }
   }
   .linha__ponto {
     fill: var(--superficie);
@@ -1100,9 +1196,10 @@
     transform-origin: center bottom;
   }
   .mini-barras__barra--atual {
-    background: var(--texto);
+    background: var(--cobre);
   }
   .mini-barras__valor {
+    color: var(--cobre-texto);
     font-size: 13px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -1665,8 +1762,26 @@
     font-size: 13px;
   }
   .pergunta__leitor {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-weight: 600;
     font-size: 14px;
+  }
+
+  /* Ponto de "novo / não lido": detalhe gráfico em cobre, com texto para leitor de tela. */
+  .ponto-novo {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cobre);
+  }
+  .lista-densa__titulo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
   }
   .pergunta__livro {
     font-size: 13px;
@@ -2117,14 +2232,22 @@
 
   /* ---------- Movimento reduzido: sem deslocamento, só fades curtos ---------- */
   @media (prefers-reduced-motion: reduce) {
-    &[data-entrada="sim"] .entra {
-      animation: painel-aparece 200ms linear both;
+    /* Só fades curtos: sem deslocamento, sem cascata, sem desenho de linha nem barras crescendo. */
+    .revela,
+    .troca .entra,
+    &[data-entrada="sim"] .troca .entra,
+    .troca .linha__serie,
+    &[data-entrada="sim"] .troca .linha__serie,
+    .troca .barras__barra,
+    &[data-entrada="sim"] .troca .barras__barra,
+    .troca .mini-barras__barra,
+    &[data-entrada="sim"] .troca .mini-barras__barra,
+    &[data-entrada="sim"] .barra__ponto {
+      animation: painel-aparece 160ms linear both;
       animation-delay: 0ms;
     }
-    &[data-entrada="sim"] .linha__serie,
-    &[data-entrada="sim"] .barras__barra,
-    &[data-entrada="sim"] .mini-barras__barra {
-      animation: painel-aparece 200ms linear both;
+    .conteudo[data-saindo="sim"] > .troca {
+      transform: none;
     }
     .menu,
     .menu::after,
@@ -2153,6 +2276,18 @@
     transform: translateY(8px);
   }
 }
+@keyframes painel-revela {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    clip-path: inset(100% -10% -20% -10%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
 @keyframes painel-aparece {
   from {
     opacity: 0;
@@ -2169,6 +2304,12 @@
 @keyframes painel-cresce-x {
   from {
     transform: scaleX(0);
+  }
+}
+@keyframes painel-surge {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
   }
 }
 @keyframes painel-cresce-y {

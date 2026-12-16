@@ -37,6 +37,17 @@
   --color-info: #1f5f8b;
   --color-info-fundo: #e1eef7;
 
+  /*
+    Acento cobre (Cobre polido): detalhe pequeno, no máximo ~5% da tela.
+    cobre: só gráfico (pontos, fios, marcadores); ~3:1 no gelo, nunca texto sobre gelo/branco.
+    cobre-texto: quando o cobre for texto (5,6:1 no gelo, 6,4:1 no branco).
+    cobre-suave: fundo de selo, com texto cobre-texto.
+    Nunca em botões de ação, links principais, foco ou estados.
+  */
+  --color-cobre: #c2783f;
+  --color-cobre-texto: #8e4f26;
+  --color-cobre-suave: #f6e8dc;
+
   /* Cantos: rounded-p, rounded-m, rounded-g, rounded-pilula */
   --radius-p: 6px;
   --radius-m: 10px;
@@ -75,6 +86,9 @@
   --borda: var(--color-borda);
   --borda-campo: var(--color-borda-campo);
   --foco: var(--color-foco);
+  --cobre: var(--color-cobre);
+  --cobre-texto: var(--color-cobre-texto);
+  --cobre-suave: var(--color-cobre-suave);
   --esp-1: 4px;
   --esp-2: 8px;
   --esp-3: 12px;
@@ -200,4 +214,67 @@ body {
 }
 .sem-barra::-webkit-scrollbar {
   display: none;
+}
+
+/*
+  Cabeçalho fixo que sai ao descer e volta ao subir (Cabecalho.tsx escreve
+  data-topo e data-escondido direto no elemento, sem re-render).
+  Só transform e opacidade animam; transição CSS reverte do ponto em que está,
+  então inverter a direção no meio não trava. A sombra fica numa camada própria
+  e só a opacidade dela muda. --altura-cabecalho é medida por ResizeObserver;
+  os valores aqui são o padrão até a primeira medida (celular / desktop).
+*/
+:root {
+  --altura-cabecalho: 129px;
+}
+@media (min-width: 48rem) {
+  :root {
+    --altura-cabecalho: 81px;
+  }
+}
+
+/* Âncoras (#acervo, #sobre) param abaixo do cabeçalho, com ou sem Lenis. */
+html {
+  scroll-padding-top: calc(var(--altura-cabecalho) + 16px);
+}
+
+.cabecalho-loja {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 300ms var(--ease-marca),
+    border-color 200ms var(--ease-marca);
+  will-change: transform;
+}
+.cabecalho-loja::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--shadow-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-marca);
+}
+.cabecalho-loja[data-topo="false"] {
+  border-bottom-color: var(--color-borda);
+}
+.cabecalho-loja[data-topo="false"]:not([data-escondido="true"])::before {
+  opacity: 1;
+}
+.cabecalho-loja[data-escondido="true"] {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabecalho-loja {
+    transition:
+      opacity 150ms var(--ease-marca),
+      border-color 150ms var(--ease-marca);
+  }
+  .cabecalho-loja[data-escondido="true"] {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
 }

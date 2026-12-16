@@ -11,7 +11,7 @@ import {
 } from "motion/react";
 import { formatarPreco, type Livro } from "@/data/livros";
 import { Capa } from "./Capa";
-import { SeloEstado } from "./SeloEstado";
+import { SeloEstado, SeloNovidade } from "./SeloEstado";
 
 /** Quanto o livro sob o mouse cresce em relação ao tamanho de repouso. */
 const AUMENTO = 1.85;
@@ -281,7 +281,7 @@ function LivroNaEstante({
       ref={ref}
       type="button"
       data-livro={livro.id}
-      aria-label={`${livro.titulo}, ${livro.autor}, ${formatarPreco(livro.preco)}`}
+      aria-label={`${livro.titulo}, ${livro.autor}, ${formatarPreco(livro.preco)}${livro.novidade ? ", chegou agora" : ""}`}
       onClick={() => ref.current && onAbrir(livro, ref.current)}
       onMouseEnter={() => onDestaque(livro)}
       onFocus={() => {
@@ -296,6 +296,10 @@ function LivroNaEstante({
         <span aria-hidden className="block h-full w-full rounded-p border border-dashed border-borda-campo bg-superficie-2" />
       ) : (
         <Capa livro={livro} raio={6} className="h-full w-full" />
+      )}
+      {/* Recém-chegado: um ponto cobre acima da capa (só gráfico; o texto vem na etiqueta). */}
+      {livro.novidade && !oculto && (
+        <span aria-hidden className="absolute -top-3 left-1/2 size-1.5 -translate-x-1/2 rounded-pilula bg-cobre" />
       )}
     </motion.button>
   );
@@ -318,7 +322,8 @@ function Etiqueta({ livro, toque }: { livro: Livro | null; toque: boolean }) {
           <p className="mt-1 text-sm text-texto-2">
             {livro.autor}, {livro.ano}
           </p>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            {livro.novidade && <SeloNovidade />}
             <SeloEstado estado={livro.estado} />
             <p className="text-lg font-semibold tabular-nums">{formatarPreco(livro.preco)}</p>
           </div>
