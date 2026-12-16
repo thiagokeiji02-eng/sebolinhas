@@ -1,0 +1,87 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { formatarPreco, type Livro } from "@/data/livros";
+import { Capa } from "../Capa";
+import { SeloEstado } from "../SeloEstado";
+import { EASE_MARCA } from "../movimento";
+
+type Props = {
+  livros: Livro[];
+  abertoId: string | null;
+  onAbrir: (livro: Livro, origem: HTMLElement) => void;
+};
+
+/*
+  Grade do acervo, sem linhas nem bordas: só o espaço organiza.
+  2 por linha no celular, 3–4 no tablet, 4 com a coluna de filtros, 5 no notebook, 6 em telas largas.
+  Ao filtrar: quem fica desliza para o novo lugar (layout), quem sai some em 0,12 s
+  e quem entra aparece com fade. Com "reduzir movimento", o MotionConfig deixa só o fade.
+*/
+export function GradeLivros({ livros, abertoId, onAbrir }: Props) {
+  return (
+    <ul className="relative grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 md:gap-x-6 md:gap-y-10 xl:grid-cols-5 min-[87.5rem]:grid-cols-6">
+      <AnimatePresence mode="popLayout" initial={false}>
+        {livros.map((livro, i) => (
+          <motion.li
+            key={livro.id}
+            layout="position"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
+            transition={{ layout: { duration: 0.32, ease: EASE_MARCA }, opacity: { duration: 0.2, ease: EASE_MARCA } }}
+          >
+            <LivroNaGrade livro={livro} indice={i} oculto={abertoId === livro.id} onAbrir={onAbrir} />
+          </motion.li>
+        ))}
+      </AnimatePresence>
+    </ul>
+  );
+}
+
+function LivroNaGrade({
+  livro,
+  indice,
+  oculto,
+  onAbrir,
+}: {
+  livro: Livro;
+  indice: number;
+  oculto: boolean;
+  onAbrir: Props["onAbrir"];
+}) {
+  return (
+    <button
+      type="button"
+      data-grade-livro={livro.id}
+      data-indice={indice}
+      onClick={(e) => onAbrir(livro, e.currentTarget)}
+      className="livro-grade group flex w-full flex-col rounded-m text-left"
+    >
+      <span className="relative block w-full pt-4">
+        {livro.novidade && (
+          <span aria-hidden className="absolute top-1 left-1/2 size-1.5 -translate-x-1/2 rounded-pilula bg-cobre" />
+        )}
+        <span className="capa-grade block aspect-[472/684] w-full rounded-p">
+          {oculto ? (
+            <span aria-hidden className="block h-full w-full rounded-p border border-dashed border-borda-campo bg-superficie-2" />
+          ) : (
+            <Capa
+              livro={livro}
+              raio={6}
+              className="h-full w-full"
+              tamanhos="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 46vw"
+            />
+          )}
+        </span>
+      </span>
+      <span className="mt-3 line-clamp-2 text-[15px] leading-5 font-medium text-texto">{livro.titulo}</span>
+      <span className="mt-1 truncate text-sm text-texto-2">{livro.autor}</span>
+      <span className="mt-2.5 flex flex-wrap items-center gap-2">
+        <SeloEstado estado={livro.estado} icone />
+        {livro.novidade && <span className="sr-only">Chegou agora.</span>}
+      </span>
+      <span className="mt-2 text-[17px] leading-6 font-semibold tabular-nums">{formatarPreco(livro.preco)}</span>
+    </button>
+  );
+}

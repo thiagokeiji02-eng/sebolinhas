@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
+import { AtendimentoSite } from "@/components/sac/AtendimentoSite";
 
 // Fraunces: títulos, título do livro, slogan, citações e o logo provisório.
 // Variável, com os eixos SOFT (usado em 100) e opsz (tamanho óptico automático).
@@ -26,7 +27,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {/* Chat de atendimento (SAC). Some sozinho no /dashboard e com a ficha de um livro aberta. */}
+        <AtendimentoSite />
+      </body>
     </html>
   );
 }

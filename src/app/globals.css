@@ -162,7 +162,8 @@ body {
   transition-property: background-color, border-color, color, transform;
   transition-duration: 150ms;
   transition-timing-function: var(--ease-marca);
-  &:active {
+  /* aria-disabled (pontas da prévia): continua no Tab, mas não "afunda" ao clicar. */
+  &:active:not([aria-disabled="true"]) {
     transform: scale(0.97);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -276,5 +277,82 @@ html {
     transform: none;
     opacity: 0;
     pointer-events: none;
+  }
+}
+
+/*
+  Alvo de toque de 44 px para chips de 36 px (h-9): uma camada invisível estende a
+  área clicável para cima e para baixo sem mudar o desenho.
+*/
+.alvo-toque {
+  position: relative;
+}
+.alvo-toque::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+/*
+  Acervo: ao passar o mouse (só no computador), a capa sobe 4 px e ganha uma sombra
+  leve. A sombra fica numa camada própria e só a opacidade dela muda. Com "reduzir
+  movimento", só a sombra aparece. A capa em si (Capa.tsx) tem layoutId para o voo:
+  o deslocamento vai num invólucro, para não brigar com o transform do Motion.
+*/
+.capa-grade {
+  position: relative;
+  transition: transform 200ms var(--ease-marca);
+}
+.capa-grade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-marca);
+}
+@media (hover: hover) and (pointer: fine) {
+  .livro-grade:hover .capa-grade {
+    transform: translateY(-4px);
+  }
+  .livro-grade:hover .capa-grade::after {
+    opacity: 1;
+  }
+}
+.livro-grade:focus-visible {
+  outline: none;
+}
+.livro-grade:focus-visible .capa-grade {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 3px;
+}
+.livro-grade:focus-visible .capa-grade::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .capa-grade {
+    transition: none;
+  }
+  .livro-grade:hover .capa-grade {
+    transform: none;
+  }
+}
+
+/*
+  Textos que dependem do jeito de apontar: "passe o mouse" só faz sentido com mouse.
+  Os dois textos vão no HTML e o CSS mostra um só (sem piscar na hidratação); o
+  escondido some também para o leitor de tela (display: none).
+*/
+.so-mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .so-mouse {
+    display: inline;
+  }
+  .so-toque {
+    display: none;
   }
 }

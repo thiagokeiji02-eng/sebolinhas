@@ -1,0 +1,109 @@
+/*
+  Seção de categorias: pilha de 3 capas em leque e o broto que cresce.
+  Só transform e opacidade animam, na curva da marca. Com prefers-reduced-motion
+  as capas e o broto não se mexem.
+*/
+
+/* Bandeja onde a pilha de capas repousa. A altura acompanha a largura do cartão. */
+.cat-bandeja {
+  position: relative;
+  aspect-ratio: 100 / 70;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--color-superficie-2);
+}
+
+.cat-capa {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  width: 35%;
+  aspect-ratio: 472 / 684;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: var(--shadow-1);
+  transform-origin: 50% 100%;
+}
+
+/* Capa que ainda não existe (gênero com poucos livros ou nenhum). */
+.cat-capa-vazia {
+  background: var(--color-verde-suave);
+  box-shadow: none;
+  outline: 1px solid var(--color-borda);
+  outline-offset: -1px;
+}
+
+/* Ordem no DOM: esquerda, direita, frente (a da frente fica por cima). */
+.cat-capa:nth-child(1) {
+  transform: translateX(-50%) translateX(-46%) rotate(-7deg);
+}
+.cat-capa:nth-child(2) {
+  transform: translateX(-50%) translateX(46%) rotate(6deg);
+}
+.cat-capa:nth-child(3) {
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat-capa {
+    transition: transform 320ms var(--ease-marca);
+  }
+}
+
+/* Ao passar o mouse (ou focar pelo teclado), as capas se abrem como quem folheia. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cat-cartao:hover .cat-capa:nth-child(1) {
+    transform: translateX(-50%) translateX(-72%) translateY(-2%) rotate(-12deg);
+  }
+  .cat-cartao:hover .cat-capa:nth-child(2) {
+    transform: translateX(-50%) translateX(72%) translateY(-2%) rotate(11deg);
+  }
+  .cat-cartao:hover .cat-capa:nth-child(3) {
+    transform: translateX(-50%) translateY(-5%) rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-cartao:focus-visible .cat-capa:nth-child(1) {
+    transform: translateX(-50%) translateX(-72%) translateY(-2%) rotate(-12deg);
+  }
+  .cat-cartao:focus-visible .cat-capa:nth-child(2) {
+    transform: translateX(-50%) translateX(72%) translateY(-2%) rotate(11deg);
+  }
+  .cat-cartao:focus-visible .cat-capa:nth-child(3) {
+    transform: translateX(-50%) translateY(-5%) rotate(0deg);
+  }
+}
+
+/* Seta do "Ver N livros" anda 2 px no hover. */
+.cat-seta {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-seta {
+    transition: transform 200ms var(--ease-marca);
+  }
+  .cat-cartao:focus-visible .cat-seta {
+    transform: translateX(3px);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cat-cartao:hover .cat-seta {
+    transform: translateX(3px);
+  }
+}
+
+/* O broto balança de leve, a partir da base, no hover do cartão de idade. */
+.cat-folhas {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-folhas {
+    transition: transform 400ms var(--ease-marca);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cat-cartao:hover .cat-folhas {
+    transform: rotate(-4deg);
+  }
+}

@@ -48,6 +48,14 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
 
   const proxima = () => livroRef.current?.pageFlip()?.flipNext();
   const anterior = () => livroRef.current?.pageFlip()?.flipPrev();
+  const noInicio = pagina <= 0;
+  const noFim = pagina >= ULTIMA;
+
+  // Abriu a prévia ("Folhear o livro"): o foco vai para o título desta vista.
+  const titulo = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    titulo.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     const teclas = (e: KeyboardEvent) => {
@@ -71,7 +79,7 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
       // Limita pela altura também, para os controles caberem na tela.
       className="flex w-full max-w-[min(820px,calc((100svh-260px)*1.38))] flex-col items-center"
     >
-      <h2 id="titulo-livro" className="sr-only">
+      <h2 ref={titulo} id="titulo-livro" data-vista="previa" tabIndex={-1} className="sr-only">
         Prévia de {livro.titulo}
       </h2>
 
@@ -146,26 +154,32 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
       </motion.div>
 
       <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4">
-        <div className="flex items-center gap-1">
+        {/* No celular as setas ficam só com o ícone (o nome continua para o leitor de tela),
+            para a linha caber em 375 px sem rolar para o lado. aria-disabled em vez de
+            disabled: o botão continua no Tab e o leitor diz que está indisponível. */}
+        <div className="flex w-full max-w-[26rem] items-center justify-between gap-1 sm:w-auto sm:max-w-none sm:justify-center">
           <button
             type="button"
-            onClick={anterior}
-            disabled={pagina <= 0}
-            className="pressionavel inline-flex h-11 items-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2 disabled:pointer-events-none disabled:text-texto-3"
+            onClick={() => !noInicio && anterior()}
+            aria-disabled={noInicio || undefined}
+            className="pressionavel inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-m px-2.5 font-medium text-texto hover:bg-superficie-2 aria-disabled:cursor-default aria-disabled:text-texto-3 aria-disabled:hover:bg-transparent sm:px-3"
           >
             <IconeSeta direcao="esquerda" />
-            Anterior
+            <span className="sr-only sm:not-sr-only">Anterior</span>
           </button>
-          <p className="min-w-[11rem] text-center text-sm font-medium text-texto-2 tabular-nums" aria-live="polite">
+          <p
+            className="min-w-0 flex-1 text-center text-sm font-medium text-texto-2 tabular-nums sm:min-w-[11rem] sm:flex-none"
+            aria-live="polite"
+          >
             {rotulo(pagina, retrato)}
           </p>
           <button
             type="button"
-            onClick={proxima}
-            disabled={pagina >= ULTIMA}
-            className="pressionavel inline-flex h-11 items-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2 disabled:pointer-events-none disabled:text-texto-3"
+            onClick={() => !noFim && proxima()}
+            aria-disabled={noFim || undefined}
+            className="pressionavel inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-m px-2.5 font-medium text-texto hover:bg-superficie-2 aria-disabled:cursor-default aria-disabled:text-texto-3 aria-disabled:hover:bg-transparent sm:px-3"
           >
-            Próxima
+            <span className="sr-only sm:not-sr-only">Próxima</span>
             <IconeSeta />
           </button>
         </div>

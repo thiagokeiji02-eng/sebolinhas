@@ -1,6 +1,9 @@
 import { Logo, Simbolo } from "./Logo";
 import { IconeInstagram, IconeSeta } from "./Icones";
 import { Revelar, RevelarGrupo, RevelarItem } from "./Revelar";
+import { SeletorCategorias } from "./categorias/SeletorCategorias";
+import { GENEROS, IDADES } from "@/data/categorias";
+import { livros } from "@/data/livros";
 
 /* Seções fixas da página inicial, na ordem do guia de marca (página 12). */
 
@@ -31,7 +34,7 @@ export function Abertura() {
         </RevelarItem>
         <RevelarItem>
           <a
-            href="#acervo"
+            href="/acervo"
             className="pressionavel mt-10 inline-flex h-12 items-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
           >
             Ver o acervo
@@ -43,22 +46,19 @@ export function Abertura() {
   );
 }
 
-const GENEROS = [
-  { nome: "Romance", texto: "Histórias para atravessar a madrugada." },
-  { nome: "Poesia", texto: "Para ler devagar, um poema por vez." },
-  { nome: "Clássicos", texto: "Os que todo mundo cita e vale ler de verdade." },
-  { nome: "Não ficção", texto: "Biografias, ensaios e livros que explicam o mundo." },
-];
-
-const IDADES = [
-  { nome: "Primeiros livros", texto: "De 0 a 6 anos, para ler junto." },
-  { nome: "Infantil", texto: "De 7 a 11 anos, os primeiros sozinhos." },
-  { nome: "Juvenil", texto: "A partir de 12 anos." },
-  { nome: "Adulto", texto: "Para quem já é de casa." },
-];
-
-/** 4. Categorias: entradas por gênero e por faixa etária. */
+/**
+ * 4. Categorias: seletor [Tipo de história | Idade do leitor] com cartões que levam
+ * ao acervo já filtrado. Contagens e capas saem do acervo (livros.ts); os gêneros
+ * aparecem do que tem mais livros para o que tem menos (empate: ordem de GENEROS).
+ */
 export function Categorias() {
+  const generos = GENEROS.map((g, ordem) => {
+    const doGenero = livros.filter((l) => l.genero === g.slug);
+    return { ...g, ordem, total: doGenero.length, capas: doGenero.slice(0, 3).map((l) => l.capa) };
+  }).sort((a, b) => b.total - a.total || a.ordem - b.ordem);
+
+  const idades = IDADES.map((i) => ({ ...i, total: livros.filter((l) => l.idade === i.slug).length }));
+
   return (
     <section aria-labelledby="titulo-categorias" className={`${CONTEUDO} py-12 md:py-16`}>
       <Revelar>
@@ -67,33 +67,8 @@ export function Categorias() {
           Escolha por onde começar.
         </h2>
       </Revelar>
-      <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-6">
-        <GrupoCategorias titulo="Por gênero" itens={GENEROS} />
-        <GrupoCategorias titulo="Por idade" itens={IDADES} />
-      </div>
+      <SeletorCategorias generos={generos} idades={idades} />
     </section>
-  );
-}
-
-function GrupoCategorias({ titulo, itens }: { titulo: string; itens: { nome: string; texto: string }[] }) {
-  return (
-    <div>
-      <h3 className="text-lg leading-[26px] font-semibold">{titulo}</h3>
-      <RevelarGrupo como="ul" className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {itens.map((c) => (
-          <RevelarItem como="li" key={c.nome}>
-            {/* Protótipo: ainda não há páginas de categoria, então o link leva à estante. */}
-            <a
-              href="#acervo"
-              className="elevavel flex h-full flex-col rounded-g border border-borda bg-superficie p-5"
-            >
-              <span className="titulo text-xl leading-7">{c.nome}</span>
-              <span className="mt-1 text-sm text-texto-2">{c.texto}</span>
-            </a>
-          </RevelarItem>
-        ))}
-      </RevelarGrupo>
-    </div>
   );
 }
 

@@ -1,9 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { formatarPreco, separarEstado, type Livro } from "@/data/livros";
+import { useModal } from "@/lib/useModal";
 import { Capa } from "./Capa";
 import { BotaoSacola } from "./BotaoSacola";
 import { SeloEstado, SeloNovidade } from "./SeloEstado";
@@ -18,6 +20,11 @@ type Props = {
   naSacola: boolean;
   onAdicionar: () => void;
   onFechar: () => void;
+  /** A capa veio voando da estante/grade (false quando o livro foi aberto por uma sugestão). */
+  voar?: boolean;
+  /** "Você também pode gostar": até 4 livros parecidos. */
+  sugestoes?: Livro[];
+  onEscolherSugestao?: (livro: Livro) => void;
 };
 
 /**
@@ -25,20 +32,57 @@ type Props = {
  * estante (layoutId compartilhado); o resto só aparece com fade, para não
  * atrapalhar a medição do voo.
  */
-export function LivroAberto({ livro, naSacola, onAdicionar, onFechar }: Props) {
+export function LivroAberto({
+  livro,
+  naSacola,
+  onAdicionar,
+  onFechar,
+  voar = true,
+  sugestoes = [],
+  onEscolherSugestao,
+}: Props) {
   const [modo, setModo] = useState<"detalhes" | "previa">("detalhes");
+  const [livroAnterior, setLivroAnterior] = useState(livro.id);
   const botaoFechar = useRef<HTMLButtonElement>(null);
+  const caixa = useRef<HTMLDivElement>(null);
+
+  // Trocou de livro pelas sugestões: volta para os detalhes, no topo da ficha.
+  if (livroAnterior !== livro.id) {
+    setLivroAnterior(livro.id);
+    setModo("detalhes");
+  }
+  const primeiroLivro = useRef(livro.id);
+  useEffect(() => {
+    if (!caixa.current || livro.id === primeiroLivro.current) return;
+    primeiroLivro.current = "";
+    caixa.current.scrollTop = 0;
+    caixa.current.querySelector<HTMLElement>(`[data-titulo="${livro.id}"]`)?.focus({ preventScroll: true });
+  }, [livro.id]);
+
+  // Enquanto a ficha está na tela (e não saindo): rolagem travada pelo contador, resto
+  // da página inert e foco preso aqui dentro. Ao começar a sair, tudo solta na hora,
+  // então saídas acumuladas (abrir e fechar rápido) nunca seguram a página.
+  const presente = useIsPresent();
+  useModal(caixa, presente);
 
   useEffect(() => {
     botaoFechar.current?.focus({ preventScroll: true });
-    const anterior = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = anterior;
-    };
   }, []);
 
+  // Trocou de vista (Folhear / Ver detalhes): o foco vai para o título da vista nova.
+  // A prévia foca o próprio título ao montar (ela carrega sob demanda).
+  const modoAnterior = useRef(modo);
   useEffect(() => {
+    if (modoAnterior.current === modo) return;
+    modoAnterior.current = modo;
+    if (modo !== "detalhes") return;
+    caixa.current
+      ?.querySelector<HTMLElement>(`[data-vista="detalhes"][data-titulo="${livro.id}"]`)
+      ?.focus({ preventScroll: true });
+  }, [modo, livro.id]);
+
+  useEffect(() => {
+    if (!presente) return;
     const teclas = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (modo === "previa") setModo("detalhes");
@@ -46,15 +90,18 @@ export function LivroAberto({ livro, naSacola, onAdicionar, onFechar }: Props) {
     };
     window.addEventListener("keydown", teclas);
     return () => window.removeEventListener("keydown", teclas);
-  }, [modo, onFechar]);
+  }, [modo, onFechar, presente]);
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="titulo-livro"
+      aria-labelledby={presente ? "titulo-livro" : undefined}
+      aria-hidden={presente ? undefined : true}
       data-lenis-prevent
-      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
+      data-saindo={presente ? undefined : ""}
+      ref={caixa}
+      className={`fixed inset-0 z-50 overflow-y-auto overscroll-contain ${presente ? "" : "pointer-events-none"}`}
     >
       <motion.div
         aria-hidden
@@ -94,17 +141,35 @@ export function LivroAberto({ livro, naSacola, onAdicionar, onFechar }: Props) {
           <div className="relative px-5 pt-16 pb-6 md:px-12 md:pt-14 md:pb-12">
             <AnimatePresence mode="popLayout" initial={false}>
               {modo === "detalhes" ? (
-                <div
-                  key="detalhes"
-                  className="grid items-center gap-8 md:grid-cols-[auto_minmax(0,26rem)] md:gap-14"
-                >
-                  <Capa livro={livro} className="mx-auto aspect-[472/684] h-[min(44vh,380px)] md:h-[min(64vh,520px)]" />
-                  <Detalhes
-                    livro={livro}
-                    naSacola={naSacola}
-                    onAdicionar={onAdicionar}
-                    onFolhear={() => setModo("previa")}
-                  />
+                <div key={`detalhes-${livro.id}`}>
+                  {/* Duas colunas só a partir de 1024 px: entre 768 e 1023 a capa grande cobria o texto. */}
+                  <div className="grid items-center gap-8 lg:grid-cols-[auto_minmax(0,26rem)] lg:gap-14">
+                    {voar ? (
+                      <Capa livro={livro} className="mx-auto aspect-[472/684] h-[min(44vh,380px)] lg:h-[min(64vh,520px)]" />
+                    ) : (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.25, ease: EASE_MARCA }}
+                        className="mx-auto"
+                      >
+                        <Capa
+                          livro={livro}
+                          voar={false}
+                          className="aspect-[472/684] h-[min(44vh,380px)] lg:h-[min(64vh,520px)]"
+                        />
+                      </motion.div>
+                    )}
+                    <Detalhes
+                      livro={livro}
+                      naSacola={naSacola}
+                      onAdicionar={onAdicionar}
+                      onFolhear={() => setModo("previa")}
+                    />
+                  </div>
+                  {sugestoes.length > 0 && onEscolherSugestao && (
+                    <TambemPodeGostar livros={sugestoes} onEscolher={onEscolherSugestao} />
+                  )}
                 </div>
               ) : (
                 <div key="previa" className="flex w-full justify-center">
@@ -147,7 +212,7 @@ function Detalhes({
       animate="visivel"
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
       transition={{ staggerChildren: 0.04, delayChildren: 0.12 }}
-      className="text-left"
+      className="mx-auto w-full max-w-[34rem] text-left lg:max-w-none"
     >
       {livro.novidade && (
         <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mb-3">
@@ -156,9 +221,12 @@ function Detalhes({
       )}
       <motion.h2
         id="titulo-livro"
+        data-titulo={livro.id}
+        data-vista="detalhes"
+        tabIndex={-1}
         variants={entrada}
         transition={{ duration: 0.35, ease: EASE_MARCA }}
-        className="titulo text-[32px] leading-10 md:text-[44px] md:leading-[52px]"
+        className="titulo text-[32px] leading-10 outline-none md:text-[44px] md:leading-[52px]"
       >
         {livro.titulo}
       </motion.h2>
@@ -202,5 +270,43 @@ function Detalhes({
         </button>
       </motion.div>
     </motion.div>
+  );
+}
+
+/**
+ * "Você também pode gostar": 4 livros do mesmo gênero e idade, sem repetir autor.
+ * Capas simples (sem voo): clicar troca o livro dentro da própria ficha.
+ */
+function TambemPodeGostar({ livros, onEscolher }: { livros: Livro[]; onEscolher: (livro: Livro) => void }) {
+  return (
+    <motion.section
+      aria-labelledby="titulo-parecidos"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35, delay: 0.25, ease: EASE_MARCA }}
+      className="mt-10 border-t border-borda pt-8 md:mt-12"
+    >
+      <h3 id="titulo-parecidos" className="titulo text-[22px] leading-[30px]">
+        Você também pode gostar
+      </h3>
+      <ul className="mt-5 grid max-w-[680px] grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 md:gap-x-6">
+        {livros.map((l) => (
+          <li key={l.id}>
+            <button
+              type="button"
+              onClick={() => onEscolher(l)}
+              className="group flex w-full flex-col rounded-m text-left"
+            >
+              <span className="relative block aspect-[472/684] w-full overflow-hidden rounded-p bg-superficie-2 shadow-1 transition-transform duration-200 ease-marca group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                <Image src={l.capa} alt="" fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />
+              </span>
+              <span className="mt-2.5 line-clamp-2 text-[15px] leading-5 font-medium text-texto">{l.titulo}</span>
+              <span className="mt-0.5 truncate text-sm text-texto-2">{l.autor}</span>
+              <span className="mt-1 font-semibold tabular-nums">{formatarPreco(l.preco)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </motion.section>
   );
 }

@@ -1,22 +1,37 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { linkAcervo } from "@/data/categorias";
+import type { Livro } from "@/data/livros";
+import { CampoBusca } from "./acervo/CampoBusca";
 import { Logo } from "./Logo";
-import { IconeFechar, IconeLupa, IconeMenu, IconeSacola } from "./Icones";
+import { IconeFechar, IconeMenu, IconeSacola } from "./Icones";
 import { ABRIR, EASE_MARCA } from "./movimento";
 import { ouvirLenis } from "./RolagemSuave";
+import { ouvirTrava, rolagemTravada } from "@/lib/travaRolagem";
 
 type Props = {
-  busca: string;
-  onBusca: (texto: string) => void;
   itensNaSacola: number;
+  /** Em qual página o cabeçalho está: muda os links e mostra (ou não) a busca. */
+  pagina: "inicio" | "acervo";
+  /** Livros para as sugestões da busca (só na página inicial). */
+  livros?: Livro[];
+  /**
+   * Escolher um livro nas sugestões abre a ficha dele. `campo` é o campo de busca,
+   * que recebe o foco de volta quando a ficha fecha.
+   */
+  onAbrirLivro?: (livro: Livro, campo: HTMLElement | null) => void;
 };
 
-const LINKS = [
-  { href: "#acervo", rotulo: "Acervo" },
-  { href: "#sobre", rotulo: "Sobre" },
-];
+function linksDa(pagina: Props["pagina"]) {
+  return [
+    { href: "/acervo", rotulo: "Acervo", atual: pagina === "acervo" },
+    { href: pagina === "inicio" ? "#sobre" : "/#sobre", rotulo: "Sobre", atual: false },
+  ];
+}
 
 /** Subir menos que isso não traz o cabeçalho de volta (tremidas do trackpad). */
 const LIMIAR_SUBIDA = 10;
@@ -25,45 +40,91 @@ const LIMIAR_DESCIDA = 4;
 /** Quanto tempo o cabeçalho fica à vista depois de um livro entrar na sacola. */
 const MOSTRAR_SACOLA_MS = 1500;
 
-/** Cabeçalho do site: logo, busca no centro, Acervo e Sobre, sacola com contador. */
-export function Cabecalho({ busca, onBusca, itensNaSacola }: Props) {
+/**
+ * Cabeçalho do site: logo, busca no centro, Acervo e Sobre, sacola com contador.
+ * No acervo a busca fica no topo da própria página, então o cabeçalho não repete o campo.
+ */
+export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: Props) {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [busca, setBusca] = useState("");
   const idMenu = useId();
+  const router = useRouter();
   const cabecalho = useAutoEsconder({ busca, menuAberto, itensNaSacola });
+  const LINKS = linksDa(pagina);
+  const comBusca = pagina === "inicio";
+  const botaoMenu = useRef<HTMLButtonElement>(null);
+  const caixaBusca = useRef<HTMLDivElement>(null);
 
+  // Esc fecha a gaveta e devolve o foco ao botão do menu (senão ele cairia no <body>).
   useEffect(() => {
     if (!menuAberto) return;
-    const fechar = (e: KeyboardEvent) => e.key === "Escape" && setMenuAberto(false);
+    const fechar = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuAberto(false);
+      botaoMenu.current?.focus();
+    };
     window.addEventListener("keydown", fechar);
     return () => window.removeEventListener("keydown", fechar);
   }, [menuAberto]);
 
   return (
     <header ref={cabecalho} className="cabecalho-loja bg-fundo">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8 md:px-8 md:py-4 lg:px-12">
-        <a href="#inicio" className="-mx-1 inline-flex min-h-11 items-center rounded-p px-1" aria-label="sebolinhas, início">
+      <div
+        className={`mx-auto grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:gap-x-8 md:px-8 md:py-4 lg:px-12 ${
+          comBusca ? "max-w-[1200px] md:grid-cols-[auto_minmax(0,1fr)_auto]" : "max-w-[1400px]"
+        }`}
+      >
+        <Link
+          href={pagina === "inicio" ? "#inicio" : "/"}
+          className="-mx-1 inline-flex min-h-11 items-center rounded-p px-1"
+          aria-label="sebolinhas, início"
+        >
           <Logo className="text-[25px] md:text-[30px]" />
-        </a>
+        </Link>
 
-        <div className="order-last col-span-2 md:order-none md:col-span-1">
-          <Busca busca={busca} onBusca={onBusca} />
-        </div>
+        {comBusca && (
+          <div ref={caixaBusca} className="order-last col-span-2 md:order-none md:col-span-1">
+            <CampoBusca
+              className="mx-auto max-w-[520px]"
+              livros={livros}
+              valor={busca}
+              onValor={setBusca}
+              placeholder="Título, autor ou editora"
+              onEnviar={(texto) => {
+                const t = texto.trim();
+                router.push(t ? `/acervo?q=${encodeURIComponent(t)}` : "/acervo");
+              }}
+              onEscolherLivro={(livro) => {
+                setBusca("");
+                onAbrirLivro?.(livro, caixaBusca.current?.querySelector("input") ?? null);
+              }}
+              onEscolherAutor={(autor) => router.push(`/acervo?q=${encodeURIComponent(autor)}`)}
+              onEscolherCategoria={(c) =>
+                router.push(c.tipo === "genero" ? linkAcervo({ genero: c.slug }) : linkAcervo({ idade: c.slug }))
+              }
+            />
+          </div>
+        )}
 
         <nav aria-label="Principal" className="flex items-center gap-1">
           <ul className="hidden items-center gap-1 md:flex">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a
+                <Link
                   href={l.href}
-                  className="pressionavel inline-flex h-11 items-center rounded-m px-3 font-medium text-texto hover:bg-superficie"
+                  aria-current={l.atual ? "page" : undefined}
+                  className={`pressionavel inline-flex h-11 items-center rounded-m px-3 font-medium text-texto hover:bg-superficie ${
+                    l.atual ? "bg-superficie" : ""
+                  }`}
                 >
                   {l.rotulo}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
           <Sacola itens={itensNaSacola} />
           <button
+            ref={botaoMenu}
             type="button"
             aria-expanded={menuAberto}
             aria-controls={idMenu}
@@ -90,13 +151,16 @@ export function Cabecalho({ busca, onBusca, itensNaSacola }: Props) {
             <ul className="px-4 py-2">
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <a
+                  <Link
                     href={l.href}
+                    aria-current={l.atual ? "page" : undefined}
                     onClick={() => setMenuAberto(false)}
-                    className="flex h-12 items-center rounded-m px-3 text-lg font-medium text-texto hover:bg-superficie-2"
+                    className={`flex h-12 items-center rounded-m px-3 text-lg font-medium text-texto hover:bg-superficie-2 ${
+                      l.atual ? "bg-superficie-2" : ""
+                    }`}
                   >
                     {l.rotulo}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -167,8 +231,8 @@ function useAutoEsconder({
       return true;
     };
 
-    // Modal da ficha aberto (trava o body): mantém o estado como está.
-    const modalAberto = () => document.body.style.overflow === "hidden";
+    // Modal aberto (ficha, folha de filtros…): mantém o estado como está.
+    const modalAberto = rolagemTravada;
 
     const aoRolar = (y: number) => {
       const delta = y - ultimoY;
@@ -224,7 +288,14 @@ function useAutoEsconder({
 
     definirTopo(window.scrollY <= 1);
 
+    // Abriu ou fechou um modal: zera o acumulado, para o cabeçalho não sumir sozinho
+    // com o primeiro pixel rolado depois de fechar a ficha.
+    const pararTrava = ouvirTrava(() => {
+      acumulado = 0;
+    });
+
     return () => {
+      pararTrava();
       pararDeOuvir();
       pararLenis?.();
       window.removeEventListener("scroll", aoRolarJanela);
@@ -248,33 +319,6 @@ function useAutoEsconder({
   return ref;
 }
 
-function Busca({ busca, onBusca }: { busca: string; onBusca: (texto: string) => void }) {
-  return (
-    <form
-      role="search"
-      onSubmit={(e) => {
-        e.preventDefault();
-        document.getElementById("acervo")?.scrollIntoView({ block: "start" });
-      }}
-      className="relative mx-auto w-full max-w-[520px]"
-    >
-      <label htmlFor="busca" className="sr-only">
-        Buscar no acervo
-      </label>
-      <IconeLupa className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-texto-2" />
-      <input
-        id="busca"
-        type="search"
-        value={busca}
-        onChange={(e) => onBusca(e.target.value)}
-        placeholder="Título, autor ou ISBN"
-        autoComplete="off"
-        className="h-12 w-full rounded-m border border-borda-campo bg-superficie pr-4 pl-11 text-texto transition-[border-color] duration-150 ease-marca placeholder:text-texto-3 hover:border-texto-2"
-      />
-    </form>
-  );
-}
-
 /**
  * Sacola com contador: o número novo sobe e o antigo sai por cima.
  * A bolinha cheia é cobre (acento): tinta sobre cobre dá só 4,27:1, então o fundo é
@@ -283,9 +327,14 @@ function Busca({ busca, onBusca }: { busca: string; onBusca: (texto: string) => 
 function Sacola({ itens }: { itens: number }) {
   return (
     <p className="inline-flex h-11 items-center gap-2 rounded-m px-3 font-medium text-texto">
-      <IconeSacola />
-      <span className="hidden sm:inline">Sacola</span>
+      <IconeSacola aria-hidden />
+      {/* A parte visível (palavra e bolinha, que tem dois números durante a troca) fica
+          fora do leitor de tela; ele lê só o texto abaixo, uma vez. */}
+      <span aria-hidden className="hidden sm:inline">
+        Sacola
+      </span>
       <span
+        aria-hidden
         className={`relative inline-flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-pilula px-1.5 text-[13px] font-semibold tabular-nums transition-colors duration-200 ease-marca ${
           itens > 0 ? "bg-cobre-texto text-superficie" : "bg-superficie text-texto-2 ring-1 ring-borda"
         }`}
@@ -304,7 +353,7 @@ function Sacola({ itens }: { itens: number }) {
         </AnimatePresence>
       </span>
       <span className="sr-only" aria-live="polite">
-        {itens === 1 ? "1 livro na sacola" : `${itens} livros na sacola`}
+        {itens === 0 ? "Sacola vazia" : itens === 1 ? "Sacola: 1 livro" : `Sacola: ${itens} livros`}
       </span>
     </p>
   );

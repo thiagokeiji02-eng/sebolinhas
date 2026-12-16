@@ -7,3 +7,142 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# sebolinhas — contexto compartilhado (fonte única de verdade)
+
+Este arquivo vale para **todos os agentes** que trabalham no projeto (Claude Code, Antigravity e outros).
+Regras do projeto ficam **só aqui**. O bloco acima, entre `BEGIN/END:nextjs-agent-rules`, é gerado pelo
+`next dev`: não edite nem apague.
+
+## Visão geral
+**sebolinhas** é um sebo online (livros usados) com duas partes no mesmo app Next.js:
+- **Site da loja** (`/`, `/acervo`): vitrine com a estante de novidades, acervo completo com filtros,
+  ficha do livro com prévia folheável, sacola e chat de atendimento (SAC).
+- **Dashboard de gestão** (`/dashboard/**`): visão geral, acervo, pedidos, clientes, relatórios,
+  conteúdo das redes sociais (estilo Notion) e caixa de atendimento do SAC.
+
+Estado atual: **protótipo sem backend.** Os dados vêm de arquivos em `src/data/` e o que o usuário
+edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.md`.
+
+## Stack
+| Item | Versão |
+|---|---|
+| Next.js (App Router, Turbopack, `cacheComponents`) | 16.4.6 |
+| React / React DOM | 19.3.0 |
+| TypeScript | 5 |
+| Tailwind CSS (via `@tailwindcss/turbopack`) | 4.3.3 |
+| motion (animações) | 14 |
+| lenis (rolagem suave do site) | 1.3 |
+| lucide-react (ícones) | 1.92 |
+| @dnd-kit/core (arrastar e soltar no dashboard) | 6.3 |
+| react-pageflip (prévia folheável) | 2.0 |
+
+## Comandos
+| Para | Comando |
+|---|---|
+| Instalar | `npm install` |
+| Desenvolvimento (http://localhost:3000) | `npm run dev` |
+| Build de produção | `npm run build` |
+| Rodar o build | `npm start` |
+| Lint | `npm run lint` |
+| Checar tipos | `npx tsc --noEmit` |
+| Testes automatizados | ainda não há; a validação é lint + tipos + build + teste no navegador (veja "Testes") |
+
+## Mapa de pastas
+| Pasta | Papel |
+|---|---|
+| `src/app/` | Rotas do App Router: site (`page.tsx`, `acervo/`) e dashboard (`dashboard/**`, com layout próprio). |
+| `src/app/globals.css` | Tokens da marca (cores, raios, sombras, fontes) e estilos globais do site. |
+| `src/app/dashboard/dashboard.css` | Estilos do dashboard, todos escopados em `.painel`. |
+| `src/components/` | Componentes do site (estante, ficha do livro, cabeçalho, seções da home). |
+| `src/components/acervo/` | Grade, filtros e sugestões da página `/acervo`. |
+| `src/components/categorias/` | Seção "Escolha por onde começar" (CSS próprio com prefixo `cat-`). |
+| `src/components/sac/` | Chat de atendimento do site. |
+| `src/components/dashboard/` | Componentes do dashboard; subpastas `conteudo/` e `atendimento/` por tela. |
+| `src/data/` | Dados de exemplo e contratos de tipos (livros, categorias, pedidos, postagens, procurados). |
+| `src/lib/` | Lógica sem interface: sacola, "procuram-se" e o motor do SAC (`lib/sac/`). |
+| `public/` | Imagens servidas: capas e páginas de exemplo (`livros/`), símbolos da marca (`marca/`). |
+| `scripts/` | Scripts auxiliares (`gerar-exemplo.mjs` gera as imagens de exemplo dos livros). |
+| `fotos-originais/` | Fotos originais dos exemplares, antes do tratamento para `public/livros/`. |
+| `docs/` | Documentação e passagem de bastão entre agentes (veja abaixo). |
+| `.claude/` | Configuração específica do Claude Code (launch do dev server, skills do projeto). |
+
+## Documentação (`docs/`)
+| Arquivo | Para quê |
+|---|---|
+| `docs/STATUS.md` | O que está pronto, em andamento, bugs conhecidos e próximos passos. **Atualize ao terminar uma tarefa.** |
+| `docs/ARQUITETURA.md` | Modelo de dados, rotas, armazenamento e decisões técnicas. |
+| `docs/proposta-*.md` | Propostas de funcionalidades aprovadas pelo Thiago (a especificação a seguir). |
+| `docs/sac.md` | Documento técnico do protótipo do SAC. |
+| `docs/referencias/` | Guia de marca da sebolinhas e referências de UI. |
+| `docs/historico/` | Registros antigos (comparações de antes/depois). |
+
+## Regras de trabalho
+1. **Proposta antes do código.** Antes de alterar o código de uma funcionalidade nova, descreva em
+   detalhe como ela vai funcionar (telas, comportamento, textos, regras, erros, celular e desktop) num
+   arquivo `docs/proposta-*.md` e espere a aprovação do Thiago.
+2. **Partes separadas.** Trabalho com várias partes é dividido por área (site, dashboard, dados), com
+   arquivos que não se sobrepõem. Quem coordena confere o resultado e mostra no navegador.
+3. **Bombardeio de testes em toda funcionalidade nova** (site e dashboard). Antes de dar como pronta,
+   ela é testada por vários agentes em paralelo, cada um no papel de uma pessoa diferente usando o
+   produto de verdade no navegador:
+   - **Site:** quem chega pela primeira vez sem saber o que é um sebo; quem já sabe o livro e vai
+     direto à busca; quem compra presente para criança; idoso com pouca intimidade com internet; quem
+     só usa o celular, com tela pequena e conexão lenta; quem navega só pelo teclado ou com leitor de
+     tela; quem tem pressa e clica rápido em tudo; cliente irritado com pedido atrasado; quem tenta
+     quebrar o site (campos vazios, textos enormes, caracteres estranhos, voltar e avançar).
+   - **Dashboard:** dono cadastrando livros no fim do dia; atendente com várias conversas abertas;
+     quem organiza as postagens da semana; quem só abre no celular; quem usa só o teclado; quem tenta
+     quebrar (datas inválidas, arrastar para fora, apagar tudo, duas abas abertas).
+   - Cada um testa em 1440 px e 375 px, lê o console e relata **bugs** (com passo a passo),
+     **pontos fracos** e **sugestões**. Bugs são corrigidos; sugestões vão ao Thiago antes de aplicar.
+4. **Git.** Commit só quando o Thiago pedir. Não troque de branch nem use `stash`, `checkout` ou
+   `reset` para desfazer o trabalho de outro agente. Mensagens de commit em português.
+5. **Conferir antes de entregar:** `npx tsc --noEmit`, `npm run lint` e o fluxo no navegador.
+6. **Atualizar o `docs/STATUS.md` sempre** (vale para todos os agentes: Claude Code, Antigravity e
+   qualquer outro). Sempre que mexer em **qualquer coisa** — documentos, código de qualquer parte do
+   site ou do dashboard, ou no conceito/decisões dos dois — e antes de encerrar a sessão mesmo que a
+   tarefa tenha ficado pela metade, atualize o `docs/STATUS.md`: mude a data e quem atualizou, mova o
+   que ficou pronto, registre o que está em andamento (e quem está mexendo em quais arquivos), mudanças
+   de conceito/regras, bugs novos e próximos passos. Ao começar uma tarefa, leia o `docs/STATUS.md`
+   primeiro para saber o que o outro agente fez. Uma tarefa só termina depois que o STATUS estiver
+   atualizado.
+
+## Código
+- **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de
+  rota, busca, cache ou Suspense. Com `cacheComponents`, hooks de URL (`usePathname`,
+  `useSearchParams`) em Client Components precisam de `<Suspense>`.
+- TypeScript estrito, componentes funcionais, nomes de arquivos, componentes e variáveis **em
+  português** (`LivroAberto`, `useAutoEsconder`, `linkAcervo`).
+- Contratos compartilhados ficam em `src/data/` (ex.: `categorias.ts` com `linkAcervo()`); não
+  duplique listas de categorias, gêneros ou etapas em componentes.
+- **CSS Modules não funcionam** neste projeto: a regra de turbopack em `next.config.ts` trata todo
+  `*.css` como CSS global. Use Tailwind ou um `.css` comum com prefixo próprio (`cat-`, `ct-`…).
+- Estilos do dashboard sempre escopados em `.painel`. Cuidado com nomes de classe genéricos no
+  `globals.css`, que vazam para o dashboard.
+- Dados no `localStorage` usam chaves com o prefixo `sebolinhas:` e versão de esquema quando o
+  formato puder mudar.
+
+## UI e marca
+- Guia oficial: "Sebolinhas — Guia de marca para UI (site e dashboard)" (PDF em `docs/referencias/`).
+  Em caso de dúvida, o guia vence.
+- Nome sempre **sebolinhas**, em minúsculas. O logo atual é provisório até chegarem os arquivos oficiais.
+- **Cores:** interface quase toda gelo `#EEF1EE`, branco e tinta `#1C2B22`; verde de ação `#2F6B2B`
+  (hover `#24521F`), verde da marca `#3D8B37`, broto `#7DBA5E`, verde suave `#DDEBD8`. **Cobre**
+  (`#C2783F` detalhe, `#8E4F26` texto, `#F6E8DC` fundo) só em pequenos detalhes de novidade ou
+  destaque. Sem laranja, sem texturas de madeira, papel ou sépia.
+- **Tipos:** Fraunces só em títulos (≥18 px, peso 500, SOFT 100) e no título do livro; DM Sans no
+  resto. Raios 6 / 10 / 16 / 999 px.
+- **Movimento:** fluido e calmo. Anime só `transform`, `opacity`, `clip-path` e traço de SVG, com
+  `cubic-bezier(0.2, 0, 0, 1)` ou springs sem quique. Sempre respeite `prefers-reduced-motion`
+  (só fades curtos).
+- **Celular primeiro:** a maioria acessa pelo celular. Alvos de toque ≥ 44 px, nada de rolagem
+  lateral escondida para achar conteúdo importante, sempre testar em 375 px.
+- **Acessibilidade:** foco visível, navegação por teclado, `aria-*` corretos, contraste AA.
+- **Textos:** português do Brasil, tom simples e acolhedor, sem emoji na interface.
+
+## Variáveis de ambiente
+Copie `.env.example` para `.env.local`. Nunca versione valores reais.
+| Nome | Uso |
+|---|---|
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Opcional. ID do cliente OAuth do Google para sincronizar a tela Conteúdo com o Google Agenda. |

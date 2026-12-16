@@ -1,0 +1,525 @@
+/*
+  Caixa de atendimento do dashboard (SAC). Prefixo .atd-, sempre dentro de .painel,
+  usando os tokens de dashboard.css.
+*/
+
+.painel {
+  /* Contador vermelho do menu: conversas esperando alguém da equipe. */
+  .menu__contador.atd-contador {
+    background: var(--erro);
+    border-color: var(--erro);
+    color: #fff;
+  }
+
+  .atd-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .atd {
+    --atd-altura: max(560px, calc(100dvh - 220px));
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr) 240px;
+    gap: 16px;
+    align-items: start;
+  }
+  .atd .cartao {
+    height: var(--atd-altura);
+    padding: 0;
+    overflow: hidden;
+  }
+  @container (max-width: 1079px) {
+    .atd {
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+    .atd-dados {
+      grid-column: 2;
+    }
+    .atd .cartao.atd-dados {
+      height: auto;
+    }
+  }
+  @container (max-width: 759px) {
+    .atd {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .atd-dados {
+      grid-column: 1;
+    }
+    .atd[data-vista="lista"] .atd-conversa,
+    .atd[data-vista="lista"] .atd-dados,
+    .atd[data-vista="conversa"] .atd-filas {
+      display: none;
+    }
+    .atd .cartao.atd-filas {
+      height: auto;
+      min-height: 320px;
+    }
+    .atd .cartao.atd-conversa {
+      height: calc(100dvh - 160px);
+    }
+  }
+
+  /* ---------- Filas ---------- */
+  .atd-filas {
+    display: flex;
+    flex-direction: column;
+  }
+  .atd-filas__abas {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+    .abas {
+      flex-wrap: wrap;
+    }
+    .abas__aba {
+      padding-inline: 10px;
+    }
+  }
+  .atd-lista {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+  }
+  .atd-item {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--raio-m);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--rapido) var(--curva);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--superficie-2);
+      }
+    }
+    &[aria-current="true"] {
+      background: var(--verde-suave);
+    }
+  }
+  .atd-item__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .atd-item__nome {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .atd-item__tempo {
+    flex-shrink: 0;
+    color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .atd-item__previa {
+    overflow: hidden;
+    color: var(--texto-2);
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .atd-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .atd-item__novo {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--raio-pilula);
+    background: var(--erro);
+  }
+  .atd-vazio {
+    padding: 32px 16px;
+    color: var(--texto-3);
+    text-align: center;
+  }
+
+  /* ---------- Conversa aberta ---------- */
+  .atd-conversa {
+    display: flex;
+    flex-direction: column;
+  }
+  .atd-conversa__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--borda);
+  }
+  .atd-conversa__quem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .atd-conversa__nome {
+    font-family: var(--fonte-titulo);
+    font-variation-settings: "SOFT" 100;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .atd-conversa__meta {
+    margin-top: 2px;
+    color: var(--texto-3);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .atd-conversa__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .atd-conversa .atd-voltar {
+    display: none;
+  }
+  @container (max-width: 759px) {
+    .atd-conversa .atd-voltar {
+      display: inline-grid;
+    }
+  }
+
+  .atd-historico {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--superficie-2);
+  }
+  .atd-msgs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .atd-msg {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    &[data-autor="robo"],
+    &[data-autor="equipe"],
+    &[data-autor="nota"] {
+      align-items: flex-end;
+    }
+    &[data-autor="sistema"] {
+      align-items: center;
+    }
+  }
+  .atd-msg__quem {
+    color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+  .atd-balao {
+    max-width: min(78%, 560px);
+    padding: 10px 14px;
+    border-radius: 14px 14px 14px 6px;
+    background: var(--superficie);
+    box-shadow: var(--sombra-1);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .atd-msg[data-autor="robo"] .atd-balao {
+    border-radius: 14px 14px 6px 14px;
+    background: var(--fundo);
+    box-shadow: none;
+    border: 1px solid var(--borda);
+  }
+  .atd-msg[data-autor="equipe"] .atd-balao {
+    border-radius: 14px 14px 6px 14px;
+    background: var(--verde-suave);
+  }
+  .atd-msg[data-autor="nota"] .atd-balao {
+    border-radius: var(--raio-m);
+    background: var(--aviso-fundo);
+    border: 1px dashed #d9b25f;
+    box-shadow: none;
+  }
+  .atd-msg__livros {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    color: var(--texto-2);
+    font-size: 13px;
+  }
+  .atd-sistema {
+    padding: 4px 12px;
+    border-radius: var(--raio-pilula);
+    background: var(--superficie);
+    color: var(--texto-2);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .atd-digitando {
+    color: var(--texto-3);
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  /* Escrever */
+  .atd-escrever {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--borda);
+    background: var(--superficie);
+  }
+  .atd-escrever[data-modo="nota"] {
+    background: var(--aviso-fundo);
+  }
+  .atd-modos {
+    display: flex;
+    gap: 4px;
+  }
+  .atd-modo {
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--raio-pilula);
+    background: transparent;
+    color: var(--texto-2);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -6px 0;
+    }
+    &[aria-pressed="true"] {
+      background: var(--tinta);
+      color: #fff;
+    }
+  }
+  .atd-escrever__linha {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .atd-escrever textarea {
+    flex: 1;
+    min-height: 44px;
+    max-height: 160px;
+    padding: 11px 12px;
+    border: 1px solid var(--borda-campo);
+    border-radius: var(--raio-m);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    resize: none;
+    &:focus-visible {
+      outline: 2px solid var(--foco);
+      outline-offset: 1px;
+    }
+  }
+  .atd-escrever__dica {
+    color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .atd-bloqueado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--texto-2);
+  }
+
+  /* Respostas prontas ("/") */
+  .atd-prontas {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: calc(100% - 4px);
+    z-index: 5;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-m);
+    background: var(--superficie);
+    box-shadow: var(--sombra-3);
+    transform-origin: 50% 100%;
+  }
+  .atd-pronta {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: var(--raio-p);
+    cursor: pointer;
+    &[aria-selected="true"] {
+      background: var(--verde-suave);
+    }
+  }
+  .atd-pronta__atalho {
+    font-weight: 600;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+  }
+  .atd-pronta__texto {
+    overflow: hidden;
+    color: var(--texto-2);
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- Dados úteis ---------- */
+  .atd-dados {
+    overflow-y: auto;
+  }
+  .atd .cartao.atd-dados {
+    padding: 20px;
+  }
+  .atd-dados__bloco + .atd-dados__bloco {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borda);
+  }
+  .atd-dados__titulo {
+    margin-bottom: 8px;
+    color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .atd-dados dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+  }
+  .atd-dados dt {
+    color: var(--texto-3);
+  }
+  .atd-dados dd {
+    overflow-wrap: anywhere;
+  }
+  .atd-pedido {
+    display: grid;
+    gap: 4px;
+    padding: 10px 0;
+    & + & {
+      border-top: 1px solid var(--borda);
+    }
+  }
+  .atd-pedido__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .atd-lista-simples {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .atd-estrelas {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Mensagem nova numa conversa minha ---------- */
+  .atd-item[data-nova] .atd-item__nome {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+  .atd-item[data-nova] .atd-item__novo {
+    flex-shrink: 0;
+    background: var(--cobre);
+  }
+  .atd-chip-nova {
+    background: var(--cobre-suave);
+    color: var(--cobre-texto);
+  }
+
+  /* ---------- Avisos do campo de escrever ---------- */
+  .atd-aviso-mudanca__regiao:empty {
+    display: contents;
+  }
+  .atd-aviso-mudanca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--raio-m);
+    background: var(--info-fundo);
+    color: var(--texto);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .atd-escrever__erro {
+    color: var(--erro);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+  .atd-escrever__pendente {
+    color: var(--texto-2);
+    font-size: 13px;
+    line-height: 18px;
+    mark {
+      padding: 0 4px;
+      border-radius: var(--raio-p, 6px);
+      background: var(--aviso-fundo);
+      color: var(--texto);
+      font-weight: 600;
+    }
+  }
+  .atd-link {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--verde-acao, #2f6b2b);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid var(--foco);
+      outline-offset: 2px;
+    }
+  }
+}

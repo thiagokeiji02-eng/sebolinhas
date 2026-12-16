@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LibraryBig,
   Menu,
+  MessagesSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -21,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { LogoProvisorio } from "./LogoProvisorio";
+import { ContadorAtendimento } from "./atendimento/ContadorAtendimento";
 import { MOLA, sessao } from "./movimento";
 import { pedidos, perguntas } from "@/data/dashboard";
 
@@ -30,6 +32,7 @@ const itens = [
   { href: "/dashboard", rotulo: "Visão geral", Icone: LayoutDashboard },
   { href: "/dashboard/acervo", rotulo: "Acervo", Icone: LibraryBig },
   { href: "/dashboard/pedidos", rotulo: "Pedidos", Icone: ShoppingBag, contador: paraEnviar },
+  { href: "/dashboard/atendimento", rotulo: "Atendimento", Icone: MessagesSquare },
   { href: "/dashboard/conteudo", rotulo: "Conteúdo", Icone: CalendarDays },
   { href: "/dashboard/clientes", rotulo: "Clientes", Icone: Users },
   { href: "/dashboard/relatorios", rotulo: "Relatórios", Icone: ChartColumn },
@@ -160,6 +163,7 @@ export function Painel({ children }: { children: ReactNode }) {
                             {contador}
                           </span>
                         ) : null}
+                        {href === "/dashboard/atendimento" && <ContadorAtendimento />}
                       </Link>
                     </li>
                   );
