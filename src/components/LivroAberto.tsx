@@ -19,6 +19,8 @@ type Props = {
   livro: Livro;
   naSacola: boolean;
   onAdicionar: () => void;
+  onRemover?: () => void;
+  onVerSacola?: () => void;
   onFechar: () => void;
   /** A capa veio voando da estante/grade (false quando o livro foi aberto por uma sugestão). */
   voar?: boolean;
@@ -36,6 +38,8 @@ export function LivroAberto({
   livro,
   naSacola,
   onAdicionar,
+  onRemover,
+  onVerSacola,
   onFechar,
   voar = true,
   sugestoes = [],
@@ -168,6 +172,8 @@ export function LivroAberto({
                       livro={livro}
                       naSacola={naSacola}
                       onAdicionar={onAdicionar}
+                      onRemover={onRemover}
+                      onVerSacola={onVerSacola}
                       onFolhear={() => setModo("previa")}
                     />
                   </div>
@@ -181,6 +187,8 @@ export function LivroAberto({
                     livro={livro}
                     naSacola={naSacola}
                     onAdicionar={onAdicionar}
+                    onRemover={onRemover}
+                    onVerSacola={onVerSacola}
                     onVoltar={() => setModo("detalhes")}
                   />
                 </div>
@@ -202,11 +210,15 @@ function Detalhes({
   livro,
   naSacola,
   onAdicionar,
+  onRemover,
+  onVerSacola,
   onFolhear,
 }: {
   livro: Livro;
   naSacola: boolean;
   onAdicionar: () => void;
+  onRemover?: () => void;
+  onVerSacola?: () => void;
   onFolhear: () => void;
 }) {
   const { descricao } = separarEstado(livro.estado);
@@ -263,7 +275,7 @@ function Detalhes({
       </motion.dl>
 
       <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mt-8 flex flex-wrap gap-3">
-        <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} />
+        <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} onRemover={onRemover} onVerSacola={onVerSacola} />
         <button
           type="button"
           onClick={onFolhear}

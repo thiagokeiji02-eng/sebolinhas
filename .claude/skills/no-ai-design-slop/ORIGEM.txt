@@ -1,0 +1,6 @@
+Skill: no-ai-design-slop
+Origem: https://github.com/mengto/skills (agent-skills/ui/no-ai-design-slop)
+Autor: Meng To
+Licenca: MIT
+Instalada em: 2026-12-15 por copia revisada (sem npx skills add, sem hooks)
+Obs: copiada inteira, so markdown

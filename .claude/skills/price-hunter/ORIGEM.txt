@@ -1,0 +1,3 @@
+﻿origem: github.com/gustavohsouza/claude-the-price-hunter price-hunter @ 682a1c7 (MIT), copiado em 2026-12-03
+revisado: so SKILL.md (instrucoes), sem scripts, hooks ou binarios
+modificado localmente em 2026-12-03: Phase 3b (cupons externos: Pelando, Promobit, Gatry, Cuponomia, Meliuz, paginas de cupom das lojas), coluna 'Cupom (fonte)' no relatorio, gatilhos 'tem cupom?'/'cupom de desconto'. Ao atualizar do upstream, reaplicar.

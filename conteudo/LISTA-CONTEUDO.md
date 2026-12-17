@@ -1,0 +1,211 @@
+# Lista de conteúdo e passagem de bastão — sebolinhas
+
+Última atualização: **17/12/2026**, por **Antigravity (PC Thiago)**.
+
+**Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
+
+---
+
+## Protocolo rápido (3 agentes em 2 PCs)
+
+- **Identificadores obrigatórios (Agente + PC):**
+  - `Antigravity (PC Thiago)`
+  - `Claude Code (PC Thiago)`
+  - `Claude Code (PC Esposa)`
+  - `Thiago` / `Esposa` *(para edição manual)*
+- **Legenda de status:**
+  - `[ ]` Livre / pendente
+  - `[~]` Em andamento *(obrigatório indicar `Agente (PC)` e pasta/arquivos em edição — nenhum outro agente/PC mexe nesse item)*
+  - `[A]` Agendado *(pronto para publicar na data e hora)*
+  - `[x]` Publicado / concluído *(com data e `Agente (PC)`)*
+  - `[!]` Bloqueado por pendência *(preço, foto real, lombada a conferir ou livro reservado/vendido)*
+- **Sincronização entre Dashboard (Supabase) e os 2 PCs:**
+  1. **Fonte de verdade do que vai ao ar:** o **Dashboard (`/dashboard/conteudo` no Supabase)** manda nas datas, livros escolhidos, etapa, responsável, legenda, blocos e checklist das postagens cadastradas.
+  2. **Ao começar:** rode `git pull --rebase` *(quando o remoto `origin` estiver conectado)* e **sincronize com o Dashboard** rodando `npm run conteudo:sincronizar` (ou via `supabase_mcp` → `node scripts/sincronizar-dashboard-conteudo.mjs --entrada <arquivo>`). Opcionalmente, mantenha `npm run conteudo:vigiar` aberto no PC para atualizar este arquivo em tempo real sempre que editar algo no painel.
+  3. **Ao assumir uma pauta:** marque como `[~]` com seu `Agente (PC)` e a pasta em `conteudo/producoes/`, preencha a seção **"1. Em andamento agora"** e faça `git add conteudo/` + commit em português + `git push` para travar a pauta no outro PC.
+  4. **Ao encerrar (mesmo pela metade):** atualize o status do item, adicione uma linha no **"5. Registro rápido de atualizações"**, faça commit/push apenas de `conteudo/` e termine a resposta com: `conteudo/LISTA-CONTEUDO.md atualizado`.
+  5. **Conflito no pull:** nunca apague o que o outro PC/agente escreveu e nunca use `git reset`, `checkout` ou `push --force`; mescle mantendo as alterações dos dois computadores.
+
+---
+
+## 1. Em andamento agora (trava ativa entre PCs)
+
+| ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
+|---|---|---|---|---|---|
+| — | _Nenhum item em produção neste momento._ | — | — | — | — |
+
+---
+
+## 2. Cronograma oficial no Dashboard (sincronizado ao vivo com o Supabase)
+
+Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dashboard/conteudo` e `/dashboard/acervo`), atualizadas via `npm run conteudo:sincronizar` / `npm run conteudo:vigiar`.
+
+<!-- BEGIN:DASHBOARD_POSTAGENS -->
+> **Sincronizado com o Dashboard (Supabase):** 17/12/2026, 13:04 · 16 postagens (1 publicadas, 15 em fila) e 126 livros reais (126 disponíveis). *(Origem: `supabase-exportado`)*
+
+| ID | Status | Publicação | Formato | Redes | Título | Livros (ao vivo do dashboard) | Responsável | Última edição no painel |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `p-hush-hush-trailer` | `[x]` publicado | 17/12/2026 19h (qui) | Trailer animado · Vídeo 9:16 (1 min 39 s) | Reels, TikTok | Trailer animado: Sussurro (Hush, Hush) | `L111` Sussurro; `L108` Crescendo; `L109` Silêncio; `L110` Finale | Thiago | 17/12/2026 16:56 por thiago.keiji02 |
+| `p-2026-12-19-presentes-natal` | `[ ]` ideia | 19/12/2026 19h (sáb) | Carrossel de lista · 5 a 8 lâminas | Feed | 5 livros para dar de presente neste Natal | `L048` Extraordinário; `L049` A Menina que Roubava Livros; `L018` As Crônicas de Nárnia; `L052` A Invenção de Hugo Cabret; `L026` O Pequeno Príncipe | — | 17/12/2026 16:57 por thiago.keiji02 |
+| `p-2026-12-20-kit-percy-jackson` | `[ ]` ideia | 20/12/2026 19h (dom) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit completo: Percy Jackson e os Olimpianos (5 volumes) | `L122` O Ladrão de Raios; `L123` O Mar de Monstros; `L124` A Maldição do Titã; `L125` A Batalha do Labirinto; `L126` O Último Olimpiano | — | 17/12/2026 05:10 |
+| `p-2026-12-22-nostalgia-2012` | `[ ]` ideia | 22/12/2026 19h (ter) | Reel de nostalgia · Vídeo 9:16 | Reels, TikTok | Estante de 2012: sagas sobrenaturais | `L028` Crepúsculo; `L033` Fallen; `L111` Sussurro; `L037` Para Sempre; `L016` A Hospedeira; `L046` 16 Luas | — | 17/12/2026 05:10 |
+| `p-2026-12-24-asmr-natal` | `[ ]` ideia | 24/12/2026 19h (qui) | ASMR e bastidores · Vídeo 9:16 | Reels, TikTok | ASMR e bastidores: embalando pedidos de Natal | — | — | 17/12/2026 05:10 |
+| `p-2026-12-26-livro-x-filme-sparks` | `[ ]` ideia | 26/12/2026 19h (sáb) | Livro × filme · Vídeo 9:16 | Reels, TikTok | Livro × filme: Diário de uma Paixão e Um Amor para Recordar | `L014` Diário de uma Paixão; `L021` Um Amor para Recordar | — | 17/12/2026 05:10 |
+| `p-2026-12-27-carrossel-praia` | `[ ]` ideia | 27/12/2026 19h (dom) | Carrossel de lista · 5 a 8 lâminas | Feed | Livros leves para ler na praia | `L004` Melancia; `L005` Férias!; `L081` Sushi; `L088` Tem Alguém Aí?; `L071` Onze Minutos | — | 17/12/2026 05:10 |
+| `p-2026-12-29-tier-list-sparks` | `[ ]` ideia | 29/12/2026 19h (ter) | Tier list ou ranking · Vídeo 9:16 | Reels, TikTok | Ranking dos 12 livros do Nicholas Sparks | `L006` O Casamento; `L007` O Melhor de Mim; `L009` O Milagre; `L011` A Última Música; `L014` Diário de uma Paixão; `L021` Um Amor para Recordar; `L022` Uma Carta de Amor; `L023` Um Porto Seguro; `L024` Uma Curva na Estrada; `L025` À Primeira Vista; `L089` Noites de Tormenta; `L090` Homem de Sorte | — | 17/12/2026 05:10 |
+| `p-2026-12-31-saga-2027` | `[ ]` ideia | 31/12/2026 19h (qui) | Reel de nostalgia · Vídeo 9:16 | Reels, TikTok | Uma saga inteira para começar 2027: Mochileiro e Jogos Vorazes | `L061` O Guia do Mochileiro das Galáxias; `L062` O Restaurante no Fim do Universo; `L063` A Vida, o Universo e Tudo Mais; `L064` Até Mais, e Obrigado pelos Peixes!; `L065` Praticamente Inofensiva; `L058` Jogos Vorazes; `L059` Em Chamas; `L060` A Esperança | — | 17/12/2026 05:10 |
+| `p-2027-01-02-citacao-pequeno-principe` | `[ ]` ideia | 02/01/2027 19h (sáb) | Carrossel de citação · Feed | Feed | Citação para começar o ano: O Pequeno Príncipe | `L026` O Pequeno Príncipe | — | 17/12/2026 05:10 |
+| `p-2027-01-03-kit-instrumentos-mortais` | `[ ]` ideia | 03/01/2027 19h (dom) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit completo: Os Instrumentos Mortais (6 volumes) | `L116` Cidade dos Ossos; `L117` Cidade das Cinzas; `L118` Cidade de Vidro; `L119` Cidade dos Anjos Caídos; `L120` Cidade das Almas Perdidas; `L121` Cidade do Fogo Celestial | — | 17/12/2026 05:10 |
+| `p-2027-01-05-encontro-cegas-morte-subita` | `[ ]` ideia | 05/01/2027 19h (ter) | Encontro às cegas · Vídeo 9:16 | Reels, TikTok | Encontro às cegas: Morte Súbita (J. K. Rowling) | `L051` Morte Súbita | — | 17/12/2026 05:10 |
+| `p-2027-01-07-dia-do-leitor-tour` | `[ ]` ideia | 07/01/2027 19h (qui) | ASMR e bastidores (Dia do Leitor) · Vídeo 9:16 | Reels, TikTok | Dia do Leitor: tour pela estante do sebolinhas | — | — | 17/12/2026 05:10 |
+| `p-2027-01-09-trailer-fallen` | `[ ]` ideia | 09/01/2027 19h (sáb) | Trailer animado · Vídeo 9:16 | Reels, TikTok | Trailer animado: Fallen (Lauren Kate) | `L033` Fallen; `L034` Tormenta; `L035` Paixão; `L036` Êxtase | — | 17/12/2026 05:10 |
+| `p-2027-01-10-carrossel-vestibular` | `[ ]` ideia | 10/01/2027 19h (dom) | Carrossel de lista · 5 a 8 lâminas | Feed | Clássicos do vestibular usados e baratos | `L069` Vidas Secas; `L068` O Cortiço; `L077` Graciliano Ramos — São Bernardo; `L067` Memórias de um Sargento de Milícias; `L093` Capitães da Areia | — | 17/12/2026 05:10 |
+| `p-2027-01-12-kit-herois-olimpo-kane` | `[ ]` ideia | 12/01/2027 19h (ter) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit da saga: Os Heróis do Olimpo (5) + As Crônicas dos Kane (2) | `L112` O Herói Perdido; `L113` O Filho de Netuno; `L114` A Marca de Atena; `L053` A Casa de Hades; `L115` O Sangue do Olimpo; `L102` O Trono de Fogo; `L103` A Sombra da Serpente | — | 17/12/2026 05:10 |
+
+### Resumo de livros, legendas e notas do dashboard (postagens em fila)
+
+- **`p-2026-12-19-presentes-natal` — 5 livros para dar de presente neste Natal** (19/12/2026 19h (sáb) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L048` Extraordinário (Disponível, A definir) | `L049` A Menina que Roubava Livros (Disponível, A definir) | `L018` As Crônicas de Nárnia (Disponível, A definir) | `L052` A Invenção de Hugo Cabret (Disponível, A definir) | `L026` O Pequeno Príncipe (Disponível, A definir)
+  - Legenda: 5 livros para dar de presente neste Natal.
+  - Notas/blocos: Estrutura do carrossel (esforço médio · 1 a 2 h) / Capa: "5 livros para dar de presente neste Natal" sobre foto limpa dos exemplares. / 1 lâmina por livro com foto real da capa, estado de conservação, preço definido e 1 frase curta de …
+  - Checklist: 0/4 itens concluídos
+- **`p-2026-12-20-kit-percy-jackson` — Kit completo: Percy Jackson e os Olimpianos (5 volumes)** (20/12/2026 19h (dom) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L122` O Ladrão de Raios (Disponível, A definir) | `L123` O Mar de Monstros (Disponível, A definir) | `L124` A Maldição do Titã (Disponível, A definir) | `L125` A Batalha do Labirinto (Disponível, A definir) | `L126` O Último Olimpiano (Disponível, A definir)
+  - Legenda: A saga inteira do Percy Jackson, os 5 livros juntos.
+  - Notas/blocos: Roteiro visual rápido (esforço baixo · até 30 min) / Cena: os 5 volumes caindo um a um na mesa e se alinhando em ordem (L122 a L126), com preço do kit n… / Texto na tela: "A saga inteira do Percy Jackson, os 5 livros juntos".
+  - Checklist: 0/3 itens concluídos
+- **`p-2026-12-22-nostalgia-2012` — Estante de 2012: sagas sobrenaturais** (22/12/2026 19h (ter) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L028` Crepúsculo (Disponível, A definir) | `L033` Fallen (Disponível, A definir) | `L111` Sussurro (Disponível, A definir) | `L037` Para Sempre (Disponível, A definir) | `L016` A Hospedeira (Disponível, A definir) | `L046` 16 Luas (Disponível, A definir)
+  - Legenda: Se você foi adolescente em 2012, essa estante é sua.
+  - Notas/blocos: Gravação simples (esforço baixo · até 30 min) / Livros empilhados ou passando na mão em cortes rápidos no ritmo de uma música marcante de 2010–2014. / Texto na tela: "Se você foi adolescente em 2012, essa estante é sua".
+  - Checklist: 0/3 itens concluídos
+- **`p-2026-12-24-asmr-natal` — ASMR e bastidores: embalando pedidos de Natal** (24/12/2026 19h (qui) · etapa `ideia`)
+  - Legenda: Embalando os últimos pedidos antes do Natal.
+  - Notas/blocos: ASMR orgânico (esforço baixo · até 30 min) / Captação com áudio ambiente limpo (sem música alta): limpar capa, folhear rápido, embrulhar no kraf… / Humaniza o sebo na véspera de Natal e mostra cuidado com exemplares usados.
+  - Checklist: 0/3 itens concluídos
+- **`p-2026-12-26-livro-x-filme-sparks` — Livro × filme: Diário de uma Paixão e Um Amor para Recordar** (26/12/2026 19h (sáb) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L014` Diário de uma Paixão (Disponível, A definir) | `L021` Um Amor para Recordar (Disponível, A definir)
+  - Legenda: O livro é melhor que o filme? Comenta.
+  - Notas/blocos: Comparação rápida (esforço baixo · até 30 min) / Abrir com pôster ou referência do filme no celular/tela e cortar para os exemplares reais na mão. / Texto na tela: "O livro é melhor que o filme? Comenta".
+  - Checklist: 0/3 itens concluídos
+- **`p-2026-12-27-carrossel-praia` — Livros leves para ler na praia** (27/12/2026 19h (dom) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L004` Melancia (Disponível, A definir) | `L005` Férias! (Disponível, A definir) | `L081` Sushi (Disponível, A definir) | `L088` Tem Alguém Aí? (Disponível, A definir) | `L071` Onze Minutos (Disponível, A definir)
+  - Legenda: Livros leves para ler na praia.
+  - Notas/blocos: Carrossel leve de verão (esforço médio · 1 a 2 h) / 5 lâminas com capa real de cada título + 1 frase leve descrevendo o clima da história. / Incluir preço e conservação em cada card para facilitar a compra direta.
+  - Checklist: 0/3 itens concluídos
+- **`p-2026-12-29-tier-list-sparks` — Ranking dos 12 livros do Nicholas Sparks** (29/12/2026 19h (ter) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L006` O Casamento (Disponível, A definir) | `L007` O Melhor de Mim (Disponível, A definir) | `L009` O Milagre (Disponível, A definir) | `L011` A Última Música (Disponível, A definir) | `L014` Diário de uma Paixão (Disponível, A definir) | `L021` Um Amor para Recordar (Disponível, A definir) | `L022` Uma Carta de Amor (Disponível, A definir) | `L023` Um Porto Seguro (Disponível, A definir) | `L024` Uma Curva na Estrada (Disponível, A definir) | `L025` À Primeira Vista (Disponível, A definir) | `L089` Noites de Tormenta (Disponível, A definir) | `L090` Homem de Sorte (Disponível, A definir)
+  - Legenda: Ranking do Nicholas Sparks: do triste ao que acabou comigo.
+  - Notas/blocos: Tier list presencial (esforço médio · 1 a 2 h) / Organizar os 12 livros em fileiras na mesa de "chorei pouco" até "acabou comigo", mostrando rápido … / Texto na tela: "Ranking do Nicholas Sparks: do triste ao que acabou comigo".
+  - Checklist: 0/3 itens concluídos
+- **`p-2026-12-31-saga-2027` — Uma saga inteira para começar 2027: Mochileiro e Jogos Vorazes** (31/12/2026 19h (qui) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L061` O Guia do Mochileiro das Galáxias (Disponível, A definir) | `L062` O Restaurante no Fim do Universo (Disponível, A definir) | `L063` A Vida, o Universo e Tudo Mais (Disponível, A definir) | `L064` Até Mais, e Obrigado pelos Peixes! (Disponível, A definir) | `L065` Praticamente Inofensiva (Disponível, A definir) | `L058` Jogos Vorazes (Disponível, A definir) | `L059` Em Chamas (Disponível, A definir) | `L060` A Esperança (Disponível, A definir)
+  - Legenda: Uma saga inteira para começar 2027.
+  - Notas/blocos: Gancho de Ano Novo (esforço baixo · até 30 min) / Alternar entre as duas pilhas completas na mesa: os 5 do Mochileiro e os 3 de Jogos Vorazes. / Stories do dia: enquete "Você sobreviveria à arena ou pegaria carona na galáxia?".
+  - Checklist: 0/3 itens concluídos
+- **`p-2027-01-02-citacao-pequeno-principe` — Citação para começar o ano: O Pequeno Príncipe** (02/01/2027 19h (sáb) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L026` O Pequeno Príncipe (Disponível, A definir)
+  - Legenda: Uma frase para começar o ano.
+  - Notas/blocos: Post de citação (esforço baixo · até 30 min) / Foto nítida do exemplar real de O Pequeno Príncipe com uma frase marcante aplicada de forma limpa (… / Lâmina 2 opcional com ficha do exemplar (conservação + preço).
+  - Checklist: 0/3 itens concluídos
+- **`p-2027-01-03-kit-instrumentos-mortais` — Kit completo: Os Instrumentos Mortais (6 volumes)** (03/01/2027 19h (dom) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L116` Cidade dos Ossos (Disponível, A definir) | `L117` Cidade das Cinzas (Disponível, A definir) | `L118` Cidade de Vidro (Disponível, A definir) | `L119` Cidade dos Anjos Caídos (Disponível, A definir) | `L120` Cidade das Almas Perdidas (Disponível, A definir) | `L121` Cidade do Fogo Celestial (Disponível, A definir)
+  - Legenda: Os 6 livros de Cidade dos Ossos, juntos.
+  - Notas/blocos: Kit da saga (esforço baixo · até 30 min) / Os 6 volumes caindo um a um na mesa em ordem (Cidade dos Ossos até Cidade do Fogo Celestial), mostr… / Stories do dia: enquete "Jace ou Simon?" com link do Reel.
+  - Checklist: 0/3 itens concluídos
+- **`p-2027-01-05-encontro-cegas-morte-subita` — Encontro às cegas: Morte Súbita (J. K. Rowling)** (05/01/2027 19h (ter) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L051` Morte Súbita (Disponível, A definir)
+  - Legenda: Um livro da autora mais famosa do mundo que quase ninguém leu.
+  - Notas/blocos: Encontro às cegas (esforço baixo · até 30 min) / Livro embrulhado em papel kraft com 3 pistas escritas à mão (ex.: autora britânica famosa, cidade p… / Stories do dia: enquete "Adivinha qual livro é pelas 3 pistas?" e revelação no dia seguinte.
+  - Checklist: 0/3 itens concluídos
+- **`p-2027-01-07-dia-do-leitor-tour` — Dia do Leitor: tour pela estante do sebolinhas** (07/01/2027 19h (qui) · etapa `ideia`)
+  - Legenda: Hoje é Dia do Leitor: vem conhecer a estante.
+  - Notas/blocos: Tour pela estante (esforço baixo · até 30 min) / Movimento lento de câmera passando pelas prateleiras principais (sagas juvenis, romances, clássicos… / Texto na tela: "Hoje é Dia do Leitor: vem conhecer a estante".
+  - Checklist: 0/3 itens concluídos
+- **`p-2027-01-09-trailer-fallen` — Trailer animado: Fallen (Lauren Kate)** (09/01/2027 19h (sáb) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L033` Fallen (Disponível, A definir) | `L034` Tormenta (Disponível, A definir) | `L035` Paixão (Disponível, A definir) | `L036` Êxtase (Disponível, A definir)
+  - Legenda: Ela sentia que já o conhecia. De outras vidas.
+  - Notas/blocos: Trailer animado (esforço alto · vários dias) / Seguir ordem oficial de produção (PIPELINE.md): voz ElevenLabs Maven -> Whisper + frames/cenas anim… / Reaproveitar estética sombria e asas animadas do pipeline de Sussurro; fechar com capa real e cartã…
+  - Checklist: 0/5 itens concluídos
+- **`p-2027-01-10-carrossel-vestibular` — Clássicos do vestibular usados e baratos** (10/01/2027 19h (dom) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L069` Vidas Secas (Disponível, A definir) | `L068` O Cortiço (Disponível, A definir) | `L077` Graciliano Ramos — São Bernardo (Disponível, A definir) | `L067` Memórias de um Sargento de Milícias (Disponível, A definir) | `L093` Capitães da Areia (Disponível, A definir)
+  - Legenda: Clássicos do vestibular usados e baratos.
+  - Notas/blocos: Lista do vestibular (esforço médio · 1 a 2 h) / Abrir temporada de volta às aulas com 5 clássicos muito cobrados e preço claro em cada lâmina. / Stories do dia: caixinha "Qual livro da lista do seu vestibular falta você ler?" + link do WhatsApp.
+  - Checklist: 0/3 itens concluídos
+- **`p-2027-01-12-kit-herois-olimpo-kane` — Kit da saga: Os Heróis do Olimpo (5) + As Crônicas dos Kane (2)** (12/01/2027 19h (ter) · etapa `ideia`)
+  - Livros selecionados no dashboard: `L112` O Herói Perdido (Disponível, A definir) | `L113` O Filho de Netuno (Disponível, A definir) | `L114` A Marca de Atena (Disponível, A definir) | `L053` A Casa de Hades (Disponível, A definir) | `L115` O Sangue do Olimpo (Disponível, A definir) | `L102` O Trono de Fogo (Disponível, A definir) | `L103` A Sombra da Serpente (Disponível, A definir)
+  - Legenda: Terminou Percy Jackson? A história continua.
+  - Notas/blocos: Continuação do Riordanverso (esforço baixo · até 30 min) / Volumes de Os Heróis do Olimpo (L112–L115 e L053) + O Trono de Fogo e A Sombra da Serpente alinhado… / Texto na tela: "Terminou Percy Jackson? A história continua".
+  - Checklist: 0/3 itens concluídos
+
+*(Para ler legendas completas, hashtags, todos os blocos e checklists sem truncar, abra `conteudo/acervo/dashboard-ao-vivo.json`.)*
+<!-- END:DASHBOARD_POSTAGENS -->
+
+---
+
+## 3. Banco de ideias dark do acervo real (25 ideias + 1 bônus)
+
+**Top 5 prioritário sugerido para abrir após *Sussurro*:** `ID-01` (*Precisamos Falar Sobre o Kevin*), `ID-02` (*O Silêncio dos Inocentes* + *Hannibal*), `ID-07` (*A Menina que Roubava Livros*), `ID-03` (*Clube da Luta*) e `ID-06` (*Hamlet* sem mostrar a capa até o final).
+
+### Bloco 1 — Suspense, terror e bastidores sombrios
+
+| ID | Status | Livro(s) | Título e autor | Formato dark | Curiosidade / gancho de plot (sem spoiler) | Gancho (0–3 s) | Pasta em `producoes/` | Agente / PC |
+|---|---|---|---|---|---|---|---|---|
+| `ID-01` | `[ ]` | `L054` | Precisamos Falar Sobre o Kevin — Lionel Shriver | Trailer dark / Sinopse psicológica | Manuscrito recusado por cerca de 30 editoras; cartas de uma mãe tentando entender se o filho nasceu monstro ou se a culpa foi dela. | "Trinta editoras recusaram esse livro por achar pesado demais — e ele inteiro é uma mãe tentando responder se o próprio filho nasceu monstro." | — | — |
+| `ID-02` | `[ ]` | `L080` + `L079` | O Silêncio dos Inocentes e Hannibal — Thomas Harris | Curiosidade true crime + combo | Hannibal Lecter foi inspirado num médico preso de verdade que o autor entrevistou no México nos anos 1960; *Hannibal* tem final diferente do filme. | "O vilão mais famoso do cinema não foi inventado do zero — o autor conheceu ele cara a cara dentro de uma prisão no México." | — | — |
+| `ID-03` | `[ ]` | `L012` | Clube da Luta — Chuck Palahniuk | Bastidor real + Livro × Filme | Ideia nasceu após o autor chegar machucado ao trabalho numa segunda-feira e ninguém perguntar o que aconteceu; final do livro mais sombrio que o filme. | "Esse livro só existe porque o autor apanhou num fim de semana, chegou no trabalho todo machucado na segunda — e ninguém teve coragem de perguntar nada." | — | — |
+| `ID-04` | `[ ]` | `L106` | Contos de Imaginação e Mistério — Edgar Allan Poe | Curiosidade dark / Mini-doc | Poe inventou o gênero detetive e moldou o terror psicológico, mas morreu em 1849 num mistério real até hoje sem solução. | "O homem que inventou o terror psicológico moderno morreu de um jeito tão estranho que ninguém resolveu o caso até hoje." | — | — |
+| `ID-05` | `[ ]` | `L107` | O Harém de Kadafi — Annick Cojean | Mini-documentário investigativo | Livro-reportagem de jornalista do *Le Monde* sobre os segredos atrás dos muros do palácio de Muammar Kadafi após a queda do regime. | "Por trás dos muros do palácio de um dos ditadores mais temidos do mundo, existia um segredo que só veio à tona quando o regime caiu." | — | — |
+| `ID-06` | `[ ]` | `L027` | Hamlet — William Shakespeare | Não mostro a capa até o final | Premissa contada como thriller moderno (pai morto, mãe casa com o tio, fantasma revela o assassino) antes de revelar o clássico no fim. | "Seu pai morre de repente. Dois meses depois, sua mãe casa com o seu tio. E numa madrugada, o fantasma do seu pai aparece dizendo quem realmente matou ele." | — | — |
+
+### Bloco 2 — Ganchos emocionais e estruturas geniais
+
+| ID | Status | Livro(s) | Título e autor | Formato dark | Curiosidade / gancho de plot (sem spoiler) | Gancho (0–3 s) | Pasta em `producoes/` | Agente / PC |
+|---|---|---|---|---|---|---|---|---|
+| `ID-07` | `[ ]` | `L049` | A Menina que Roubava Livros — Markus Zusak | Trailer emocional dark | O livro inteiro é narrado pela própria Morte, que acompanha uma menina na Alemanha nazista e confessa ser assombrada pelos humanos. | "Imagina um livro inteiro narrado pela própria Morte — e ela confessa logo no começo que tem medo dos seres humanos." | — | — |
+| `ID-08` | `[ ]` | `L002` + `L008` | O Caçador de Pipas e A Cidade do Sol — Khaled Hosseini | Sinopse com gancho + combo | Uma única covardia aos 12 anos em Cabul assombra o protagonista por quase 30 anos, até um telefonema com a chance de redenção. | "Uma única escolha errada aos 12 anos. Quase 30 anos depois, toca o telefone e alguém diz: 'existe uma maneira de ser bom novamente'." | — | — |
+| `ID-09` | `[ ]` | `L003` | Um Dia — David Nicholls | Premissa irresistível | A história mostra os dois protagonistas uma única vez por ano — sempre em 15 de julho — durante 20 anos seguidos. | "Um livro inteiro que só te deixa ver duas pessoas uma única vez por ano — sempre no dia 15 de julho — por 20 anos." | — | — |
+| `ID-10` | `[ ]` | `L015` | A Cabana — William P. Young | Trailer de mistério / Bastidor | Pai em luto recebe bilhete sem selo chamando-o de volta ao lugar da tragédia; na vida real, 15 cópias viraram mais de 20 milhões após 26 recusas. | "Um pai em luto abre a caixa de correio num dia de neve e encontra um bilhete sem selo chamando ele de volta para o lugar do seu pior pesadelo." | — | — |
+| `ID-11` | `[ ]` | `L091` | Água para Elefantes — Sara Gruen | Trailer narrado / Sinopse | Estudante perde tudo em 1931, pula num trem em movimento no escuro e acorda dentro de um circo itinerante brutal. | "Ele perdeu tudo numa noite de 1931, pulou num trem no escuro sem saber pra onde ia — e acordou dentro do circo mais perigoso da América." | — | — |
+| `ID-12` | `[ ]` | `L013` | Quem é Você, Alasca? — John Green | Gancho de estrutura + loop | Cada capítulo é uma contagem regressiva ("136 dias antes", "40 dias antes"...) que mantém a tensão até a virada central. | "Imagina abrir um livro e o primeiro capítulo se chamar '136 dias antes'. Você não sabe antes de quê — mas o relógio não para de descer." | — | — |
+| `ID-13` | `[ ]` | `L010` | Cidades de Papel — John Green | Curiosidade real + história | Cartógrafos criavam cidades falsas nos mapas para pegar plagiadores; a personagem some deixando pistas ligadas a essa ideia. | "Sabia que quem fazia mapas antigamente inventava cidades que não existem só pra pegar plagiadores? Esse livro começa exatamente com essa ideia." | — | — |
+| `ID-14` | `[ ]` | `L001` | O Lado Bom da Vida — Matthew Quick | Sinopse psicológica / Livro × Filme | Protagonista sai da clínica achando que passou poucos meses lá, até perceber que perdeu anos da vida e há uma ordem judicial contra ele. | "Ele sai da clínica achando que ficou fora por alguns meses… até perceber que perdeu anos da própria vida e ninguém tem coragem de contar o porquê." | — | — |
+| `ID-15` | `[ ]` | `L023` | Um Porto Seguro — Nicholas Sparks | Não mostro a capa até o final | Começa como thriller de fuga (mulher muda de nome e é rastreada) e surpreende quando revela no final que é de Nicholas Sparks. | "Ela muda de nome, corta o cabelo e some no mapa. Só que a pessoa de quem ela fugiu já começou a rastrear cada passo." | — | — |
+
+### Bloco 3 — Fantasia, ficção científica e sagas
+
+| ID | Status | Livro(s) | Título e autor | Formato dark | Curiosidade / gancho de plot (sem spoiler) | Gancho (0–3 s) | Pasta em `producoes/` | Agente / PC |
+|---|---|---|---|---|---|---|---|---|
+| `ID-16` | `[ ]` | `L016` | A Hospedeira — Stephenie Meyer | Não mostro a capa até o final | Alienígenas assumem corpos humanos, mas a dona original do corpo se recusa a ir embora e as duas mentes dividem o mesmo corpo. | "A Terra foi invadida por seres que assumem corpos humanos. O problema é quando uma invasora entra num corpo… e a dona original se recusa a desaparecer." | — | — |
+| `ID-17` | `[ ]` | `L058`–`L060` | Jogos Vorazes (trilogia completa) — Suzanne Collins | Curiosidade de origem + kit | A autora criou a história zapeando a TV entre um reality show e imagens reais da Guerra do Iraque. | "Uma noite, a autora estava trocando de canal entre um reality show e a cobertura real de uma guerra — e as duas coisas se misturaram na cabeça dela." | — | — |
+| `ID-18` | `[ ]` | `L061`–`L065` | O Guia do Mochileiro das Galáxias (5 volumes) — Douglas Adams | Sinopse envolvente + kit | Tratores demolindo a casa minutos antes de alienígenas anunciarem a demolição do planeta inteiro pelo mesmo motivo. | "Imagina acordar numa quinta-feira com tratores demolindo a sua casa — e cinco minutos depois naves alienígenas avisarem que vão demolir o planeta inteiro pelo mesmo motivo." | — | — |
+| `ID-19` | `[ ]` | `L105` | Shada — Gareth Roberts (roteiro de Douglas Adams) | Garimpo raro / Curiosidade nerd | Episódio de *Doctor Who* escrito pelo autor de *O Guia do Mochileiro* cancelado por uma greve na BBC em 1979 e recuperado décadas depois. | "Esse livro nasceu de um episódio escrito pelo autor de O Guia do Mochileiro que uma greve na TV cancelou no meio — e ficou perdido por mais de 30 anos." | — | — |
+| `ID-20` | `[ ]` | `L083`–`L086` | Harry Potter (volumes 1 ao 4) — J. K. Rowling | Livro × Filme + pacote | Personagens e mistérios inteiros cortados dos filmes (Pirraça, origem completa dos Marotos, tramas de *O Cálice de Fogo*) + 12 recusas iniciais. | "Quem só viu os filmes de Harry Potter nunca conheceu metade do mistério do Cálice de Fogo — e nem o personagem mais caótico de Hogwarts." | — | — |
+| `ID-21` | `[ ]` | `L018` | As Crônicas de Nárnia — C. S. Lewis | Curiosidade literária rápida | C. S. Lewis e J. R. R. Tolkien discutiam rascunhos em Oxford, e Tolkien implicava com as misturas de fantasia em Nárnia. | "O autor de Nárnia e o autor de O Senhor dos Anéis eram melhores amigos — e quase brigaram por causa de um detalhe dentro desse livro." | — | — |
+| `ID-22` | `[ ]` | `L052` | A Invenção de Hugo Cabret — Brian Selznick | Curiosidade histórica + POV | Órfão escondido nos relógios de Paris ligando um autômato quebrado à história real de Georges Méliès, pioneiro dos efeitos no cinema. | "Um menino vive escondido dentro dos relógios de uma estação de trem em Paris tentando consertar um robô — sem saber que ele guarda o segredo real de quem inventou o cinema." | — | — |
+| `ID-23` | `[ ]` | `L104` | A Maldição do Tigre — Colleen Houck | Sinopse com gancho / Fantasia | Jovem aceita emprego num circo e descobre que o tigre branco na jaula é um príncipe indiano amaldiçoado há 300 anos. | "Ela aceita um emprego temporário num circo e descobre que o tigre branco que ela alimenta todo dia é um príncipe amaldiçoado há 300 anos." | — | — |
+
+### Bloco 4 — Clássicos brasileiros e história real
+
+| ID | Status | Livro(s) | Título e autor | Formato dark | Curiosidade / gancho de plot (sem spoiler) | Gancho (0–3 s) | Pasta em `producoes/` | Agente / PC |
+|---|---|---|---|---|---|---|---|---|
+| `ID-24` | `[ ]` | `L078` | O Diário de Anne Frank — Anne Frank | Mini-documentário histórico | Quando a Gestapo invadiu o anexo secreto em 1944, jogou os papéis no chão; Miep Gies voltou escondida horas depois e salvou o diário. | "O diário mais lido do século XX quase foi jogado no lixo no dia em que a família foi encontrada — e só chegou até nós por causa de uma decisão de 5 minutos." | — | — |
+| `ID-25` | `[ ]` | `L093` (+ `L092`–`L099`) | Capitães da Areia (+ coleção Jorge Amado) — Jorge Amado | Curiosidade histórica + coleção | Em 1937, semanas após o lançamento, o Estado Novo queimou centenas de exemplares em praça pública em Salvador (incl. *Jubiabá* e *Mar Morto*). | "Em 1937, o governo mandou queimar centenas de cópias desse livro brasileiro em praça pública em Salvador. Quase 90 anos depois, ele continua sendo um dos mais lidos do país." | — | — |
+| `ID-26` | `[ ]` | `L073` | Triste Fim de Policarpo Quaresma — Lima Barreto *(bônus)* | Curiosidade satírica | Funcionário público envia petição oficial ao Congresso pedindo para trocar o português pelo tupi-guarani como língua oficial do Brasil. | "Um brasileiro mandou uma petição oficial ao Congresso pedindo para trocar o português pelo tupi-guarani — e acabou internado num hospício por isso." | — | — |
+
+---
+
+## 4. Regras de conferência antes de gravar
+
+1. Conferir se o exemplar continua `Disponível` (nunca produzir para livro `Reservado` ou `Vendido`) no dashboard/Supabase e em `conteudo/acervo/inventario-real-2026-12-16.json`.
+2. Evitar os títulos com lombada ou autor pendentes (`L050`, `L056`, `L057`, `L066`, `L072`, `L074`, `L075`, `L076`, `L087`, `L100`, `L101`) até conferência física no estoque.
+3. Seguir a Seção 4 de `conteudo/PIPELINE.md` para vídeos dark narrados: voz oficial **Maven** (ElevenLabs) → legendas **Whisper** + cenas em `9:16` (`1080×1920`, `30 fps`) → render em `-14 LUFS` com foto real da capa e cartão final `@sebolinhas_`.
+
+---
+
+## 5. Registro rápido de atualizações (entre PCs)
+
+| Data | Agente (PC) | Resumo da atualização |
+|---|---|---|
+| 17/12/2026 | Antigravity (PC Thiago) | Criação do documento único com os 16 posts do cronograma oficial e 26 ideias (25 + 1 bônus) do acervo real. |
+| 17/12/2026 | Antigravity (PC Thiago) | Integração direta Dashboard (Supabase) → documentos de conteúdo (`scripts/sincronizar-dashboard-conteudo.mjs`, `npm run conteudo:sincronizar` e `npm run conteudo:vigiar`) e primeira sincronização ao vivo executada (16 postagens + 126 livros reais). |

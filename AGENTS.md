@@ -64,6 +64,7 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
 | `public/` | Imagens servidas: capas e páginas de exemplo (`livros/`), símbolos da marca (`marca/`). |
 | `scripts/` | Scripts auxiliares (`gerar-exemplo.mjs` gera as imagens de exemplo dos livros). |
 | `fotos-originais/` | Fotos originais dos exemplares, antes do tratamento para `public/livros/`. |
+| `conteudo/` | Produção de vídeos e conteúdo das redes sociais (canal dark), com a lista compartilhada `conteudo/LISTA-CONTEUDO.md`. |
 | `docs/` | Documentação e passagem de bastão entre agentes (veja abaixo). |
 | `.claude/` | Configuração específica do Claude Code (launch do dev server, skills do projeto). |
 
@@ -97,7 +98,9 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
    - Cada um testa em 1440 px e 375 px, lê o console e relata **bugs** (com passo a passo),
      **pontos fracos** e **sugestões**. Bugs são corrigidos; sugestões vão ao Thiago antes de aplicar.
 4. **Git.** Commit só quando o Thiago pedir. Não troque de branch nem use `stash`, `checkout` ou
-   `reset` para desfazer o trabalho de outro agente. Mensagens de commit em português.
+   `reset` para desfazer o trabalho de outro agente. Mensagens de commit em português. (Única
+   exceção: sincronização da pasta `conteudo/` prevista na Regra 8 quando o remoto GitHub estiver
+   configurado.)
 5. **Conferir antes de entregar:** `npx tsc --noEmit`, `npm run lint` e o fluxo no navegador.
 6. **`docs/STATUS.md` é a passagem de bastão** entre o Claude Code, o Antigravity e qualquer outro
    agente. É o **único** arquivo de status do projeto: não crie outro (nada de STATUS na raiz,
@@ -117,6 +120,40 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
      A regra em `.agents/rules/atualizar-status.md` complementa esta e não a substitui.
    - Uma tarefa só termina depois que o `docs/STATUS.md` estiver atualizado. No fim de cada resposta,
      confirme em uma linha: "docs/STATUS.md atualizado".
+7. **Próximos passos aprovados ficam no `docs/STATUS.md`.**
+   - Ideias e sugestões de próximos passos devem ser apresentadas ao Thiago primeiro; só entram na
+     seção **"Próximos passos aprovados"** de `docs/STATUS.md` **depois da aprovação dele**.
+   - Assim que o Thiago aprovar, registre a lista em ordem de prioridade com estado explícito:
+     `[ ]` pendente, `[~]` em andamento (informando qual agente e em quais arquivos está mexendo) ou
+     `[x]` concluído (com data e agente).
+   - Todo agente (Claude Code, Antigravity ou outro) consulta essa seção ao iniciar para saber
+     exatamente o que está aprovado, o que já está ocupado e o que pode puxar em seguida.
+8. **`conteudo/LISTA-CONTEUDO.md` é a passagem de bastão de conteúdo entre agentes e computadores**
+   (Antigravity no PC do Thiago, Claude Code no PC do Thiago e Claude Code no PC da esposa). É o
+   **único** arquivo de lista e fila de conteúdo: não crie cópias ou listas paralelas.
+   - **Ao começar qualquer tarefa de conteúdo**, rodar `git pull --rebase` (quando o remoto `origin`
+     estiver configurado), **sincronizar os dados reais do Dashboard (Supabase)** executando
+     `npm run conteudo:sincronizar` (ou via `supabase_mcp` →
+     `node scripts/sincronizar-dashboard-conteudo.mjs --entrada <arquivo>`) e ler
+     `conteudo/LISTA-CONTEUDO.md` + `conteudo/acervo/dashboard-ao-vivo.json` para ver o que já foi
+     feito, o que mudou no painel e em quais pautas outro PC ou agente está mexendo (`[~]`). **Se
+     houver diferença entre texto antigo e o Dashboard (livros escolhidos, datas, etapa, legenda ou
+     estoque), o Dashboard sempre vence.** **Nunca pegue uma pauta já marcada como `[~]` por outro
+     PC/agente.**
+   - **Ao assumir uma pauta**, marcar como `[~]` indicando sempre **agente + computador**
+     (`Antigravity (PC Thiago)`, `Claude Code (PC Thiago)` ou `Claude Code (PC Esposa)`) e a pasta
+     ou arquivos em `conteudo/producoes/`; registrar na seção "Em andamento agora" e sincronizar
+     `conteudo/` no GitHub antes de produzir.
+   - **Ao encerrar qualquer tarefa de conteúdo (mesmo pela metade)**, atualizar
+     `conteudo/LISTA-CONTEUDO.md` (data em "Última atualização", autoria com agente + PC, status
+     `[ ]` / `[~]` / `[A]` / `[x]` / `[!]`, linha no "Registro rápido de atualizações") sem apagar o
+     que outro PC ou agente escreveu. Quando o remoto `origin` estiver configurado, fazer
+     `git add conteudo/`, commit em português apenas dos arquivos de `conteudo/` e `git push`
+     (nunca incluir alterações de `src/` ou outras pastas nesse commit automático).
+   - **Conflito no pull:** nunca use `git reset`, `checkout` ou `push --force` para sobrescrever o
+     outro PC; resolva preservando as atualizações dos dois computadores.
+   - **Confirmação:** ao fim de toda resposta que envolver a lista ou criação de conteúdo, confirme em
+     uma linha: `conteudo/LISTA-CONTEUDO.md atualizado`.
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de

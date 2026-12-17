@@ -1,0 +1,7 @@
+Skill: ui-animation
+Origem: https://github.com/mblode/agent-skills (skills/ui-animation) @ 63e973e
+Autor: mblode (Matthew Blode)
+Licenca: MIT
+Instalada em: 2026-12-15 por copia revisada (sem npx skills add, sem hooks)
+Obs: 3 scripts Python (extract_frames.py, fit_curves.py, track_motion.py) usam opencv-python, numpy, scipy e ffmpeg; sem rede.
+Ajuste local 15/12/2026: extract_frames.py usa frame_%04d.png em vez de -pattern_type glob (nao funciona no ffmpeg do Windows).

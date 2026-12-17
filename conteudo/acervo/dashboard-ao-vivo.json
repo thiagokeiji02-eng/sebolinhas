@@ -1,0 +1,5504 @@
+{
+  "sincronizadoEm": "2026-12-17T17:04:38.831Z",
+  "sincronizadoEmBr": "17/12/2026, 13:04",
+  "origem": "supabase-exportado",
+  "resumo": {
+    "totalPostagens": 16,
+    "postagensPublicadas": 1,
+    "postagensAtivas": 15,
+    "totalLivros": 126,
+    "livrosDisponiveis": 126,
+    "livrosReservados": 0,
+    "livrosVendidos": 0
+  },
+  "postagens": [
+    {
+      "id": "p-hush-hush-trailer",
+      "titulo": "Trailer animado: Sussurro (Hush, Hush)",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Trailer animado · Vídeo 9:16 (1 min 39 s)",
+      "publicacao": "2026-12-17T19:00",
+      "prazos": {
+        "edicao": "2026-12-16",
+        "revisao": "2026-12-16",
+        "roteiro": "2026-12-15",
+        "agendado": "2026-12-17",
+        "captacao": "2026-12-16"
+      },
+      "etapa": "publicado",
+      "status": "em-dia",
+      "responsavel": "Thiago",
+      "livros": [
+        "L111",
+        "L108",
+        "L109",
+        "L110"
+      ],
+      "legenda": "Ele sabia mais sobre ela do que deveria…\n\nUm anjo caído, chuva na estrada e um mistério que você não larga até a última página. A saga Sussurro (Hush, Hush) está disponível no acervo do @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "hushhush",
+        "sussurro",
+        "seboonline",
+        "dicasdeleitura"
+      ],
+      "blocos": [
+        {
+          "id": "hh-1",
+          "tipo": "titulo",
+          "texto": "Especificação final aprovada (v2)"
+        },
+        {
+          "id": "hh-2",
+          "tipo": "lista",
+          "texto": "Voz oficial: ElevenLabs \"Maven - True Crime & Mystery Narrator\", com legendas sincronizadas palavra por palavra via Whisper."
+        },
+        {
+          "id": "hh-3",
+          "tipo": "lista",
+          "texto": "Vídeo 1080×1920, 30 fps, 1 min 39 s, áudio em -14 LUFS com trilha \"Motions To Dark (Mystery)\" e efeitos sonoros."
+        },
+        {
+          "id": "hh-4",
+          "tipo": "lista",
+          "texto": "Capa real de Sussurro / Hush, Hush + cena 14 com cartão animado @sebolinhas_."
+        },
+        {
+          "id": "hh-5",
+          "tipo": "titulo",
+          "texto": "Stories do dia e publicação"
+        },
+        {
+          "id": "hh-6",
+          "tipo": "texto",
+          "texto": "Publicar às 19h e repostar no TikTok. Nos Stories, compartilhar o Reel com a enquete: \"Patch: confiaria ou fugiria?\" + link do WhatsApp."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "hh-c1",
+          "feito": true,
+          "texto": "Voz ElevenLabs Maven aprovada"
+        },
+        {
+          "id": "hh-c2",
+          "feito": true,
+          "texto": "Legendas sincronizadas via Whisper"
+        },
+        {
+          "id": "hh-c3",
+          "feito": true,
+          "texto": "Trilha e efeitos sonoros (-14 LUFS)"
+        },
+        {
+          "id": "hh-c4",
+          "feito": true,
+          "texto": "Vídeo v2 com capa real e cartão @sebolinhas_ aprovado"
+        },
+        {
+          "id": "hh-c5",
+          "feito": false,
+          "texto": "Definir frase de gancho na capa/abertura do Reels"
+        },
+        {
+          "id": "hh-c6",
+          "feito": false,
+          "texto": "Compartilhar nos Stories com enquete do Patch"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T16:56:34.304427+00:00",
+      "atualizado_por": "4f379cb4-0f69-4893-8b06-d29e9233c314",
+      "atualizado_por_nome": "thiago.keiji02",
+      "livrosResolvidos": [
+        {
+          "id": "L111",
+          "titulo": "Sussurro",
+          "autor": "Becca Fitzpatrick",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L108",
+          "titulo": "Crescendo",
+          "autor": "Becca Fitzpatrick",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L109",
+          "titulo": "Silêncio",
+          "autor": "Becca Fitzpatrick",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L110",
+          "titulo": "Finale",
+          "autor": "Becca Fitzpatrick",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-19-presentes-natal",
+      "titulo": "5 livros para dar de presente neste Natal",
+      "redes": [
+        "ig-feed"
+      ],
+      "formato": "Carrossel de lista · 5 a 8 lâminas",
+      "publicacao": "2026-12-19T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L048",
+        "L049",
+        "L018",
+        "L052",
+        "L026"
+      ],
+      "legenda": "5 livros para dar de presente neste Natal.\n\nHistórias emocionantes e atemporais que funcionam para criança, adolescente ou adulto — todos em ótimo estado no acervo do @sebolinhas_. Chama no WhatsApp para reservar o seu antes do Natal.",
+      "hashtags": [
+        "sebolinhas",
+        "presentedenatal",
+        "dicadelivro",
+        "seboonline",
+        "livrosusados"
+      ],
+      "blocos": [
+        {
+          "id": "p19-1",
+          "tipo": "titulo",
+          "texto": "Estrutura do carrossel (esforço médio · 1 a 2 h)"
+        },
+        {
+          "id": "p19-2",
+          "tipo": "lista",
+          "texto": "Capa: \"5 livros para dar de presente neste Natal\" sobre foto limpa dos exemplares."
+        },
+        {
+          "id": "p19-3",
+          "tipo": "lista",
+          "texto": "1 lâmina por livro com foto real da capa, estado de conservação, preço definido e 1 frase curta de por que presentear."
+        },
+        {
+          "id": "p19-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: caixinha \"Para quem você ainda precisa achar presente?\" + \"chegou hoje\" + link do WhatsApp."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p19-c1",
+          "feito": false,
+          "texto": "Definir preço dos 5 exemplares"
+        },
+        {
+          "id": "p19-c2",
+          "feito": false,
+          "texto": "Fotografar as 5 capas com luz natural"
+        },
+        {
+          "id": "p19-c3",
+          "feito": false,
+          "texto": "Montar lâminas do carrossel e revisar legenda"
+        },
+        {
+          "id": "p19-c4",
+          "feito": false,
+          "texto": "Agendar para sábado 19/12 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T16:57:52.006836+00:00",
+      "atualizado_por": "4f379cb4-0f69-4893-8b06-d29e9233c314",
+      "atualizado_por_nome": "thiago.keiji02",
+      "livrosResolvidos": [
+        {
+          "id": "L048",
+          "titulo": "Extraordinário",
+          "autor": "R. J. Palacio",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L049",
+          "titulo": "A Menina que Roubava Livros",
+          "autor": "Markus Zusak",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L018",
+          "titulo": "As Crônicas de Nárnia",
+          "autor": "C. S. Lewis",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L052",
+          "titulo": "A Invenção de Hugo Cabret",
+          "autor": "Brian Selznick",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L026",
+          "titulo": "O Pequeno Príncipe",
+          "autor": "Antoine de Saint-Exupéry",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-20-kit-percy-jackson",
+      "titulo": "Kit completo: Percy Jackson e os Olimpianos (5 volumes)",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Kit da saga · Vídeo 9:16",
+      "publicacao": "2026-12-20T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L122",
+        "L123",
+        "L124",
+        "L125",
+        "L126"
+      ],
+      "legenda": "A saga inteira do Percy Jackson, os 5 livros juntos.\n\nSérie completa de O Ladrão de Raios até O Último Olimpiano disponível como kit único no @sebolinhas_. Quem leva a estante grega completa garante desconto no conjunto.",
+      "hashtags": [
+        "sebolinhas",
+        "percyjackson",
+        "rickriordan",
+        "sagacompleta",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p20-1",
+          "tipo": "titulo",
+          "texto": "Roteiro visual rápido (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p20-2",
+          "tipo": "lista",
+          "texto": "Cena: os 5 volumes caindo um a um na mesa e se alinhando em ordem (L122 a L126), com preço do kit na tela."
+        },
+        {
+          "id": "p20-3",
+          "tipo": "lista",
+          "texto": "Texto na tela: \"A saga inteira do Percy Jackson, os 5 livros juntos\"."
+        },
+        {
+          "id": "p20-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: quiz/enquete \"De qual chalé você seria?\" compartilhando o Reel."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p20-c1",
+          "feito": false,
+          "texto": "Definir preço fechado do kit com os 5 volumes"
+        },
+        {
+          "id": "p20-c2",
+          "feito": false,
+          "texto": "Gravar os 5 volumes caindo/alinhando na mesa"
+        },
+        {
+          "id": "p20-c3",
+          "feito": false,
+          "texto": "Editar com preço na tela e subir nos Reels + TikTok"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L122",
+          "titulo": "O Ladrão de Raios",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L123",
+          "titulo": "O Mar de Monstros",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L124",
+          "titulo": "A Maldição do Titã",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L125",
+          "titulo": "A Batalha do Labirinto",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L126",
+          "titulo": "O Último Olimpiano",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-22-nostalgia-2012",
+      "titulo": "Estante de 2012: sagas sobrenaturais",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Reel de nostalgia · Vídeo 9:16",
+      "publicacao": "2026-12-22T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L028",
+        "L033",
+        "L111",
+        "L037",
+        "L016",
+        "L046"
+      ],
+      "legenda": "Se você foi adolescente em 2012, essa estante é sua.\n\nCrepúsculo, Fallen, Hush, Hush, Os Imortais, A Hospedeira e 16 Luas: todos disponíveis no @sebolinhas_. Qual desses marcou a sua época?",
+      "hashtags": [
+        "sebolinhas",
+        "nostalgia2012",
+        "booktokbrasil",
+        "sagasjuvenis",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p22-1",
+          "tipo": "titulo",
+          "texto": "Gravação simples (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p22-2",
+          "tipo": "lista",
+          "texto": "Livros empilhados ou passando na mão em cortes rápidos no ritmo de uma música marcante de 2010–2014."
+        },
+        {
+          "id": "p22-3",
+          "tipo": "lista",
+          "texto": "Texto na tela: \"Se você foi adolescente em 2012, essa estante é sua\"."
+        },
+        {
+          "id": "p22-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete \"Time Edward ou Time Jacob?\" e caixinha de qual saga o seguidor nunca terminou."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p22-c1",
+          "feito": false,
+          "texto": "Separar os 6 títulos principais na bancada"
+        },
+        {
+          "id": "p22-c2",
+          "feito": false,
+          "texto": "Escolher música da época em alta no Reels/TikTok"
+        },
+        {
+          "id": "p22-c3",
+          "feito": false,
+          "texto": "Gravar, legendar com valores e agendar para 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L028",
+          "titulo": "Crepúsculo",
+          "autor": "Stephenie Meyer",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Crepúsculo · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L033",
+          "titulo": "Fallen",
+          "autor": "Lauren Kate",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Fallen · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L111",
+          "titulo": "Sussurro",
+          "autor": "Becca Fitzpatrick",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L037",
+          "titulo": "Para Sempre",
+          "autor": "Alyson Noël",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L016",
+          "titulo": "A Hospedeira",
+          "autor": "Stephenie Meyer",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L046",
+          "titulo": "16 Luas",
+          "autor": "Kami Garcia e Margaret Stohl",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-24-asmr-natal",
+      "titulo": "ASMR e bastidores: embalando pedidos de Natal",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "ASMR e bastidores · Vídeo 9:16",
+      "publicacao": "2026-12-24T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [],
+      "legenda": "Embalando os últimos pedidos antes do Natal.\n\nSom do papel kraft, livro higienizado e carinho em cada pacote que sai aqui do @sebolinhas_. Boas festas e boas leituras!",
+      "hashtags": [
+        "sebolinhas",
+        "asmrlivros",
+        "bastidoressebo",
+        "natal",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p24-1",
+          "tipo": "titulo",
+          "texto": "ASMR orgânico (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p24-2",
+          "tipo": "lista",
+          "texto": "Captação com áudio ambiente limpo (sem música alta): limpar capa, folhear rápido, embrulhar no kraft, colar etiqueta."
+        },
+        {
+          "id": "p24-3",
+          "tipo": "lista",
+          "texto": "Humaniza o sebo na véspera de Natal e mostra cuidado com exemplares usados."
+        },
+        {
+          "id": "p24-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: foto de pacote pronto + mensagem rápida de Feliz Natal e link do acervo."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p24-c1",
+          "feito": false,
+          "texto": "Separar bancada limpa com kraft e pedidos"
+        },
+        {
+          "id": "p24-c2",
+          "feito": false,
+          "texto": "Gravar take próximo captando o som do papel e das páginas"
+        },
+        {
+          "id": "p24-c3",
+          "feito": false,
+          "texto": "Editar cortes curtos de 20–30 s e publicar às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": []
+    },
+    {
+      "id": "p-2026-12-26-livro-x-filme-sparks",
+      "titulo": "Livro × filme: Diário de uma Paixão e Um Amor para Recordar",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Livro × filme · Vídeo 9:16",
+      "publicacao": "2026-12-26T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L014",
+        "L021"
+      ],
+      "legenda": "O livro é melhor que o filme? Comenta.\n\nDiário de uma Paixão e Um Amor para Recordar (Nicholas Sparks) estão disponíveis no @sebolinhas_ para quem chorou no filme e agora quer ler a história completa.",
+      "hashtags": [
+        "sebolinhas",
+        "nicholassparks",
+        "livroxfilme",
+        "romances",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p26-1",
+          "tipo": "titulo",
+          "texto": "Comparação rápida (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p26-2",
+          "tipo": "lista",
+          "texto": "Abrir com pôster ou referência do filme no celular/tela e cortar para os exemplares reais na mão."
+        },
+        {
+          "id": "p26-3",
+          "tipo": "lista",
+          "texto": "Texto na tela: \"O livro é melhor que o filme? Comenta\"."
+        },
+        {
+          "id": "p26-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete \"Viu o filme ou leu o livro primeiro?\"."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p26-c1",
+          "feito": false,
+          "texto": "Confirmar preço e estado de Diário de uma Paixão e Um Amor para Recordar"
+        },
+        {
+          "id": "p26-c2",
+          "feito": false,
+          "texto": "Gravar transição pôster/cena do filme para livro na mão"
+        },
+        {
+          "id": "p26-c3",
+          "feito": false,
+          "texto": "Publicar às 19h respondendo os primeiros comentários"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L014",
+          "titulo": "Diário de uma Paixão",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L021",
+          "titulo": "Um Amor para Recordar",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-27-carrossel-praia",
+      "titulo": "Livros leves para ler na praia",
+      "redes": [
+        "ig-feed"
+      ],
+      "formato": "Carrossel de lista · 5 a 8 lâminas",
+      "publicacao": "2026-12-27T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L004",
+        "L005",
+        "L081",
+        "L088",
+        "L071"
+      ],
+      "legenda": "Livros leves para ler na praia.\n\nComédia romântica e leituras de conforto para aproveitar as férias de fim de ano: Marian Keyes (Melancia, Férias!, Sushi, Tem Alguém Aí?) e Onze Minutos, disponíveis no @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "leiturasdeferias",
+        "mariankeyes",
+        "dicadelivro",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p27-1",
+          "tipo": "titulo",
+          "texto": "Carrossel leve de verão (esforço médio · 1 a 2 h)"
+        },
+        {
+          "id": "p27-2",
+          "tipo": "lista",
+          "texto": "5 lâminas com capa real de cada título + 1 frase leve descrevendo o clima da história."
+        },
+        {
+          "id": "p27-3",
+          "tipo": "lista",
+          "texto": "Incluir preço e conservação em cada card para facilitar a compra direta."
+        },
+        {
+          "id": "p27-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete sobre leitura de férias + link do WhatsApp."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p27-c1",
+          "feito": false,
+          "texto": "Definir preços dos 4 Marian Keyes + Onze Minutos"
+        },
+        {
+          "id": "p27-c2",
+          "feito": false,
+          "texto": "Fotografar capas e montar carrossel"
+        },
+        {
+          "id": "p27-c3",
+          "feito": false,
+          "texto": "Agendar para domingo 27/12 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L004",
+          "titulo": "Melancia",
+          "autor": "Marian Keyes",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L005",
+          "titulo": "Férias!",
+          "autor": "Marian Keyes",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L081",
+          "titulo": "Sushi",
+          "autor": "Marian Keyes",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L088",
+          "titulo": "Tem Alguém Aí?",
+          "autor": "Marian Keyes",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L071",
+          "titulo": "Onze Minutos",
+          "autor": "Paulo Coelho",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-29-tier-list-sparks",
+      "titulo": "Ranking dos 12 livros do Nicholas Sparks",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Tier list ou ranking · Vídeo 9:16",
+      "publicacao": "2026-12-29T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L006",
+        "L007",
+        "L009",
+        "L011",
+        "L014",
+        "L021",
+        "L022",
+        "L023",
+        "L024",
+        "L025",
+        "L089",
+        "L090"
+      ],
+      "legenda": "Ranking do Nicholas Sparks: do triste ao que acabou comigo.\n\nTemos 12 títulos do Nicholas Sparks no @sebolinhas_ — e o seu favorito provavelmente está aqui na mesa. Concorda com a ordem?",
+      "hashtags": [
+        "sebolinhas",
+        "nicholassparks",
+        "tierlistlivros",
+        "romance",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p29-1",
+          "tipo": "titulo",
+          "texto": "Tier list presencial (esforço médio · 1 a 2 h)"
+        },
+        {
+          "id": "p29-2",
+          "tipo": "lista",
+          "texto": "Organizar os 12 livros em fileiras na mesa de \"chorei pouco\" até \"acabou comigo\", mostrando rápido as capas."
+        },
+        {
+          "id": "p29-3",
+          "tipo": "lista",
+          "texto": "Texto na tela: \"Ranking do Nicholas Sparks: do triste ao que acabou comigo\"."
+        },
+        {
+          "id": "p29-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: carrossel/enquete \"Qual livro do Nicholas Sparks mais te fez chorar?\"."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p29-c1",
+          "feito": false,
+          "texto": "Reunir os 12 exemplares de Nicholas Sparks do estoque"
+        },
+        {
+          "id": "p29-c2",
+          "feito": false,
+          "texto": "Definir preços individuais e possível pacote"
+        },
+        {
+          "id": "p29-c3",
+          "feito": false,
+          "texto": "Gravar ranking na mesa e postar terça 29/12 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L006",
+          "titulo": "O Casamento",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L007",
+          "titulo": "O Melhor de Mim",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L009",
+          "titulo": "O Milagre",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L011",
+          "titulo": "A Última Música",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L014",
+          "titulo": "Diário de uma Paixão",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L021",
+          "titulo": "Um Amor para Recordar",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L022",
+          "titulo": "Uma Carta de Amor",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L023",
+          "titulo": "Um Porto Seguro",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L024",
+          "titulo": "Uma Curva na Estrada",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L025",
+          "titulo": "À Primeira Vista",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L089",
+          "titulo": "Noites de Tormenta",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L090",
+          "titulo": "Homem de Sorte",
+          "autor": "Nicholas Sparks",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2026-12-31-saga-2027",
+      "titulo": "Uma saga inteira para começar 2027: Mochileiro e Jogos Vorazes",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Reel de nostalgia · Vídeo 9:16",
+      "publicacao": "2026-12-31T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L061",
+        "L062",
+        "L063",
+        "L064",
+        "L065",
+        "L058",
+        "L059",
+        "L060"
+      ],
+      "legenda": "Uma saga inteira para começar 2027.\n\nO Guia do Mochileiro das Galáxias (5 volumes completos) e Jogos Vorazes (trilogia completa) esperando na estante do @sebolinhas_. Qual delas você maratona primeiro em janeiro?",
+      "hashtags": [
+        "sebolinhas",
+        "jogosvorazes",
+        "guiadomochileiro",
+        "meta2027",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p31-1",
+          "tipo": "titulo",
+          "texto": "Gancho de Ano Novo (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p31-2",
+          "tipo": "lista",
+          "texto": "Alternar entre as duas pilhas completas na mesa: os 5 do Mochileiro e os 3 de Jogos Vorazes."
+        },
+        {
+          "id": "p31-3",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete \"Você sobreviveria à arena ou pegaria carona na galáxia?\"."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p31-c1",
+          "feito": false,
+          "texto": "Definir preço dos dois kits completos"
+        },
+        {
+          "id": "p31-c2",
+          "feito": false,
+          "texto": "Gravar as duas sagas alinhadas com preços na tela"
+        },
+        {
+          "id": "p31-c3",
+          "feito": false,
+          "texto": "Agendar para quinta 31/12 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L061",
+          "titulo": "O Guia do Mochileiro das Galáxias",
+          "autor": "Douglas Adams",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L062",
+          "titulo": "O Restaurante no Fim do Universo",
+          "autor": "Douglas Adams",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L063",
+          "titulo": "A Vida, o Universo e Tudo Mais",
+          "autor": "Douglas Adams",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L064",
+          "titulo": "Até Mais, e Obrigado pelos Peixes!",
+          "autor": "Douglas Adams",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L065",
+          "titulo": "Praticamente Inofensiva",
+          "autor": "Douglas Adams",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L058",
+          "titulo": "Jogos Vorazes",
+          "autor": "Suzanne Collins",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Jogos Vorazes · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L059",
+          "titulo": "Em Chamas",
+          "autor": "Suzanne Collins",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Jogos Vorazes · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L060",
+          "titulo": "A Esperança",
+          "autor": "Suzanne Collins",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Jogos Vorazes · Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2027-01-02-citacao-pequeno-principe",
+      "titulo": "Citação para começar o ano: O Pequeno Príncipe",
+      "redes": [
+        "ig-feed"
+      ],
+      "formato": "Carrossel de citação · Feed",
+      "publicacao": "2027-01-02T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L026"
+      ],
+      "legenda": "Uma frase para começar o ano.\n\nUm trecho de O Pequeno Príncipe direto da nossa estante para abrir 2027 com leveza. Exemplar disponível no @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "opequenoprincipe",
+        "citacaoliteraria",
+        "livros",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p02-1",
+          "tipo": "titulo",
+          "texto": "Post de citação (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p02-2",
+          "tipo": "lista",
+          "texto": "Foto nítida do exemplar real de O Pequeno Príncipe com uma frase marcante aplicada de forma limpa (tipografia da marca)."
+        },
+        {
+          "id": "p02-3",
+          "tipo": "lista",
+          "texto": "Lâmina 2 opcional com ficha do exemplar (conservação + preço)."
+        },
+        {
+          "id": "p02-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: caixinha \"Qual livro marcou a sua infância?\"."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p02-c1",
+          "feito": false,
+          "texto": "Definir preço e conferir edição de O Pequeno Príncipe"
+        },
+        {
+          "id": "p02-c2",
+          "feito": false,
+          "texto": "Fotografar exemplar e aplicar frase marcante"
+        },
+        {
+          "id": "p02-c3",
+          "feito": false,
+          "texto": "Publicar sábado 02/01 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L026",
+          "titulo": "O Pequeno Príncipe",
+          "autor": "Antoine de Saint-Exupéry",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2027-01-03-kit-instrumentos-mortais",
+      "titulo": "Kit completo: Os Instrumentos Mortais (6 volumes)",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Kit da saga · Vídeo 9:16",
+      "publicacao": "2027-01-03T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L116",
+        "L117",
+        "L118",
+        "L119",
+        "L120",
+        "L121"
+      ],
+      "legenda": "Os 6 livros de Cidade dos Ossos, juntos.\n\nColeção completa Os Instrumentos Mortais (Cassandra Clare) do volume 1 ao 6 disponível em kit único no @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "instrumentosmortais",
+        "cidadedosossos",
+        "cassandraclare",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p03-1",
+          "tipo": "titulo",
+          "texto": "Kit da saga (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p03-2",
+          "tipo": "lista",
+          "texto": "Os 6 volumes caindo um a um na mesa em ordem (Cidade dos Ossos até Cidade do Fogo Celestial), mostrando lombadas e preço do kit."
+        },
+        {
+          "id": "p03-3",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete \"Jace ou Simon?\" com link do Reel."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p03-c1",
+          "feito": false,
+          "texto": "Definir preço do kit completo com os 6 livros"
+        },
+        {
+          "id": "p03-c2",
+          "feito": false,
+          "texto": "Gravar os 6 volumes caindo/alinhando na mesa"
+        },
+        {
+          "id": "p03-c3",
+          "feito": false,
+          "texto": "Postar domingo 03/01 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L116",
+          "titulo": "Cidade dos Ossos",
+          "autor": "Cassandra Clare",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L117",
+          "titulo": "Cidade das Cinzas",
+          "autor": "Cassandra Clare",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L118",
+          "titulo": "Cidade de Vidro",
+          "autor": "Cassandra Clare",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L119",
+          "titulo": "Cidade dos Anjos Caídos",
+          "autor": "Cassandra Clare",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L120",
+          "titulo": "Cidade das Almas Perdidas",
+          "autor": "Cassandra Clare",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L121",
+          "titulo": "Cidade do Fogo Celestial",
+          "autor": "Cassandra Clare",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2027-01-05-encontro-cegas-morte-subita",
+      "titulo": "Encontro às cegas: Morte Súbita (J. K. Rowling)",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Encontro às cegas · Vídeo 9:16",
+      "publicacao": "2027-01-05T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L051"
+      ],
+      "legenda": "Um livro da autora mais famosa do mundo que quase ninguém leu.\n\nEncontro às cegas literário do @sebolinhas_: veja as 3 pistas na embalagem de papel kraft e tente adivinhar antes da revelação nos Stories de amanhã.",
+      "hashtags": [
+        "sebolinhas",
+        "encontroascegaslivro",
+        "jkrowling",
+        "mortesubita",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p05-1",
+          "tipo": "titulo",
+          "texto": "Encontro às cegas (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p05-2",
+          "tipo": "lista",
+          "texto": "Livro embrulhado em papel kraft com 3 pistas escritas à mão (ex.: autora britânica famosa, cidade pequena inglesa, drama/humor ácido adulto)."
+        },
+        {
+          "id": "p05-3",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete \"Adivinha qual livro é pelas 3 pistas?\" e revelação no dia seguinte."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p05-c1",
+          "feito": false,
+          "texto": "Embrulhar Morte Súbita em kraft e escrever 3 pistas"
+        },
+        {
+          "id": "p05-c2",
+          "feito": false,
+          "texto": "Gravar vídeo curto mostrando o pacote e as pistas"
+        },
+        {
+          "id": "p05-c3",
+          "feito": false,
+          "texto": "Programar revelação nos Stories para 06/01"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L051",
+          "titulo": "Morte Súbita",
+          "autor": "J. K. Rowling",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2027-01-07-dia-do-leitor-tour",
+      "titulo": "Dia do Leitor: tour pela estante do sebolinhas",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "ASMR e bastidores (Dia do Leitor) · Vídeo 9:16",
+      "publicacao": "2027-01-07T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [],
+      "legenda": "Hoje é Dia do Leitor: vem conhecer a estante.\n\nDe sagas completas de fantasia a clássicos brasileiros e romances que viraram filme — são 126 exemplares garimpados esperando o próximo dono no @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "diadoleitor",
+        "seboonline",
+        "estantedelivros",
+        "leitura"
+      ],
+      "blocos": [
+        {
+          "id": "p07-1",
+          "tipo": "titulo",
+          "texto": "Tour pela estante (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p07-2",
+          "tipo": "lista",
+          "texto": "Movimento lento de câmera passando pelas prateleiras principais (sagas juvenis, romances, clássicos), com som ambiente suave."
+        },
+        {
+          "id": "p07-3",
+          "tipo": "lista",
+          "texto": "Texto na tela: \"Hoje é Dia do Leitor: vem conhecer a estante\"."
+        },
+        {
+          "id": "p07-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: caixinha \"Qual livro você está procurando hoje?\" + promoção/condição especial do Dia do Leitor se houver."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p07-c1",
+          "feito": false,
+          "texto": "Organizar estante para filmagem em plano contínuo"
+        },
+        {
+          "id": "p07-c2",
+          "feito": false,
+          "texto": "Gravar tour e adicionar texto de abertura"
+        },
+        {
+          "id": "p07-c3",
+          "feito": false,
+          "texto": "Publicar quinta 07/01 às 19h + abrir caixinha nos Stories"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": []
+    },
+    {
+      "id": "p-2027-01-09-trailer-fallen",
+      "titulo": "Trailer animado: Fallen (Lauren Kate)",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Trailer animado · Vídeo 9:16",
+      "publicacao": "2027-01-09T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L033",
+        "L034",
+        "L035",
+        "L036"
+      ],
+      "legenda": "Ela sentia que já o conhecia. De outras vidas.\n\nReformatório Sword & Cross, sombras e uma maldição antiga. Os 4 volumes de Fallen (Fallen, Tormenta, Paixão e Êxtase) estão disponíveis no @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "fallen",
+        "laurenkate",
+        "fantasiajuvenil",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p09-1",
+          "tipo": "titulo",
+          "texto": "Trailer animado (esforço alto · vários dias)"
+        },
+        {
+          "id": "p09-2",
+          "tipo": "lista",
+          "texto": "Seguir ordem oficial de produção (PIPELINE.md): voz ElevenLabs Maven -> Whisper + frames/cenas animadas -> render -14 LUFS."
+        },
+        {
+          "id": "p09-3",
+          "tipo": "lista",
+          "texto": "Reaproveitar estética sombria e asas animadas do pipeline de Sussurro; fechar com capa real e cartão @sebolinhas_."
+        },
+        {
+          "id": "p09-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete/comparação \"Daniel ou Patch: qual anjo caído?\"."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p09-c1",
+          "feito": false,
+          "texto": "Escrever texto de narração curto (gancho + mistério Sword & Cross)"
+        },
+        {
+          "id": "p09-c2",
+          "feito": false,
+          "texto": "Gerar voz Maven e aprovar ritmo antes de animar"
+        },
+        {
+          "id": "p09-c3",
+          "feito": false,
+          "texto": "Montar cenas animadas + fotos reais dos 4 volumes de Fallen"
+        },
+        {
+          "id": "p09-c4",
+          "feito": false,
+          "texto": "Finalizar render 1080×1920 (-14 LUFS) + cartão @sebolinhas_"
+        },
+        {
+          "id": "p09-c5",
+          "feito": false,
+          "texto": "Publicar sábado 09/01 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L033",
+          "titulo": "Fallen",
+          "autor": "Lauren Kate",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Fallen · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L034",
+          "titulo": "Tormenta",
+          "autor": "Lauren Kate",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Fallen · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L035",
+          "titulo": "Paixão",
+          "autor": "Lauren Kate",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Fallen · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L036",
+          "titulo": "Êxtase",
+          "autor": "Lauren Kate",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Fallen · Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2027-01-10-carrossel-vestibular",
+      "titulo": "Clássicos do vestibular usados e baratos",
+      "redes": [
+        "ig-feed"
+      ],
+      "formato": "Carrossel de lista · 5 a 8 lâminas",
+      "publicacao": "2027-01-10T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L069",
+        "L068",
+        "L077",
+        "L067",
+        "L093"
+      ],
+      "legenda": "Clássicos do vestibular usados e baratos.\n\nVidas Secas, O Cortiço, São Bernardo, Memórias de um Sargento de Milícias e Capitães da Areia — exemplares conferidos e com preço acessível para a volta às aulas no @sebolinhas_.",
+      "hashtags": [
+        "sebolinhas",
+        "vestibular",
+        "classicosbrasileiros",
+        "voltaasaulas",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p10-1",
+          "tipo": "titulo",
+          "texto": "Lista do vestibular (esforço médio · 1 a 2 h)"
+        },
+        {
+          "id": "p10-2",
+          "tipo": "lista",
+          "texto": "Abrir temporada de volta às aulas com 5 clássicos muito cobrados e preço claro em cada lâmina."
+        },
+        {
+          "id": "p10-3",
+          "tipo": "lista",
+          "texto": "Stories do dia: caixinha \"Qual livro da lista do seu vestibular falta você ler?\" + link do WhatsApp."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p10-c1",
+          "feito": false,
+          "texto": "Definir preços acessíveis dos 5 clássicos brasileiros"
+        },
+        {
+          "id": "p10-c2",
+          "feito": false,
+          "texto": "Fotografar as capas reais"
+        },
+        {
+          "id": "p10-c3",
+          "feito": false,
+          "texto": "Montar carrossel e publicar domingo 10/01 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L069",
+          "titulo": "Vidas Secas",
+          "autor": "Graciliano Ramos",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L068",
+          "titulo": "O Cortiço",
+          "autor": "Aluísio Azevedo",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L077",
+          "titulo": "Graciliano Ramos — São Bernardo",
+          "autor": "Graciliano Ramos",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L067",
+          "titulo": "Memórias de um Sargento de Milícias",
+          "autor": "Manuel Antônio de Almeida",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Inventário 16/12: Confirmado · Preço a definir."
+        },
+        {
+          "id": "L093",
+          "titulo": "Capitães da Areia",
+          "autor": "Jorge Amado",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir."
+        }
+      ]
+    },
+    {
+      "id": "p-2027-01-12-kit-herois-olimpo-kane",
+      "titulo": "Kit da saga: Os Heróis do Olimpo (5) + As Crônicas dos Kane (2)",
+      "redes": [
+        "ig-reels",
+        "tiktok"
+      ],
+      "formato": "Kit da saga · Vídeo 9:16",
+      "publicacao": "2027-01-12T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [
+        "L112",
+        "L113",
+        "L114",
+        "L053",
+        "L115",
+        "L102",
+        "L103"
+      ],
+      "legenda": "Terminou Percy Jackson? A história continua.\n\nOs Heróis do Olimpo (5 volumes completos) e As Crônicas dos Kane (2 livros de Rick Riordan) disponíveis no @sebolinhas_. Chama no WhatsApp para montar seu kit.",
+      "hashtags": [
+        "sebolinhas",
+        "heroisdoolimpo",
+        "rickriordan",
+        "cronicasdoskane",
+        "seboonline"
+      ],
+      "blocos": [
+        {
+          "id": "p12-1",
+          "tipo": "titulo",
+          "texto": "Continuação do Riordanverso (esforço baixo · até 30 min)"
+        },
+        {
+          "id": "p12-2",
+          "tipo": "lista",
+          "texto": "Volumes de Os Heróis do Olimpo (L112–L115 e L053) + O Trono de Fogo e A Sombra da Serpente alinhados na mesa com preço do kit."
+        },
+        {
+          "id": "p12-3",
+          "tipo": "lista",
+          "texto": "Texto na tela: \"Terminou Percy Jackson? A história continua\"."
+        },
+        {
+          "id": "p12-4",
+          "tipo": "lista",
+          "texto": "Stories do dia: enquete \"Mitologia grega, romana ou egípcia?\"."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "p12-c1",
+          "feito": false,
+          "texto": "Definir preços do kit Heróis do Olimpo (5) e Kane (2)"
+        },
+        {
+          "id": "p12-c2",
+          "feito": false,
+          "texto": "Gravar os volumes alinhando na mesa"
+        },
+        {
+          "id": "p12-c3",
+          "feito": false,
+          "texto": "Publicar terça 12/01 às 19h"
+        }
+      ],
+      "google_event_id": null,
+      "atualizado_em": "2026-12-17T05:10:51.323497+00:00",
+      "atualizado_por": null,
+      "atualizado_por_nome": null,
+      "livrosResolvidos": [
+        {
+          "id": "L112",
+          "titulo": "O Herói Perdido",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L113",
+          "titulo": "O Filho de Netuno",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L114",
+          "titulo": "A Marca de Atena",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L053",
+          "titulo": "A Casa de Hades",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L115",
+          "titulo": "O Sangue do Olimpo",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L102",
+          "titulo": "O Trono de Fogo",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: As Crônicas dos Kane · Confirmado · Preço a definir."
+        },
+        {
+          "id": "L103",
+          "titulo": "A Sombra da Serpente",
+          "autor": "Rick Riordan",
+          "situacao": "Disponível",
+          "preco": 0,
+          "estado": "Bom",
+          "observacoes": "Saga: As Crônicas dos Kane · Confirmado · Preço a definir."
+        }
+      ]
+    }
+  ],
+  "livros": [
+    {
+      "id": "L001",
+      "titulo": "O Lado Bom da Vida",
+      "autor": "Matthew Quick",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L002",
+      "titulo": "O Caçador de Pipas",
+      "autor": "Khaled Hosseini",
+      "editora": "Nova Fronteira",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L003",
+      "titulo": "Um Dia",
+      "autor": "David Nicholls",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L004",
+      "titulo": "Melancia",
+      "autor": "Marian Keyes",
+      "editora": "Bertrand Brasil",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L005",
+      "titulo": "Férias!",
+      "autor": "Marian Keyes",
+      "editora": "Bertrand Brasil",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L006",
+      "titulo": "O Casamento",
+      "autor": "Nicholas Sparks",
+      "editora": "Arqueiro",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L007",
+      "titulo": "O Melhor de Mim",
+      "autor": "Nicholas Sparks",
+      "editora": "Arqueiro",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L008",
+      "titulo": "A Cidade do Sol",
+      "autor": "Khaled Hosseini",
+      "editora": "Nova Fronteira",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L009",
+      "titulo": "O Milagre",
+      "autor": "Nicholas Sparks",
+      "editora": "Arqueiro",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L010",
+      "titulo": "Cidades de Papel",
+      "autor": "John Green",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L011",
+      "titulo": "A Última Música",
+      "autor": "Nicholas Sparks",
+      "editora": "Novo Conceito",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L012",
+      "titulo": "Clube da Luta",
+      "autor": "Chuck Palahniuk",
+      "editora": "LeYa",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "suspense",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L013",
+      "titulo": "Quem é Você, Alasca?",
+      "autor": "John Green",
+      "editora": "WMF Martins Fontes / Intrínseca",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L014",
+      "titulo": "Diário de uma Paixão",
+      "autor": "Nicholas Sparks",
+      "editora": "Novo Conceito / Arqueiro",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L015",
+      "titulo": "A Cabana",
+      "autor": "William P. Young",
+      "editora": "Sextante",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "religiao",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L016",
+      "titulo": "A Hospedeira",
+      "autor": "Stephenie Meyer",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L017",
+      "titulo": "O Teorema Katherine",
+      "autor": "John Green",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L018",
+      "titulo": "As Crônicas de Nárnia",
+      "autor": "C. S. Lewis",
+      "editora": "WMF Martins Fontes",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L019",
+      "titulo": "A Culpa é das Estrelas",
+      "autor": "John Green",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L020",
+      "titulo": "Will & Will",
+      "autor": "John Green e David Levithan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L021",
+      "titulo": "Um Amor para Recordar",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L022",
+      "titulo": "Uma Carta de Amor",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L023",
+      "titulo": "Um Porto Seguro",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L024",
+      "titulo": "Uma Curva na Estrada",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L025",
+      "titulo": "À Primeira Vista",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L026",
+      "titulo": "O Pequeno Príncipe",
+      "autor": "Antoine de Saint-Exupéry",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Infantil",
+      "genero": "fantasia",
+      "idade": "infantil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L027",
+      "titulo": "Hamlet",
+      "autor": "William Shakespeare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L028",
+      "titulo": "Crepúsculo",
+      "autor": "Stephenie Meyer",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Crepúsculo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L029",
+      "titulo": "Lua Nova",
+      "autor": "Stephenie Meyer",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Crepúsculo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L030",
+      "titulo": "Eclipse",
+      "autor": "Stephenie Meyer",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Crepúsculo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L031",
+      "titulo": "Amanhecer",
+      "autor": "Stephenie Meyer",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Crepúsculo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L032",
+      "titulo": "A Breve Segunda Vida de Bree Tanner",
+      "autor": "Stephenie Meyer",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Crepúsculo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L033",
+      "titulo": "Fallen",
+      "autor": "Lauren Kate",
+      "editora": "Galera Record",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Fallen · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L034",
+      "titulo": "Tormenta",
+      "autor": "Lauren Kate",
+      "editora": "Galera Record",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Fallen · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L035",
+      "titulo": "Paixão",
+      "autor": "Lauren Kate",
+      "editora": "Galera Record",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Fallen · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L036",
+      "titulo": "Êxtase",
+      "autor": "Lauren Kate",
+      "editora": "Galera Record",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Fallen · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L037",
+      "titulo": "Para Sempre",
+      "autor": "Alyson Noël",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L038",
+      "titulo": "Lua Azul",
+      "autor": "Alyson Noël",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L039",
+      "titulo": "Terra de Sombras",
+      "autor": "Alyson Noël",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L040",
+      "titulo": "Chama Negra",
+      "autor": "Alyson Noël",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L041",
+      "titulo": "Estrela da Noite",
+      "autor": "Alyson Noël",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L042",
+      "titulo": "Infinito",
+      "autor": "Alyson Noël",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Imortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L043",
+      "titulo": "A Seleção",
+      "autor": "Kiera Cass",
+      "editora": "Seguinte",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: A Seleção · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L044",
+      "titulo": "A Elite",
+      "autor": "Kiera Cass",
+      "editora": "Seguinte",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: A Seleção · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L045",
+      "titulo": "A Escolha",
+      "autor": "Kiera Cass",
+      "editora": "Seguinte",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: A Seleção · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L046",
+      "titulo": "16 Luas",
+      "autor": "Kami Garcia e Margaret Stohl",
+      "editora": "Galera Record",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L047",
+      "titulo": "Academia de Vampiros — volume 1",
+      "autor": "Richelle Mead",
+      "editora": "Agir / Nova Fronteira",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Academia de Vampiros · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L048",
+      "titulo": "Extraordinário",
+      "autor": "R. J. Palacio",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Juvenil",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L049",
+      "titulo": "A Menina que Roubava Livros",
+      "autor": "Markus Zusak",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L050",
+      "titulo": "Biografia de Amy Winehouse",
+      "autor": "A confirmar",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Biografias",
+      "genero": "biografias",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L051",
+      "titulo": "Morte Súbita",
+      "autor": "J. K. Rowling",
+      "editora": "Nova Fronteira",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L052",
+      "titulo": "A Invenção de Hugo Cabret",
+      "autor": "Brian Selznick",
+      "editora": "SM",
+      "ano": null,
+      "categoria": "Infantil",
+      "genero": "fantasia",
+      "idade": "infantil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L053",
+      "titulo": "A Casa de Hades",
+      "autor": "Rick Riordan",
+      "editora": "Intrínseca",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L054",
+      "titulo": "Precisamos Falar Sobre o Kevin",
+      "autor": "Lionel Shriver",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Suspense e policial",
+      "genero": "suspense",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L055",
+      "titulo": "Antologia poética — Manuel Bandeira",
+      "autor": "Manuel Bandeira",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Poesia",
+      "genero": "poesia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L056",
+      "titulo": "Livro de Paulo Leminski — título a confirmar",
+      "autor": "Paulo Leminski",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Poesia",
+      "genero": "poesia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: título a confirmar na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L057",
+      "titulo": "O Arqueiro — volume 1",
+      "autor": "A confirmar",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Rangers · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L058",
+      "titulo": "Jogos Vorazes",
+      "autor": "Suzanne Collins",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Jogos Vorazes · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L059",
+      "titulo": "Em Chamas",
+      "autor": "Suzanne Collins",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Jogos Vorazes · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L060",
+      "titulo": "A Esperança",
+      "autor": "Suzanne Collins",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Jogos Vorazes · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L061",
+      "titulo": "O Guia do Mochileiro das Galáxias",
+      "autor": "Douglas Adams",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L062",
+      "titulo": "O Restaurante no Fim do Universo",
+      "autor": "Douglas Adams",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L063",
+      "titulo": "A Vida, o Universo e Tudo Mais",
+      "autor": "Douglas Adams",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L064",
+      "titulo": "Até Mais, e Obrigado pelos Peixes!",
+      "autor": "Douglas Adams",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L065",
+      "titulo": "Praticamente Inofensiva",
+      "autor": "Douglas Adams",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: O Guia do Mochileiro das Galáxias · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L066",
+      "titulo": "One Direction: Uma Biografia",
+      "autor": "A confirmar",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Biografias",
+      "genero": "biografias",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L067",
+      "titulo": "Memórias de um Sargento de Milícias",
+      "autor": "Manuel Antônio de Almeida",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L068",
+      "titulo": "O Cortiço",
+      "autor": "Aluísio Azevedo",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L069",
+      "titulo": "Vidas Secas",
+      "autor": "Graciliano Ramos",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L070",
+      "titulo": "O Menino Maluquinho",
+      "autor": "Ziraldo",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Infantil",
+      "genero": "classicos",
+      "idade": "infantil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L071",
+      "titulo": "Onze Minutos",
+      "autor": "Paulo Coelho",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L072",
+      "titulo": "Dias Gomes — O Pagador de Promessas",
+      "autor": "Dias Gomes",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Conferir título na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L073",
+      "titulo": "Triste Fim de Policarpo Quaresma",
+      "autor": "Lima Barreto",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L074",
+      "titulo": "Amores de Azavedo",
+      "autor": "Lira dos Vinte Anos",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Poesia",
+      "genero": "poesia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Conferir título na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L075",
+      "titulo": "A Rosa do Povo",
+      "autor": "Carlos Drummond de Andrade",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Poesia",
+      "genero": "poesia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Conferir título na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L076",
+      "titulo": "Sócrates",
+      "autor": "A confirmar",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Não ficção e ensaios",
+      "genero": "nao-ficcao",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Conferir título na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L077",
+      "titulo": "Graciliano Ramos — São Bernardo",
+      "autor": "Graciliano Ramos",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L078",
+      "titulo": "O Diário de Anne Frank",
+      "autor": "Anne Frank",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Biografias",
+      "genero": "biografias",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L079",
+      "titulo": "Hannibal",
+      "autor": "Thomas Harris",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Suspense e policial",
+      "genero": "suspense",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L080",
+      "titulo": "O Silêncio dos Inocentes",
+      "autor": "Thomas Harris",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Suspense e policial",
+      "genero": "suspense",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L081",
+      "titulo": "Sushi",
+      "autor": "Marian Keyes",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L082",
+      "titulo": "Marley & Eu",
+      "autor": "John Grogan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Biografias",
+      "genero": "biografias",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L083",
+      "titulo": "Harry Potter e a Pedra Filosofal",
+      "autor": "J. K. Rowling",
+      "editora": "Rocco",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Harry Potter · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L084",
+      "titulo": "Harry Potter e a Câmara Secreta",
+      "autor": "J. K. Rowling",
+      "editora": "Rocco",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Harry Potter · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L085",
+      "titulo": "Harry Potter e o Prisioneiro de Azkaban",
+      "autor": "J. K. Rowling",
+      "editora": "Rocco",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Harry Potter · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L086",
+      "titulo": "Harry Potter e o Cálice de Fogo",
+      "autor": "J. K. Rowling",
+      "editora": "Rocco",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Harry Potter · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L087",
+      "titulo": "Mitologia",
+      "autor": "A confirmar",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "História",
+      "genero": "historia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L088",
+      "titulo": "Tem Alguém Aí?",
+      "autor": "Marian Keyes",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L089",
+      "titulo": "Noites de Tormenta",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L090",
+      "titulo": "Homem de Sorte",
+      "autor": "Nicholas Sparks",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L091",
+      "titulo": "Água para Elefantes",
+      "autor": "Sara Gruen",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L092",
+      "titulo": "O País do Carnaval",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L093",
+      "titulo": "Capitães da Areia",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L094",
+      "titulo": "Tenda dos Milagres",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L095",
+      "titulo": "Jubiabá",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L096",
+      "titulo": "Pastores da Noite",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L097",
+      "titulo": "Seara Vermelha",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L098",
+      "titulo": "Mar Morto",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L099",
+      "titulo": "São Jorge dos Ilhéus",
+      "autor": "Jorge Amado",
+      "editora": "Record",
+      "ano": null,
+      "categoria": "Clássicos brasileiros",
+      "genero": "classicos",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção Jorge Amado · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L100",
+      "titulo": "Coração de Vidro e O Palácio Japonês",
+      "autor": "José Mauro de Vasconcelos",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção José Mauro de Vasconcelos · Conferir título na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L101",
+      "titulo": "Um Doce Olhar",
+      "autor": "José Mauro de Vasconcelos",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Romance",
+      "genero": "romance",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Coleção José Mauro de Vasconcelos · Conferir título na lombada · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L102",
+      "titulo": "O Trono de Fogo",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: As Crônicas dos Kane · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L103",
+      "titulo": "A Sombra da Serpente",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: As Crônicas dos Kane · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L104",
+      "titulo": "A Maldição do Tigre",
+      "autor": "Colleen Houck",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: A Maldição do Tigre · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L105",
+      "titulo": "Shada",
+      "autor": "Gareth Roberts",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Doctor Who · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L106",
+      "titulo": "Contos de Imaginação e Mistério",
+      "autor": "Edgar Allan Poe",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Suspense e policial",
+      "genero": "suspense",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L107",
+      "titulo": "O Harém de Kadafi",
+      "autor": "Annick Cojean",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Não ficção e ensaios",
+      "genero": "nao-ficcao",
+      "idade": "adulto",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Inventário 16/12: Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L108",
+      "titulo": "Crescendo",
+      "autor": "Becca Fitzpatrick",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L109",
+      "titulo": "Silêncio",
+      "autor": "Becca Fitzpatrick",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L110",
+      "titulo": "Finale",
+      "autor": "Becca Fitzpatrick",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L111",
+      "titulo": "Sussurro",
+      "autor": "Becca Fitzpatrick",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Hush, Hush · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L112",
+      "titulo": "O Herói Perdido",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L113",
+      "titulo": "O Filho de Netuno",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L114",
+      "titulo": "A Marca de Atena",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L115",
+      "titulo": "O Sangue do Olimpo",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Heróis do Olimpo · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L116",
+      "titulo": "Cidade dos Ossos",
+      "autor": "Cassandra Clare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L117",
+      "titulo": "Cidade das Cinzas",
+      "autor": "Cassandra Clare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L118",
+      "titulo": "Cidade de Vidro",
+      "autor": "Cassandra Clare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L119",
+      "titulo": "Cidade dos Anjos Caídos",
+      "autor": "Cassandra Clare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L120",
+      "titulo": "Cidade das Almas Perdidas",
+      "autor": "Cassandra Clare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L121",
+      "titulo": "Cidade do Fogo Celestial",
+      "autor": "Cassandra Clare",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Os Instrumentos Mortais · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L122",
+      "titulo": "O Ladrão de Raios",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L123",
+      "titulo": "O Mar de Monstros",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L124",
+      "titulo": "A Maldição do Titã",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L125",
+      "titulo": "A Batalha do Labirinto",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    },
+    {
+      "id": "L126",
+      "titulo": "O Último Olimpiano",
+      "autor": "Rick Riordan",
+      "editora": "A confirmar",
+      "ano": null,
+      "categoria": "Fantasia",
+      "genero": "fantasia",
+      "idade": "juvenil",
+      "estado": "Bom",
+      "conservacao": "bom",
+      "preco": 0,
+      "situacao": "Disponível",
+      "entrada": "2026-12-16",
+      "capa_url": null,
+      "paginas": [
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp",
+        "/livros/paginas-exemplo/esquerda.webp",
+        "/livros/paginas-exemplo/direita.webp"
+      ],
+      "tem_foto": false,
+      "altura": 0.94,
+      "reserva_ate": null,
+      "reservado_para": null,
+      "observacoes": "Saga: Percy Jackson e os Olimpianos · Confirmado · Preço a definir.",
+      "atualizado_em": "2026-12-17T04:47:02.985358+00:00",
+      "atualizado_por": null
+    }
+  ]
+}

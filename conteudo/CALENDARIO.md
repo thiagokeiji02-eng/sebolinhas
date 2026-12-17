@@ -15,24 +15,28 @@ Fonte: `Sebolinhas — Plano de conteúdo e cronograma de postagens.pdf` (espelh
 
 ## Cronograma das 4 semanas (17/12/2026 a 12/01/2027)
 
-| Data | Dia | Formato | Redes | Título / Tema | Livros (`L001`–`L126`) | Gancho | Etapa |
-|---|---|---|---|---|---|---|---|
-| 17/12/2026 19h | qui | Trailer animado | Reels, TikTok | Trailer animado: Sussurro (Hush, Hush) | `L111`, `L108`, `L109`, `L110` | *"Ele sabia mais sobre ela do que deveria…"* | `agendado` |
-| 19/12/2026 19h | sáb | Carrossel de lista | Feed | 5 livros para dar de presente neste Natal | `L026`, `L048`, `L049`, `L018`, `L052` | *"5 livros para dar de presente neste Natal"* | `ideia` |
-| 20/12/2026 19h | dom | Kit da saga | Reels, TikTok | Kit completo: Percy Jackson e os Olimpianos (5 volumes) | `L122`–`L126` | *"A saga inteira do Percy Jackson, os 5 livros juntos"* | `ideia` |
-| 22/12/2026 19h | ter | Reel de nostalgia | Reels, TikTok | Estante de 2012: sagas sobrenaturais | `L028`, `L033`, `L111`, `L037`, `L016`, `L046` | *"Se você foi adolescente em 2012, essa estante é sua"* | `ideia` |
-| 24/12/2026 19h | qui | ASMR e bastidores | Reels, TikTok | ASMR e bastidores: embalando pedidos de Natal | — | *"Embalando os últimos pedidos antes do Natal"* | `ideia` |
-| 26/12/2026 19h | sáb | Livro × filme | Reels, TikTok | Livro × filme: Diário de uma Paixão e Um Amor para Recordar | `L014`, `L021` | *"O livro é melhor que o filme? Comenta"* | `ideia` |
-| 27/12/2026 19h | dom | Carrossel de lista | Feed | Livros leves para ler na praia | `L004`, `L005`, `L081`, `L088`, `L071` | *"Livros leves para ler na praia"* | `ideia` |
-| 29/12/2026 19h | ter | Tier list ou ranking | Reels, TikTok | Ranking dos 12 livros do Nicholas Sparks | `L006`, `L007`, `L009`, `L011`, `L014`, `L021`–`L025`, `L089`, `L090` | *"Ranking do Nicholas Sparks: do triste ao que acabou comigo"* | `ideia` |
-| 31/12/2026 19h | qui | Reel de nostalgia | Reels, TikTok | Uma saga inteira para começar 2027: Mochileiro e Jogos Vorazes | `L061`–`L065`, `L058`–`L060` | *"Uma saga inteira para começar 2027"* | `ideia` |
-| 02/01/2027 19h | sáb | Carrossel de citação | Feed | Citação para começar o ano: O Pequeno Príncipe | `L026` | *"Uma frase para começar o ano"* | `ideia` |
-| 03/01/2027 19h | dom | Kit da saga | Reels, TikTok | Kit completo: Os Instrumentos Mortais (6 volumes) | `L116`–`L121` | *"Os 6 livros de Cidade dos Ossos, juntos"* | `ideia` |
-| 05/01/2027 19h | ter | Encontro às cegas | Reels, TikTok | Encontro às cegas: Morte Súbita (J. K. Rowling) | `L051` | *"Um livro da autora mais famosa do mundo que quase ninguém leu"* | `ideia` |
-| 07/01/2027 19h | qui | ASMR e bastidores | Reels, TikTok | Dia do Leitor: tour pela estante do sebolinhas | — | *"Hoje é Dia do Leitor: vem conhecer a estante"* | `ideia` |
-| 09/01/2027 19h | sáb | Trailer animado | Reels, TikTok | Trailer animado: Fallen (Lauren Kate) | `L033`–`L036` | *"Ela sentia que já o conhecia. De outras vidas."* | `ideia` |
-| 10/01/2027 19h | dom | Carrossel de lista | Feed | Clássicos do vestibular usados e baratos | `L069`, `L068`, `L077`, `L067`, `L093` | *"Clássicos do vestibular usados e baratos"* | `ideia` |
-| 12/01/2027 19h | ter | Kit da saga | Reels, TikTok | Kit da saga: Os Heróis do Olimpo (5) + As Crônicas dos Kane (2) | `L112`–`L115`, `L053`, `L102`, `L103` | *"Terminou Percy Jackson? A história continua"* | `ideia` |
+<!-- BEGIN:DASHBOARD_POSTAGENS -->
+> Sincronizado automaticamente com o Dashboard em **17/12/2026, 13:04** (`npm run conteudo:sincronizar`).
+
+| Publicação | Formato | Redes | Título / Tema | Livros (`L001`–`L126`) | Gancho / Legenda | Etapa |
+| --- | --- | --- | --- | --- | --- | --- |
+| 17/12/2026 19h (qui) | Trailer animado · Vídeo 9:16 (1 min 39 s) | Reels, TikTok | Trailer animado: Sussurro (Hush, Hush) | `L111` Sussurro, `L108` Crescendo, `L109` Silêncio, `L110` Finale | Ele sabia mais sobre ela do que deveria… | `publicado` |
+| 19/12/2026 19h (sáb) | Carrossel de lista · 5 a 8 lâminas | Feed | 5 livros para dar de presente neste Natal | `L048` Extraordinário, `L049` A Menina que Roubava Livros, `L018` As Crônicas de Nárnia, `L052` A Invenção de Hugo Cabret, `L026` O Pequeno Príncipe | 5 livros para dar de presente neste Natal. | `ideia` |
+| 20/12/2026 19h (dom) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit completo: Percy Jackson e os Olimpianos (5 volumes) | `L122` O Ladrão de Raios, `L123` O Mar de Monstros, `L124` A Maldição do Titã, `L125` A Batalha do Labirinto, `L126` O Último Olimpiano | A saga inteira do Percy Jackson, os 5 livros juntos. | `ideia` |
+| 22/12/2026 19h (ter) | Reel de nostalgia · Vídeo 9:16 | Reels, TikTok | Estante de 2012: sagas sobrenaturais | `L028` Crepúsculo, `L033` Fallen, `L111` Sussurro, `L037` Para Sempre, `L016` A Hospedeira, `L046` 16 Luas | Se você foi adolescente em 2012, essa estante é sua. | `ideia` |
+| 24/12/2026 19h (qui) | ASMR e bastidores · Vídeo 9:16 | Reels, TikTok | ASMR e bastidores: embalando pedidos de Natal | — | Embalando os últimos pedidos antes do Natal. | `ideia` |
+| 26/12/2026 19h (sáb) | Livro × filme · Vídeo 9:16 | Reels, TikTok | Livro × filme: Diário de uma Paixão e Um Amor para Recordar | `L014` Diário de uma Paixão, `L021` Um Amor para Recordar | O livro é melhor que o filme? Comenta. | `ideia` |
+| 27/12/2026 19h (dom) | Carrossel de lista · 5 a 8 lâminas | Feed | Livros leves para ler na praia | `L004` Melancia, `L005` Férias!, `L081` Sushi, `L088` Tem Alguém Aí?, `L071` Onze Minutos | Livros leves para ler na praia. | `ideia` |
+| 29/12/2026 19h (ter) | Tier list ou ranking · Vídeo 9:16 | Reels, TikTok | Ranking dos 12 livros do Nicholas Sparks | `L006` O Casamento, `L007` O Melhor de Mim, `L009` O Milagre, `L011` A Última Música, `L014` Diário de uma Paixão, `L021` Um Amor para Recordar, `L022` Uma Carta de Amor, `L023` Um Porto Seguro, `L024` Uma Curva na Estrada, `L025` À Primeira Vista, `L089` Noites de Tormenta, `L090` Homem de Sorte | Ranking do Nicholas Sparks: do triste ao que acabou comigo. | `ideia` |
+| 31/12/2026 19h (qui) | Reel de nostalgia · Vídeo 9:16 | Reels, TikTok | Uma saga inteira para começar 2027: Mochileiro e Jogos Vorazes | `L061` O Guia do Mochileiro das Galáxias, `L062` O Restaurante no Fim do Universo, `L063` A Vida, o Universo e Tudo Mais, `L064` Até Mais, e Obrigado pelos Peixes!, `L065` Praticamente Inofensiva, `L058` Jogos Vorazes, `L059` Em Chamas, `L060` A Esperança | Uma saga inteira para começar 2027. | `ideia` |
+| 02/01/2027 19h (sáb) | Carrossel de citação · Feed | Feed | Citação para começar o ano: O Pequeno Príncipe | `L026` O Pequeno Príncipe | Uma frase para começar o ano. | `ideia` |
+| 03/01/2027 19h (dom) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit completo: Os Instrumentos Mortais (6 volumes) | `L116` Cidade dos Ossos, `L117` Cidade das Cinzas, `L118` Cidade de Vidro, `L119` Cidade dos Anjos Caídos, `L120` Cidade das Almas Perdidas, `L121` Cidade do Fogo Celestial | Os 6 livros de Cidade dos Ossos, juntos. | `ideia` |
+| 05/01/2027 19h (ter) | Encontro às cegas · Vídeo 9:16 | Reels, TikTok | Encontro às cegas: Morte Súbita (J. K. Rowling) | `L051` Morte Súbita | Um livro da autora mais famosa do mundo que quase ninguém leu. | `ideia` |
+| 07/01/2027 19h (qui) | ASMR e bastidores (Dia do Leitor) · Vídeo 9:16 | Reels, TikTok | Dia do Leitor: tour pela estante do sebolinhas | — | Hoje é Dia do Leitor: vem conhecer a estante. | `ideia` |
+| 09/01/2027 19h (sáb) | Trailer animado · Vídeo 9:16 | Reels, TikTok | Trailer animado: Fallen (Lauren Kate) | `L033` Fallen, `L034` Tormenta, `L035` Paixão, `L036` Êxtase | Ela sentia que já o conhecia. De outras vidas. | `ideia` |
+| 10/01/2027 19h (dom) | Carrossel de lista · 5 a 8 lâminas | Feed | Clássicos do vestibular usados e baratos | `L069` Vidas Secas, `L068` O Cortiço, `L077` Graciliano Ramos — São Bernardo, `L067` Memórias de um Sargento de Milícias, `L093` Capitães da Areia | Clássicos do vestibular usados e baratos. | `ideia` |
+| 12/01/2027 19h (ter) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit da saga: Os Heróis do Olimpo (5) + As Crônicas dos Kane (2) | `L112` O Herói Perdido, `L113` O Filho de Netuno, `L114` A Marca de Atena, `L053` A Casa de Hades, `L115` O Sangue do Olimpo, `L102` O Trono de Fogo, `L103` A Sombra da Serpente | Terminou Percy Jackson? A história continua. | `ideia` |
+<!-- END:DASHBOARD_POSTAGENS -->
 
 ---
 

@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "conteudo:sincronizar": "node scripts/sincronizar-acervo-conteudo.mjs",
+    "conteudo:sincronizar": "node scripts/sincronizar-dashboard-conteudo.mjs",
+    "conteudo:vigiar": "node scripts/sincronizar-dashboard-conteudo.mjs --vigiar",
+    "conteudo:sincronizar:exemplo": "node scripts/sincronizar-acervo-conteudo.mjs",
     "acervo:importar": "node scripts/importar-registro.mjs"
   },
   "dependencies": {

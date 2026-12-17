@@ -1,0 +1,6 @@
+Skill: unslop
+Origem: https://github.com/heydamir/unslop (skills/unslop)
+Autor: Damir Sokolovsky
+Licenca: CC-BY-4.0 - creditar o autor
+Instalada em: 2026-12-15 por copia revisada (sem npx skills add, sem hooks)
+Obs: copiada SEM a pasta scripts/ (snapshot.mjs, story.mjs, story-path.mjs: Playwright/ffmpeg opcionais)

@@ -18,3 +18,4 @@ Regra complementar à Regra 6 de `AGENTS.md` (que é a fonte única de regras do
    - próximos passos.
    Edite as seções que já existem mantendo o formato do arquivo, e **não apague o que o Claude Code escreveu** (se algo dele ficou desatualizado por causa do seu trabalho, corrija e diga que foi você).
 4. **Confirmação:** uma tarefa só termina depois que o `docs/STATUS.md` estiver atualizado. Ao final de cada resposta, confirme em uma linha: `docs/STATUS.md atualizado`.
+5. **Próximos passos aprovados (Regra 7 do `AGENTS.md`):** sugestões só entram na seção **"Próximos passos aprovados"** de `docs/STATUS.md` após aprovação explícita do Thiago, em ordem de prioridade com `[ ]` pendente, `[~]` em andamento (informando agente e arquivos) ou `[x]` concluído (com data e agente).

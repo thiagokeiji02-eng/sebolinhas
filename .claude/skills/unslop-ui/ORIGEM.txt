@@ -1,0 +1,6 @@
+Skill: unslop-ui
+Origem: https://github.com/felipebasurto/unslop-ui (skills/unslop-ui)
+Autor: Felipe Basurto
+Licenca: MIT
+Instalada em: 2026-12-15 por copia revisada (sem npx skills add, sem hooks)
+Obs: copiada inteira, so markdown

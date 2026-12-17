@@ -14,3 +14,5 @@ Claude Code.
   se já houver um rodando na porta 3000. CSS que parece velho costuma ser cache do Turbopack: salve o
   arquivo de novo ou recarregue a página.
 - **`docs/STATUS.md`:** siga a regra 6 do `AGENTS.md` (ler ao começar, atualizar ao terminar).
+- **`conteudo/LISTA-CONTEUDO.md`:** siga a regra 8 do `AGENTS.md` (rodar `git pull --rebase` e `npm run conteudo:sincronizar` — ou sincronizar via Supabase — ao começar, respeitar o que foi editado no Dashboard como fonte de verdade, travar a pauta com `[~]` indicando o PC, atualizar ao terminar e sincronizar somente `conteudo/` via `git push` quando o remoto `origin` estiver configurado).
+- **Outro computador / skills:** em um PC novo (ex.: PC da esposa), leia `docs/SETUP-OUTRO-PC.md` para conferir as 66 skills já incluídas em `.claude/skills/` e verificar quais dependências locais (FFmpeg, Python/Whisper, `.env.local`) precisam ser instaladas.

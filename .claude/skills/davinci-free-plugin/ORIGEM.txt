@@ -1,0 +1,5 @@
+Origem: skill criada pelo Thiago (conta antiga do Claude).
+Copiada de: C:\Users\thiag\Documents\plugins\skills\davinci-free-plugin\SKILL.md
+Versao: 15/11/2026 (40 KB), com sandbox da 21.1, ponte app <-> timeline, AppendToTimeline e SFX.
+A copia sincronizada da conta antiga (26/11/2026, 16 KB) era a versao anterior, que ainda recomenda require/Modules/Lua e quebra no Resolve 21.1 Free; por isso nao foi usada.
+Copiada em: 09/12/2026, a pedido do Thiago, para funcionar na conta nova.

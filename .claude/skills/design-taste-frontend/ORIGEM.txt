@@ -1,0 +1,5 @@
+Skill: design-taste-frontend
+Origem: https://github.com/leonxlnx/taste-skill (skills/taste-skill) commit 952435f63acece7d2fcb4b4d3c1786c1c43603e0
+Licenca: MIT
+Conteudo: scripts Node (gate.mjs etc.); o HOOK "Stop" do SKILL.md foi REMOVIDO nesta instalacao (pedido do Thiago: nunca ativar hooks sem perguntar)
+Instalada em 2026-12-05 a pedido do Thiago (interface do app Retencao), copiada da pasta revisada.

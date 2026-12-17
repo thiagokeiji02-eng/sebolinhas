@@ -26,6 +26,7 @@ import { IconeFechar } from "../Icones";
 import { LivroAberto } from "../LivroAberto";
 import { Simbolo } from "../Logo";
 import { EASE_MARCA } from "../movimento";
+import { useSacolaUi } from "../SacolaGaveta";
 import { CampoBusca } from "./CampoBusca";
 import { FolhaFiltros } from "./FolhaFiltros";
 import { GradeLivros } from "./GradeLivros";
@@ -86,7 +87,15 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const daUrl = useMemo(() => lerFiltros(params), [params]);
   const assinaturaUrl = escreverFiltros(daUrl);
   const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha(livros);
-  const { ids: sacola, adicionar } = useSacola();
+  const { ids: sacola, adicionar, remover } = useSacola();
+  const { abrirSacola, registrarCatalogo } = useSacolaUi();
+  const abrirRef = useRef(abrir);
+  useLayoutEffect(() => {
+    abrirRef.current = abrir;
+  }, [abrir]);
+  useEffect(() => {
+    registrarCatalogo(livros, (livro) => abrirRef.current(livro, null, null));
+  }, [livros, registrarCatalogo]);
 
   // Estado da tela: filtros (tela) + texto do campo (texto, responde a cada tecla).
   const [tela, setTela] = useState<Filtros>(daUrl);
@@ -587,6 +596,11 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             voar={voar}
             naSacola={sacola.includes(aberto.id)}
             onAdicionar={() => adicionar(aberto.id)}
+            onRemover={() => remover(aberto.id)}
+            onVerSacola={() => {
+              fechar();
+              window.setTimeout(() => abrirSacola(), 60);
+            }}
             onFechar={fechar}
             sugestoes={parecidos(aberto, livros)}
             onEscolherSugestao={trocar}

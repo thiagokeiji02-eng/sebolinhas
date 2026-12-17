@@ -1,0 +1,3 @@
+Origem: skill da Anthropic que estava ativada na conta antiga do Claude.
+Copiada de: /c/Users/thiag/.claude/skills/synced/bc8b14ee-4002-40cb-bda0-448e4ab2e454_5ea9e41e-7716-4848-9339-65620259d95b/doc-coauthoring
+Copiada em: 2026-12-09, a pedido do Thiago, para funcionar na conta nova.

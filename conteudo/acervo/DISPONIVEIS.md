@@ -1,118 +1,147 @@
-# Acervo disponível para conteúdo — sebolinhas
+# Acervo ao vivo para conteúdo — sebolinhas
 
-Arquivo gerado automaticamente pela integração direta com o site e o dashboard.
-**Sempre rode `npm run conteudo:sincronizar` antes de iniciar novos roteiros** para garantir que nenhum livro reservado ou vendido entre em pauta.
+Sincronizado automaticamente com o **Dashboard (Supabase)** em **17/12/2026, 13:04** (`supabase-exportado`).
+Para atualizar manualmente: `npm run conteudo:sincronizar` (ou `npm run conteudo:vigiar` para tempo real).
 
-- **Referência ("hoje" no protótipo):** site `2026-12-15` · dashboard `2026-12-15` (novidade = até 15 dias)
-- **Fontes lidas:** `src/data/livros.ts`, `src/data/dashboard.ts`, `src/data/categorias.ts`, `src/data/conteudo.ts`
-- **Resumo:** 44 disponíveis (8 confirmados no site + dashboard, 7 novidades) · 3 reservados · 13 vendidos · 11 postagens no dashboard
+- **Resumo do estoque real:** 126 exemplares no total · **126 disponíveis** · 0 reservados · 0 vendidos · 0 com foto real · 11 com título/autor a conferir
+- **Postagens no dashboard:** 16
 
-> **Nota de protótipo:** enquanto o backend único não existe, `src/data/livros.ts` (site) e `src/data/dashboard.ts` (painel) mantêm listas parcialmente diferentes. Dê preferência aos livros confirmados em **site + dashboard** e com `fotoRealNoDashboard: true`.
+## 1. Reservados e Vendidos — NÃO produzir conteúdo
 
-## 1. Prioridade — Chegaram agora (disponíveis)
+_Nenhum item encontrado._
 
-| Título | Autor | Origem | IDs (site / painel) | Gênero | Preço | Chegou em | Link no site | Posts no painel |
+## 2. Disponíveis com conferência física pendente (título ou autor)
+
+| ID | Título | Autor | Observação | Postagens vinculadas |
+| --- | --- | --- | --- | --- |
+| `L050` | Biografia de Amy Winehouse | A confirmar | Inventário 16/12: Confirmado · Preço a definir. | — |
+| `L056` | Livro de Paulo Leminski — título a confirmar | Paulo Leminski | Inventário 16/12: título a confirmar na lombada · Preço a definir. | — |
+| `L057` | O Arqueiro — volume 1 | A confirmar | Saga: Rangers · Confirmado · Preço a definir. | — |
+| `L066` | One Direction: Uma Biografia | A confirmar | Inventário 16/12: Confirmado · Preço a definir. | — |
+| `L072` | Dias Gomes — O Pagador de Promessas | Dias Gomes | Conferir título na lombada · Preço a definir. | — |
+| `L074` | Amores de Azavedo | Lira dos Vinte Anos | Conferir título na lombada · Preço a definir. | — |
+| `L075` | A Rosa do Povo | Carlos Drummond de Andrade | Conferir título na lombada · Preço a definir. | — |
+| `L076` | Sócrates | A confirmar | Conferir título na lombada · Preço a definir. | — |
+| `L087` | Mitologia | A confirmar | Inventário 16/12: Confirmado · Preço a definir. | — |
+| `L100` | Coração de Vidro e O Palácio Japonês | José Mauro de Vasconcelos | Coleção José Mauro de Vasconcelos · Conferir título na lombada · Preço a definir. | — |
+| `L101` | Um Doce Olhar | José Mauro de Vasconcelos | Coleção José Mauro de Vasconcelos · Conferir título na lombada · Preço a definir. | — |
+
+## 3. Disponíveis prontos no acervo (ordem do catálogo)
+
+| ID | Título | Autor | Categoria | Estado | Preço | Foto real | Link no site | Postagens vinculadas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Capitães da Areia | Jorge Amado | site+dashboard | capitaes-da-areia / b05 | Romance | R$ 34,00 (site) / R$ 32,90 (painel) | 2026-12-14 | /?livro=capitaes-da-areia | p-ferias (edicao) |
-| Antologia Poética | Vinicius de Moraes | site+dashboard | antologia-poetica-vinicius / b22 | Poesia | R$ 31,00 (site) / R$ 31,90 (painel) | 2026-12-13 | /?livro=antologia-poetica-vinicius | — |
-| O Grúfalo | Julia Donaldson | site | o-grufalo / — | Fantasia e ficção científica | R$ 32,00 | 2026-12-15 | /?livro=o-grufalo | — |
-| Turma da Mônica: Coleção Histórica 1 | Mauricio de Sousa | site | turma-da-monica-historica-1 / — | HQ e mangá | R$ 45,00 | 2026-12-11 | /?livro=turma-da-monica-historica-1 | — |
-| Assassinato no Expresso do Oriente | Agatha Christie | site | assassinato-expresso-oriente / — | Suspense e policial | R$ 18,00 | 2026-12-08 | /?livro=assassinato-expresso-oriente | — |
-| 1808 | Laurentino Gomes | site | 1808 / — | História | R$ 38,00 | 2026-12-05 | /?livro=1808 | — |
-| O Profeta | Khalil Gibran | site | o-profeta / — | Religião e espiritualidade | R$ 22,00 | 2026-12-03 | /?livro=o-profeta | — |
-
-## 2. Disponíveis no site e no dashboard
-
-| Título | Autor | IDs (site / painel) | Estado (painel) | Foto real | Preço | Link no site | Posts no painel |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Capitães da Areia | Jorge Amado | capitaes-da-areia / b05 | Ótimo | Não | R$ 34,00 (site) / R$ 32,90 (painel) | /?livro=capitaes-da-areia | p-ferias (edicao) |
-| Antologia Poética | Vinicius de Moraes | antologia-poetica-vinicius / b22 | Ótimo | Não | R$ 31,00 (site) / R$ 31,90 (painel) | /?livro=antologia-poetica-vinicius | — |
-| Memórias Póstumas de Brás Cubas | Machado de Assis | memorias-postumas / b02 | Ótimo | Sim | R$ 29,00 (site) / R$ 29,90 (painel) | /?livro=memorias-postumas | p-unboxing (captacao) |
-| Reinações de Narizinho | Monteiro Lobato | reinacoes-de-narizinho / b12 | Bom | Não | R$ 26,00 (site) / R$ 34,90 (painel) | /?livro=reinacoes-de-narizinho | p-natal (revisao), p-infantis (publicado) |
-| Cem Anos de Solidão | Gabriel García Márquez | cem-anos-de-solidao / b17 | Bom | Sim | R$ 44,00 (site) / R$ 44,90 (painel) | /?livro=cem-anos-de-solidao | p-ferias (edicao) |
-| O Cortiço | Aluísio Azevedo | o-cortico / b03 | Regular | Sim | R$ 12,00 (site) / R$ 14,90 (painel) | /?livro=o-cortico | — |
-| A Moreninha | Joaquim Manuel de Macedo | a-moreninha / b25 | Bom | Não | R$ 14,00 (site) / R$ 17,90 (painel) | /?livro=a-moreninha | — |
-| O Tempo e o Vento: O Continente | Erico Verissimo | o-tempo-e-o-vento / b26 | Bom | Não | R$ 46,00 (site) / R$ 46,90 (painel) | /?livro=o-tempo-e-o-vento | p-tempo-vento (publicado) |
-
-## 3. Disponíveis apenas no site (protótipo)
-
-| Título | Autor | ID site | Gênero / Idade | Preço | Chegou em | Link no site |
-| --- | --- | --- | --- | --- | --- | --- |
-| O Grúfalo | Julia Donaldson | o-grufalo | Fantasia e ficção científica · Primeiros livros | R$ 32,00 | 2026-12-15 | /?livro=o-grufalo |
-| Turma da Mônica: Coleção Histórica 1 | Mauricio de Sousa | turma-da-monica-historica-1 | HQ e mangá · Infantil | R$ 45,00 | 2026-12-11 | /?livro=turma-da-monica-historica-1 |
-| Assassinato no Expresso do Oriente | Agatha Christie | assassinato-expresso-oriente | Suspense e policial · Adulto | R$ 18,00 | 2026-12-08 | /?livro=assassinato-expresso-oriente |
-| 1808 | Laurentino Gomes | 1808 | História · Adulto | R$ 38,00 | 2026-12-05 | /?livro=1808 |
-| O Profeta | Khalil Gibran | o-profeta | Religião e espiritualidade · Adulto | R$ 22,00 | 2026-12-03 | /?livro=o-profeta |
-| Ou Isto ou Aquilo | Cecília Meireles | ou-isto-ou-aquilo | Poesia · Infantil | R$ 23,00 | 2026-10-28 | /?livro=ou-isto-ou-aquilo |
-| O Cão dos Baskervilles | Arthur Conan Doyle | o-cao-dos-baskervilles | Suspense e policial · Juvenil | R$ 20,00 | 2026-10-20 | /?livro=o-cao-dos-baskervilles |
-| O Alienista | Machado de Assis | o-alienista | Clássicos · Juvenil | R$ 16,00 | 2026-10-11 | /?livro=o-alienista |
-| O Mistério do Cinco Estrelas | Marcos Rey | o-misterio-do-cinco-estrelas | Suspense e policial · Juvenil | R$ 12,00 | 2026-09-27 | /?livro=o-misterio-do-cinco-estrelas |
-| O Diário de Anne Frank | Anne Frank | diario-de-anne-frank | Biografias · Juvenil | R$ 25,00 | 2026-09-21 | /?livro=diario-de-anne-frank |
-| Chatô, o Rei do Brasil | Fernando Morais | chato-o-rei-do-brasil | Biografias · Adulto | R$ 58,00 | 2026-09-14 | /?livro=chato-o-rei-do-brasil |
-| Os Sertões | Euclides da Cunha | os-sertoes | História · Adulto | R$ 24,00 | 2026-09-08 | /?livro=os-sertoes |
-| Casa-Grande & Senzala | Gilberto Freyre | casa-grande-e-senzala | Não ficção e ensaios · Adulto | R$ 72,00 | 2026-09-01 | /?livro=casa-grande-e-senzala |
-| Raízes do Brasil | Sérgio Buarque de Holanda | raizes-do-brasil | Não ficção e ensaios · Adulto | R$ 33,00 | 2026-08-25 | /?livro=raizes-do-brasil |
-| O Poder do Hábito | Charles Duhigg | o-poder-do-habito | Autoajuda e bem-estar · Adulto | R$ 30,00 | 2026-08-18 | /?livro=o-poder-do-habito |
-| Como Fazer Amigos e Influenciar Pessoas | Dale Carnegie | como-fazer-amigos | Autoajuda e bem-estar · Adulto | R$ 15,00 | 2026-08-10 | /?livro=como-fazer-amigos |
-| Sidarta | Hermann Hesse | sidarta | Religião e espiritualidade · Adulto | R$ 26,00 | 2026-08-02 | /?livro=sidarta |
-| Asterix, o Gaulês | René Goscinny e Albert Uderzo | asterix-o-gaules | HQ e mangá · Infantil | R$ 35,00 | 2026-07-26 | /?livro=asterix-o-gaules |
-| Toda Mafalda | Quino | toda-mafalda | HQ e mangá · Juvenil | R$ 68,00 | 2026-07-19 | /?livro=toda-mafalda |
-| Português: Linguagens 1 | William Cereja e Thereza Cochar | portugues-linguagens-1 | Didáticos e vestibular · Juvenil | R$ 10,00 | 2026-07-10 | /?livro=portugues-linguagens-1 |
-| Física Clássica, volume 1 | Calçada e Sampaio | fisica-classica-1 | Didáticos e vestibular · Juvenil | R$ 17,00 | 2026-07-02 | /?livro=fisica-classica-1 |
-| Dona Benta: Comer Bem | Editora Nacional | dona-benta | Culinária · Adulto | R$ 36,00 | 2026-06-24 | /?livro=dona-benta |
-| A História da Arte | E.H. Gombrich | a-historia-da-arte | Arte e fotografia · Adulto | R$ 89,00 | 2026-06-15 | /?livro=a-historia-da-arte |
-| A Lagarta Comilona | Eric Carle | a-lagarta-comilona | Arte e fotografia · Primeiros livros | R$ 27,00 | 2026-06-03 | /?livro=a-lagarta-comilona |
-| Bruxa, Bruxa, Venha à Minha Festa | Arden Druce | bruxa-bruxa | Fantasia e ficção científica · Primeiros livros | R$ 30,00 | 2026-05-20 | /?livro=bruxa-bruxa |
-| Fahrenheit 451 | Ray Bradbury | fahrenheit-451 | Fantasia e ficção científica · Adulto | R$ 32,00 | 2026-05-08 | /?livro=fahrenheit-451 |
-
-## 4. Disponíveis apenas no dashboard (protótipo)
-
-| Título | Autor | ID painel | Categoria | Estado | Foto real | Preço | Entrada | Posts no painel |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mar Morto | Jorge Amado | b28 | Romance | Bom | Sim | R$ 25,90 | 2026-12-14 | — |
-| O Quinze | Rachel de Queiroz | b08 | Clássicos brasileiros | Ótimo | Sim | R$ 22,90 | 2026-12-10 | p-unboxing (captacao) |
-| O Auto da Compadecida | Ariano Suassuna | b33 | Clássicos brasileiros | Ótimo | Sim | R$ 28,90 | 2026-12-07 | — |
-| Iracema | José de Alencar | b10 | Clássicos brasileiros | Bom | Sim | R$ 18,90 | 2026-09-30 | — |
-| A Bolsa Amarela | Lygia Bojunga | b14 | Juvenil | Bom | Sim | R$ 24,90 | 2026-08-04 | p-natal (revisao) |
-| Grande Sertão: Veredas | João Guimarães Rosa | b07 | Clássicos brasileiros | Bom | Sim | R$ 54,90 | 2026-07-19 | p-unboxing (captacao), p-lombada (roteiro) |
-| A Droga da Obediência | Pedro Bandeira | b34 | Juvenil | Regular | Não | R$ 12,90 | 2026-07-02 | — |
-| Macunaíma | Mário de Andrade | b09 | Clássicos brasileiros | Regular | Sim | R$ 16,90 | 2026-05-11 | — |
-| Alguma Poesia | Carlos Drummond de Andrade | b21 | Poesia | Regular | Sim | R$ 19,90 | 2026-04-22 | p-natal (revisao) |
-| O Alquimista | Paulo Coelho | b23 | Romance | Bom | Sim | R$ 15,90 | 2026-03-17 | p-natal (revisao) |
-
-## 5. Reservados e Vendidos — NÃO produzir conteúdo agora
-
-| Situação | Título | Autor | IDs (site / painel) | Reserva até | Posts vinculados no painel |
-| --- | --- | --- | --- | --- | --- |
-| Reservado | A Hora da Estrela | Clarice Lispector | a-hora-da-estrela / b06 | 2026-12-15 | p-dedicatorias (ideia) |
-| Reservado | O Menino Maluquinho | Ziraldo | o-menino-maluquinho / b13 | 2026-12-17 | p-infantis (publicado) |
-| Reservado | Sentimento do Mundo | Carlos Drummond de Andrade | sentimento-do-mundo / b27 | 2026-12-15 | — |
-| Vendido | 1984 | George Orwell | — / b18 | — | p-retro (roteiro) |
-| Vendido | A Revolução dos Bichos | George Orwell | — / b29 | — | — |
-| Vendido | Coraline | Neil Gaiman | — / b30 | — | p-ferias (edicao) |
-| Vendido | Dom Casmurro | Machado de Assis | dom-casmurro / b01 | — | p-retro (roteiro) |
-| Vendido | Ensaio sobre a Cegueira | José Saramago | — / b24 | — | p-comecar-2027 (captacao) |
-| Vendido | Harry Potter e a Pedra Filosofal | J.K. Rowling | harry-potter-pedra-filosofal / b20 | — | p-retro (roteiro) |
-| Vendido | Marcelo, Marmelo, Martelo | Ruth Rocha | — / b32 | — | p-infantis (publicado) |
-| Vendido | Meu Pé de Laranja Lima | José Mauro de Vasconcelos | — / b15 | — | — |
-| Vendido | O Hobbit | J.R.R. Tolkien | o-hobbit / b31 | — | — |
-| Vendido | O Pequeno Príncipe | Antoine de Saint-Exupéry | o-pequeno-principe / b11 | — | — |
-| Vendido | O Senhor dos Anéis: A Sociedade do Anel | J.R.R. Tolkien | — / b19 | — | — |
-| Vendido | Orgulho e Preconceito | Jane Austen | — / b16 | — | p-comecar-2027 (captacao) |
-| Vendido | Vidas Secas | Graciliano Ramos | vidas-secas / b04 | — | — |
-
-## 6. Postagens já planejadas no dashboard (`src/data/conteudo.ts`)
-
-| ID | Título | Etapa | Status | Publicação | Redes | Formato | Responsável | Livros (IDs) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| p-ferias | 3 livros para ler nas férias | edicao | em-dia | 2026-12-19T18:00 | ig-reels, tiktok | Vídeo 9:16 · até 60 s | Thiago | b17, b05, b30 |
-| p-unboxing | Unboxing de um lote de clássicos | captacao | em-dia | 2026-12-17T12:00 | ig-reels, yt-shorts | Vídeo 9:16 · até 90 s | Ana | b02, b07, b08 |
-| p-lombada | Antes e depois: restaurando uma lombada | roteiro | em-dia | 2026-12-22T19:00 | ig-reels, tiktok | Vídeo 9:16 · até 60 s | Thiago | b07 |
-| p-procurando | Qual livro você está procurando? | agendado | em-dia | 2026-12-16T10:00 | ig-stories | Enquete nos stories | Ana | — |
-| p-natal | Presentes de Natal até R$ 30 | revisao | alteracoes | 2026-12-20T11:00 | ig-feed, facebook | Carrossel · até 10 cards | Thiago | b12, b14, b21, b23 |
-| p-bastidores | Bastidores: como avaliamos um exemplar | ideia | em-dia | 2027-01-08T18:00 | yt-shorts, ig-reels | Vídeo 9:16 · até 90 s | — | — |
-| p-retro | Retrospectiva 2026 do acervo | roteiro | em-dia | 2026-12-30T18:00 | ig-feed | Carrossel · até 10 cards | Ana | b01, b20, b18 |
-| p-dedicatorias | Dedicatórias que encontramos nos livros | ideia | em-dia | 2027-01-12T19:00 | ig-reels, tiktok | Vídeo 9:16 · até 60 s | — | b06 |
-| p-tempo-vento | Chegou agora: O Tempo e o Vento | publicado | em-dia | 2026-12-15T09:00 | ig-stories, ig-feed | Foto única | Ana | b26 |
-| p-comecar-2027 | Leituras para começar 2027 | captacao | em-dia | 2027-01-03T17:00 | tiktok | Vídeo 9:16 · até 60 s | Thiago | b24, b16 |
-| p-infantis | Livros infantis para as férias | publicado | em-dia | 2026-12-10T11:00 | ig-feed | Carrossel · até 10 cards | — | b12, b13, b32 |
+| `L001` | O Lado Bom da Vida | Matthew Quick | Romance | Bom | A definir | Não | /?livro=L001 | — |
+| `L002` | O Caçador de Pipas | Khaled Hosseini | Romance | Bom | A definir | Não | /?livro=L002 | — |
+| `L003` | Um Dia | David Nicholls | Romance | Bom | A definir | Não | /?livro=L003 | — |
+| `L004` | Melancia | Marian Keyes | Romance | Bom | A definir | Não | /?livro=L004 | `p-2026-12-27-carrossel-praia` (ideia) |
+| `L005` | Férias! | Marian Keyes | Romance | Bom | A definir | Não | /?livro=L005 | `p-2026-12-27-carrossel-praia` (ideia) |
+| `L006` | O Casamento | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L006 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L007` | O Melhor de Mim | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L007 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L008` | A Cidade do Sol | Khaled Hosseini | Romance | Bom | A definir | Não | /?livro=L008 | — |
+| `L009` | O Milagre | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L009 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L010` | Cidades de Papel | John Green | Juvenil | Bom | A definir | Não | /?livro=L010 | — |
+| `L011` | A Última Música | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L011 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L012` | Clube da Luta | Chuck Palahniuk | Romance | Bom | A definir | Não | /?livro=L012 | — |
+| `L013` | Quem é Você, Alasca? | John Green | Juvenil | Bom | A definir | Não | /?livro=L013 | — |
+| `L014` | Diário de uma Paixão | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L014 | `p-2026-12-26-livro-x-filme-sparks` (ideia), `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L015` | A Cabana | William P. Young | Romance | Bom | A definir | Não | /?livro=L015 | — |
+| `L016` | A Hospedeira | Stephenie Meyer | Fantasia | Bom | A definir | Não | /?livro=L016 | `p-2026-12-22-nostalgia-2012` (ideia) |
+| `L017` | O Teorema Katherine | John Green | Juvenil | Bom | A definir | Não | /?livro=L017 | — |
+| `L018` | As Crônicas de Nárnia | C. S. Lewis | Fantasia | Bom | A definir | Não | /?livro=L018 | `p-2026-12-19-presentes-natal` (ideia) |
+| `L019` | A Culpa é das Estrelas | John Green | Juvenil | Bom | A definir | Não | /?livro=L019 | — |
+| `L020` | Will & Will | John Green e David Levithan | Juvenil | Bom | A definir | Não | /?livro=L020 | — |
+| `L021` | Um Amor para Recordar | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L021 | `p-2026-12-26-livro-x-filme-sparks` (ideia), `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L022` | Uma Carta de Amor | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L022 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L023` | Um Porto Seguro | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L023 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L024` | Uma Curva na Estrada | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L024 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L025` | À Primeira Vista | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L025 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L026` | O Pequeno Príncipe | Antoine de Saint-Exupéry | Infantil | Bom | A definir | Não | /?livro=L026 | `p-2026-12-19-presentes-natal` (ideia), `p-2027-01-02-citacao-pequeno-principe` (ideia) |
+| `L027` | Hamlet | William Shakespeare | Clássicos brasileiros | Bom | A definir | Não | /?livro=L027 | — |
+| `L028` | Crepúsculo | Stephenie Meyer | Fantasia | Bom | A definir | Não | /?livro=L028 | `p-2026-12-22-nostalgia-2012` (ideia) |
+| `L029` | Lua Nova | Stephenie Meyer | Fantasia | Bom | A definir | Não | /?livro=L029 | — |
+| `L030` | Eclipse | Stephenie Meyer | Fantasia | Bom | A definir | Não | /?livro=L030 | — |
+| `L031` | Amanhecer | Stephenie Meyer | Fantasia | Bom | A definir | Não | /?livro=L031 | — |
+| `L032` | A Breve Segunda Vida de Bree Tanner | Stephenie Meyer | Fantasia | Bom | A definir | Não | /?livro=L032 | — |
+| `L033` | Fallen | Lauren Kate | Fantasia | Bom | A definir | Não | /?livro=L033 | `p-2026-12-22-nostalgia-2012` (ideia), `p-2027-01-09-trailer-fallen` (ideia) |
+| `L034` | Tormenta | Lauren Kate | Fantasia | Bom | A definir | Não | /?livro=L034 | `p-2027-01-09-trailer-fallen` (ideia) |
+| `L035` | Paixão | Lauren Kate | Fantasia | Bom | A definir | Não | /?livro=L035 | `p-2027-01-09-trailer-fallen` (ideia) |
+| `L036` | Êxtase | Lauren Kate | Fantasia | Bom | A definir | Não | /?livro=L036 | `p-2027-01-09-trailer-fallen` (ideia) |
+| `L037` | Para Sempre | Alyson Noël | Fantasia | Bom | A definir | Não | /?livro=L037 | `p-2026-12-22-nostalgia-2012` (ideia) |
+| `L038` | Lua Azul | Alyson Noël | Fantasia | Bom | A definir | Não | /?livro=L038 | — |
+| `L039` | Terra de Sombras | Alyson Noël | Fantasia | Bom | A definir | Não | /?livro=L039 | — |
+| `L040` | Chama Negra | Alyson Noël | Fantasia | Bom | A definir | Não | /?livro=L040 | — |
+| `L041` | Estrela da Noite | Alyson Noël | Fantasia | Bom | A definir | Não | /?livro=L041 | — |
+| `L042` | Infinito | Alyson Noël | Fantasia | Bom | A definir | Não | /?livro=L042 | — |
+| `L043` | A Seleção | Kiera Cass | Juvenil | Bom | A definir | Não | /?livro=L043 | — |
+| `L044` | A Elite | Kiera Cass | Juvenil | Bom | A definir | Não | /?livro=L044 | — |
+| `L045` | A Escolha | Kiera Cass | Juvenil | Bom | A definir | Não | /?livro=L045 | — |
+| `L046` | 16 Luas | Kami Garcia e Margaret Stohl | Fantasia | Bom | A definir | Não | /?livro=L046 | `p-2026-12-22-nostalgia-2012` (ideia) |
+| `L047` | Academia de Vampiros — volume 1 | Richelle Mead | Fantasia | Bom | A definir | Não | /?livro=L047 | — |
+| `L048` | Extraordinário | R. J. Palacio | Juvenil | Bom | A definir | Não | /?livro=L048 | `p-2026-12-19-presentes-natal` (ideia) |
+| `L049` | A Menina que Roubava Livros | Markus Zusak | Romance | Bom | A definir | Não | /?livro=L049 | `p-2026-12-19-presentes-natal` (ideia) |
+| `L051` | Morte Súbita | J. K. Rowling | Romance | Bom | A definir | Não | /?livro=L051 | `p-2027-01-05-encontro-cegas-morte-subita` (ideia) |
+| `L052` | A Invenção de Hugo Cabret | Brian Selznick | Infantil | Bom | A definir | Não | /?livro=L052 | `p-2026-12-19-presentes-natal` (ideia) |
+| `L053` | A Casa de Hades | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L053 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L054` | Precisamos Falar Sobre o Kevin | Lionel Shriver | Suspense e policial | Bom | A definir | Não | /?livro=L054 | — |
+| `L055` | Antologia poética — Manuel Bandeira | Manuel Bandeira | Poesia | Bom | A definir | Não | /?livro=L055 | — |
+| `L058` | Jogos Vorazes | Suzanne Collins | Fantasia | Bom | A definir | Não | /?livro=L058 | `p-2026-12-31-saga-2027` (ideia) |
+| `L059` | Em Chamas | Suzanne Collins | Fantasia | Bom | A definir | Não | /?livro=L059 | `p-2026-12-31-saga-2027` (ideia) |
+| `L060` | A Esperança | Suzanne Collins | Fantasia | Bom | A definir | Não | /?livro=L060 | `p-2026-12-31-saga-2027` (ideia) |
+| `L061` | O Guia do Mochileiro das Galáxias | Douglas Adams | Fantasia | Bom | A definir | Não | /?livro=L061 | `p-2026-12-31-saga-2027` (ideia) |
+| `L062` | O Restaurante no Fim do Universo | Douglas Adams | Fantasia | Bom | A definir | Não | /?livro=L062 | `p-2026-12-31-saga-2027` (ideia) |
+| `L063` | A Vida, o Universo e Tudo Mais | Douglas Adams | Fantasia | Bom | A definir | Não | /?livro=L063 | `p-2026-12-31-saga-2027` (ideia) |
+| `L064` | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | Fantasia | Bom | A definir | Não | /?livro=L064 | `p-2026-12-31-saga-2027` (ideia) |
+| `L065` | Praticamente Inofensiva | Douglas Adams | Fantasia | Bom | A definir | Não | /?livro=L065 | `p-2026-12-31-saga-2027` (ideia) |
+| `L067` | Memórias de um Sargento de Milícias | Manuel Antônio de Almeida | Clássicos brasileiros | Bom | A definir | Não | /?livro=L067 | `p-2027-01-10-carrossel-vestibular` (ideia) |
+| `L068` | O Cortiço | Aluísio Azevedo | Clássicos brasileiros | Bom | A definir | Não | /?livro=L068 | `p-2027-01-10-carrossel-vestibular` (ideia) |
+| `L069` | Vidas Secas | Graciliano Ramos | Clássicos brasileiros | Bom | A definir | Não | /?livro=L069 | `p-2027-01-10-carrossel-vestibular` (ideia) |
+| `L070` | O Menino Maluquinho | Ziraldo | Infantil | Bom | A definir | Não | /?livro=L070 | — |
+| `L071` | Onze Minutos | Paulo Coelho | Romance | Bom | A definir | Não | /?livro=L071 | `p-2026-12-27-carrossel-praia` (ideia) |
+| `L073` | Triste Fim de Policarpo Quaresma | Lima Barreto | Clássicos brasileiros | Bom | A definir | Não | /?livro=L073 | — |
+| `L077` | Graciliano Ramos — São Bernardo | Graciliano Ramos | Clássicos brasileiros | Bom | A definir | Não | /?livro=L077 | `p-2027-01-10-carrossel-vestibular` (ideia) |
+| `L078` | O Diário de Anne Frank | Anne Frank | Biografias | Bom | A definir | Não | /?livro=L078 | — |
+| `L079` | Hannibal | Thomas Harris | Suspense e policial | Bom | A definir | Não | /?livro=L079 | — |
+| `L080` | O Silêncio dos Inocentes | Thomas Harris | Suspense e policial | Bom | A definir | Não | /?livro=L080 | — |
+| `L081` | Sushi | Marian Keyes | Romance | Bom | A definir | Não | /?livro=L081 | `p-2026-12-27-carrossel-praia` (ideia) |
+| `L082` | Marley & Eu | John Grogan | Biografias | Bom | A definir | Não | /?livro=L082 | — |
+| `L083` | Harry Potter e a Pedra Filosofal | J. K. Rowling | Fantasia | Bom | A definir | Não | /?livro=L083 | — |
+| `L084` | Harry Potter e a Câmara Secreta | J. K. Rowling | Fantasia | Bom | A definir | Não | /?livro=L084 | — |
+| `L085` | Harry Potter e o Prisioneiro de Azkaban | J. K. Rowling | Fantasia | Bom | A definir | Não | /?livro=L085 | — |
+| `L086` | Harry Potter e o Cálice de Fogo | J. K. Rowling | Fantasia | Bom | A definir | Não | /?livro=L086 | — |
+| `L088` | Tem Alguém Aí? | Marian Keyes | Romance | Bom | A definir | Não | /?livro=L088 | `p-2026-12-27-carrossel-praia` (ideia) |
+| `L089` | Noites de Tormenta | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L089 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L090` | Homem de Sorte | Nicholas Sparks | Romance | Bom | A definir | Não | /?livro=L090 | `p-2026-12-29-tier-list-sparks` (ideia) |
+| `L091` | Água para Elefantes | Sara Gruen | Romance | Bom | A definir | Não | /?livro=L091 | — |
+| `L092` | O País do Carnaval | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L092 | — |
+| `L093` | Capitães da Areia | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L093 | `p-2027-01-10-carrossel-vestibular` (ideia) |
+| `L094` | Tenda dos Milagres | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L094 | — |
+| `L095` | Jubiabá | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L095 | — |
+| `L096` | Pastores da Noite | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L096 | — |
+| `L097` | Seara Vermelha | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L097 | — |
+| `L098` | Mar Morto | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L098 | — |
+| `L099` | São Jorge dos Ilhéus | Jorge Amado | Clássicos brasileiros | Bom | A definir | Não | /?livro=L099 | — |
+| `L102` | O Trono de Fogo | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L102 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L103` | A Sombra da Serpente | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L103 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L104` | A Maldição do Tigre | Colleen Houck | Fantasia | Bom | A definir | Não | /?livro=L104 | — |
+| `L105` | Shada | Gareth Roberts | Fantasia | Bom | A definir | Não | /?livro=L105 | — |
+| `L106` | Contos de Imaginação e Mistério | Edgar Allan Poe | Suspense e policial | Bom | A definir | Não | /?livro=L106 | — |
+| `L107` | O Harém de Kadafi | Annick Cojean | Não ficção e ensaios | Bom | A definir | Não | /?livro=L107 | — |
+| `L108` | Crescendo | Becca Fitzpatrick | Fantasia | Bom | A definir | Não | /?livro=L108 | `p-hush-hush-trailer` (publicado) |
+| `L109` | Silêncio | Becca Fitzpatrick | Fantasia | Bom | A definir | Não | /?livro=L109 | `p-hush-hush-trailer` (publicado) |
+| `L110` | Finale | Becca Fitzpatrick | Fantasia | Bom | A definir | Não | /?livro=L110 | `p-hush-hush-trailer` (publicado) |
+| `L111` | Sussurro | Becca Fitzpatrick | Fantasia | Bom | A definir | Não | /?livro=L111 | `p-hush-hush-trailer` (publicado), `p-2026-12-22-nostalgia-2012` (ideia) |
+| `L112` | O Herói Perdido | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L112 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L113` | O Filho de Netuno | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L113 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L114` | A Marca de Atena | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L114 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L115` | O Sangue do Olimpo | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L115 | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
+| `L116` | Cidade dos Ossos | Cassandra Clare | Fantasia | Bom | A definir | Não | /?livro=L116 | `p-2027-01-03-kit-instrumentos-mortais` (ideia) |
+| `L117` | Cidade das Cinzas | Cassandra Clare | Fantasia | Bom | A definir | Não | /?livro=L117 | `p-2027-01-03-kit-instrumentos-mortais` (ideia) |
+| `L118` | Cidade de Vidro | Cassandra Clare | Fantasia | Bom | A definir | Não | /?livro=L118 | `p-2027-01-03-kit-instrumentos-mortais` (ideia) |
+| `L119` | Cidade dos Anjos Caídos | Cassandra Clare | Fantasia | Bom | A definir | Não | /?livro=L119 | `p-2027-01-03-kit-instrumentos-mortais` (ideia) |
+| `L120` | Cidade das Almas Perdidas | Cassandra Clare | Fantasia | Bom | A definir | Não | /?livro=L120 | `p-2027-01-03-kit-instrumentos-mortais` (ideia) |
+| `L121` | Cidade do Fogo Celestial | Cassandra Clare | Fantasia | Bom | A definir | Não | /?livro=L121 | `p-2027-01-03-kit-instrumentos-mortais` (ideia) |
+| `L122` | O Ladrão de Raios | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L122 | `p-2026-12-20-kit-percy-jackson` (ideia) |
+| `L123` | O Mar de Monstros | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L123 | `p-2026-12-20-kit-percy-jackson` (ideia) |
+| `L124` | A Maldição do Titã | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L124 | `p-2026-12-20-kit-percy-jackson` (ideia) |
+| `L125` | A Batalha do Labirinto | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L125 | `p-2026-12-20-kit-percy-jackson` (ideia) |
+| `L126` | O Último Olimpiano | Rick Riordan | Fantasia | Bom | A definir | Não | /?livro=L126 | `p-2026-12-20-kit-percy-jackson` (ideia) |

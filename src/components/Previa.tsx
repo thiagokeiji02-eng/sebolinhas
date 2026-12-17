@@ -37,10 +37,12 @@ type Props = {
   livro: Livro;
   naSacola: boolean;
   onAdicionar: () => void;
+  onRemover?: () => void;
+  onVerSacola?: () => void;
   onVoltar: () => void;
 };
 
-export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props) {
+export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerSacola, onVoltar }: Props) {
   const reduzir = useReducedMotion() ?? false;
   const livroRef = useRef<FlipApi>(null);
   const aberturaTimer = useRef<number | undefined>(undefined);
@@ -202,7 +204,7 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
           >
             Ver detalhes
           </button>
-          <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} />
+          <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} onRemover={onRemover} onVerSacola={onVerSacola} />
         </div>
       </div>
     </motion.div>

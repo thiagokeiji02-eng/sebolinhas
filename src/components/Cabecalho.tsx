@@ -15,6 +15,8 @@ import { ouvirTrava, rolagemTravada } from "@/lib/travaRolagem";
 
 type Props = {
   itensNaSacola: number;
+  sacolaAberta?: boolean;
+  onAbrirSacola?: (botao: HTMLElement | null) => void;
   /** Em qual página o cabeçalho está: muda os links e mostra (ou não) a busca. */
   pagina: "inicio" | "acervo";
   /** Livros para as sugestões da busca (só na página inicial). */
@@ -44,12 +46,19 @@ const MOSTRAR_SACOLA_MS = 1500;
  * Cabeçalho do site: logo, busca no centro, Acervo e Sobre, sacola com contador.
  * No acervo a busca fica no topo da própria página, então o cabeçalho não repete o campo.
  */
-export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: Props) {
+export function Cabecalho({
+  itensNaSacola,
+  sacolaAberta = false,
+  onAbrirSacola,
+  pagina,
+  livros = [],
+  onAbrirLivro,
+}: Props) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [busca, setBusca] = useState("");
   const idMenu = useId();
   const router = useRouter();
-  const cabecalho = useAutoEsconder({ busca, menuAberto, itensNaSacola });
+  const cabecalho = useAutoEsconder({ busca, menuAberto, sacolaAberta, itensNaSacola });
   const LINKS = linksDa(pagina);
   const comBusca = pagina === "inicio";
   const botaoMenu = useRef<HTMLButtonElement>(null);
@@ -133,7 +142,7 @@ export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: 
               </li>
             ))}
           </ul>
-          <Sacola itens={itensNaSacola} />
+          <Sacola itens={itensNaSacola} aberta={sacolaAberta} onAbrir={onAbrirSacola} />
           <button
             ref={botaoMenu}
             type="button"
@@ -194,19 +203,21 @@ export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: 
 function useAutoEsconder({
   busca,
   menuAberto,
+  sacolaAberta,
   itensNaSacola,
 }: {
   busca: string;
   menuAberto: boolean;
+  sacolaAberta: boolean;
   itensNaSacola: number;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const travas = useRef({ busca, menuAberto });
+  const travas = useRef({ busca, menuAberto, sacolaAberta });
   const mostrar = useRef<(fixarPorMs?: number) => void>(() => {});
 
   useEffect(() => {
-    travas.current = { busca, menuAberto };
-  }, [busca, menuAberto]);
+    travas.current = { busca, menuAberto, sacolaAberta };
+  }, [busca, menuAberto, sacolaAberta]);
 
   useEffect(() => {
     const el = ref.current;
@@ -235,8 +246,8 @@ function useAutoEsconder({
     // Não esconder com o teclado dentro do cabeçalho, busca com foco ou texto,
     // gaveta aberta ou logo depois de um livro entrar na sacola.
     const podeEsconder = () => {
-      const { busca, menuAberto } = travas.current;
-      if (menuAberto || busca.trim() !== "") return false;
+      const { busca, menuAberto, sacolaAberta } = travas.current;
+      if (menuAberto || sacolaAberta || busca.trim() !== "") return false;
       if (performance.now() < fixadoAte) return false;
       const ativo = document.activeElement;
       if (ativo instanceof HTMLElement && el.contains(ativo)) {
@@ -320,8 +331,8 @@ function useAutoEsconder({
 
   // Gaveta aberta: o cabeçalho fica à vista.
   useEffect(() => {
-    if (menuAberto) mostrar.current();
-  }, [menuAberto]);
+    if (menuAberto || sacolaAberta) mostrar.current();
+  }, [menuAberto, sacolaAberta]);
 
   // Livro novo na sacola: mostra o cabeçalho por um momento, para ver o contador.
   const itensAntes = useRef(itensNaSacola);
@@ -336,39 +347,58 @@ function useAutoEsconder({
 /**
  * Sacola com contador: o número novo sobe e o antigo sai por cima.
  * A bolinha cheia é cobre (acento): tinta sobre cobre dá só 4,27:1, então o fundo é
- * cobre-texto com número branco (6,37:1). O contador é informação, não ação.
+ * cobre-texto com número branco (6,37:1). Agora abre a gaveta da sacola.
  */
-function Sacola({ itens }: { itens: number }) {
+function Sacola({
+  itens,
+  aberta,
+  onAbrir,
+}: {
+  itens: number;
+  aberta: boolean;
+  onAbrir?: (botao: HTMLElement | null) => void;
+}) {
+  const botaoRef = useRef<HTMLButtonElement>(null);
+  const resumo = itens === 0 ? "Sacola vazia" : itens === 1 ? "Sacola: 1 livro" : `Sacola: ${itens} livros`;
+
   return (
-    <p className="inline-flex h-11 items-center gap-2 rounded-m px-3 font-medium text-texto">
-      <IconeSacola aria-hidden />
-      {/* A parte visível (palavra e bolinha, que tem dois números durante a troca) fica
-          fora do leitor de tela; ele lê só o texto abaixo, uma vez. */}
-      <span aria-hidden className="hidden sm:inline">
-        Sacola
-      </span>
-      <span
-        aria-hidden
-        className={`relative inline-flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-pilula px-1.5 text-[13px] font-semibold tabular-nums transition-colors duration-200 ease-marca ${
-          itens > 0 ? "bg-cobre-texto text-superficie" : "bg-superficie text-texto-2 ring-1 ring-borda"
-        }`}
+    <>
+      <button
+        ref={botaoRef}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={aberta}
+        aria-label={itens === 0 ? "Abrir sacola (vazia)" : `Abrir sacola (${itens === 1 ? "1 livro" : `${itens} livros`})`}
+        onClick={() => onAbrir?.(botaoRef.current)}
+        className="pressionavel inline-flex h-11 items-center gap-2 rounded-m px-3 font-medium text-texto hover:bg-superficie"
       >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={itens}
-            initial={{ y: "100%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "-100%", opacity: 0 }}
-            transition={{ duration: 0.25, ease: EASE_MARCA }}
-            className="block"
-          >
-            {itens}
-          </motion.span>
-        </AnimatePresence>
-      </span>
+        <IconeSacola aria-hidden />
+        <span aria-hidden className="hidden sm:inline">
+          Sacola
+        </span>
+        <span
+          aria-hidden
+          className={`relative inline-flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-pilula px-1.5 text-[13px] font-semibold tabular-nums transition-colors duration-200 ease-marca ${
+            itens > 0 ? "bg-cobre-texto text-superficie" : "bg-superficie text-texto-2 ring-1 ring-borda"
+          }`}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={itens}
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "-100%", opacity: 0 }}
+              transition={{ duration: 0.25, ease: EASE_MARCA }}
+              className="block"
+            >
+              {itens}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      </button>
       <span className="sr-only" aria-live="polite">
-        {itens === 0 ? "Sacola vazia" : itens === 1 ? "Sacola: 1 livro" : `Sacola: ${itens} livros`}
+        {resumo}
       </span>
-    </p>
+    </>
   );
 }

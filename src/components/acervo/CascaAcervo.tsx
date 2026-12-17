@@ -5,15 +5,27 @@ import { MotionConfig } from "motion/react";
 import { useSacola } from "@/lib/sacola";
 import { Cabecalho } from "../Cabecalho";
 import { RolagemSuave } from "../RolagemSuave";
+import { ProvedorSacola, useSacolaUi } from "../SacolaGaveta";
 
 /**
  * Moldura da página do acervo: rolagem suave, cabeçalho (com a sacola compartilhada)
  * e o rodapé. Fica fora do Suspense da grade, então aparece já no primeiro HTML.
  */
 export function CascaAcervo({ children, rodape }: { children: ReactNode; rodape: ReactNode }) {
-  const { ids } = useSacola();
   return (
     <MotionConfig reducedMotion="user">
+      <ProvedorSacola pagina="acervo">
+        <CascaConteudo rodape={rodape}>{children}</CascaConteudo>
+      </ProvedorSacola>
+    </MotionConfig>
+  );
+}
+
+function CascaConteudo({ children, rodape }: { children: ReactNode; rodape: ReactNode }) {
+  const { ids } = useSacola();
+  const { aberta: sacolaAberta, abrirSacola } = useSacolaUi();
+  return (
+    <>
       <RolagemSuave />
       <a
         href="#conteudo-principal"
@@ -21,12 +33,12 @@ export function CascaAcervo({ children, rodape }: { children: ReactNode; rodape:
       >
         Pular para o conteúdo
       </a>
-      <Cabecalho pagina="acervo" itensNaSacola={ids.length} />
+      <Cabecalho pagina="acervo" itensNaSacola={ids.length} sacolaAberta={sacolaAberta} onAbrirSacola={abrirSacola} />
       <main id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
       {rodape}
-    </MotionConfig>
+    </>
   );
 }
 

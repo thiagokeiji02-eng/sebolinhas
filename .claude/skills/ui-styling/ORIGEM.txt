@@ -1,0 +1,5 @@
+Skill: ui-styling
+Origem: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (.claude/skills/ui-styling) commit d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f
+Licenca: MIT (fontes OFL)
+Conteudo: scripts Python; fontes .ttf OFL
+Instalada em 2026-12-05 a pedido do Thiago (interface do app Retencao), copiada da pasta revisada.

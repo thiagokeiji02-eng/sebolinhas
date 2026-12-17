@@ -1,0 +1,5 @@
+Skill: web-design-guidelines
+Origem: https://github.com/vercel-labs/agent-skills (skills/web-design-guidelines) commit 5a37a6329fbad3666c3207392a6a7c0110e92efb
+Licenca: sem arquivo de licenca no repo
+Conteudo: so texto; baixa as regras de github.com/vercel-labs/web-interface-guidelines quando usada
+Instalada em 2026-12-05 a pedido do Thiago (interface do app Retencao), copiada da pasta revisada.

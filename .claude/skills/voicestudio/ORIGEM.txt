@@ -1,0 +1,8 @@
+﻿Skill: voicestudio
+Origem: https://github.com/debpalash/VoiceStudio/tree/main/skills/voicestudio
+Autor: debpalash | Licenca do repositorio: AGPL-3.0 | 128.717 estrelas (16/12/2026)
+Commit do SKILL.md: daa7024489c54117cc2c6299b12585e15b82bf2c
+Instalada em: 16/12/2026, copiada a mao (sem npx skills add), revisada pelo Claude
+Conteudo: so SKILL.md (texto). Sem scripts, hooks ou binarios.
+Depende do app VoiceStudio rodando em http://localhost:3900 (instalador em C:\Users\thiag\Videos\Estudio\05_ferramentas\voicestudio-instalador)
+Atencao: modelo padrao OmniVoice e CC-BY-NC (nao comercial). Para cliente, usar motor com licenca comercial (ex.: Chatterbox, MIT).

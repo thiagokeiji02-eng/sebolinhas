@@ -12,6 +12,7 @@ import { IconeSeta } from "./Icones";
 import { LivroAberto } from "./LivroAberto";
 import { Revelar } from "./Revelar";
 import { RolagemSuave } from "./RolagemSuave";
+import { ProvedorSacola, useSacolaUi } from "./SacolaGaveta";
 
 type Props = {
   /** O acervo inteiro: a estante mostra só as novidades, a busca procura em tudo. */
@@ -24,19 +25,54 @@ type Props = {
 };
 
 /**
- * A loja: guarda o estado compartilhado (livro aberto) e monta a página.
+ * A loja: guarda o estado compartilhado (livro aberto e sacola) e monta a página.
  * A sacola fica no localStorage (lib/sacola), igual no acervo.
  * MotionConfig reducedMotion="user": com prefers-reduced-motion, o Motion tira
  * deslocamentos e escalas e mantém só os fades.
  */
 export function Vitrine({ livros, abertura, children, rodape }: Props) {
   const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha(livros);
-  const { ids: sacola, adicionar } = useSacola();
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <ProvedorSacola pagina="inicio" livros={livros} onAbrirLivro={(l) => abrir(l, null, null)}>
+        <VitrineConteudo
+          livros={livros}
+          abertura={abertura}
+          rodape={rodape}
+          ficha={ficha}
+          abrir={abrir}
+          trocar={trocar}
+          fechar={fechar}
+          abertoId={abertoId}
+          voar={voar}
+        >
+          {children}
+        </VitrineConteudo>
+      </ProvedorSacola>
+    </MotionConfig>
+  );
+}
+
+function VitrineConteudo({
+  livros,
+  abertura,
+  children,
+  rodape,
+  ficha,
+  abrir,
+  trocar,
+  fechar,
+  abertoId,
+  voar,
+}: Props & ReturnType<typeof useFicha>) {
+  const { ids: sacola, adicionar, remover } = useSacola();
+  const { aberta: sacolaAberta, abrirSacola } = useSacolaUi();
   const estante = useMemo(() => livrosDaEstante(livros), [livros]);
   const aberto = ficha?.livro ?? null;
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <RolagemSuave />
       <a
         href="#conteudo-principal"
@@ -44,7 +80,14 @@ export function Vitrine({ livros, abertura, children, rodape }: Props) {
       >
         Pular para o conteúdo
       </a>
-      <Cabecalho pagina="inicio" itensNaSacola={sacola.length} livros={livros} onAbrirLivro={(l, campo) => abrir(l, null, campo)} />
+      <Cabecalho
+        pagina="inicio"
+        itensNaSacola={sacola.length}
+        sacolaAberta={sacolaAberta}
+        onAbrirSacola={abrirSacola}
+        livros={livros}
+        onAbrirLivro={(l, campo) => abrir(l, null, campo)}
+      />
 
       <main id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
         {abertura}
@@ -100,12 +143,17 @@ export function Vitrine({ livros, abertura, children, rodape }: Props) {
             voar={voar}
             naSacola={sacola.includes(aberto.id)}
             onAdicionar={() => adicionar(aberto.id)}
+            onRemover={() => remover(aberto.id)}
+            onVerSacola={() => {
+              fechar();
+              window.setTimeout(() => abrirSacola(), 60);
+            }}
             onFechar={fechar}
             sugestoes={parecidos(aberto, livros)}
             onEscolherSugestao={trocar}
           />
         )}
       </AnimatePresence>
-    </MotionConfig>
+    </>
   );
 }
