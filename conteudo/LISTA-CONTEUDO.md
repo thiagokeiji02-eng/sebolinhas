@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **17/12/2026**, por **Antigravity (PC Thiago)**.
+Última atualização: **17/12/2026**, por **Claude Code (PC Thiago)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -32,7 +32,7 @@
 
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
-| — | _Nenhum item em produção neste momento._ | — | — | — | — |
+| `p-2026-12-19-presentes-natal` `[~]` | 5 livros para dar de presente neste Natal (carrossel Feed, 7 lâminas) | `L048`, `L049`, `L018`, `L052` + *Mulherzinhas* (fora do acervo; escolha do Thiago no lugar de `L026`) | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-19_presentes-natal-carrossel/` | 17/12/2026 |
 
 ---
 
@@ -210,3 +210,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 17/12/2026 | Antigravity (PC Thiago) | Criação do documento único com os 16 posts do cronograma oficial e 26 ideias (25 + 1 bônus) do acervo real. |
 | 17/12/2026 | Antigravity (PC Thiago) | Integração direta Dashboard (Supabase) → documentos de conteúdo (`scripts/sincronizar-dashboard-conteudo.mjs`, `npm run conteudo:sincronizar` e `npm run conteudo:vigiar`) e primeira sincronização ao vivo executada (16 postagens + 126 livros reais). |
 | 17/12/2026 | Antigravity (PC Thiago) | Atualizada regra provisória de capas ilustradas por IA (enquanto não houver fotos oficiais) em `PIPELINE.md`, `identidade-dark.md`, `animacoes-e-video.md` e `LISTA-CONTEUDO.md`, com 4 referências visuais salvas em `conteudo/biblioteca/referencias-capas/`. |
+| 17/12/2026 | Claude Code (PC Thiago) | Assumida `p-2026-12-19-presentes-natal` (`[~]`), pasta `conteudo/producoes/2026-12-19_presentes-natal-carrossel/`. Thiago trocou o 5º livro do Dashboard (`L026` O Pequeno Príncipe) por *Mulherzinhas*, que ainda não está cadastrado no acervo. |
