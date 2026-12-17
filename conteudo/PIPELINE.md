@@ -51,5 +51,7 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 1. **Ordem obrigatória de produção:** gerar e aprovar **1) voz** → **2) roteiro detalhado e frames de teste** → **3) render final**.
 2. **Voz oficial (narrador de mistério):** ElevenLabs `"Maven - True Crime & Mystery Narrator"` com legendas sincronizadas palavra por palavra via Whisper (nunca clonar vozes de pessoas reais).
 3. **Áudio e trilha:** músicas e efeitos sonoros livres de direitos autorais (ex.: Pixabay), mixados em **-14 LUFS**.
-4. **Fechamento visual obrigatório (cena final):** capa real do exemplar e cartão animado `disponível em sebolinhas · SEBO ONLINE · @sebolinhas_` nas cores da marca (`9:16`, `1080×1920`, `30 fps`).
+4. **Fechamento visual e capas (regra atualizada em 17/12/2026):**
+   - **Quando já houver foto oficial (`tem_foto: true`):** usar obrigatoriamente a foto real do exemplar (ou filmagem POV na mesa) + cartão animado `disponível em sebolinhas · SEBO ONLINE · @sebolinhas_` nas cores da marca (`9:16`, `1080×1920`, `30 fps`).
+   - **Regra provisória enquanto não houver fotos oficiais (`tem_foto: false`):** é permitido gerar **capas ilustradas provisórias por IA** em estilo **simples, bonito, leve e *aesthetic*** (seguindo `conteudo/biblioteca/identidade-dark.md` e as 4 referências visuais em `conteudo/biblioteca/referencias-capas/`). Assim que a foto oficial do exemplar for cadastrada, substituir pela foto real.
 5. **Cadência e publicação:** 3 Reels e 1 carrossel por semana, publicados entre `18h` e `21h` com capa no Reels, 3 a 5 hashtags, Colab quando aplicável e repostagem no TikTok.

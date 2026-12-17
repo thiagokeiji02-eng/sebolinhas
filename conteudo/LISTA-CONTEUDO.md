@@ -199,7 +199,7 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 
 1. Conferir se o exemplar continua `Disponível` (nunca produzir para livro `Reservado` ou `Vendido`) no dashboard/Supabase e em `conteudo/acervo/inventario-real-2026-12-16.json`.
 2. Evitar os títulos com lombada ou autor pendentes (`L050`, `L056`, `L057`, `L066`, `L072`, `L074`, `L075`, `L076`, `L087`, `L100`, `L101`) até conferência física no estoque.
-3. Seguir a Seção 4 de `conteudo/PIPELINE.md` para vídeos dark narrados: voz oficial **Maven** (ElevenLabs) → legendas **Whisper** + cenas em `9:16` (`1080×1920`, `30 fps`) → render em `-14 LUFS` com foto real da capa e cartão final `@sebolinhas_`.
+3. Seguir a Seção 4 de `conteudo/PIPELINE.md` para vídeos dark narrados: voz oficial **Maven** (ElevenLabs) → legendas **Whisper** + cenas em `9:16` (`1080×1920`, `30 fps`) → render em `-14 LUFS` com foto real da capa (ou, provisoriamente enquanto `tem_foto: false`, capa ilustrada simples/leve/*aesthetic* conforme `conteudo/biblioteca/referencias-capas/`) e cartão final `@sebolinhas_`.
 
 ---
 
@@ -209,3 +209,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 |---|---|---|
 | 17/12/2026 | Antigravity (PC Thiago) | Criação do documento único com os 16 posts do cronograma oficial e 26 ideias (25 + 1 bônus) do acervo real. |
 | 17/12/2026 | Antigravity (PC Thiago) | Integração direta Dashboard (Supabase) → documentos de conteúdo (`scripts/sincronizar-dashboard-conteudo.mjs`, `npm run conteudo:sincronizar` e `npm run conteudo:vigiar`) e primeira sincronização ao vivo executada (16 postagens + 126 livros reais). |
+| 17/12/2026 | Antigravity (PC Thiago) | Atualizada regra provisória de capas ilustradas por IA (enquanto não houver fotos oficiais) em `PIPELINE.md`, `identidade-dark.md`, `animacoes-e-video.md` e `LISTA-CONTEUDO.md`, com 4 referências visuais salvas em `conteudo/biblioteca/referencias-capas/`. |

@@ -9,7 +9,7 @@ Adaptação direta do Guia de Marca da **sebolinhas** (`AGENTS.md` e `docs/refer
 - **Sem rosto, com alma de sebo:** quem protagoniza é a história do livro e o objeto físico real (capa, papel, lombada, dedicatória).
 - **Tom de voz:** português do Brasil simples, acolhedor e curioso — sem gritaria de anúncio nem jargão técnico forçado.
 - **Nome da marca:** sempre **sebolinhas**, em minúsculas.
-- **Autenticidade no fechamento:** mesmo quando o miolo do vídeo usar cenas atmosféricas (B-roll ou IA), os segundos finais devem mostrar o exemplar real do sebo (foto real tratada em `public/livros/` ou filmagem POV das mãos na mesa).
+- **Autenticidade no fechamento (e regra provisória de capas):** quando o exemplar já tiver foto oficial (`tem_foto: true`), mostrar a foto/filmagem real do livro do sebo nos segundos finais. Enquanto o lote ainda estiver sem fotos reais (`tem_foto: false`), usar capas ilustradas provisórias por IA no padrão leve e *aesthetic* definido na Seção 5 abaixo e em `conteudo/biblioteca/referencias-capas/`.
 
 ---
 
@@ -42,3 +42,14 @@ Nunca usar laranja saturado, texturas pesadas de madeira ou filtro sépia artifi
 - **Movimento fluido e calmo:** entradas e saídas suaves com desaceleração limpa (`cubic-bezier(0.2, 0, 0, 1)`), sem quiques exagerados nem zoom piscando.
 - **Legendas:** blocos curtos de 2 a 5 palavras por vez, sincronizados à fala, com realce na palavra-chave usando verde (`#7DBA5E` ou `#DDEBD8`) ou cobre (`#C2783F`) para novidades.
 - **Áudio:** voz clara em primeiro plano (`-14 LUFS` integrado aproximado), trilha instrumental baixa por baixo (`-24` a `-28 dB` abaixo da voz) e som orgânico sutil de página virando na revelação do livro.
+
+---
+
+## 5. Capas ilustradas provisórias por IA (regra temporária até termos fotos oficiais)
+
+Enquanto os exemplares físicos ainda não têm foto oficial (`tem_foto: false`), as artes de apoio (carrosséis, capas de Reels, fechamento de vídeos) podem usar **capas ilustradas provisórias geradas por IA**, seguindo as 4 referências salvas em `conteudo/biblioteca/referencias-capas/`:
+
+- **Estética aprovada:** simples, leve, editorial e *aesthetic* — alternando entre silhuetas minimalistas (`ref-01`), ilustração guache aconchegante (`ref-02`), flat editorial limpo (`ref-03`) e composição botânica literária clássica (`ref-04`).
+- **Composição:** poucos elementos simbólicos ligados ao livro (1 a 3 ícones/cenas), bastante área de respiro, paleta suave harmônica com a **sebolinhas** e tipografia legível com título e autor corretos em português.
+- **O que evitar:** estilo 3D plástico, excesso de detalhes carregados, hiper-realismo brilhante, neon ou texturas pesadas de papel velho/sépia.
+- **Substituição obrigatória depois:** toda capa gerada por IA é provisória e deve ser trocada pela foto real assim que o exemplar for fotografado.
