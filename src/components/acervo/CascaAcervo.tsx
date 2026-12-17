@@ -15,19 +15,29 @@ export function CascaAcervo({ children, rodape }: { children: ReactNode; rodape:
   return (
     <MotionConfig reducedMotion="user">
       <RolagemSuave />
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-m focus:bg-superficie focus:px-4 focus:font-semibold focus:text-verde-acao focus:shadow-2 focus:outline-2 focus:outline-offset-2 focus:outline-foco"
+      >
+        Pular para o conteúdo
+      </a>
       <Cabecalho pagina="acervo" itensNaSacola={ids.length} />
-      <main className="flex-1">{children}</main>
+      <main id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
+        {children}
+      </main>
       {rodape}
     </MotionConfig>
   );
 }
 
 /** O que aparece enquanto a grade lê os filtros do endereço. */
-export function AcervoCarregando({ total }: { total: number }) {
+export function AcervoCarregando({ total }: { total?: number }) {
   return (
     <div aria-busy="true" className="mx-auto w-full max-w-[1400px] px-4 pt-8 pb-16 md:px-8 md:pt-12 lg:px-12">
       <h1 className="titulo text-[32px] leading-10 md:text-[40px] md:leading-[48px]">Acervo completo</h1>
-      <p className="mt-2 text-lg leading-7 text-texto-2">{total} livros usados. Carregando a estante…</p>
+      <p className="mt-2 text-lg leading-7 text-texto-2 tabular-nums">
+        {typeof total === "number" ? `${total} livros usados. ` : ""}Carregando a estante…
+      </p>
       <div className="mt-6 h-12 max-w-[640px] rounded-m border border-borda bg-superficie" />
       <ul aria-hidden className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 md:gap-x-6 xl:grid-cols-5 min-[87.5rem]:grid-cols-6">
         {Array.from({ length: 12 }, (_, i) => (

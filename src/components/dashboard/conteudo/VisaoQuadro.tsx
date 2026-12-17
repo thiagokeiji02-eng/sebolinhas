@@ -5,7 +5,7 @@ import { useDroppable } from "@dnd-kit/core";
 import { AnimatePresence, motion } from "motion/react";
 import { Pencil, Plus, TriangleAlert } from "lucide-react";
 import { estaAtrasada, type Etapa, type Postagem } from "@/data/conteudo";
-import { CURVA, MOLA, MOLA_RAPIDA } from "../movimento";
+import { CURVA, MOLA, MOLA_RAPIDA, SAIDA } from "../movimento";
 import { CartaoQuadro, useTela } from "./Cartoes";
 import { acoes } from "./loja";
 import { ICONE_ETAPA } from "./Marcas";
@@ -19,7 +19,7 @@ export function VisaoQuadro({ postagens, aoCriar }: { postagens: Postagem[]; aoC
           key={e.id}
           role="listitem"
           className="ct-quadro__coluna-envoltorio"
-          variants={{ fora: { opacity: 0, y: 8 }, dentro: { opacity: 1, y: 0, transition: { duration: 0.32, ease: CURVA, delay: i * 0.035 } } }}
+          variants={{ fora: { opacity: 0, y: 6 }, dentro: { opacity: 1, y: 0, transition: { duration: 0.22, ease: CURVA, delay: i * 0.018 } } }}
         >
           <Coluna etapa={e} postagens={postagens.filter((p) => p.etapa === e.id)} aoCriar={() => aoCriar(e.id)} />
         </motion.div>
@@ -89,7 +89,7 @@ function Coluna({ etapa, postagens, aoCriar }: { etapa: Etapa; postagens: Postag
               className="ct-coluna__item"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.12 } }}
+              exit={{ opacity: 0, scale: 0.96, transition: SAIDA }}
               transition={MOLA}
             >
               <CartaoQuadro p={p} />

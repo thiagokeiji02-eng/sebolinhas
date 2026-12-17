@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -14,6 +14,7 @@ import { formatarPreco, type Livro } from "@/data/livros";
 import { Capa } from "./Capa";
 import { SeloEstado, SeloNovidade } from "./SeloEstado";
 import { IconeSeta } from "./Icones";
+import { EASE_MARCA } from "./movimento";
 
 const LinkMovel = motion.create(Link);
 
@@ -32,6 +33,8 @@ const ALTURA_BASE_MAX = 138;
 /** Altura fixa no celular, onde o efeito vem da rolagem e não do mouse. */
 const ALTURA_TOQUE = 170;
 const ESPACO = 12;
+/** Espaçamento entre os livros na fileira do celular (gap-6). */
+const ESPACO_TOQUE = 24;
 /** Padding lateral da fileira no computador (px-6). */
 const MARGEM = 24;
 /**
@@ -40,11 +43,11 @@ const MARGEM = 24;
  */
 const MOLA = { stiffness: 320, damping: 42, mass: 1 };
 
-/** true em telas de toque, onde não existe "passar o mouse". */
+/** true em telas de toque ou estreitas (< 768 px), onde a estante vira carrossel horizontal. */
 function useToque() {
   const [toque, setToque] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)");
     const atualizar = () => setToque(!mq.matches);
     atualizar();
     mq.addEventListener("change", atualizar);
@@ -97,6 +100,7 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
   // Livros + cartão do fim, para a lupa tratar o cartão como mais um volume.
   const itens = useMemo(() => (fim ? [...livros, FIM] : livros), [livros, fim]);
   const [base, setBase] = useState(ALTURA_BASE_MAX);
+  const [larguraFileira, setLarguraFileira] = useState(0);
   const area = useRef<HTMLDivElement>(null);
   const fileira = useRef<HTMLDivElement>(null);
 
@@ -106,8 +110,9 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
   const intensidadeAlvo = useMotionValue(0);
   const intensidade = useSpring(intensidadeAlvo, MOLA);
 
-  // Celular: centro da fileira em coordenadas da tela.
-  const focoToque = useMotionValue(Infinity);
+  // Celular: scrollLeft e largura visível da fileira em MotionValues (zero getBoundingClientRect por quadro).
+  const rolagem = useMotionValue(0);
+  const larguraVisivel = useMotionValue(0);
 
   // No computador: ajusta o tamanho de repouso para a estante caber na tela,
   // deixando folga para o livro aumentado.
@@ -117,6 +122,7 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
     const medir = () => {
       const largura = el.clientWidth;
       const proporcaoMedia = itens.reduce((s, l) => s + l.proporcao * l.altura, 0);
+      if (proporcaoMedia <= 0) return;
       const folgaLupa = ALTURA_BASE_MAX * (AUMENTO - 1) * 1.4;
       const cabe = (largura - folgaLupa - ESPACO * (itens.length - 1) - 48) / proporcaoMedia;
       setBase(Math.max(56, Math.min(ALTURA_BASE_MAX, cabe)));
@@ -127,49 +133,64 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
     return () => ro.disconnect();
   }, [toque, itens]);
 
-  // Centros de repouso de cada livro, calculados (não medidos): o layout nunca muda com a lupa.
-  const geometria = useMemo<Geometria>(() => {
-    const larguras = itens.map((l) => base * l.altura * l.proporcao);
-    const centros: number[] = [];
-    let x = MARGEM;
-    for (const w of larguras) {
-      centros.push(x + w / 2);
-      x += w + ESPACO;
-    }
-    return { larguras, centros };
-  }, [itens, base]);
-
-  // No celular: o "foco" é o centro da fileira, e o livro mais próximo dele cresce.
+  // No celular: mede a largura visível da fileira só quando o container muda de tamanho.
   useEffect(() => {
     const el = fileira.current;
     if (!toque || !el) {
-      focoToque.set(Infinity);
+      larguraVisivel.set(0);
       return;
     }
+    const medir = () => {
+      const w = el.clientWidth;
+      setLarguraFileira(w);
+      larguraVisivel.set(w);
+    };
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [toque, larguraVisivel]);
+
+  // Centros de repouso de cada livro, calculados (não medidos): o layout nunca muda com a lupa.
+  const geometria = useMemo<Geometria>(() => {
+    const alturaBase = toque ? ALTURA_TOQUE : base;
+    const espaco = toque ? ESPACO_TOQUE : ESPACO;
+    const primeiraProporcao = livros[0]?.proporcao ?? 0.69;
+    const larguras = itens.map((l) => alturaBase * l.altura * l.proporcao);
+    const centros: number[] = [];
+    let x = toque ? Math.max(0, larguraFileira / 2 - (ALTURA_TOQUE * primeiraProporcao) / 2) : MARGEM;
+    for (const w of larguras) {
+      centros.push(x + w / 2);
+      x += w + espaco;
+    }
+    return { larguras, centros };
+  }, [itens, base, toque, larguraFileira, livros]);
+
+  // No celular: atualiza scrollLeft passivamente e destaca o livro mais próximo do centro.
+  useEffect(() => {
+    const el = fileira.current;
+    if (!toque || !el) return;
     const atualizar = () => {
-      const r = el.getBoundingClientRect();
-      const centro = r.left + r.width / 2;
-      focoToque.set(centro);
-      let maisPerto: string | undefined;
+      const sl = el.scrollLeft;
+      rolagem.set(sl);
+      const centro = sl + el.clientWidth / 2;
+      let maisPerto = -1;
       let menor = Infinity;
-      el.querySelectorAll<HTMLElement>("[data-livro]").forEach((b) => {
-        const br = b.getBoundingClientRect();
-        const d = Math.abs(br.left + br.width / 2 - centro);
+      for (let i = 0; i < geometria.centros.length; i++) {
+        const d = Math.abs(geometria.centros[i] - centro);
         if (d < menor) {
           menor = d;
-          maisPerto = b.dataset.livro;
+          maisPerto = i;
         }
-      });
-      setDestaque(maisPerto === FIM.id ? "fim" : (livros.find((l) => l.id === maisPerto) ?? null));
+      }
+      if (maisPerto < 0) setDestaque(null);
+      else if (fim && maisPerto === livros.length) setDestaque("fim");
+      else setDestaque(livros[maisPerto] ?? null);
     };
     atualizar();
     el.addEventListener("scroll", atualizar, { passive: true });
-    window.addEventListener("resize", atualizar);
-    return () => {
-      el.removeEventListener("scroll", atualizar);
-      window.removeEventListener("resize", atualizar);
-    };
-  }, [toque, livros, focoToque]);
+    return () => el.removeEventListener("scroll", atualizar);
+  }, [toque, livros, fim, geometria, rolagem]);
 
   const lupaAtiva = !toque && !reduzir;
 
@@ -200,7 +221,7 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
           }
           style={
             toque
-              ? { paddingInline: `calc(50% - ${(ALTURA_TOQUE * livros[0].proporcao) / 2}px)` }
+              ? { paddingInline: `calc(50% - ${(ALTURA_TOQUE * (livros[0]?.proporcao ?? 0.69)) / 2}px)` }
               : { gap: ESPACO, height: base * AUMENTO + 8 }
           }
         >
@@ -212,9 +233,11 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
               geometria={geometria}
               foco={foco}
               intensidade={intensidade}
-              focoToque={focoToque}
+              rolagem={rolagem}
+              larguraVisivel={larguraVisivel}
               base={base}
               toque={toque}
+              reduzir={reduzir}
               lupaAtiva={lupaAtiva}
               oculto={abertoId === livro.id}
               onAbrir={onAbrir}
@@ -231,9 +254,11 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
               geometria={geometria}
               foco={foco}
               intensidade={intensidade}
-              focoToque={focoToque}
+              rolagem={rolagem}
+              larguraVisivel={larguraVisivel}
               base={base}
               toque={toque}
+              reduzir={reduzir}
               lupaAtiva={lupaAtiva}
               onDestaque={() => setDestaque("fim")}
               onFoco={() => lupaAtiva && mirar(geometria.centros[livros.length])}
@@ -254,20 +279,21 @@ type Transformacao = {
   geometria: Geometria;
   foco: MotionValue<number>;
   intensidade: MotionValue<number>;
-  focoToque: MotionValue<number>;
+  rolagem: MotionValue<number>;
+  larguraVisivel: MotionValue<number>;
   base: number;
   toque: boolean;
+  reduzir: boolean;
   lupaAtiva: boolean;
 };
 
 /**
  * Tamanho e movimento de um volume da prateleira (livro ou cartão do fim).
  * Computador: escala e deslocamento saem direto das duas molas, sem medir nada por quadro.
- * Celular: escala pela distância ao centro da fileira, para não brigar com a rolagem.
+ * Celular: escala pela distância calculada entre scrollLeft + largura/2 e geometria.centros[indice].
  */
 function useVolume(
-  ref: RefObject<HTMLElement | null>,
-  { indice, geometria, foco, intensidade, focoToque, base, toque, lupaAtiva }: Transformacao,
+  { indice, geometria, foco, intensidade, rolagem, larguraVisivel, base, toque, reduzir, lupaAtiva }: Transformacao,
   forma: { proporcao: number; altura: number },
 ) {
   const escalaLupa = useTransform([foco, intensidade], ([x, k]: number[]) =>
@@ -277,9 +303,14 @@ function useVolume(
     indice < geometria.larguras.length ? lupa(x, k, geometria, indice).x : 0,
   );
 
-  const distancia = useTransform(focoToque, (x) => {
-    const r = ref.current?.getBoundingClientRect();
-    return r ? x - (r.left + r.width / 2) : Infinity;
+  const centroItem = useMotionValue(geometria.centros[indice] ?? 0);
+  useEffect(() => {
+    centroItem.set(geometria.centros[indice] ?? 0);
+  }, [centroItem, geometria, indice]);
+
+  const distancia = useTransform([rolagem, larguraVisivel, centroItem], ([sl, w, c]: number[]) => {
+    if (w <= 0) return indice === 0 ? 0 : 180;
+    return sl + w / 2 - c;
   });
   const escalaToqueAlvo = useTransform(distancia, [-180, 0, 180], [0.86, 1.12, 0.86]);
   const escalaToque = useSpring(escalaToqueAlvo, MOLA);
@@ -289,7 +320,7 @@ function useVolume(
     height: alturaRepouso,
     width: alturaRepouso * forma.proporcao,
     transformOrigin: "50% 100%",
-    ...(toque ? { scale: escalaToque } : lupaAtiva ? { scale: escalaLupa, x: xLupa } : {}),
+    ...(reduzir ? {} : toque ? { scale: escalaToque } : lupaAtiva ? { scale: escalaLupa, x: xLupa } : {}),
   };
 }
 
@@ -304,7 +335,7 @@ type ItemProps = Transformacao & {
 
 function LivroNaEstante({ livro, oculto, onAbrir, onDestaque, onFoco, onSaida, ...volume }: ItemProps) {
   const ref = useRef<HTMLButtonElement>(null);
-  const estilo = useVolume(ref, volume, livro);
+  const estilo = useVolume(volume, livro);
 
   return (
     <motion.button
@@ -345,11 +376,9 @@ type CartaoFimProps = Transformacao & {
 
 /** O último "livro" da prateleira: leva ao acervo completo. */
 function CartaoFim({ href, total, onDestaque, onFoco, onSaida, ...volume }: CartaoFimProps) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const estilo = useVolume(ref, volume, FIM);
+  const estilo = useVolume(volume, FIM);
   return (
     <LinkMovel
-      ref={ref}
       href={href}
       data-livro={FIM.id}
       aria-label={`Ver todos os livros: ${total} no acervo completo`}
@@ -379,12 +408,12 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
           key={livro.id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.18, ease: EASE_MARCA }}
           className="flex flex-col items-center"
         >
           <p className="titulo text-[22px] leading-[30px] md:text-2xl md:leading-8">{livro.titulo}</p>
           <p className="mt-1 text-sm text-texto-2">
-            {livro.autor}, {livro.ano}
+            {livro.autor}, <span className="tabular-nums">{livro.ano}</span>
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
             {livro.novidade && <SeloNovidade />}
@@ -397,11 +426,11 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
           key="fim"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.18, ease: EASE_MARCA }}
           className="flex flex-col items-center"
         >
           <p className="titulo text-[22px] leading-[30px] md:text-2xl md:leading-8">O acervo completo</p>
-          <p className="mt-1 text-sm text-texto-2">
+          <p className="mt-1 text-sm text-texto-2 tabular-nums">
             {total} livros, com filtros por gênero, idade do leitor, estado e preço.
           </p>
         </motion.div>
@@ -410,7 +439,7 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
           key="dica"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: 0.18, ease: EASE_MARCA }}
           className="pt-3 text-texto-3"
         >
           {/* Decidido no CSS (globals.css): o texto certo já vem no HTML, sem trocar na

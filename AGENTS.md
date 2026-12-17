@@ -99,14 +99,24 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
 4. **Git.** Commit só quando o Thiago pedir. Não troque de branch nem use `stash`, `checkout` ou
    `reset` para desfazer o trabalho de outro agente. Mensagens de commit em português.
 5. **Conferir antes de entregar:** `npx tsc --noEmit`, `npm run lint` e o fluxo no navegador.
-6. **Atualizar o `docs/STATUS.md` sempre** (vale para todos os agentes: Claude Code, Antigravity e
-   qualquer outro). Sempre que mexer em **qualquer coisa** — documentos, código de qualquer parte do
-   site ou do dashboard, ou no conceito/decisões dos dois — e antes de encerrar a sessão mesmo que a
-   tarefa tenha ficado pela metade, atualize o `docs/STATUS.md`: mude a data e quem atualizou, mova o
-   que ficou pronto, registre o que está em andamento (e quem está mexendo em quais arquivos), mudanças
-   de conceito/regras, bugs novos e próximos passos. Ao começar uma tarefa, leia o `docs/STATUS.md`
-   primeiro para saber o que o outro agente fez. Uma tarefa só termina depois que o STATUS estiver
-   atualizado.
+6. **`docs/STATUS.md` é a passagem de bastão** entre o Claude Code, o Antigravity e qualquer outro
+   agente. É o **único** arquivo de status do projeto: não crie outro (nada de STATUS na raiz,
+   CHANGELOG, NOTAS ou parecidos).
+   - **Ao começar qualquer tarefa**, leia primeiro o `docs/STATUS.md` (o que o outro agente fez, o que
+     está em andamento e em quais arquivos ele está mexendo; não mexa nesses arquivos) e este
+     `AGENTS.md`.
+   - **Sempre que alterar qualquer coisa** (código do site ou do dashboard, documentos em `docs/`,
+     propostas, decisões de conceito ou de regras), atualize o `docs/STATUS.md` antes de encerrar a
+     tarefa, mesmo que ela tenha ficado pela metade.
+   - **O que registrar:** a data em "Última atualização" e quem atualizou (`por Claude Code` ou
+     `por Antigravity`); o que ficou pronto e o que foi alterado ou decidido; o que está em andamento
+     e em quais arquivos; bugs novos; próximos passos.
+   - Edite as seções que já existem, mantendo o formato. Não apague o que o outro agente escreveu; se
+     algo dele ficou desatualizado por causa do seu trabalho, corrija e diga que foi você.
+   - Este `AGENTS.md` é a fonte única das regras e só muda quando o Thiago decidir uma regra nova.
+     A regra em `.agents/rules/atualizar-status.md` complementa esta e não a substitui.
+   - Uma tarefa só termina depois que o `docs/STATUS.md` estiver atualizado. No fim de cada resposta,
+     confirme em uma linha: "docs/STATUS.md atualizado".
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de

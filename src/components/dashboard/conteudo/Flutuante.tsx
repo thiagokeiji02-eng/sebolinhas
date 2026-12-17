@@ -12,7 +12,7 @@ export function raizPainel(de?: Element | null) {
 
 /**
  * Menu/popover flutuante preso a um elemento. Fecha com Esc, clique fora ou rolagem.
- * Surge com escala 0,96 → 1 + fade, a partir do lado em que abriu.
+ * Mede a altura real antes de pintar para garantir que nenhum botão (ex.: Excluir) fique cortado fora da tela.
  */
 export function Flutuante({
   aberto,
@@ -34,18 +34,42 @@ export function Flutuante({
   alinhar?: "inicio" | "fim";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ x: number; y: number; acima: boolean } | null>(null);
+  const [pos, setPos] = useState<{
+    x: number;
+    top: number;
+    w: number;
+    maxH: number;
+    acima: boolean;
+  } | null>(null);
 
   useLayoutEffect(() => {
-    if (!aberto || !ancora.current) return;
+    if (!aberto || !ancora.current || !ref.current) return;
     const r = ancora.current.getBoundingClientRect();
-    const alturaEstimada = 320;
-    const acima = r.bottom + alturaEstimada > window.innerHeight && r.top > alturaEstimada;
-    let x = alinhar === "fim" ? r.right - largura : r.left;
-    x = Math.max(8, Math.min(x, window.innerWidth - largura - 8));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- posição medida do DOM antes de pintar
-    setPos({ x, y: acima ? window.innerHeight - r.top + 6 : r.bottom + 6, acima });
-  }, [aberto, ancora, largura, alinhar]);
+    const margem = 12;
+    const larguraReal = Math.min(largura, window.innerWidth - 16);
+    const alturaMaxTela = Math.max(220, window.innerHeight - margem * 2);
+    const alturaMenu = Math.min(ref.current.scrollHeight || 420, alturaMaxTela);
+
+    let x = alinhar === "fim" ? r.right - larguraReal : r.left;
+    x = Math.max(8, Math.min(x, window.innerWidth - larguraReal - 8));
+
+    const espacoAbaixo = window.innerHeight - margem - (r.bottom + 6);
+    const espacoAcima = r.top - 6 - margem;
+    let top: number;
+    let acima = false;
+
+    if (espacoAbaixo >= alturaMenu) {
+      top = r.bottom + 6;
+    } else if (espacoAcima >= alturaMenu) {
+      top = r.top - 6 - alturaMenu;
+      acima = true;
+    } else {
+      top = Math.max(margem, Math.min(r.bottom + 6, window.innerHeight - alturaMenu - margem));
+      acima = top < r.top;
+    }
+
+    setPos({ x, top, w: larguraReal, maxH: alturaMaxTela, acima });
+  }, [aberto, ancora, largura, alinhar, children]);
 
   useEffect(() => {
     if (!aberto) return;
@@ -69,9 +93,8 @@ export function Flutuante({
     document.addEventListener("keydown", tecla, true);
     window.addEventListener("scroll", rolar, true);
     window.addEventListener("resize", aoFechar);
-    // Foco no primeiro item ao abrir.
     const t = requestAnimationFrame(() => {
-      ref.current?.querySelector<HTMLElement>("[data-foco-inicial], [role^=menuitem], button, input, select")?.focus();
+      ref.current?.querySelector<HTMLElement>("[data-foco-inicial], [role^=menuitem], button, select")?.focus();
     });
     return () => {
       cancelAnimationFrame(t);
@@ -82,7 +105,6 @@ export function Flutuante({
     };
   }, [aberto, aoFechar, ancora]);
 
-  /** Setas navegam entre os itens de menu. */
   const teclar = (e: KeyboardEvent) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const itens = Array.from(ref.current?.querySelectorAll<HTMLElement>("[role^=menuitem]") ?? []);
@@ -97,20 +119,31 @@ export function Flutuante({
   if (typeof document === "undefined") return null;
   return createPortal(
     <AnimatePresence>
-      {aberto && pos && (
+      {aberto && (
         <motion.div
           ref={ref}
           role={papel}
           aria-label={rotulo}
           className="ct-flutuante"
-          style={{
-            left: pos.x,
-            width: largura,
-            ...(pos.acima ? { bottom: pos.y } : { top: pos.y }),
-            transformOrigin: `${alinhar === "fim" ? "right" : "left"} ${pos.acima ? "bottom" : "top"}`,
-          }}
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1, transition: { duration: 0.2, ease: CURVA } }}
+          style={
+            pos
+              ? {
+                  left: pos.x,
+                  top: pos.top,
+                  width: pos.w,
+                  maxHeight: pos.maxH,
+                  transformOrigin: `${alinhar === "fim" ? "right" : "left"} ${pos.acima ? "bottom" : "top"}`,
+                }
+              : {
+                  left: 12,
+                  top: 12,
+                  width: Math.min(largura, window.innerWidth - 16),
+                  opacity: 0,
+                  pointerEvents: "none",
+                }
+          }
+          initial={pos ? { opacity: 0, scale: 0.96 } : { opacity: 0 }}
+          animate={pos ? { opacity: 1, scale: 1, transition: { duration: 0.2, ease: CURVA } } : { opacity: 0 }}
           exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.12, ease: CURVA } }}
           onKeyDown={teclar}
         >

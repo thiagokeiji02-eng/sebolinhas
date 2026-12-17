@@ -1,0 +1,55 @@
+# Pipeline de produção e responsáveis — sebolinhas
+
+Este arquivo centraliza **quem faz o quê** em cada vídeo ou postagem e como o trabalho passa de uma etapa para a outra entre **Thiago**, **Antigravity** e **Claude Code** (além das ferramentas externas de vídeo, voz e edição).
+
+---
+
+## 1. Papéis e responsabilidades
+
+> **Para definir agora:** preencha as colunas **Responsável** e **Ferramenta / Agente** com quem assume cada frente neste ciclo.
+
+| Etapa | Arquivo na pasta da produção | Responsável (a definir) | Ferramenta / Agente | Critério de pronto |
+|---|---|---|---|---|
+| **1. Roteiro** | `01-roteiro.md` | *A definir* | *A definir* | Gancho 0–3 s forte, sem spoiler do final, duração estimada definida e checklist anti-spoiler fechado. |
+| **2. Vídeo (cenas e montagem)** | `02-video-e-animacoes.md` + `midia/` | *A definir* | *A definir* | Cenas 9:16 separadas (POV de mãos/livro, B-roll ou prompts de IA), sem rosto, capa real do exemplar no fechamento e corte bruto montado. |
+| **3. Animações (texto e ritmo)** | `02-video-e-animacoes.md` + `midia/` | *A definir* | *A definir* | Legendas dinâmicas aplicadas na paleta da `sebolinhas`, destaques na página e transições calmas sem quique. |
+| **4. Voz e áudio** | `03-voz.md` + `midia/` | *A definir* | *A definir* | Texto limpo sem rubricas gerado em voz natural, pausas respeitadas, trilha ambiente baixa e áudio final mixado (`.wav`/`.mp3`). |
+| **5. Texto da publicação** | `04-publicacao.md` | *A definir* | *A definir* | Texto de capa (thumbnail), legenda principal (Reels), variação curta (TikTok/Shorts), hashtags e link direto do exemplar no site (`/?livro=<id>`). |
+
+---
+
+## 2. Equivalência com o dashboard (`/dashboard/conteudo`)
+
+O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tabela abaixo alinha o status técnico das produções nesta pasta com o quadro do dashboard:
+
+| Etapa no dashboard | O que acontece na pasta `conteudo/producoes/<slug>/` |
+|---|---|
+| `ideia` | Pasta criada a partir de `conteudo/modelos/` + `ficha.json` preenchida com livro disponível de `acervo/DISPONIVEIS.md`. |
+| `roteiro` | `01-roteiro.md` redigido e aprovado. |
+| `captacao` | Geração/seleção de cenas visuais (`02-video-e-animacoes.md`), captação POV do livro e geração da locução (`03-voz.md`). |
+| `edicao` | Montagem do vídeo 9:16, animações de legenda/página, mixagem de áudio e rascunho de `04-publicacao.md`. |
+| `revisao` | Conferência final: livro ainda está `Disponível`, zero spoiler do final, identidade visual em `identidade-dark.md` conferida e vídeo exportado em `midia/`. |
+| `agendado` | `04-publicacao.md` finalizado, vídeo agendado na rede e `etapaDashboard` atualizada em `ficha.json` e `CALENDARIO.md`. |
+| `publicado` | Post no ar, links verificados e status marcado como `publicado`. |
+
+---
+
+## 3. Protocolo de passagem de bastão (Thiago ↔ Antigravity ↔ Claude Code)
+
+1. **Antes de mexer em qualquer produção:** ler `acervo/DISPONIVEIS.md` (ou rodar `npm run conteudo:sincronizar`) e abrir a `ficha.json` da pasta da produção.
+2. **Ao concluir uma etapa:**
+   - Atualizar `statusEtapas` na `ficha.json` (`"pendente"` → `"em-andamento"` → `"pronto"`).
+   - Atualizar `etapaDashboard` se a etapa global tiver avançado.
+   - Atualizar a linha correspondente em `conteudo/CALENDARIO.md`.
+   - Registrar em `notas` dentro da `ficha.json` qualquer observação útil para o próximo responsável (ex.: arquivo gerado, ajuste de ritmo pedido, variação de título).
+3. **Nunca sobrescrever o trabalho da etapa anterior sem registrar:** se quem faz Vídeo, Animações ou Voz precisar encurtar ou adaptar uma frase do roteiro, atualizar o texto em `01-roteiro.md` e anotar o motivo na `ficha.json`.
+
+---
+
+## 4. Regras oficiais de vídeo aprovadas (Registro de 14 a 16/12/2026)
+
+1. **Ordem obrigatória de produção:** gerar e aprovar **1) voz** → **2) roteiro detalhado e frames de teste** → **3) render final**.
+2. **Voz oficial (narrador de mistério):** ElevenLabs `"Maven - True Crime & Mystery Narrator"` com legendas sincronizadas palavra por palavra via Whisper (nunca clonar vozes de pessoas reais).
+3. **Áudio e trilha:** músicas e efeitos sonoros livres de direitos autorais (ex.: Pixabay), mixados em **-14 LUFS**.
+4. **Fechamento visual obrigatório (cena final):** capa real do exemplar e cartão animado `disponível em sebolinhas · SEBO ONLINE · @sebolinhas_` nas cores da marca (`9:16`, `1080×1920`, `30 fps`).
+5. **Cadência e publicação:** 3 Reels e 1 carrossel por semana, publicados entre `18h` e `21h` com capa no Reels, 3 a 5 hashtags, Colab quando aplicável e repostagem no TikTok.

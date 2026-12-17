@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import type { Conversa, Mensagem } from "@/lib/sac/tipos";
 import { ATENDENTE, LIMITE_MENSAGEM } from "@/lib/sac/config";
 import { formatarWhatsapp, validarWhatsapp } from "@/lib/whatsapp";
@@ -105,18 +105,35 @@ export function MensagemChat({
 }
 
 function FormRecado({ aoEnviar }: { aoEnviar: (d: { nome: string; whatsapp: string; mensagem: string }) => void }) {
+  const uid = useId();
+  const idErro = `${uid}-erro`;
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [mensagem, setMensagem] = useState("");
-  const [erro, setErro] = useState("");
+  const [erro, setErro] = useState<{ campo: "nome" | "whatsapp" | "mensagem"; texto: string } | null>(null);
+  const nomeRef = useRef<HTMLInputElement>(null);
+  const whatsappRef = useRef<HTMLInputElement>(null);
+  const mensagemRef = useRef<HTMLTextAreaElement>(null);
 
   const enviar = (e: FormEvent) => {
     e.preventDefault();
-    if (!nome.trim()) return setErro("Escreva seu nome.");
+    if (!nome.trim()) {
+      setErro({ campo: "nome", texto: "Escreva seu nome." });
+      nomeRef.current?.focus();
+      return;
+    }
     const valido = validarWhatsapp(whatsapp);
-    if (!valido.ok) return setErro(valido.erro);
-    if (!mensagem.trim()) return setErro("Conte em poucas palavras o que você precisa.");
-    setErro("");
+    if (!valido.ok) {
+      setErro({ campo: "whatsapp", texto: valido.erro });
+      whatsappRef.current?.focus();
+      return;
+    }
+    if (!mensagem.trim()) {
+      setErro({ campo: "mensagem", texto: "Conte em poucas palavras o que você precisa." });
+      mensagemRef.current?.focus();
+      return;
+    }
+    setErro(null);
     aoEnviar({
       nome: nome.trim().slice(0, 80),
       whatsapp: formatarWhatsapp(valido.digitos),
@@ -128,13 +145,30 @@ function FormRecado({ aoEnviar }: { aoEnviar: (d: { nome: string; whatsapp: stri
     <form className="sac-cartao" onSubmit={enviar} noValidate aria-label="Deixar recado">
       <label className="sac-campo">
         Seu nome
-        <input value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="given-name" maxLength={80} />
+        <input
+          ref={nomeRef}
+          value={nome}
+          onChange={(e) => {
+            setNome(e.target.value);
+            if (erro?.campo === "nome") setErro(null);
+          }}
+          aria-invalid={erro?.campo === "nome" || undefined}
+          aria-describedby={erro?.campo === "nome" ? idErro : undefined}
+          autoComplete="given-name"
+          maxLength={80}
+        />
       </label>
       <label className="sac-campo">
         WhatsApp com DDD
         <input
+          ref={whatsappRef}
           value={whatsapp}
-          onChange={(e) => setWhatsapp(formatarWhatsapp(e.target.value))}
+          onChange={(e) => {
+            setWhatsapp(formatarWhatsapp(e.target.value));
+            if (erro?.campo === "whatsapp") setErro(null);
+          }}
+          aria-invalid={erro?.campo === "whatsapp" || undefined}
+          aria-describedby={erro?.campo === "whatsapp" ? idErro : undefined}
           inputMode="tel"
           autoComplete="tel-national"
           placeholder="(11) 98765-4321"
@@ -142,11 +176,22 @@ function FormRecado({ aoEnviar }: { aoEnviar: (d: { nome: string; whatsapp: stri
       </label>
       <label className="sac-campo">
         Mensagem
-        <textarea rows={3} value={mensagem} onChange={(e) => setMensagem(e.target.value)} maxLength={LIMITE_MENSAGEM} />
+        <textarea
+          ref={mensagemRef}
+          rows={3}
+          value={mensagem}
+          onChange={(e) => {
+            setMensagem(e.target.value);
+            if (erro?.campo === "mensagem") setErro(null);
+          }}
+          aria-invalid={erro?.campo === "mensagem" || undefined}
+          aria-describedby={erro?.campo === "mensagem" ? idErro : undefined}
+          maxLength={LIMITE_MENSAGEM}
+        />
       </label>
       {erro && (
-        <p className="sac-erro" role="alert">
-          {erro}
+        <p id={idErro} className="sac-erro" role="alert">
+          {erro.texto}
         </p>
       )}
       <button type="submit" className="sac-acao">

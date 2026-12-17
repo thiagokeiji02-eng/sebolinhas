@@ -8,7 +8,7 @@ function IconeEstado({ tipo }: { tipo: Conservacao }) {
     height: 14,
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.5,
+    strokeWidth: 1.75,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,

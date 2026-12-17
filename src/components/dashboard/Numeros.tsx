@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion, type Variants } from "motion/react";
-import { CURVA, SAIDA, memoriaNumeros, sessao } from "./movimento";
+import { CURVA, SAIDA, memoriaNumeros } from "./movimento";
 
 export type Formato = "reais" | "reais-inteiro" | "numero";
 
@@ -16,9 +16,9 @@ export const formatar = (v: number, formato: Formato) =>
 const quartica = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /**
- * Número que reconta do valor anterior até o novo (~600 ms, curva de saída).
- * Na primeira carga da sessão conta a partir de zero; depois, do último valor que mostrou
- * (ou do que a tela anterior mostrou, guardado por `id`). Com "reduzir movimento", só troca.
+ * Número que conta suavemente ao entrar na tela/aba (de 0 até o valor em 550 ms, quártica de saída)
+ * e reconta do valor atual até o novo quando o filtro muda (ex.: 6m ↔ 12m em 320 ms).
+ * Com "reduzir movimento", só troca.
  * Durante a contagem a largura fica reservada para o maior dos dois textos: nada empurra o vizinho.
  */
 export function Numero({
@@ -34,13 +34,18 @@ export function Numero({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const mostrado = useRef<number | null>(null);
+  const prevValor = useRef(valor);
+  const mudouValor = useRef(false);
   const reduzir = useReducedMotion();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const lembrado = id !== undefined ? memoriaNumeros.get(id) : undefined;
-    const de = mostrado.current ?? (sessao.entrou ? (lembrado ?? valor) : 0);
+    if (prevValor.current !== valor) {
+      prevValor.current = valor;
+      mudouValor.current = true;
+    }
+    const de = mudouValor.current ? (mostrado.current ?? valor) : 0;
     if (id !== undefined) memoriaNumeros.set(id, valor);
 
     const pinta = (v: number) => {
@@ -54,6 +59,8 @@ export function Numero({
       return;
     }
 
+    const duracao = mudouValor.current ? 0.32 : 0.55;
+
     // Reserva a largura do texto mais largo (de ou para) antes de começar.
     el.style.minWidth = "";
     el.textContent = formatar(valor, formato);
@@ -63,7 +70,7 @@ export function Numero({
     el.style.minWidth = `${Math.max(larguraFim, larguraIni)}px`;
 
     const controle = animate(de, valor, {
-      duration: 0.6,
+      duration: duracao,
       ease: quartica,
       onUpdate: pinta,
       onComplete: () => {

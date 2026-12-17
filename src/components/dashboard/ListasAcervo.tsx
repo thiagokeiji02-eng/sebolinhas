@@ -95,7 +95,7 @@ export function ParadosHaMuito({ ordem = 0 }: { ordem?: number }) {
               aria-label={`Rever o preço de ${l.titulo}`}
               title="Rever preço"
             >
-              <Tag size={16} strokeWidth={1.75} />
+              <Tag size={16} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </li>
         ))}

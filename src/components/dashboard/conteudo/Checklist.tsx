@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus, X } from "lucide-react";
 import type { ItemChecklist } from "@/data/conteudo";
-import { CURVA, MOLA } from "../movimento";
+import { CURVA, MOLA, SAIDA } from "../movimento";
 import { Caixa } from "./Caixa";
 import { novoId } from "./loja";
 
@@ -43,7 +43,7 @@ export function Checklist({ itens, aoMudar }: { itens: ItemChecklist[]; aoMudar:
               data-feito={item.feito || undefined}
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: CURVA } }}
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              exit={{ opacity: 0, transition: SAIDA }}
               transition={MOLA}
             >
               <Caixa marcada={item.feito} aoMudar={(v) => trocar(item.id, { feito: v })} rotulo={item.texto} />

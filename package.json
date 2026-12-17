@@ -6,10 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "conteudo:sincronizar": "node scripts/sincronizar-acervo-conteudo.mjs",
+    "acervo:importar": "node scripts/importar-registro.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "lenis": "^1.3.28",
     "lucide-react": "^1.92.0",
     "motion": "^14.14.0",

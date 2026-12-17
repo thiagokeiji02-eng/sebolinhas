@@ -74,8 +74,8 @@ export function VisaoLinhaTempo({ postagens }: { postagens: Postagem[] }) {
                 key={p.id}
                 className="ct-tempo__linha"
                 variants={{
-                  fora: { opacity: 0, x: -8 },
-                  dentro: { opacity: 1, x: 0, transition: { duration: 0.3, ease: CURVA, delay: Math.min(i, 12) * 0.03 } },
+                  fora: { opacity: 0, x: -6 },
+                  dentro: { opacity: 1, x: 0, transition: { duration: 0.22, ease: CURVA, delay: Math.min(i, 6) * 0.018 } },
                 }}
               >
                 <button type="button" className="ct-tempo__nome" onClick={() => abrir(p.id, chave)}>
@@ -90,7 +90,7 @@ export function VisaoLinhaTempo({ postagens }: { postagens: Postagem[] }) {
                   <motion.span
                     className={`ct-tempo__barra ${atrasada ? "ct-tempo__barra--atrasada" : ""} ${p.etapa === "publicado" ? "ct-tempo__barra--feita" : ""}`}
                     style={{ left: `${esquerda}%`, width: `${largura}%`, "--rede": REDES[p.redes[0]].cor, transformOrigin: "left" } as CSSProperties}
-                    variants={{ fora: { scaleX: 0 }, dentro: { scaleX: 1, transition: { duration: 0.5, ease: CURVA, delay: 0.1 + Math.min(i, 12) * 0.03 } } }}
+                    variants={{ fora: { scaleX: 0 }, dentro: { scaleX: 1, transition: { duration: 0.3, ease: CURVA, delay: 0.04 + Math.min(i, 6) * 0.018 } } }}
                   />
                   {etapas
                     .filter((e) => p.prazos[e.id] && p.prazos[e.id]! >= inicio && p.prazos[e.id]! <= fim)

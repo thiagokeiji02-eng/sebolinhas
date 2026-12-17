@@ -20,7 +20,7 @@
   .atd {
     --atd-altura: max(560px, calc(100dvh - 220px));
     display: grid;
-    grid-template-columns: 320px minmax(0, 1fr) 240px;
+    grid-template-columns: 408px minmax(0, 1fr) 240px;
     gap: 16px;
     align-items: start;
   }
@@ -31,7 +31,10 @@
   }
   @container (max-width: 1079px) {
     .atd {
-      grid-template-columns: 300px minmax(0, 1fr);
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+    .atd-filas__abas .abas {
+      flex-wrap: wrap;
     }
     .atd-dados {
       grid-column: 2;
@@ -59,6 +62,14 @@
     .atd .cartao.atd-conversa {
       height: calc(100dvh - 160px);
     }
+    .atd-conversa:has(.atd-bloqueado) .atd-assumir-topo {
+      display: none;
+    }
+  }
+  @container (max-width: 399px) {
+    .atd-filas__abas .abas {
+      flex-wrap: wrap;
+    }
   }
 
   /* ---------- Filas ---------- */
@@ -67,13 +78,22 @@
     flex-direction: column;
   }
   .atd-filas__abas {
-    padding: 12px;
+    padding: 8px;
     border-bottom: 1px solid var(--borda);
     .abas {
-      flex-wrap: wrap;
+      gap: 2px;
     }
     .abas__aba {
-      padding-inline: 10px;
+      padding-inline: 7px;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+    .abas__contador {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      font-size: 11px;
+      line-height: 16px;
     }
   }
   .atd-lista {
@@ -160,6 +180,12 @@
     display: flex;
     flex-direction: column;
   }
+  .atd-conversa__corpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
   .atd-conversa__topo {
     display: flex;
     flex-wrap: wrap;
@@ -176,11 +202,9 @@
     min-width: 0;
   }
   .atd-conversa__nome {
-    font-family: var(--fonte-titulo);
-    font-variation-settings: "SOFT" 100;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 28px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 26px;
   }
   .atd-conversa__meta {
     margin-top: 2px;
@@ -193,12 +217,19 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .atd-conversa .atd-voltar {
+  .atd-conversa .atd-voltar,
+  .atd-conversa .atd-ir-dados {
     display: none;
   }
   @container (max-width: 759px) {
     .atd-conversa .atd-voltar {
       display: inline-grid;
+    }
+    .atd-conversa .atd-ir-dados {
+      display: inline-flex;
+    }
+    .atd-escrever textarea {
+      min-height: 64px;
     }
   }
 
@@ -258,7 +289,7 @@
   .atd-msg[data-autor="nota"] .atd-balao {
     border-radius: var(--raio-m);
     background: var(--aviso-fundo);
-    border: 1px dashed #d9b25f;
+    border: 1px dashed color-mix(in srgb, var(--aviso) 40%, var(--aviso-fundo));
     box-shadow: none;
   }
   .atd-msg__livros {
@@ -308,10 +339,17 @@
     font-weight: 500;
     cursor: pointer;
     position: relative;
+    transition:
+      background-color var(--rapido) var(--curva),
+      color var(--rapido) var(--curva),
+      transform 100ms var(--curva);
     &::after {
       content: "";
       position: absolute;
       inset: -6px 0;
+    }
+    &:active {
+      transform: scale(0.97);
     }
     &[aria-pressed="true"] {
       background: var(--tinta);
@@ -411,23 +449,29 @@
   }
   .atd-dados__titulo {
     margin-bottom: 8px;
-    color: var(--texto-3);
-    font-size: 12px;
-    line-height: 16px;
+    color: var(--texto-2);
+    font-size: 13px;
+    line-height: 18px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
-  .atd-dados dl {
+  .atd-dados__dl {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 4px 12px;
+    gap: 8px;
+    > div {
+      display: grid;
+      gap: 1px;
+      min-width: 0;
+    }
   }
   .atd-dados dt {
     color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
   }
   .atd-dados dd {
-    overflow-wrap: anywhere;
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
   .atd-pedido {
     display: grid;
@@ -507,19 +551,34 @@
     }
   }
   .atd-link {
+    position: relative;
     min-height: 32px;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--verde-acao, #2f6b2b);
+    color: var(--verde-acao);
     font: inherit;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -6px -4px;
+    }
     &:focus-visible {
       outline: 2px solid var(--foco);
       outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atd-modo {
+      transition-property: background-color, color;
+      &:active {
+        transform: none;
+      }
     }
   }
 }

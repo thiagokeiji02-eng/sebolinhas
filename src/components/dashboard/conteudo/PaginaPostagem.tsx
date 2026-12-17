@@ -9,6 +9,7 @@ import { ArrowLeft } from "lucide-react";
 import { CURVA } from "../movimento";
 import { EstadoVazio } from "../CabecalhoPagina";
 import { useHoje } from "./datas";
+import { IndicadorSincronizacao } from "./IndicadorSincronizacao";
 import { acoes, useConteudo } from "./loja";
 import { MenuMover } from "./MenuMover";
 import { PostagemDetalhe } from "./PostagemDetalhe";
@@ -44,15 +45,18 @@ export function PaginaPostagem() {
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
           Conteúdo
         </Link>
-        <MenuMover
-          postagem={p}
-          etapas={etapas}
-          pequeno={false}
-          aoExcluir={() => {
-            acoes.excluir(p.id);
-            router.push("/dashboard/conteudo");
-          }}
-        />
+        <div className="ct-pagina__barra-acoes">
+          <IndicadorSincronizacao compacto />
+          <MenuMover
+            postagem={p}
+            etapas={etapas}
+            pequeno={false}
+            aoExcluir={() => {
+              acoes.excluir(p.id);
+              router.push("/dashboard/conteudo");
+            }}
+          />
+        </div>
       </div>
       <motion.div
         className="cartao ct-pagina__cartao"

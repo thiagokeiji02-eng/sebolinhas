@@ -1,0 +1,20 @@
+# Mídias pesadas e arquivos de projeto de edição ficam fora do Git.
+# Documentos (.md), metadados (.json), roteiros (.txt) e legendas (.srt/.vtt) são versionados.
+
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.aep
+*.prproj
+*.drp
+*.psd
+*.zip
+.DS_Store
+Thumbs.db

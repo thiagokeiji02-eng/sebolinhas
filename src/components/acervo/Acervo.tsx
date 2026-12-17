@@ -85,7 +85,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const uid = useId();
   const daUrl = useMemo(() => lerFiltros(params), [params]);
   const assinaturaUrl = escreverFiltros(daUrl);
-  const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha();
+  const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha(livros);
   const { ids: sacola, adicionar } = useSacola();
 
   // Estado da tela: filtros (tela) + texto do campo (texto, responde a cada tecla).
@@ -241,7 +241,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
     <div ref={raiz}>
       <div className="mx-auto w-full max-w-[1400px] px-4 pt-8 md:px-8 md:pt-12 lg:px-12">
         <h1 className="titulo text-[32px] leading-10 md:text-[40px] md:leading-[48px]">Acervo completo</h1>
-        <p className="mt-2 max-w-[640px] text-lg leading-7 text-texto-2">
+        <p className="mt-2 max-w-[640px] text-lg leading-7 text-texto-2 tabular-nums">
           {livros.length} livros usados, cada um com o estado do exemplar descrito. Use a busca ou os filtros para
           achar o seu.
         </p>
@@ -357,7 +357,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
                   const ordem = e.target.value as Ordem;
                   aplicar((f) => ({ ...f, ordem }));
                 }}
-                className="h-11 cursor-pointer rounded-m border border-borda-campo bg-superficie px-3 font-medium text-texto hover:border-texto-2"
+                className="h-11 cursor-pointer rounded-m border border-borda-campo bg-superficie px-3 py-[11px] leading-5 font-medium text-texto transition-[border-color] duration-150 ease-marca hover:border-texto-2"
               >
                 {ORDENS.map((o) => (
                   <option key={o.slug} value={o.slug}>
@@ -368,46 +368,55 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             </label>
           </div>
 
-          {chips.length > 0 && (
-            <ul aria-label="Filtros ativos" className="mt-4 flex flex-wrap items-center gap-2">
-              <AnimatePresence initial={false} mode="popLayout">
-                {chips.map((c, i) => (
-                  <motion.li
-                    key={c.chave}
-                    layout="position"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                    transition={{ duration: 0.2, ease: EASE_MARCA }}
-                  >
+          <AnimatePresence initial={false}>
+            {chips.length > 0 && (
+              <motion.ul
+                aria-label="Filtros ativos"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_MARCA } }}
+                transition={{ duration: 0.15, ease: EASE_MARCA }}
+                className="mt-4 flex flex-wrap items-center gap-2"
+              >
+                <AnimatePresence initial={false} mode="popLayout">
+                  {chips.map((c, i) => (
+                    <motion.li
+                      key={c.chave}
+                      layout="position"
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
+                      transition={{ duration: 0.2, ease: EASE_MARCA }}
+                    >
+                      <button
+                        type="button"
+                        data-chip={c.chave}
+                        onClick={() => {
+                          const novo = c.remover(atual.current);
+                          aplicar(novo, focoAposTirar(novo, i));
+                        }}
+                        aria-label={`Tirar o filtro ${c.rotulo}`}
+                        className="alvo-toque pressionavel inline-flex h-9 items-center gap-1.5 rounded-pilula bg-verde-suave pr-2.5 pl-3.5 text-sm font-medium text-verde-acao hover:bg-sucesso-fundo"
+                      >
+                        <span className="max-w-[16rem] truncate">{c.rotulo}</span>
+                        <IconeFechar width={16} height={16} />
+                      </button>
+                    </motion.li>
+                  ))}
+                  <motion.li key="limpar" layout="position" transition={{ duration: 0.2, ease: EASE_MARCA }}>
                     <button
                       type="button"
-                      data-chip={c.chave}
-                      onClick={() => {
-                        const novo = c.remover(atual.current);
-                        aplicar(novo, focoAposTirar(novo, i));
-                      }}
-                      aria-label={`Tirar o filtro ${c.rotulo}`}
-                      className="alvo-toque pressionavel inline-flex h-9 items-center gap-1.5 rounded-pilula bg-verde-suave pr-2.5 pl-3.5 text-sm font-medium text-verde-acao hover:bg-sucesso-fundo"
+                      data-limpar-tudo
+                      onClick={() => aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem }), { tipo: "contagem" })}
+                      className="inline-flex h-11 items-center px-2 text-sm font-medium text-texto underline underline-offset-4 transition-colors duration-150 ease-marca hover:text-verde-acao"
                     >
-                      <span className="max-w-[16rem] truncate">{c.rotulo}</span>
-                      <IconeFechar width={16} height={16} />
+                      Limpar tudo
                     </button>
                   </motion.li>
-                ))}
-                <motion.li key="limpar" layout="position" transition={{ duration: 0.2, ease: EASE_MARCA }}>
-                  <button
-                    type="button"
-                    data-limpar-tudo
-                    onClick={() => aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem }), { tipo: "contagem" })}
-                    className="inline-flex h-11 items-center px-2 text-sm font-medium text-texto underline underline-offset-4 hover:text-verde-acao"
-                  >
-                    Limpar tudo
-                  </button>
-                </motion.li>
-              </AnimatePresence>
-            </ul>
-          )}
+                </AnimatePresence>
+              </motion.ul>
+            )}
+          </AnimatePresence>
 
           <div className="mt-6 md:mt-8">
             {resultado.length > 0 ? (
@@ -448,7 +457,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
                     <button
                       type="button"
                       onClick={() => aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem, q: f.q }), { tipo: "contagem" })}
-                      className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
+                      className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
                     >
                       {semOsFiltros === 1 ? "Ver 1 livro sem os filtros" : `Ver ${semOsFiltros} livros sem os filtros`}
                     </button>
@@ -464,27 +473,30 @@ export function Acervo({ livros }: { livros: Livro[] }) {
                     <button
                       type="button"
                       onClick={() => setAvisar(true)}
-                      className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
+                      className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
                     >
                       Me avise quando chegar
                     </button>
                   )}
                 </div>
-                {mostrarFormVazio && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, ease: EASE_MARCA }}
-                    className="mt-8 w-full max-w-[720px]"
-                  >
-                    <PecaProcura
-                      key={assinatura}
-                      sugestao={semAspas(filtros.q)}
-                      filtros={assinatura}
-                      onCancelar={() => setAvisar(false)}
-                    />
-                  </motion.div>
-                )}
+                <AnimatePresence initial={false}>
+                  {mostrarFormVazio && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6, transition: { duration: 0.15, ease: EASE_MARCA } }}
+                      transition={{ duration: 0.25, ease: EASE_MARCA }}
+                      className="mt-8 w-full max-w-[720px]"
+                    >
+                      <PecaProcura
+                        key={assinatura}
+                        sugestao={semAspas(filtros.q)}
+                        filtros={assinatura}
+                        onCancelar={() => setAvisar(false)}
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             )}
 
@@ -510,27 +522,38 @@ export function Acervo({ livros }: { livros: Livro[] }) {
 
             {resultado.length > 0 && !temMais && (
               <div className="mt-14 flex flex-col items-center text-center">
-                {avisarNoFim ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, ease: EASE_MARCA }}
-                    className="w-full max-w-[720px]"
-                  >
-                    <PecaProcura sugestao={semAspas(filtros.q)} filtros={assinatura} onCancelar={() => setAvisarNoFim(false)} />
-                  </motion.div>
-                ) : (
-                  <>
-                    <p className="text-texto-2">Não achou o que procurava?</p>
-                    <button
-                      type="button"
-                      onClick={() => setAvisarNoFim(true)}
-                      className="mt-1 inline-flex h-11 items-center font-semibold text-verde-acao underline underline-offset-4"
+                <AnimatePresence mode="wait" initial={false}>
+                  {avisarNoFim ? (
+                    <motion.div
+                      key="peca-procura"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6, transition: { duration: 0.15, ease: EASE_MARCA } }}
+                      transition={{ duration: 0.25, ease: EASE_MARCA }}
+                      className="w-full max-w-[720px]"
                     >
-                      A gente procura para você
-                    </button>
-                  </>
-                )}
+                      <PecaProcura sugestao={semAspas(filtros.q)} filtros={assinatura} onCancelar={() => setAvisarNoFim(false)} />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="convite-procura"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
+                      transition={{ duration: 0.2, ease: EASE_MARCA }}
+                      className="flex flex-col items-center"
+                    >
+                      <p className="text-texto-2">Não achou o que procurava?</p>
+                      <button
+                        type="button"
+                        onClick={() => setAvisarNoFim(true)}
+                        className="mt-1 inline-flex h-11 items-center font-semibold text-verde-acao underline underline-offset-4 transition-colors duration-150 ease-marca hover:text-verde-acao-hover"
+                      >
+                        A gente procura para você
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             )}
           </div>

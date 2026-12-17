@@ -13,7 +13,7 @@ import {
   type EtapaId,
   type Postagem,
 } from "@/data/conteudo";
-import { CURVA } from "../movimento";
+import { CURVA, MOLA_RAPIDA } from "../movimento";
 import { Superficie, chaveLayout, LinhaAgenda, useTela } from "./Cartoes";
 import { Flutuante } from "./Flutuante";
 import { acoes } from "./loja";
@@ -123,7 +123,7 @@ const entrada = (i: number) => ({
 });
 
 function Linha({ p, i }: { p: Postagem; i: number }) {
-  const { hoje, etapas, abrir, expandir, excluir, visao } = useTela();
+  const { hoje, etapas, abrir, expandir, excluir, visao, aberta } = useTela();
   const atrasada = estaAtrasada(p, hoje);
   const vencido = prazoVencido(p, hoje);
   const prazo = prazoAtual(p);
@@ -131,9 +131,17 @@ function Linha({ p, i }: { p: Postagem; i: number }) {
   const mudar = (patch: Partial<Postagem>) => acoes.atualizar(p.id, patch);
 
   return (
-    <motion.tr variants={entrada(i)} initial="fora" animate="dentro" layout="position" className="ct-tabela__linha" data-atrasada={atrasada || undefined}>
+    <motion.tr
+      variants={entrada(i)}
+      initial="fora"
+      animate="dentro"
+      layout="position"
+      transition={{ layout: MOLA_RAPIDA }}
+      className="ct-tabela__linha"
+      data-atrasada={atrasada || undefined}
+    >
       <td className="ct-tabela__titulo">
-        <Superficie chave={chave} raio={8} />
+        <Superficie chave={chave} raio={8} ativa={aberta !== p.id} />
         <input
           className="ct-celula"
           value={p.titulo}

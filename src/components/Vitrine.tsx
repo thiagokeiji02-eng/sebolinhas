@@ -30,7 +30,7 @@ type Props = {
  * deslocamentos e escalas e mantém só os fades.
  */
 export function Vitrine({ livros, abertura, children, rodape }: Props) {
-  const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha();
+  const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha(livros);
   const { ids: sacola, adicionar } = useSacola();
   const estante = useMemo(() => livrosDaEstante(livros), [livros]);
   const aberto = ficha?.livro ?? null;
@@ -38,9 +38,15 @@ export function Vitrine({ livros, abertura, children, rodape }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <RolagemSuave />
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-m focus:bg-superficie focus:px-4 focus:py-2 focus:font-semibold focus:text-texto focus:shadow-2 focus:outline-2 focus:outline-offset-2 focus:outline-foco"
+      >
+        Pular para o conteúdo
+      </a>
       <Cabecalho pagina="inicio" itensNaSacola={sacola.length} livros={livros} onAbrirLivro={(l, campo) => abrir(l, null, campo)} />
 
-      <main className="flex-1">
+      <main id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
         {abertura}
 
         {/* 3. Chegaram agora: só as novidades, na estante com lupa. */}
@@ -73,7 +79,7 @@ export function Vitrine({ livros, abertura, children, rodape }: Props) {
           <Revelar className="mt-8 flex justify-center">
             <Link
               href="/acervo"
-              className="pressionavel inline-flex min-h-14 items-center gap-2 rounded-m bg-verde-acao px-6 py-3 text-center text-lg font-semibold text-superficie hover:bg-verde-acao-hover"
+              className="pressionavel inline-flex min-h-14 items-center gap-2 rounded-m bg-verde-acao px-6 py-3 text-center text-lg font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
             >
               Ver o acervo completo ({livros.length} livros)
               <IconeSeta />

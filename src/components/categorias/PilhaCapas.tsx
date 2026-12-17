@@ -14,7 +14,15 @@ export function PilhaCapas({ capas, tamanhos }: { capas: string[]; tamanhos: str
       {[esquerda, direita, frente].map((capa, i) =>
         capa ? (
           <div key={i} className="cat-capa bg-superficie-2">
-            <Image src={capa} alt="" fill sizes={tamanhos} draggable={false} className="object-cover select-none" />
+            <Image
+              src={capa}
+              alt=""
+              fill
+              sizes={tamanhos}
+              unoptimized={capa.startsWith("/api/capa")}
+              draggable={false}
+              className="object-cover select-none"
+            />
           </div>
         ) : (
           <div key={i} className="cat-capa cat-capa-vazia" />

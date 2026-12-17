@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { Logo, Simbolo } from "./Logo";
 import { IconeInstagram, IconeSeta } from "./Icones";
 import { Revelar, RevelarGrupo, RevelarItem } from "./Revelar";
 import { SeletorCategorias } from "./categorias/SeletorCategorias";
 import { GENEROS, IDADES } from "@/data/categorias";
-import { livros } from "@/data/livros";
+import { livros as livrosExemplo, type Livro } from "@/data/livros";
 
 /* Seções fixas da página inicial, na ordem do guia de marca (página 12). */
 
@@ -15,31 +16,31 @@ const CONTEUDO = "mx-auto w-full max-w-[1200px] px-4 md:px-8 lg:px-12";
 export function Abertura() {
   return (
     <section id="inicio" aria-labelledby="titulo-abertura" className={`${CONTEUDO} py-16 text-center md:py-24`}>
-      <RevelarGrupo className="flex flex-col items-center">
-        <RevelarItem>
+      <RevelarGrupo imediato className="flex flex-col items-center">
+        <RevelarItem imediato>
           <p className="sobretitulo text-verde-acao">Sebo online</p>
         </RevelarItem>
-        <RevelarItem>
+        <RevelarItem imediato visivelInicial>
           <h1 id="titulo-abertura" className="mt-6 flex flex-col items-center">
             <span className="titulo text-[40px] leading-[46px] text-texto-2 md:text-[56px] md:leading-[62px]">
               Prazer,
             </span>
-            <Logo className="mt-3 text-[64px] sm:text-[88px] md:mt-4 md:text-[120px]" />
+            <Logo className="mt-3 text-[clamp(48px,14.5vw,64px)] sm:text-[88px] md:mt-4 md:text-[120px]" />
           </h1>
         </RevelarItem>
-        <RevelarItem>
+        <RevelarItem imediato>
           <p className="citacao mt-6 max-w-[22ch] text-[22px] leading-[30px] text-texto-2 md:text-[28px] md:leading-9">
             onde a realidade e a imaginação se encontram
           </p>
         </RevelarItem>
-        <RevelarItem>
-          <a
+        <RevelarItem imediato>
+          <Link
             href="/acervo"
             className="pressionavel mt-10 inline-flex h-12 items-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
           >
             Ver o acervo
             <IconeSeta />
-          </a>
+          </Link>
         </RevelarItem>
       </RevelarGrupo>
     </section>
@@ -51,7 +52,7 @@ export function Abertura() {
  * ao acervo já filtrado. Contagens e capas saem do acervo (livros.ts); os gêneros
  * aparecem do que tem mais livros para o que tem menos (empate: ordem de GENEROS).
  */
-export function Categorias() {
+export function Categorias({ livros = livrosExemplo }: { livros?: Livro[] }) {
   const generos = GENEROS.map((g, ordem) => {
     const doGenero = livros.filter((l) => l.genero === g.slug);
     return { ...g, ordem, total: doGenero.length, capas: doGenero.slice(0, 3).map((l) => l.capa) };
@@ -205,14 +206,14 @@ export function Rodape() {
             </a>
           </li>
           <li>
-            <a href="#acervo" className="inline-flex min-h-11 items-center text-gelo underline-offset-4 hover:underline">
+            <Link href="/acervo" className="inline-flex min-h-11 items-center text-gelo underline-offset-4 hover:underline">
               Acervo
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#sobre" className="inline-flex min-h-11 items-center text-gelo underline-offset-4 hover:underline">
+            <Link href="/#sobre" className="inline-flex min-h-11 items-center text-gelo underline-offset-4 hover:underline">
               Sobre
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

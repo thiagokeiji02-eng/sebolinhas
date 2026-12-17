@@ -62,11 +62,11 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
             <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-pilula bg-verde-suave text-verde-acao">
               <IconeCheck />
             </span>
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="titulo text-[20px] leading-7">Pedido anotado!</p>
-              <p className="mt-1 text-texto-2">
+              <p className="mt-1 text-texto-2 [overflow-wrap:anywhere]">
                 Vou procurar <strong className="font-semibold text-texto">{livro.trim()}</strong>. Assim que ele chegar, te
-                chamo no WhatsApp {formatarWhatsapp(whatsapp)}.
+                chamo no WhatsApp <span className="tabular-nums">{formatarWhatsapp(whatsapp)}</span>.
               </p>
             </div>
           </motion.div>
@@ -74,7 +74,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
           <motion.form
             key="formulario"
             noValidate
-            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
             onSubmit={(e) => {
               e.preventDefault();
               enviar();
@@ -98,7 +98,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
                   aria-invalid={Boolean(erros.livro)}
                   aria-describedby={erros.livro ? `${id}-erro-livro` : undefined}
                   placeholder="Ex.: Quincas Borba, Machado de Assis"
-                  className="mt-1.5 h-12 w-full rounded-m border border-borda-campo bg-superficie px-4 text-texto placeholder:text-texto-3 hover:border-texto-2 aria-[invalid=true]:border-erro"
+                  className="mt-1.5 h-12 w-full rounded-m border border-borda-campo bg-superficie px-4 text-texto transition-[border-color] duration-150 ease-marca placeholder:text-texto-3 hover:border-texto-2 aria-[invalid=true]:border-erro"
                 />
                 {erros.livro && (
                   <p id={`${id}-erro-livro`} className="mt-1.5 text-sm text-erro">
@@ -120,7 +120,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
                   aria-invalid={Boolean(erros.whatsapp)}
                   aria-describedby={erros.whatsapp ? `${id}-erro-whatsapp` : undefined}
                   placeholder="(11) 98765-4321"
-                  className="mt-1.5 h-12 w-full rounded-m border border-borda-campo bg-superficie px-4 text-texto tabular-nums placeholder:text-texto-3 hover:border-texto-2 aria-[invalid=true]:border-erro"
+                  className="mt-1.5 h-12 w-full rounded-m border border-borda-campo bg-superficie px-4 text-texto tabular-nums transition-[border-color] duration-150 ease-marca placeholder:text-texto-3 hover:border-texto-2 aria-[invalid=true]:border-erro"
                 />
                 {erros.whatsapp && (
                   <p id={`${id}-erro-whatsapp`} className="mt-1.5 text-sm text-erro">

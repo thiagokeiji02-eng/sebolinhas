@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CircleCheck, MessageCircle, Truck, X } from "lucide-react";
 import { livroPorId, pedidos } from "@/data/dashboard";
-import { Abas } from "./Abas";
+import { Abas, idAba } from "./Abas";
 import { diaMes, emReais, relativo, totalPedido } from "./formato";
 import { MOLA_RAPIDA, SAIDA, linhaTabela } from "./movimento";
 
@@ -22,6 +23,12 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
   };
   const [enviados, setEnviados] = useState<number[]>([]);
   const [aviso, setAviso] = useState<number | null>(null);
+  const [raizAviso, setRaizAviso] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- monta o portal dentro de .painel só no cliente
+    setRaizAviso(document.querySelector<HTMLElement>(".painel") ?? document.body);
+  }, []);
 
   // O aviso some sozinho em 5 s, como pede o guia.
   useEffect(() => {
@@ -57,6 +64,7 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
 
       <Abas
         grupo="acao"
+        idBase="aba-acao"
         rotulo="Tipo de pendência"
         controla="painel-acao"
         ativa={filtro}
@@ -67,7 +75,7 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
         ]}
       />
 
-      <div id="painel-acao" role="tabpanel" className="tabela-rolagem">
+      <div id="painel-acao" role="tabpanel" aria-labelledby={idAba("aba-acao", filtro)} className="tabela-rolagem">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={filtro}
@@ -176,42 +184,45 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
         </AnimatePresence>
       </div>
 
-      <div className="avisos" aria-live="polite">
-        <AnimatePresence>
-          {aviso !== null && (
-            <motion.div
-              key={aviso}
-              className="aviso aviso--sucesso"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 16 }}
-              transition={MOLA_RAPIDA}
-              role="status"
-            >
-              <CircleCheck size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Pedido #{aviso} marcado como enviado.</span>
-              <button
-                type="button"
-                className="botao botao--discreto botao--p"
-                onClick={() => {
-                  setEnviados((e) => e.filter((n) => n !== aviso));
-                  setAviso(null);
-                }}
-              >
-                Desfazer
-              </button>
-              <button
-                type="button"
-                className="botao-icone botao-icone--p"
-                aria-label="Fechar aviso"
-                onClick={() => setAviso(null)}
-              >
-                <X size={16} strokeWidth={1.75} />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {raizAviso &&
+        createPortal(
+          <div className="avisos" aria-live="polite">
+            <AnimatePresence>
+              {aviso !== null && (
+                <motion.div
+                  key={aviso}
+                  className="aviso aviso--sucesso"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0, transition: MOLA_RAPIDA }}
+                  exit={{ opacity: 0, y: 8, transition: SAIDA }}
+                  role="status"
+                >
+                  <CircleCheck size={20} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Pedido #{aviso} marcado como enviado.</span>
+                  <button
+                    type="button"
+                    className="botao botao--discreto botao--p"
+                    onClick={() => {
+                      setEnviados((e) => e.filter((n) => n !== aviso));
+                      setAviso(null);
+                    }}
+                  >
+                    Desfazer
+                  </button>
+                  <button
+                    type="button"
+                    className="botao-icone botao-icone--p"
+                    aria-label="Fechar aviso"
+                    onClick={() => setAviso(null)}
+                  >
+                    <X size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>,
+          raizAviso,
+        )}
     </section>
   );
 }

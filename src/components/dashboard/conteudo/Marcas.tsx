@@ -48,7 +48,7 @@ const corRede = (r: RedeId) => ({ "--rede": REDES[r].cor }) as CSSProperties;
 export function ChipRede({ rede, curto = true }: { rede: RedeId; curto?: boolean }) {
   const Icone = ICONE_REDE[rede];
   return (
-    <span className="ct-rede" style={corRede(rede)}>
+    <span className="ct-rede" data-rede={rede} style={corRede(rede)}>
       <Icone size={14} strokeWidth={1.75} aria-hidden="true" />
       {curto ? REDES[rede].curto : REDES[rede].nome}
     </span>
@@ -62,7 +62,7 @@ export function PontosRedes({ redes }: { redes: RedeId[] }) {
       {redes.map((r) => {
         const Icone = ICONE_REDE[r];
         return (
-          <span key={r} className="ct-pontos__item" style={corRede(r)} aria-hidden="true">
+          <span key={r} className="ct-pontos__item" data-rede={r} style={corRede(r)} aria-hidden="true">
             <Icone size={12} strokeWidth={2} />
           </span>
         );

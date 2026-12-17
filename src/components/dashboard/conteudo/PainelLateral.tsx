@@ -5,8 +5,9 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronRight, Maximize2, X } from "lucide-react";
 import type { Etapa, Postagem } from "@/data/conteudo";
-import { CURVA, MOLA } from "../movimento";
+import { CURVA, MOLA, SAIDA } from "../movimento";
 import { raizPainel } from "./Flutuante";
+import { IndicadorSincronizacao } from "./IndicadorSincronizacao";
 import { MenuMover } from "./MenuMover";
 import { PostagemDetalhe } from "./PostagemDetalhe";
 
@@ -35,6 +36,7 @@ export function PainelLateral({
   const idTitulo = useId();
   const [raiz, setRaiz] = useState<HTMLElement | null>(null);
   const ancora = useRef<HTMLSpanElement>(null);
+  const painel = useRef<HTMLDivElement>(null);
   const voltarFoco = useRef<HTMLElement | null>(null);
   const visivel = !!(aberta && postagem);
 
@@ -43,24 +45,62 @@ export function PainelLateral({
   }, []);
 
   useEffect(() => {
-    if (!visivel) return;
+    if (!visivel || !raiz) return;
     voltarFoco.current = document.activeElement as HTMLElement | null;
+    const fundo = Array.from(raiz.children)
+      .filter(
+        (el): el is HTMLElement =>
+          el instanceof HTMLElement &&
+          !el.classList.contains("ct-peek-camada") &&
+          !el.classList.contains("ct-flutuante") &&
+          !el.classList.contains("ct-avisos"),
+      )
+      .map((el) => ({ el, antes: el.inert }));
+    for (const item of fundo) item.el.inert = true;
+
     const t = window.setTimeout(() => {
-      const titulo = document.getElementById(idTitulo) as HTMLTextAreaElement | null;
-      titulo?.focus({ preventScroll: true });
-      if (titulo && !titulo.value) titulo.setSelectionRange(0, 0);
+      painel.current?.focus({ preventScroll: true });
     }, 220);
     const tecla = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) aoFechar();
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        aoFechar();
+        return;
+      }
+      if (e.key === "Tab" && !document.querySelector(".ct-flutuante")) {
+        const container = painel.current;
+        if (!container) return;
+        const focaveis = Array.from(
+          container.querySelectorAll<HTMLElement>(
+            'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
+        if (!focaveis.length) {
+          e.preventDefault();
+          return;
+        }
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+        const ativo = document.activeElement as HTMLElement | null;
+        if (e.shiftKey) {
+          if (!ativo || ativo === primeiro || !container.contains(ativo)) {
+            e.preventDefault();
+            ultimo.focus();
+          }
+        } else if (!ativo || ativo === ultimo || !container.contains(ativo)) {
+          e.preventDefault();
+          primeiro.focus();
+        }
+      }
     };
     window.addEventListener("keydown", tecla);
     return () => {
       window.clearTimeout(t);
       window.removeEventListener("keydown", tecla);
+      for (const item of fundo) item.el.inert = item.antes;
       const alvo = voltarFoco.current;
       if (alvo && document.contains(alvo)) alvo.focus({ preventScroll: true });
     };
-  }, [visivel, aoFechar, idTitulo]);
+  }, [visivel, raiz, aoFechar]);
 
   const chave = reduzido ? undefined : aberta?.chave;
   const nomeEtapa = postagem ? etapas.find((e) => e.id === postagem.etapa)?.nome : "";
@@ -81,7 +121,7 @@ export function PainelLateral({
                   exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.2, ease: CURVA } }}
                   aria-hidden="true"
                 />
-                <div className="ct-peek" role="dialog" aria-modal="true" aria-labelledby={idTitulo}>
+                <div ref={painel} className="ct-peek" role="dialog" aria-modal="true" tabIndex={-1} aria-label={postagem.titulo || "Postagem sem título"}>
                   <motion.div
                     layoutId={chave}
                     className="ct-peek__fundo"
@@ -95,7 +135,7 @@ export function PainelLateral({
                     className="ct-peek__conteudo"
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0, transition: { duration: 0.26, ease: CURVA, delay: chave ? 0.16 : 0.06 } }}
-                    exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.1 } }}
+                    exit={{ opacity: 0, pointerEvents: "none", transition: SAIDA }}
                   >
                     <div className="ct-peek__barra">
                       <p className="ct-peek__trilha">
@@ -104,6 +144,7 @@ export function PainelLateral({
                         <span>{nomeEtapa}</span>
                       </p>
                       <div className="ct-peek__acoes">
+                        <IndicadorSincronizacao compacto />
                         <button
                           type="button"
                           className="botao-icone botao-icone--p"

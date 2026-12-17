@@ -32,7 +32,7 @@ const FASES: { folhas: string[]; cor: string }[] = [
 const LIVRO =
   "M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z";
 
-export function Broto({ fase, className = "", atraso = 0 }: { fase: 0 | 1 | 2 | 3; className?: string; atraso?: number }) {
+export function Broto({ fase, className = "" }: { fase: 0 | 1 | 2 | 3; className?: string; atraso?: number }) {
   const f = FASES[fase];
   return (
     <svg viewBox="-4 -4 58 114" className={className} aria-hidden>
@@ -43,10 +43,9 @@ export function Broto({ fase, className = "", atraso = 0 }: { fase: 0 | 1 | 2 | 
           strokeWidth={8}
           strokeLinecap="round"
           style={{ originX: 0.5, originY: 1 }}
-          initial={{ scaleY: 0.2, opacity: 0 }}
-          whileInView={{ scaleY: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.6, ease: EASE_MARCA, delay: 0.15 + atraso }}
+          initial={{ scaleY: 0.35, opacity: 0 }}
+          animate={{ scaleY: 1, opacity: 1 }}
+          transition={{ duration: 0.42, ease: EASE_MARCA, delay: 0.05 + fase * 0.06 }}
         >
           {f.folhas.map((d) => (
             <path key={d} d={d} />

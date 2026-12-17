@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
@@ -16,7 +16,7 @@ import {
   type DragStartEvent,
   type DropAnimation,
 } from "@dnd-kit/core";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, Download, Ellipsis, Plus, RotateCcw, Search, Undo2, X } from "lucide-react";
 import {
   ORDEM_REDES,
@@ -34,7 +34,9 @@ import { diaLongo, somarDias, useHoje, useMidia } from "./datas";
 import { Flutuante, raizPainel } from "./Flutuante";
 import { GoogleConexao } from "./GoogleConexao";
 import { CLIENT_ID, baixarIcs, google, useGoogle } from "./google";
-import { acoes, lerEstado, useConteudo } from "./loja";
+import { IndicadorSincronizacao } from "./IndicadorSincronizacao";
+import { acoes, lerEstado, recarregarConteudo, useConteudo, useStatusSincronizacao } from "./loja";
+import { supabaseConfigurado } from "@/lib/supabase/config";
 import { PainelLateral } from "./PainelLateral";
 import { VisaoCalendario } from "./VisaoCalendario";
 import { VisaoLinhaTempo } from "./VisaoLinhaTempo";
@@ -81,6 +83,7 @@ const queda: DropAnimation = {
 
 export function ConteudoTela() {
   const { etapas, postagens } = useConteudo();
+  const sync = useStatusSincronizacao();
   const hoje = useHoje();
   const celular = useMidia("(max-width: 767px)");
   const reduzido = useReducedMotion();
@@ -97,6 +100,8 @@ export function ConteudoTela() {
   const [arrastando, setArrastando] = useState<DadosArraste | null>(null);
   const [raiz, setRaiz] = useState<HTMLElement | null>(null);
   const ancoraRaiz = useRef<HTMLDivElement>(null);
+  const idBusca = useId();
+  const idRede = useId();
 
   useEffect(() => {
     setRaiz(raizPainel(ancoraRaiz.current));
@@ -186,18 +191,23 @@ export function ConteudoTela() {
   ];
 
   return (
-    <MotionConfig reducedMotion="user">
-      <ContextoTela.Provider value={tela}>
-        <div ref={ancoraRaiz} className="ct-tela" data-arrastando={arrastando ? "sim" : undefined}>
+    <ContextoTela.Provider value={tela}>
+      <div ref={ancoraRaiz} className="ct-tela" data-arrastando={arrastando ? "sim" : undefined}>
           <CabecalhoPagina
             titulo="Conteúdo"
-            descricao="Postagens das redes, do roteiro ao post publicado. Arraste para mudar de dia ou de etapa; clique para abrir."
+            descricao="Planejamento das postagens do sebo."
             acoes={
               <>
-                <GoogleConexao />
+                <IndicadorSincronizacao />
+                {CLIENT_ID && <GoogleConexao />}
                 <MaisAcoes
                   aoExportar={() => baixarIcs(visiveis, etapas, "postagens-sebolinhas.ics")}
                   aoRestaurar={() => {
+                    if (supabaseConfigurado()) {
+                      void recarregarConteudo();
+                      setAviso({ texto: "Lista atualizada." });
+                      return;
+                    }
                     setAberta(null);
                     acoes.restaurarExemplo();
                     setAviso({ texto: "Exemplo restaurado." });
@@ -211,6 +221,12 @@ export function ConteudoTela() {
             }
           />
 
+          {(sync.status === "offline" || sync.status === "pausado") && sync.erro && (
+            <p className="ct-erro ct-erro--faixa" role="alert">
+              {sync.erro}
+            </p>
+          )}
+
           {CLIENT_ID && !g.conectado && g.erro && (
             <p className="ct-erro ct-erro--faixa" role="alert">
               {g.erro}
@@ -222,10 +238,16 @@ export function ConteudoTela() {
               <Abas<Visao> grupo="ct-visoes" abas={abasVisao} ativa={visao} aoTrocar={setVisao} controla="ct-visao" rotulo="Visão" />
               <div className="ct-ferramentas__filtros">
                 <div className="campo__caixa ct-busca">
+                  <label htmlFor={idBusca} className="sr-only">
+                    Buscar postagem
+                  </label>
                   <Search size={18} strokeWidth={1.75} aria-hidden="true" />
-                  <input type="search" placeholder="Buscar postagem" aria-label="Buscar postagem" value={busca} onChange={(e) => setBusca(e.target.value)} />
+                  <input id={idBusca} type="search" placeholder="Buscar postagem" value={busca} onChange={(e) => setBusca(e.target.value)} />
                 </div>
-                <select className="ct-select" aria-label="Filtrar por rede" value={rede} onChange={(e) => setRede(e.target.value as RedeId | "todas")}>
+                <label htmlFor={idRede} className="sr-only">
+                  Filtrar por rede
+                </label>
+                <select id={idRede} className="ct-select" value={rede} onChange={(e) => setRede(e.target.value as RedeId | "todas")}>
                   <option value="todas">Todas as redes</option>
                   {ORDEM_REDES.map((r) => (
                     <option key={r} value={r}>
@@ -238,7 +260,11 @@ export function ConteudoTela() {
 
             <LayoutGroup id="ct-filtros">
               <div className="ct-filtros" role="group" aria-label="Filtrar por situação">
-                {FILTROS.map((f) => {
+                {FILTROS.filter((f) => {
+                  if (f.id === "atrasadas") return contagem("atrasadas") > 0 || filtro === "atrasadas";
+                  if (f.id === "alteracoes") return contagem("alteracoes") > 0 || filtro === "alteracoes";
+                  return true;
+                }).map((f) => {
                   const n = contagem(f.id);
                   const ativo = filtro === f.id;
                   return (
@@ -272,24 +298,21 @@ export function ConteudoTela() {
               }}
             >
               <div id="ct-visao" role="tabpanel" aria-label={abasVisao.find((a) => a.id === visao)?.rotulo} className="ct-visao">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={visao}
-                    className="ct-visao__quadro"
-                    initial="fora"
-                    animate="dentro"
-                    exit={{ opacity: 0, transition: { duration: 0.12, ease: CURVA } }}
-                    variants={{
-                      fora: { opacity: 0 },
-                      dentro: { opacity: 1, transition: { duration: 0.2, ease: CURVA, when: "beforeChildren", staggerChildren: 0.03 } },
-                    }}
-                  >
-                    {visao === "calendario" && <VisaoCalendario postagens={visiveis} eventos={eventos} celular={celular} aoCriar={criarNoDia} />}
-                    {visao === "quadro" && <VisaoQuadro postagens={visiveis} aoCriar={criarNaEtapa} />}
-                    {visao === "lista" && <VisaoLista postagens={visiveis} celular={celular} />}
-                    {visao === "linha" && <VisaoLinhaTempo postagens={visiveis} />}
-                  </motion.div>
-                </AnimatePresence>
+                <motion.div
+                  key={visao}
+                  className="ct-visao__quadro"
+                  initial="fora"
+                  animate="dentro"
+                  variants={{
+                    fora: { opacity: 0, y: 4 },
+                    dentro: { opacity: 1, y: 0, transition: { duration: 0.18, ease: CURVA, staggerChildren: 0.015 } },
+                  }}
+                >
+                  {visao === "calendario" && <VisaoCalendario postagens={visiveis} eventos={eventos} celular={celular} aoCriar={criarNoDia} />}
+                  {visao === "quadro" && <VisaoQuadro postagens={visiveis} aoCriar={criarNaEtapa} />}
+                  {visao === "lista" && <VisaoLista postagens={visiveis} celular={celular} />}
+                  {visao === "linha" && <VisaoLinhaTempo postagens={visiveis} />}
+                </motion.div>
               </div>
 
               {raiz &&
@@ -365,7 +388,6 @@ export function ConteudoTela() {
             )}
         </div>
       </ContextoTela.Provider>
-    </MotionConfig>
   );
 }
 
@@ -408,15 +430,19 @@ function MaisAcoes({ aoExportar, aoRestaurar }: { aoExportar: () => void; aoRest
           <button
             type="button"
             role="menuitem"
-            className="ct-menu__item ct-menu__item--perigo"
+            className={`ct-menu__item ${supabaseConfigurado() ? "" : "ct-menu__item--perigo"}`}
             onClick={() => {
-              if (!confirmar) return setConfirmar(true);
+              if (!supabaseConfigurado() && !confirmar) return setConfirmar(true);
               aoRestaurar();
               fechar();
             }}
           >
             <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
-            {confirmar ? "Clique de novo: apaga suas edições" : "Restaurar exemplo"}
+            {supabaseConfigurado()
+              ? "Atualizar da nuvem"
+              : confirmar
+                ? "Clique de novo: apaga suas edições"
+                : "Restaurar exemplo"}
           </button>
         </div>
       </Flutuante>

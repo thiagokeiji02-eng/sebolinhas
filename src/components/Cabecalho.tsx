@@ -53,9 +53,10 @@ export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: 
   const LINKS = linksDa(pagina);
   const comBusca = pagina === "inicio";
   const botaoMenu = useRef<HTMLButtonElement>(null);
+  const gaveta = useRef<HTMLDivElement>(null);
   const caixaBusca = useRef<HTMLDivElement>(null);
 
-  // Esc fecha a gaveta e devolve o foco ao botão do menu (senão ele cairia no <body>).
+  // Esc ou clique fora fecha a gaveta; Esc devolve o foco ao botão do menu (senão ele cairia no <body>).
   useEffect(() => {
     if (!menuAberto) return;
     const fechar = (e: KeyboardEvent) => {
@@ -63,8 +64,18 @@ export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: 
       setMenuAberto(false);
       botaoMenu.current?.focus();
     };
+    const fecharFora = (e: PointerEvent) => {
+      const alvo = e.target;
+      if (!(alvo instanceof Node)) return;
+      if (gaveta.current?.contains(alvo) || botaoMenu.current?.contains(alvo)) return;
+      setMenuAberto(false);
+    };
     window.addEventListener("keydown", fechar);
-    return () => window.removeEventListener("keydown", fechar);
+    document.addEventListener("pointerdown", fecharFora);
+    return () => {
+      window.removeEventListener("keydown", fechar);
+      document.removeEventListener("pointerdown", fecharFora);
+    };
   }, [menuAberto]);
 
   return (
@@ -141,6 +152,7 @@ export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: 
       <AnimatePresence>
         {menuAberto && (
           <motion.div
+            ref={gaveta}
             id={idMenu}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -148,22 +160,24 @@ export function Cabecalho({ itensNaSacola, pagina, livros = [], onAbrirLivro }: 
             transition={ABRIR}
             className="absolute inset-x-0 top-full border-b border-borda bg-superficie shadow-2 md:hidden"
           >
-            <ul className="px-4 py-2">
-              {LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    aria-current={l.atual ? "page" : undefined}
-                    onClick={() => setMenuAberto(false)}
-                    className={`flex h-12 items-center rounded-m px-3 text-lg font-medium text-texto hover:bg-superficie-2 ${
-                      l.atual ? "bg-superficie-2" : ""
-                    }`}
-                  >
-                    {l.rotulo}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <nav aria-label="Menu principal">
+              <ul className="px-4 py-2">
+                {LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      aria-current={l.atual ? "page" : undefined}
+                      onClick={() => setMenuAberto(false)}
+                      className={`flex h-12 items-center rounded-m px-3 text-lg font-medium text-texto hover:bg-superficie-2 ${
+                        l.atual ? "bg-superficie-2" : ""
+                      }`}
+                    >
+                      {l.rotulo}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

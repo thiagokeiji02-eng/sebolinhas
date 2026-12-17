@@ -96,9 +96,10 @@ export function LivroAberto({
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby={presente ? "titulo-livro" : undefined}
+      aria-labelledby={presente ? (modo === "detalhes" ? "titulo-livro-detalhes" : "titulo-livro-previa") : undefined}
       aria-hidden={presente ? undefined : true}
       data-lenis-prevent
+      data-livro-titulo={livro.titulo}
       data-saindo={presente ? undefined : ""}
       ref={caixa}
       className={`fixed inset-0 z-50 overflow-y-auto overscroll-contain ${presente ? "" : "pointer-events-none"}`}
@@ -131,7 +132,7 @@ export function LivroAberto({
             onClick={onFechar}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
             className="pressionavel absolute top-3 right-3 z-10 inline-flex h-11 items-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2"
           >
             <IconeFechar />
@@ -139,9 +140,12 @@ export function LivroAberto({
           </motion.button>
 
           <div className="relative px-5 pt-16 pb-6 md:px-12 md:pt-14 md:pb-12">
-            <AnimatePresence mode="popLayout" initial={false}>
+            <AnimatePresence mode="wait" initial={false}>
               {modo === "detalhes" ? (
-                <div key={`detalhes-${livro.id}`}>
+                <motion.div
+                  key={`detalhes-${livro.id}`}
+                  exit={{ opacity: 0, transition: { duration: 0.14, ease: EASE_MARCA } }}
+                >
                   {/* Duas colunas só a partir de 1024 px: entre 768 e 1023 a capa grande cobria o texto. */}
                   <div className="grid items-center gap-8 lg:grid-cols-[auto_minmax(0,26rem)] lg:gap-14">
                     {voar ? (
@@ -170,7 +174,7 @@ export function LivroAberto({
                   {sugestoes.length > 0 && onEscolherSugestao && (
                     <TambemPodeGostar livros={sugestoes} onEscolher={onEscolherSugestao} />
                   )}
-                </div>
+                </motion.div>
               ) : (
                 <div key="previa" className="flex w-full justify-center">
                   <Previa
@@ -190,7 +194,7 @@ export function LivroAberto({
 }
 
 const entrada = {
-  oculto: { opacity: 0, x: 12 },
+  oculto: { opacity: 0, x: 8 },
   visivel: { opacity: 1, x: 0 },
 };
 
@@ -210,46 +214,46 @@ function Detalhes({
     <motion.div
       initial="oculto"
       animate="visivel"
-      exit={{ opacity: 0, transition: { duration: 0.12 } }}
-      transition={{ staggerChildren: 0.04, delayChildren: 0.12 }}
+      exit={{ opacity: 0, transition: { duration: 0.14, ease: EASE_MARCA } }}
+      transition={{ staggerChildren: 0.03, delayChildren: 0.06 }}
       className="mx-auto w-full max-w-[34rem] text-left lg:max-w-none"
     >
       {livro.novidade && (
-        <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mb-3">
+        <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mb-3">
           <SeloNovidade />
         </motion.div>
       )}
       <motion.h2
-        id="titulo-livro"
+        id="titulo-livro-detalhes"
         data-titulo={livro.id}
         data-vista="detalhes"
         tabIndex={-1}
         variants={entrada}
-        transition={{ duration: 0.35, ease: EASE_MARCA }}
+        transition={{ duration: 0.28, ease: EASE_MARCA }}
         className="titulo text-[32px] leading-10 outline-none md:text-[44px] md:leading-[52px]"
       >
         {livro.titulo}
       </motion.h2>
-      <motion.p variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mt-2 text-lg text-texto-2">
+      <motion.p variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mt-2 text-lg text-texto-2">
         {livro.autor}
       </motion.p>
 
       <motion.p
         variants={entrada}
-        transition={{ duration: 0.35, ease: EASE_MARCA }}
+        transition={{ duration: 0.28, ease: EASE_MARCA }}
         className="mt-6 text-[28px] leading-9 font-semibold tabular-nums"
       >
         {formatarPreco(livro.preco)}
       </motion.p>
 
-      <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mt-4 rounded-m bg-superficie-2 p-4">
+      <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mt-4 rounded-m bg-superficie-2 p-4">
         <SeloEstado estado={livro.estado} />
         {descricao && <p className="mt-2 text-texto-2">{descricao}</p>}
       </motion.div>
 
       <motion.dl
         variants={entrada}
-        transition={{ duration: 0.35, ease: EASE_MARCA }}
+        transition={{ duration: 0.28, ease: EASE_MARCA }}
         className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 border-t border-borda text-sm"
       >
         <dt className="border-b border-borda py-2.5 text-texto-3">Editora</dt>
@@ -258,7 +262,7 @@ function Detalhes({
         <dd className="py-2.5 tabular-nums">{livro.ano}</dd>
       </motion.dl>
 
-      <motion.div variants={entrada} transition={{ duration: 0.35, ease: EASE_MARCA }} className="mt-8 flex flex-wrap gap-3">
+      <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mt-8 flex flex-wrap gap-3">
         <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} />
         <button
           type="button"
@@ -283,7 +287,8 @@ function TambemPodeGostar({ livros, onEscolher }: { livros: Livro[]; onEscolher:
       aria-labelledby="titulo-parecidos"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.35, delay: 0.25, ease: EASE_MARCA }}
+      exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_MARCA } }}
+      transition={{ duration: 0.28, delay: 0.18, ease: EASE_MARCA }}
       className="mt-10 border-t border-borda pt-8 md:mt-12"
     >
       <h3 id="titulo-parecidos" className="titulo text-[22px] leading-[30px]">
@@ -298,7 +303,14 @@ function TambemPodeGostar({ livros, onEscolher }: { livros: Livro[]; onEscolher:
               className="group flex w-full flex-col rounded-m text-left"
             >
               <span className="relative block aspect-[472/684] w-full overflow-hidden rounded-p bg-superficie-2 shadow-1 transition-transform duration-200 ease-marca group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                <Image src={l.capa} alt="" fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />
+                <Image
+                  src={l.capa}
+                  alt=""
+                  fill
+                  sizes="(min-width: 640px) 200px, 45vw"
+                  unoptimized={l.capa.startsWith("/api/capa")}
+                  className="object-cover"
+                />
               </span>
               <span className="mt-2.5 line-clamp-2 text-[15px] leading-5 font-medium text-texto">{l.titulo}</span>
               <span className="mt-0.5 truncate text-sm text-texto-2">{l.autor}</span>

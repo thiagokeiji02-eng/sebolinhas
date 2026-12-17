@@ -7,6 +7,13 @@ import { Roleta } from "./Numeros";
 
 export type Aba<T extends string> = { id: T; rotulo: string; contador?: number };
 
+export const idAba = (base: string, id: string) =>
+  `${base}-${id
+    .toLocaleLowerCase("pt-BR")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-")}`;
+
 /** Abas em pílula com contador. O fundo da aba ativa desliza de uma para outra. */
 export function Abas<T extends string>({
   grupo,
@@ -15,6 +22,7 @@ export function Abas<T extends string>({
   aoTrocar,
   controla,
   rotulo,
+  idBase,
 }: {
   grupo: string;
   abas: Aba<T>[];
@@ -22,6 +30,7 @@ export function Abas<T extends string>({
   aoTrocar: (id: T) => void;
   controla: string;
   rotulo: string;
+  idBase?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   // O fundo só desliza quando a pessoa está mexendo nas abas (ponteiro ou foco nelas).
@@ -58,6 +67,7 @@ export function Abas<T extends string>({
           return (
             <button
               key={a.id}
+              id={idBase ? idAba(idBase, a.id) : undefined}
               ref={(el) => {
                 refs.current[i] = el;
               }}

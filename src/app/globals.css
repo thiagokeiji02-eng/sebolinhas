@@ -86,6 +86,14 @@
   --borda: var(--color-borda);
   --borda-campo: var(--color-borda-campo);
   --foco: var(--color-foco);
+  --sucesso: var(--color-sucesso);
+  --sucesso-fundo: var(--color-sucesso-fundo);
+  --aviso: var(--color-aviso);
+  --aviso-fundo: var(--color-aviso-fundo);
+  --erro: var(--color-erro);
+  --erro-fundo: var(--color-erro-fundo);
+  --info: var(--color-info);
+  --info-fundo: var(--color-info-fundo);
   --cobre: var(--color-cobre);
   --cobre-texto: var(--color-cobre-texto);
   --cobre-suave: var(--color-cobre-suave);
@@ -348,7 +356,7 @@ html {
 .so-mouse {
   display: none;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   .so-mouse {
     display: inline;
   }

@@ -1,0 +1,116 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CheckCircle2, Download, Plus, RefreshCw } from "lucide-react";
+import { useAcervo } from "@/lib/acervo/loja";
+import { CabecalhoPagina } from "./CabecalhoPagina";
+import { EditorLivro } from "./EditorLivro";
+import { TabelaAcervo } from "./TabelaAcervo";
+
+function escaparCsv(valor: string | number | null | undefined): string {
+  const s = String(valor ?? "").replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+export function AcervoTela() {
+  const { registros, livrosPainel, carregando, erro, registroPorId, recarregar } = useAcervo();
+  const [editorAberto, setEditorAberto] = useState(false);
+  const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!aviso) return;
+    const t = window.setTimeout(() => setAviso(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [aviso]);
+
+  const abrirNovo = () => {
+    setEditandoId(null);
+    setEditorAberto(true);
+  };
+
+  const abrirEdicao = (id: string) => {
+    setEditandoId(id);
+    setEditorAberto(true);
+  };
+
+  const exportarCsv = () => {
+    const cabecalho = ["id", "titulo", "autor", "editora", "ano", "categoria", "estado", "preco", "situacao", "entrada"];
+    const linhas = registros.map((r) =>
+      [
+        r.id,
+        r.titulo,
+        r.autor,
+        r.editora,
+        r.ano ?? "",
+        r.categoria,
+        r.estado,
+        r.preco.toFixed(2).replace(".", ","),
+        r.situacao,
+        r.entrada,
+      ]
+        .map(escaparCsv)
+        .join(";"),
+    );
+    const conteudo = `\uFEFF${[cabecalho.join(";"), ...linhas].join("\n")}`;
+    const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "acervo-sebolinhas.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setAviso("Planilha do acervo exportada.");
+  };
+
+  const registroAtual = editandoId ? registroPorId(editandoId) ?? null : null;
+
+  return (
+    <>
+      <CabecalhoPagina
+        titulo="Acervo"
+        descricao="Cadastre, edite e fotografe os exemplares. Livro sem foto não aparece na vitrine."
+        acoes={
+          <>
+            <button type="button" className="botao botao--discreto" onClick={exportarCsv} disabled={registros.length === 0}>
+              <Download size={20} strokeWidth={1.75} aria-hidden="true" />
+              Exportar
+            </button>
+            <button type="button" className="botao botao--principal" onClick={abrirNovo}>
+              <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
+              Cadastrar livro
+            </button>
+          </>
+        }
+      />
+
+      {erro && (
+        <div className="aviso ac-faixa-erro" role="alert">
+          <span>{erro}</span>
+          <button type="button" className="botao botao--discreto botao--p" onClick={() => void recarregar()}>
+            <RefreshCw size={14} strokeWidth={1.75} aria-hidden="true" />
+            Tentar agora
+          </button>
+        </div>
+      )}
+
+      {aviso && (
+        <div className="aviso ac-faixa-sucesso" role="status">
+          <CheckCircle2 size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>{aviso}</span>
+        </div>
+      )}
+
+      <TabelaAcervo livros={livrosPainel} aoEditar={abrirEdicao} carregando={carregando} />
+
+      <EditorLivro
+        aberto={editorAberto}
+        registro={registroAtual}
+        aoFechar={() => setEditorAberto(false)}
+        aoSalvarSucesso={(msg) => setAviso(msg)}
+      />
+    </>
+  );
+}

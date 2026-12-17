@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { ouvirTrava, rolagemTravada } from "@/lib/travaRolagem";
 
 /*
   A instância ativa do Lenis fica publicada aqui para quem precisa reagir à rolagem
@@ -35,12 +36,13 @@ export function ouvirLenis(ouvir: (lenis: Lenis | null) => void) {
 export function RolagemSuave() {
   useEffect(() => {
     const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
     let lenis: Lenis | null = null;
 
     const ligar = () => {
       lenis?.destroy();
       lenis = null;
-      if (!menosMovimento.matches) {
+      if (!menosMovimento.matches && ponteiroFino.matches) {
         lenis = new Lenis({
           autoRaf: true,
           // Curva de saída longa e sem quique, no tom calmo da marca.
@@ -48,14 +50,23 @@ export function RolagemSuave() {
           easing: (t) => 1 - Math.pow(1 - t, 4),
           anchors: true,
         });
+        if (rolagemTravada()) lenis.stop();
       }
       publicar(lenis);
     };
 
     ligar();
+    const pararTrava = ouvirTrava((travada) => {
+      if (!lenis) return;
+      if (travada) lenis.stop();
+      else lenis.start();
+    });
     menosMovimento.addEventListener("change", ligar);
+    ponteiroFino.addEventListener("change", ligar);
     return () => {
+      pararTrava();
       menosMovimento.removeEventListener("change", ligar);
+      ponteiroFino.removeEventListener("change", ligar);
       lenis?.destroy();
       publicar(null);
     };

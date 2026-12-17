@@ -1,0 +1,287 @@
+import { GENEROS, type Genero, type Idade } from "@/data/categorias";
+import {
+  livros as livrosExemploPainel,
+  type Categoria,
+  type Estado,
+  type Livro as LivroPainel,
+  type SituacaoLivro,
+} from "@/data/dashboard";
+import {
+  DIAS_NOVIDADE,
+  HOJE_LOJA,
+  diasDesde,
+  livros as livrosExemploSite,
+  type Conservacao,
+  type Livro as LivroSite,
+} from "@/data/livros";
+
+export type RegistroLivroBanco = {
+  id: string;
+  titulo: string;
+  autor: string;
+  editora: string;
+  ano: number | null;
+  categoria: string;
+  genero: string;
+  idade: string;
+  estado: string;
+  conservacao: Conservacao;
+  preco: number;
+  situacao: SituacaoLivro;
+  entrada: string;
+  capa_url: string | null;
+  paginas: string[];
+  tem_foto: boolean;
+  altura: number;
+  reserva_ate: string | null;
+  reservado_para: string | null;
+  observacoes: string | null;
+  atualizado_em?: string;
+};
+
+const PAGINAS_EXEMPLO: LivroSite["paginas"] = [
+  "/livros/paginas-exemplo/esquerda.webp",
+  "/livros/paginas-exemplo/direita.webp",
+  "/livros/paginas-exemplo/esquerda.webp",
+  "/livros/paginas-exemplo/direita.webp",
+];
+
+const SLUGS_GENERO = new Set<string>(GENEROS.map((g) => g.slug));
+
+const MAPA_CATEGORIA_GENERO: Record<string, Genero> = {
+  romance: "romance",
+  "clássicos brasileiros": "classicos",
+  "classicos brasileiros": "classicos",
+  classicos: "classicos",
+  clássicos: "classicos",
+  fantasia: "fantasia",
+  "fantasia e ficção científica": "fantasia",
+  suspense: "suspense",
+  "suspense e policial": "suspense",
+  poesia: "poesia",
+  biografias: "biografias",
+  história: "historia",
+  historia: "historia",
+  "não ficção": "nao-ficcao",
+  "não ficção e ensaios": "nao-ficcao",
+  autoajuda: "autoajuda",
+  "autoajuda e bem-estar": "autoajuda",
+  religião: "religiao",
+  "religião e espiritualidade": "religiao",
+  hq: "hq",
+  "hq e mangá": "hq",
+  didáticos: "didaticos",
+  "didáticos e vestibular": "didaticos",
+  culinária: "culinaria",
+  culinaria: "culinaria",
+  arte: "arte",
+  "arte e fotografia": "arte",
+  infantil: "fantasia",
+  juvenil: "romance",
+};
+
+const MAPA_GENERO_CATEGORIA: Record<Genero, string> = {
+  romance: "Romance",
+  classicos: "Clássicos brasileiros",
+  fantasia: "Fantasia",
+  suspense: "Suspense e policial",
+  poesia: "Poesia",
+  biografias: "Biografias",
+  historia: "História",
+  "nao-ficcao": "Não ficção e ensaios",
+  autoajuda: "Autoajuda e bem-estar",
+  religiao: "Religião e espiritualidade",
+  hq: "HQ e mangá",
+  didaticos: "Didáticos e vestibular",
+  culinaria: "Culinária",
+  arte: "Arte e fotografia",
+};
+
+export function normalizarTexto(s: string): string {
+  return s.toLocaleLowerCase("pt-BR").trim();
+}
+
+export function categoriaParaGenero(categoria: string, generoExplicito?: string): Genero {
+  if (generoExplicito && SLUGS_GENERO.has(generoExplicito)) {
+    return generoExplicito as Genero;
+  }
+  const norm = normalizarTexto(categoria);
+  if (norm in MAPA_CATEGORIA_GENERO) {
+    return MAPA_CATEGORIA_GENERO[norm];
+  }
+  if (SLUGS_GENERO.has(norm)) {
+    return norm as Genero;
+  }
+  const porPrefixo = GENEROS.find((g) => normalizarTexto(g.nome).startsWith(norm) || norm.includes(g.slug));
+  return porPrefixo?.slug ?? "romance";
+}
+
+export function generoParaCategoria(genero: Genero, idade?: string): string {
+  if (idade === "primeiros-livros" || idade === "infantil") return "Infantil";
+  return MAPA_GENERO_CATEGORIA[genero] ?? "Romance";
+}
+
+export function resumoEstado(estado: string): Estado {
+  const norm = normalizarTexto(estado);
+  if (norm.startsWith("novo")) return "Novo";
+  if (norm.startsWith("ótimo") || norm.startsWith("otimo")) return "Ótimo";
+  if (norm.startsWith("regular")) return "Regular";
+  return "Bom";
+}
+
+export function conservacaoDeEstado(estado: string): Conservacao {
+  const resumo = resumoEstado(estado);
+  if (resumo === "Regular") return "regular";
+  if (resumo === "Bom") return "bom";
+  return "otimo";
+}
+
+export function ehCapaPlaceholder(url: string | null | undefined): boolean {
+  return !url || url.startsWith("/livros/exemplo-");
+}
+
+export function urlCapaGenerica({
+  id,
+  titulo,
+  autor,
+  categoria,
+}: {
+  id: string;
+  titulo: string;
+  autor?: string | null;
+  categoria?: string | null;
+}): string {
+  const qs = new URLSearchParams({
+    id,
+    titulo: titulo || "Livro do acervo",
+  });
+  if (autor) qs.set("autor", autor);
+  if (categoria) qs.set("categoria", categoria);
+  return `/api/capa?${qs.toString()}`;
+}
+
+export function capaFallbackPorId(id: string, indice = 0): string {
+  let hash = indice;
+  for (let i = 0; i < id.length; i += 1) {
+    hash = (hash * 31 + id.charCodeAt(i)) % 1000;
+  }
+  const n = String((Math.abs(hash) % 10) + 1).padStart(2, "0");
+  return `/livros/exemplo-${n}/capa.webp`;
+}
+
+export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE_LOJA): LivroSite {
+  const paginasBanco = Array.isArray(r.paginas) ? r.paginas.filter(Boolean) : [];
+  const paginas: LivroSite["paginas"] = [
+    paginasBanco[0] || PAGINAS_EXEMPLO[0],
+    paginasBanco[1] || PAGINAS_EXEMPLO[1],
+    paginasBanco[2] || PAGINAS_EXEMPLO[2],
+    paginasBanco[3] || PAGINAS_EXEMPLO[3],
+  ];
+  const dias = diasDesde(r.entrada, hojeRef);
+  const capa =
+    !r.tem_foto || ehCapaPlaceholder(r.capa_url)
+      ? urlCapaGenerica({ id: r.id, titulo: r.titulo, autor: r.autor, categoria: r.categoria })
+      : r.capa_url!;
+
+  return {
+    id: r.id,
+    titulo: r.titulo,
+    autor: r.autor,
+    editora: r.editora || "",
+    ano: r.ano ?? 2000,
+    estado: r.estado,
+    conservacao: r.conservacao ?? conservacaoDeEstado(r.estado),
+    genero: categoriaParaGenero(r.categoria, r.genero),
+    idade: (r.idade || "adulto") as Idade,
+    chegouEm: r.entrada,
+    preco: Number(r.preco),
+    capa,
+    paginas,
+    proporcao: 472 / 684,
+    altura: Number(r.altura) || 0.94,
+    novidade: dias >= 0 && dias <= DIAS_NOVIDADE,
+  };
+}
+
+export function bancoParaLivroPainel(r: RegistroLivroBanco): LivroPainel {
+  return {
+    id: r.id,
+    titulo: r.titulo,
+    autor: r.autor,
+    categoria: r.categoria as Categoria,
+    estado: resumoEstado(r.estado),
+    preco: Number(r.preco),
+    situacao: r.situacao,
+    entrada: r.entrada,
+    foto: r.tem_foto,
+    editora: r.editora || "",
+    ano: r.ano ?? 2000,
+    reservaAte: r.reserva_ate ?? undefined,
+    reservadoPara: r.reservado_para ?? undefined,
+  };
+}
+
+export function registrosExemploBanco(): RegistroLivroBanco[] {
+  const porTitulo = new Map<string, LivroSite>(
+    livrosExemploSite.map((l) => [normalizarTexto(l.titulo), l]),
+  );
+
+  const listaPainel: RegistroLivroBanco[] = livrosExemploPainel.map((l, idx) => {
+    const correspondente = porTitulo.get(normalizarTexto(l.titulo));
+    const genero = correspondente?.genero ?? categoriaParaGenero(l.categoria);
+    const idade: Idade =
+      correspondente?.idade ??
+      (l.categoria === "Infantil" ? "infantil" : l.categoria === "Juvenil" ? "juvenil" : "adulto");
+    return {
+      id: l.id,
+      titulo: l.titulo,
+      autor: l.autor,
+      editora: l.editora,
+      ano: l.ano,
+      categoria: l.categoria,
+      genero,
+      idade,
+      estado: correspondente?.estado ?? l.estado,
+      conservacao: conservacaoDeEstado(l.estado),
+      preco: l.preco,
+      situacao: l.situacao,
+      entrada: l.entrada,
+      capa_url: capaFallbackPorId(l.id, idx),
+      paginas: PAGINAS_EXEMPLO,
+      tem_foto: l.foto,
+      altura: correspondente?.altura ?? 0.92,
+      reserva_ate: l.reservaAte ?? null,
+      reservado_para: l.reservadoPara ?? null,
+      observacoes: null,
+    };
+  });
+
+  const titulosExistentes = new Set(listaPainel.map((l) => normalizarTexto(l.titulo)));
+  for (const s of livrosExemploSite) {
+    if (titulosExistentes.has(normalizarTexto(s.titulo))) continue;
+    listaPainel.push({
+      id: s.id,
+      titulo: s.titulo,
+      autor: s.autor,
+      editora: s.editora,
+      ano: s.ano,
+      categoria: generoParaCategoria(s.genero, s.idade),
+      genero: s.genero,
+      idade: s.idade,
+      estado: s.estado,
+      conservacao: s.conservacao,
+      preco: s.preco,
+      situacao: "Disponível",
+      entrada: s.chegouEm,
+      capa_url: s.capa,
+      paginas: s.paginas,
+      tem_foto: true,
+      altura: s.altura,
+      reserva_ate: null,
+      reservado_para: null,
+      observacoes: null,
+    });
+  }
+
+  return listaPainel;
+}

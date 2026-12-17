@@ -19,6 +19,7 @@ import {
   somarDias,
 } from "./datas";
 import type { EventoGoogle } from "./google";
+import { JanelaDia } from "./JanelaDia";
 import { ICONE_ETAPA } from "./Marcas";
 
 type Modo = "mes" | "semana";
@@ -40,10 +41,11 @@ export function VisaoCalendario({
   celular: boolean;
   aoCriar: (dia: string) => void;
 }) {
-  const { hoje } = useTela();
+  const { hoje, etapas, abrir, excluir } = useTela();
   const [modo, setModo] = useState<Modo>("mes");
   const [ref, setRef] = useState(() => hoje.slice(0, 8) + "01"); // 1º dia do mês, ou início da semana
   const [dir, setDir] = useState(1);
+  const [diaAberto, setDiaAberto] = useState<string | null>(null);
 
   const semana = modo === "semana" && !celular;
   const base = semana ? inicioSemana(ref) : ref.slice(0, 8) + "01";
@@ -118,15 +120,28 @@ export function VisaoCalendario({
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
           <motion.div key={chave} custom={dir} variants={deslizar} initial="entra" animate="centro" exit="sai" className="ct-cal__pagina">
             {celular ? (
-              <Agenda base={base} porDia={porDia} eventosPorDia={eventosPorDia} aoCriar={aoCriar} />
+              <Agenda base={base} porDia={porDia} eventosPorDia={eventosPorDia} aoCriar={aoCriar} aoAbrirDia={setDiaAberto} />
             ) : semana ? (
-              <Semana base={base} porDia={porDia} postagens={postagens} eventosPorDia={eventosPorDia} aoCriar={aoCriar} />
+              <Semana base={base} porDia={porDia} postagens={postagens} eventosPorDia={eventosPorDia} aoCriar={aoCriar} aoAbrirDia={setDiaAberto} />
             ) : (
-              <Mes base={base} porDia={porDia} eventosPorDia={eventosPorDia} aoCriar={aoCriar} />
+              <Mes base={base} porDia={porDia} eventosPorDia={eventosPorDia} aoAbrirDia={setDiaAberto} />
             )}
           </motion.div>
         </AnimatePresence>
       </div>
+
+      <JanelaDia
+        dia={diaAberto}
+        hoje={hoje}
+        postagens={diaAberto ? (porDia.get(diaAberto) ?? []) : []}
+        prazos={diaAberto ? postagens.filter((p) => prazoAtual(p) === diaAberto) : []}
+        eventos={diaAberto ? (eventosPorDia.get(diaAberto) ?? []) : []}
+        etapas={etapas}
+        aoFechar={() => setDiaAberto(null)}
+        aoAbrirPostagem={(id) => abrir(id)}
+        aoCriar={aoCriar}
+        aoExcluir={excluir}
+      />
     </div>
   );
 }
@@ -137,12 +152,12 @@ function Mes({
   base,
   porDia,
   eventosPorDia,
-  aoCriar,
+  aoAbrirDia,
 }: {
   base: string;
   porDia: Map<string, Postagem[]>;
   eventosPorDia: Map<string, EventoGoogle[]>;
-  aoCriar: (dia: string) => void;
+  aoAbrirDia: (dia: string) => void;
 }) {
   const d = dataDe(base);
   const dias = gradeMes(d.getFullYear(), d.getMonth());
@@ -166,7 +181,7 @@ function Mes({
               fora={dia.slice(0, 7) !== base.slice(0, 7)}
               postagens={porDia.get(dia) ?? []}
               eventos={eventosPorDia.get(dia) ?? []}
-              aoCriar={aoCriar}
+              aoAbrirDia={aoAbrirDia}
             />
           ))}
         </div>
@@ -180,13 +195,13 @@ function CelulaDia({
   fora,
   postagens,
   eventos,
-  aoCriar,
+  aoAbrirDia,
 }: {
   dia: string;
   fora: boolean;
   postagens: Postagem[];
   eventos: EventoGoogle[];
-  aoCriar: (dia: string) => void;
+  aoAbrirDia: (dia: string) => void;
 }) {
   const { hoje } = useTela();
   const { setNodeRef, isOver } = useDroppable({ id: `dia:${dia}`, disabled: fora });
@@ -194,7 +209,7 @@ function CelulaDia({
   const clicarFundo = (e: MouseEvent) => {
     if (fora) return;
     if ((e.target as HTMLElement).closest(".ct-chip, .ct-evento, button, a")) return;
-    aoCriar(dia);
+    aoAbrirDia(dia);
   };
   return (
     <div
@@ -202,6 +217,7 @@ function CelulaDia({
       role="gridcell"
       className="ct-dia"
       data-fora={fora || undefined}
+      data-clicavel={!fora || undefined}
       data-hoje={eHoje || undefined}
       data-passado={dia < hoje || undefined}
       aria-current={eHoje ? "date" : undefined}
@@ -216,10 +232,16 @@ function CelulaDia({
         transition={MOLA_RAPIDA}
       />
       <div className="ct-dia__topo">
-        <span className="ct-dia__numero tabular">{Number(dia.slice(8, 10))}</span>
-        {!fora && (
-          <button type="button" className="ct-dia__novo" aria-label={`Nova postagem em ${diaLongo(dia)}`} onClick={() => aoCriar(dia)}>
-            <Plus size={14} strokeWidth={2} aria-hidden="true" />
+        {fora ? (
+          <span className="ct-dia__numero tabular">{Number(dia.slice(8, 10))}</span>
+        ) : (
+          <button
+            type="button"
+            className="ct-dia__numero ct-dia__numero--btn tabular"
+            aria-label={`Ver eventos de ${diaLongo(dia)}`}
+            onClick={() => aoAbrirDia(dia)}
+          >
+            {Number(dia.slice(8, 10))}
           </button>
         )}
       </div>
@@ -256,12 +278,14 @@ function Semana({
   postagens,
   eventosPorDia,
   aoCriar,
+  aoAbrirDia,
 }: {
   base: string;
   porDia: Map<string, Postagem[]>;
   postagens: Postagem[];
   eventosPorDia: Map<string, EventoGoogle[]>;
   aoCriar: (dia: string) => void;
+  aoAbrirDia: (dia: string) => void;
 }) {
   const dias = Array.from({ length: 7 }, (_, i) => somarDias(base, i));
   return (
@@ -274,6 +298,7 @@ function Semana({
           prazos={postagens.filter((p) => prazoAtual(p) === dia)}
           eventos={eventosPorDia.get(dia) ?? []}
           aoCriar={aoCriar}
+          aoAbrirDia={aoAbrirDia}
         />
       ))}
     </div>
@@ -286,12 +311,14 @@ function ColunaSemana({
   prazos,
   eventos,
   aoCriar,
+  aoAbrirDia,
 }: {
   dia: string;
   postagens: Postagem[];
   prazos: Postagem[];
   eventos: EventoGoogle[];
   aoCriar: (dia: string) => void;
+  aoAbrirDia: (dia: string) => void;
 }) {
   const { hoje, etapas, abrir } = useTela();
   const { setNodeRef, isOver } = useDroppable({ id: `dia:${dia}` });
@@ -299,10 +326,16 @@ function ColunaSemana({
   return (
     <section ref={setNodeRef} className="ct-semana__dia" data-hoje={eHoje || undefined} aria-label={diaLongo(dia)}>
       <motion.span className="ct-dia__alvo" aria-hidden="true" initial={false} animate={{ opacity: isOver ? 1 : 0, scale: isOver ? 1 : 0.97 }} transition={MOLA_RAPIDA} />
-      <header className="ct-semana__cabeca" aria-current={eHoje ? "date" : undefined}>
+      <button
+        type="button"
+        className="ct-semana__cabeca ct-semana__cabeca--clicavel"
+        aria-current={eHoje ? "date" : undefined}
+        aria-label={`Ver eventos de ${diaLongo(dia)}`}
+        onClick={() => aoAbrirDia(dia)}
+      >
         <span className="ct-semana__nome">{diaSemana(dia)}</span>
         <span className="ct-dia__numero tabular">{Number(dia.slice(8, 10))}</span>
-      </header>
+      </button>
       <div className="ct-semana__itens">
         {postagens.map((p) => (
           <ChipCalendario key={p.id} p={p} />
@@ -343,11 +376,13 @@ function Agenda({
   porDia,
   eventosPorDia,
   aoCriar,
+  aoAbrirDia,
 }: {
   base: string;
   porDia: Map<string, Postagem[]>;
   eventosPorDia: Map<string, EventoGoogle[]>;
   aoCriar: (dia: string) => void;
+  aoAbrirDia: (dia: string) => void;
 }) {
   const { hoje } = useTela();
   const mes = base.slice(0, 7);
@@ -369,13 +404,13 @@ function Agenda({
       {ordenados.map((dia) => (
         <li key={dia} className="ct-agenda-dia" data-hoje={dia === hoje || undefined}>
           <div className="ct-agenda-dia__cabeca">
-            <span className="ct-agenda-dia__data">
+            <button type="button" className="ct-agenda-dia__data ct-agenda-dia__data--btn" onClick={() => aoAbrirDia(dia)}>
               <span className="ct-agenda-dia__num tabular">{Number(dia.slice(8, 10))}</span>
               <span className="ct-agenda-dia__nome">
                 {dia === hoje ? "Hoje" : diaSemana(dia)}
                 <span className="sr-only">, {diaLongo(dia)}</span>
               </span>
-            </span>
+            </button>
             <button type="button" className="botao-icone botao-icone--p" aria-label={`Nova postagem em ${diaLongo(dia)}`} onClick={() => aoCriar(dia)}>
               <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
             </button>

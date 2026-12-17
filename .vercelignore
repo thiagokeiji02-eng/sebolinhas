@@ -1,0 +1,8 @@
+/fotos-originais
+/conteudo
+/docs
+/.claude
+/.agents
+.env.local
+.env*.local
+/*.pdf

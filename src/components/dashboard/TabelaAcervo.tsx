@@ -3,8 +3,8 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Pencil, Search } from "lucide-react";
-import { livros, type Categoria, type Estado } from "@/data/dashboard";
-import { Abas } from "./Abas";
+import { livros as livrosExemplo, type Estado, type Livro } from "@/data/dashboard";
+import { Abas, idAba } from "./Abas";
 import { CapaMini } from "./CapaMini";
 import { ChipSituacao, SeloEstado } from "./Selos";
 import { diaMes, diasAtras, emNumero, emReais } from "./formato";
@@ -14,11 +14,11 @@ import { Periodo, dentroDoPeriodo, type PeriodoId } from "./Periodo";
 
 type Aba = "todos" | "disponiveis" | "reservados" | "vendidos" | "semfoto";
 
-const CATEGORIAS: Categoria[] = ["Romance", "Clássicos brasileiros", "Infantil", "Juvenil", "Poesia", "Fantasia"];
+const CATEGORIAS_BASE = ["Romance", "Clássicos brasileiros", "Infantil", "Juvenil", "Poesia", "Fantasia"];
 const ESTADOS: Estado[] = ["Novo", "Ótimo", "Bom", "Regular"];
-const TOTAL_ACERVO = 1236 + 214 + 3; // fictício: disponíveis + parados + reservados
+const POR_PAGINA = 10;
 
-const filtrosAba: Record<Aba, (l: (typeof livros)[number]) => boolean> = {
+const filtrosAba: Record<Aba, (l: Livro) => boolean> = {
   todos: () => true,
   disponiveis: (l) => l.situacao === "Disponível",
   reservados: (l) => l.situacao === "Reservado",
@@ -32,23 +32,47 @@ const normalizar = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
-export function TabelaAcervo() {
+export function TabelaAcervo({
+  livros = livrosExemplo,
+  aoEditar,
+  carregando = false,
+}: {
+  livros?: Livro[];
+  aoEditar?: (id: string) => void;
+  carregando?: boolean;
+}) {
   const [aba, setAba] = useState<Aba>("todos");
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("");
   const [estado, setEstado] = useState("");
   const [periodo, setPeriodo] = useState<PeriodoId>("tudo");
+  const [pagina, setPagina] = useState(1);
 
-  const ordenados = useMemo(() => [...livros].sort((a, b) => (a.entrada < b.entrada ? 1 : -1)), []);
+  const categorias = useMemo(
+    () => Array.from(new Set([...CATEGORIAS_BASE, ...livros.map((l) => l.categoria).filter(Boolean)])),
+    [livros],
+  );
+
+  const ordenados = useMemo(
+    () =>
+      [...livros].sort((a, b) => {
+        if (a.entrada !== b.entrada) return a.entrada < b.entrada ? 1 : -1;
+        return a.id.localeCompare(b.id, "pt-BR");
+      }),
+    [livros],
+  );
 
   const base = ordenados.filter((l) => {
     const termo = normalizar(busca.trim());
-    if (termo && !normalizar(`${l.titulo} ${l.autor}`).includes(termo)) return false;
+    if (termo && !normalizar(`${l.id} ${l.titulo} ${l.autor} ${l.editora}`).includes(termo)) return false;
     if (categoria && l.categoria !== categoria) return false;
     if (estado && l.estado !== estado) return false;
     return dentroDoPeriodo(l.entrada, periodo);
   });
   const lista = base.filter(filtrosAba[aba]);
+  const totalPaginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const visiveis = lista.slice((paginaAtual - 1) * POR_PAGINA, paginaAtual * POR_PAGINA);
   const conta = (a: Aba) => base.filter(filtrosAba[a]).length;
   const temFiltro = busca || categoria || estado || periodo !== "tudo" || aba !== "todos";
 
@@ -58,6 +82,7 @@ export function TabelaAcervo() {
     setEstado("");
     setPeriodo("tudo");
     setAba("todos");
+    setPagina(1);
   };
 
   return (
@@ -70,40 +95,68 @@ export function TabelaAcervo() {
             <input
               id="busca-acervo"
               type="search"
-              placeholder="Título, autor ou ISBN"
+              placeholder="Código (L001), título, autor ou editora"
               value={busca}
-              onChange={(e) => setBusca(e.target.value)}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                setPagina(1);
+              }}
             />
           </span>
         </div>
         <div className="campo">
           <label htmlFor="filtro-categoria">Categoria</label>
-          <select id="filtro-categoria" value={categoria} onChange={(e) => setCategoria(e.target.value)}>
+          <select
+            id="filtro-categoria"
+            value={categoria}
+            onChange={(e) => {
+              setCategoria(e.target.value);
+              setPagina(1);
+            }}
+          >
             <option value="">Todas</option>
-            {CATEGORIAS.map((c) => (
+            {categorias.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
         </div>
         <div className="campo">
           <label htmlFor="filtro-estado">Estado</label>
-          <select id="filtro-estado" value={estado} onChange={(e) => setEstado(e.target.value)}>
+          <select
+            id="filtro-estado"
+            value={estado}
+            onChange={(e) => {
+              setEstado(e.target.value);
+              setPagina(1);
+            }}
+          >
             <option value="">Todos</option>
             {ESTADOS.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
         </div>
-        <Periodo rotulo="Entrada" valor={periodo} aoTrocar={setPeriodo} />
+        <Periodo
+          rotulo="Entrada"
+          valor={periodo}
+          aoTrocar={(p) => {
+            setPeriodo(p);
+            setPagina(1);
+          }}
+        />
       </div>
 
       <div className="tabela-topo">
         <Abas
           grupo="acervo"
+          idBase="aba-acervo"
           rotulo="Situação"
           controla="painel-acervo"
           ativa={aba}
-          aoTrocar={setAba}
+          aoTrocar={(nova) => {
+            setAba(nova);
+            setPagina(1);
+          }}
           abas={[
             { id: "todos", rotulo: "Todos", contador: conta("todos") },
             { id: "disponiveis", rotulo: "Disponíveis", contador: conta("disponiveis") },
@@ -119,8 +172,10 @@ export function TabelaAcervo() {
         )}
       </div>
 
-      <div id="painel-acervo" role="tabpanel" className="tabela-rolagem">
-        {lista.length === 0 ? (
+      <div id="painel-acervo" role="tabpanel" aria-labelledby={idAba("aba-acervo", aba)} className="tabela-rolagem">
+        {carregando && livros.length === 0 ? (
+          <div className="vazio-curto">Carregando exemplares do acervo…</div>
+        ) : lista.length === 0 ? (
           <div className="vazio-curto vazio-curto--coluna">
             <p>Não encontrei esse título no acervo.</p>
             <button type="button" className="botao botao--secundario botao--p" onClick={limpar}>
@@ -159,7 +214,7 @@ export function TabelaAcervo() {
             </thead>
             <tbody>
               <AnimatePresence initial={false}>
-                {lista.map((l, i) => {
+                {visiveis.map((l, i) => {
                   const dias = diasAtras(l.entrada);
                   return (
                     <motion.tr
@@ -171,7 +226,9 @@ export function TabelaAcervo() {
                       </td>
                       <td>
                         <span className="celula-dupla">
-                          <span className="celula-titulo">{l.titulo}</span>
+                          <span className="celula-titulo">
+                            <span className="texto-3 tabular">{l.id}</span> · {l.titulo}
+                          </span>
                           <span className="texto-2 so-estreito">{l.autor}</span>
                         </span>
                       </td>
@@ -180,7 +237,9 @@ export function TabelaAcervo() {
                       <td className="col-opcional">
                         <SeloEstado estado={l.estado} />
                       </td>
-                      <td className="num">{emReais(l.preco)}</td>
+                      <td className="num">
+                        {l.preco > 0 ? emReais(l.preco) : <span className="texto-3">A definir</span>}
+                      </td>
                       <td>
                         <ChipSituacao situacao={l.situacao} />
                       </td>
@@ -198,8 +257,9 @@ export function TabelaAcervo() {
                           className="botao-icone botao-icone--p"
                           aria-label={`Editar ${l.titulo}`}
                           title="Editar"
+                          onClick={() => aoEditar?.(l.id)}
                         >
-                          <Pencil size={16} strokeWidth={1.75} />
+                          <Pencil size={16} strokeWidth={1.75} aria-hidden="true" />
                         </button>
                       </td>
                     </motion.tr>
@@ -213,22 +273,32 @@ export function TabelaAcervo() {
 
       <footer className="paginacao">
         <p className="texto-2">
-          Mostrando <Roleta valor={lista.length} /> de {emNumero(TOTAL_ACERVO)} exemplares
+          Mostrando <Roleta valor={visiveis.length} /> de {emNumero(lista.length)} exemplares
         </p>
-        <div className="paginacao__botoes">
-          <button type="button" className="botao botao--discreto botao--p" disabled>
+        <nav className="paginacao__botoes" aria-label="Paginação">
+          <button
+            type="button"
+            className="botao botao--discreto botao--p"
+            disabled={paginaAtual <= 1}
+            onClick={() => setPagina((p) => Math.max(1, p - 1))}
+          >
             <ChevronLeft size={16} strokeWidth={1.75} aria-hidden="true" />
             Anterior
           </button>
-          <span className="paginacao__pagina" aria-current="page">
-            1
+          <span className="paginacao__pagina tabular" aria-current="page">
+            {paginaAtual}
           </span>
-          <span className="texto-3">de 43</span>
-          <button type="button" className="botao botao--discreto botao--p">
+          <span className="texto-3 sem-quebra tabular">de {totalPaginas}</span>
+          <button
+            type="button"
+            className="botao botao--discreto botao--p"
+            disabled={paginaAtual >= totalPaginas}
+            onClick={() => setPagina((p) => Math.min(totalPaginas, p + 1))}
+          >
             Próxima
             <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </button>
-        </div>
+        </nav>
       </footer>
     </section>
   );

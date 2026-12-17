@@ -1,12 +1,13 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { LayoutGroup, motion } from "motion/react";
 import {
   BookOpen,
   CalendarCheck,
   CalendarPlus,
   Check,
+  ChevronDown,
   Clock,
   Download,
   Hash,
@@ -31,14 +32,15 @@ import {
   type Postagem,
   type StatusPostagem,
 } from "@/data/conteudo";
-import { livroPorId, livros } from "@/data/dashboard";
+import { livroPorId, livros as livrosExemplo } from "@/data/dashboard";
+import { useAcervo } from "@/lib/acervo/loja";
 import { MOLA } from "../movimento";
 import { Checklist } from "./Checklist";
 import { diaLongo, relativo } from "./datas";
 import { EditorBlocos, ajustarAltura } from "./EditorBlocos";
 import { CLIENT_ID, baixarIcs, google, linkGoogleAgenda, useGoogle } from "./google";
-import { acoes } from "./loja";
-import { ChipAtraso, ICONE_ETAPA, ICONE_REDE } from "./Marcas";
+import { acoes, useEquipe } from "./loja";
+import { ChipAtraso, ChipStatus, ICONE_ETAPA, ICONE_REDE } from "./Marcas";
 
 export function PostagemDetalhe({
   postagem: p,
@@ -53,12 +55,39 @@ export function PostagemDetalhe({
   modo: "peek" | "pagina";
   idTitulo: string;
 }) {
+  const { livrosPainel } = useAcervo();
+  const equipe = useEquipe();
+  const [maisAberto, setMaisAberto] = useState(false);
+  const livrosAcervo = livrosPainel.length > 0 ? livrosPainel : livrosExemplo;
   const mudar = (patch: Partial<Postagem>) => acoes.atualizar(p.id, patch);
   const titulo = useRef<HTMLTextAreaElement>(null);
+  const radios = useRef<(HTMLButtonElement | null)[]>([]);
   const ids = useId();
   const iEtapa = etapas.findIndex((e) => e.id === p.etapa);
   const atrasada = estaAtrasada(p, hoje);
   const vencido = prazoVencido(p, hoje);
+
+  const pessoasBase = [...(equipe.length > 0 ? equipe : ["Thiago", "Esposa"]), "Os dois"];
+  const pessoas = p.responsavel && !pessoasBase.includes(p.responsavel) ? [...pessoasBase, p.responsavel] : pessoasBase;
+  const qtdPrazos = Object.values(p.prazos).filter(Boolean).length;
+  const partesResumo = [
+    p.status !== "em-dia" ? STATUS[p.status] : null,
+    qtdPrazos > 0 ? `${qtdPrazos} ${qtdPrazos === 1 ? "prazo" : "prazos"}` : null,
+  ].filter(Boolean) as string[];
+  const resumoMais = partesResumo.length > 0 ? partesResumo.join(" · ") : "Formato, prazos por etapa e agenda";
+  const checklistFeitas = p.checklist.filter((item) => item.feito).length;
+
+  const teclarEtapa = (e: KeyboardEvent, i: number) => {
+    let alvo = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") alvo = (i + 1) % etapas.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") alvo = (i - 1 + etapas.length) % etapas.length;
+    else if (e.key === "Home") alvo = 0;
+    else if (e.key === "End") alvo = etapas.length - 1;
+    if (alvo < 0) return;
+    e.preventDefault();
+    acoes.moverEtapa(p.id, etapas[alvo].id);
+    radios.current[alvo]?.focus();
+  };
 
   useLayoutEffect(() => ajustarAltura(titulo.current), [p.titulo]);
 
@@ -78,7 +107,7 @@ export function PostagemDetalhe({
 
       <div className="ct-detalhe__selos">
         {atrasada && vencido && <ChipAtraso desde={vencido} hoje={hoje} />}
-        {p.status === "alteracoes" && <span className="chip chip--aviso">Alterações pedidas</span>}
+        {p.status !== "em-dia" && <ChipStatus status={p.status} />}
         {p.googleEventId && (
           <span className="chip chip--info">
             <CalendarCheck size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -100,12 +129,17 @@ export function PostagemDetalhe({
               return (
                 <button
                   key={e.id}
+                  ref={(el) => {
+                    radios.current[i] = el;
+                  }}
                   type="button"
                   role="radio"
                   aria-checked={atual}
+                  tabIndex={atual || (iEtapa < 0 && i === 0) ? 0 : -1}
                   className="ct-trilha__passo"
                   data-feito={i < iEtapa || undefined}
                   onClick={() => acoes.moverEtapa(p.id, e.id)}
+                  onKeyDown={(ev) => teclarEtapa(ev, i)}
                 >
                   {atual && <motion.span layoutId="ct-trilha-ativa" className="ct-trilha__fundo" transition={MOLA} aria-hidden="true" />}
                   <span className="ct-trilha__icone" aria-hidden="true">
@@ -120,8 +154,22 @@ export function PostagemDetalhe({
         </LayoutGroup>
       </section>
 
-      {/* Propriedades em lista, como no Notion */}
+      {/* Propriedades essenciais para o dia a dia */}
       <dl className="ct-props">
+        <Prop icone={<Clock size={16} strokeWidth={1.75} />} rotulo="Publicação" id={`${ids}-pub`} campo>
+          <input
+            type="datetime-local"
+            className="ct-prop-campo"
+            value={p.publicacao}
+            aria-labelledby={`${ids}-pub`}
+            aria-describedby={`${ids}-pub-rel`}
+            onChange={(e) => e.target.value && mudar({ publicacao: e.target.value })}
+          />
+          <span className="ct-props__dica" id={`${ids}-pub-rel`}>
+            {diaLongo(diaDe(p.publicacao))} · {relativo(diaDe(p.publicacao), hoje)}
+          </span>
+        </Prop>
+
         <Prop icone={<Share2 size={16} strokeWidth={1.75} />} rotulo="Redes" id={`${ids}-redes`}>
           <div className="ct-props__redes" role="group" aria-labelledby={`${ids}-redes`}>
             {ORDEM_REDES.map((r) => {
@@ -132,6 +180,7 @@ export function PostagemDetalhe({
                   key={r}
                   type="button"
                   className="ct-alternar"
+                  data-rede={r}
                   aria-pressed={ativa}
                   style={{ "--rede": REDES[r].cor } as CSSProperties}
                   onClick={() => {
@@ -147,71 +196,37 @@ export function PostagemDetalhe({
           </div>
         </Prop>
 
-        <Prop icone={<Layers size={16} strokeWidth={1.75} />} rotulo="Formato" id={`${ids}-formato`} campo>
-          <input
-            className="ct-prop-campo"
-            list={`${ids}-formatos`}
-            value={p.formato}
-            aria-labelledby={`${ids}-formato`}
-            onChange={(e) => mudar({ formato: e.target.value })}
-          />
-          <datalist id={`${ids}-formatos`}>
-            {FORMATOS.map((f) => (
-              <option key={f} value={f} />
-            ))}
-          </datalist>
-        </Prop>
-
-        <Prop icone={<Clock size={16} strokeWidth={1.75} />} rotulo="Publicação" id={`${ids}-pub`} campo>
-          <input
-            type="datetime-local"
-            className="ct-prop-campo"
-            value={p.publicacao}
-            aria-labelledby={`${ids}-pub`}
-            aria-describedby={`${ids}-pub-rel`}
-            onChange={(e) => e.target.value && mudar({ publicacao: e.target.value })}
-          />
-          <span className="ct-props__dica" id={`${ids}-pub-rel`}>
-            {diaLongo(diaDe(p.publicacao))} · {relativo(diaDe(p.publicacao), hoje)}
-          </span>
-        </Prop>
-
-        <Prop icone={<TriangleAlert size={16} strokeWidth={1.75} />} rotulo="Situação" id={`${ids}-status`} campo>
-          <select
-            className="ct-prop-campo"
-            value={p.status}
-            aria-labelledby={`${ids}-status`}
-            onChange={(e) => mudar({ status: e.target.value as StatusPostagem })}
-          >
-            {(Object.keys(STATUS) as StatusPostagem[]).map((s) => (
-              <option key={s} value={s}>
-                {STATUS[s]}
-              </option>
-            ))}
-          </select>
-        </Prop>
-
-        <Prop icone={<User size={16} strokeWidth={1.75} />} rotulo="Responsável" id={`${ids}-resp`} campo>
-          <input
-            className="ct-prop-campo"
-            value={p.responsavel ?? ""}
-            placeholder="Vazio"
-            aria-labelledby={`${ids}-resp`}
-            onChange={(e) => mudar({ responsavel: e.target.value || undefined })}
-          />
+        <Prop icone={<User size={16} strokeWidth={1.75} />} rotulo="Quem faz" id={`${ids}-resp`}>
+          <div className="ct-quem-faz" role="group" aria-labelledby={`${ids}-resp`}>
+            {pessoas.map((nome) => {
+              const ativo = p.responsavel === nome;
+              return (
+                <button
+                  key={nome}
+                  type="button"
+                  className="ct-pessoa"
+                  aria-pressed={ativo}
+                  onClick={() => mudar({ responsavel: ativo ? undefined : nome })}
+                >
+                  {nome}
+                </button>
+              );
+            })}
+          </div>
         </Prop>
 
         <Prop icone={<BookOpen size={16} strokeWidth={1.75} />} rotulo="Livros" id={`${ids}-livros`}>
           <div className="ct-props__livros">
             {p.livros.map((id) => {
-              const l = livroPorId(id);
+              const l = livrosAcervo.find((x) => x.id === id) ?? livroPorId(id);
+              const tituloLivro = l?.titulo ?? id;
               return (
                 <span key={id} className="ct-livro">
-                  <span className="ct-livro__titulo">{l.titulo}</span>
+                  <span className="ct-livro__titulo">{tituloLivro}</span>
                   <button
                     type="button"
                     className="ct-livro__tirar"
-                    aria-label={`Tirar ${l.titulo}`}
+                    aria-label={`Tirar ${tituloLivro}`}
                     onClick={() => mudar({ livros: p.livros.filter((x) => x !== id) })}
                   >
                     <X size={12} strokeWidth={2} aria-hidden="true" />
@@ -226,7 +241,7 @@ export function PostagemDetalhe({
               onChange={(e) => e.target.value && mudar({ livros: [...p.livros, e.target.value] })}
             >
               <option value="">+ Livro do acervo</option>
-              {livros
+              {livrosAcervo
                 .filter((l) => !p.livros.includes(l.id))
                 .map((l) => (
                   <option key={l.id} value={l.id}>
@@ -238,57 +253,15 @@ export function PostagemDetalhe({
         </Prop>
       </dl>
 
-      {/* Prazos por etapa */}
-      <section className="ct-secao" aria-labelledby={`${ids}-prazos`}>
-        <h2 className="ct-secao__titulo" id={`${ids}-prazos`}>
-          Prazos por etapa
-        </h2>
-        <ul className="ct-prazos">
-          {etapas
-            .filter((e) => e.id !== "publicado")
-            .map((e, i) => {
-              const valor = p.prazos[e.id] ?? "";
-              const passou = i < iEtapa || p.etapa === "publicado";
-              const vencida = !passou && !!valor && valor < hoje;
-              const Icone = ICONE_ETAPA[e.id];
-              return (
-                <li key={e.id} className="ct-prazos__item" data-vencido={vencida || undefined} data-feito={passou || undefined}>
-                  <label htmlFor={`${ids}-prazo-${e.id}`} className="ct-prazos__nome">
-                    <Icone size={14} strokeWidth={1.75} aria-hidden="true" />
-                    {e.nome}
-                  </label>
-                  <input
-                    id={`${ids}-prazo-${e.id}`}
-                    type="date"
-                    className="ct-prop-campo"
-                    value={valor}
-                    onChange={(ev) => mudar({ prazos: { ...p.prazos, [e.id]: ev.target.value || undefined } })}
-                  />
-                  <span className="ct-prazos__estado">
-                    {passou ? (
-                      <>
-                        <Check size={14} strokeWidth={2} aria-hidden="true" /> feita
-                      </>
-                    ) : vencida ? (
-                      <>
-                        <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" /> venceu {relativo(valor, hoje)}
-                      </>
-                    ) : valor ? (
-                      relativo(valor, hoje)
-                    ) : (
-                      "sem prazo"
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-        </ul>
-      </section>
-
       <section className="ct-secao" aria-labelledby={`${ids}-legenda`}>
-        <h2 className="ct-secao__titulo" id={`${ids}-legenda`}>
-          Legenda
-        </h2>
+        <div className="ct-secao__cabecalho">
+          <h2 className="ct-secao__titulo" id={`${ids}-legenda`}>
+            Legenda
+          </h2>
+          <span className="ct-props__dica tabular" id={`${ids}-legenda-conta`}>
+            {p.legenda.length}/2.200
+          </span>
+        </div>
         <textarea
           className="ct-legenda"
           value={p.legenda}
@@ -298,9 +271,6 @@ export function PostagemDetalhe({
           aria-describedby={`${ids}-legenda-conta`}
           onChange={(e) => mudar({ legenda: e.target.value })}
         />
-        <p className="ct-props__dica tabular" id={`${ids}-legenda-conta`}>
-          {p.legenda.length} de 2.200 caracteres (limite do Instagram)
-        </p>
         <div className="ct-hashtags">
           <Hash size={16} strokeWidth={1.75} aria-hidden="true" />
           <input
@@ -321,14 +291,6 @@ export function PostagemDetalhe({
         </div>
       </section>
 
-      <section className="ct-secao" aria-labelledby={`${ids}-checklist`}>
-        <h2 className="ct-secao__titulo" id={`${ids}-checklist`}>
-          <ListChecks size={16} strokeWidth={1.75} aria-hidden="true" />
-          Checklist de produção
-        </h2>
-        <Checklist itens={p.checklist} aoMudar={(checklist) => mudar({ checklist })} />
-      </section>
-
       <section className="ct-secao" aria-labelledby={`${ids}-roteiro`}>
         <h2 className="ct-secao__titulo" id={`${ids}-roteiro`}>
           Roteiro e anotações
@@ -336,7 +298,123 @@ export function PostagemDetalhe({
         <EditorBlocos blocos={p.blocos} aoMudar={(blocos) => mudar({ blocos })} rotulo="Roteiro e anotações" />
       </section>
 
-      <AgendaDaPostagem p={p} etapas={etapas} />
+      <section className="ct-secao" aria-labelledby={`${ids}-checklist`}>
+        <div className="ct-secao__cabecalho">
+          <h2 className="ct-secao__titulo" id={`${ids}-checklist`}>
+            <ListChecks size={16} strokeWidth={1.75} aria-hidden="true" />
+            Checklist
+          </h2>
+          {p.checklist.length > 0 && (
+            <span className="ct-props__dica tabular">
+              {checklistFeitas}/{p.checklist.length}
+            </span>
+          )}
+        </div>
+        <Checklist itens={p.checklist} aoMudar={(checklist) => mudar({ checklist })} />
+      </section>
+
+      {/* Opções avançadas recolhidas por padrão para manter o editor leve */}
+      <div className="ct-mais-opcoes">
+        <button
+          type="button"
+          className="ct-mais-opcoes__gatilho"
+          aria-expanded={maisAberto}
+          aria-controls={`${ids}-mais-painel`}
+          onClick={() => setMaisAberto((a) => !a)}
+        >
+          <span className="ct-mais-opcoes__titulo">Mais opções</span>
+          <span className="ct-mais-opcoes__lado">
+            {!maisAberto && <span className="ct-mais-opcoes__resumo">{resumoMais}</span>}
+            <ChevronDown size={16} strokeWidth={1.75} className="ct-mais-opcoes__seta" aria-hidden="true" />
+          </span>
+        </button>
+
+        <div id={`${ids}-mais-painel`} className="ct-mais-opcoes__painel" data-aberto={maisAberto ? "true" : undefined}>
+          <div className="ct-mais-opcoes__interno" inert={!maisAberto || undefined}>
+            <div className="ct-mais-opcoes__corpo">
+              <dl className="ct-props">
+                <Prop icone={<Layers size={16} strokeWidth={1.75} />} rotulo="Formato" id={`${ids}-formato`} campo>
+                  <input
+                    className="ct-prop-campo"
+                    list={`${ids}-formatos`}
+                    value={p.formato}
+                    aria-labelledby={`${ids}-formato`}
+                    onChange={(e) => mudar({ formato: e.target.value })}
+                  />
+                  <datalist id={`${ids}-formatos`}>
+                    {FORMATOS.map((f) => (
+                      <option key={f} value={f} />
+                    ))}
+                  </datalist>
+                </Prop>
+
+                <Prop icone={<TriangleAlert size={16} strokeWidth={1.75} />} rotulo="Situação" id={`${ids}-status`} campo>
+                  <select
+                    className="ct-prop-campo"
+                    value={p.status}
+                    aria-labelledby={`${ids}-status`}
+                    onChange={(e) => mudar({ status: e.target.value as StatusPostagem })}
+                  >
+                    {(Object.keys(STATUS) as StatusPostagem[]).map((s) => (
+                      <option key={s} value={s}>
+                        {STATUS[s]}
+                      </option>
+                    ))}
+                  </select>
+                </Prop>
+              </dl>
+
+              <section className="ct-secao" aria-labelledby={`${ids}-prazos`}>
+                <h2 className="ct-secao__titulo" id={`${ids}-prazos`}>
+                  Prazos por etapa
+                </h2>
+                <ul className="ct-prazos">
+                  {etapas
+                    .filter((e) => e.id !== "publicado")
+                    .map((e, i) => {
+                      const valor = p.prazos[e.id] ?? "";
+                      const passou = i < iEtapa || p.etapa === "publicado";
+                      const vencida = !passou && !!valor && valor < hoje;
+                      const Icone = ICONE_ETAPA[e.id];
+                      return (
+                        <li key={e.id} className="ct-prazos__item" data-vencido={vencida || undefined} data-feito={passou || undefined}>
+                          <label htmlFor={`${ids}-prazo-${e.id}`} className="ct-prazos__nome">
+                            <Icone size={14} strokeWidth={1.75} aria-hidden="true" />
+                            {e.nome}
+                          </label>
+                          <input
+                            id={`${ids}-prazo-${e.id}`}
+                            type="date"
+                            className="ct-prop-campo"
+                            value={valor}
+                            onChange={(ev) => mudar({ prazos: { ...p.prazos, [e.id]: ev.target.value || undefined } })}
+                          />
+                          <span className="ct-prazos__estado">
+                            {passou ? (
+                              <>
+                                <Check size={14} strokeWidth={2} aria-hidden="true" /> feita
+                              </>
+                            ) : vencida ? (
+                              <>
+                                <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" /> venceu {relativo(valor, hoje)}
+                              </>
+                            ) : valor ? (
+                              relativo(valor, hoje)
+                            ) : (
+                              "sem prazo"
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </section>
+
+              <AgendaDaPostagem p={p} etapas={etapas} />
+            </div>
+          </div>
+        </div>
+      </div>
     </article>
   );
 }

@@ -8,7 +8,14 @@ export const metadata: Metadata = { title: "Postagem" };
 // então o id vem da busca da URL e só essa parte espera o navegador.
 export default function Postagem() {
   return (
-    <Suspense fallback={<div className="cartao ct-pagina-esqueleto" aria-busy="true" />}>
+    <Suspense
+      fallback={
+        <div className="esqueleto" style={{ maxWidth: 880, margin: "0 auto" }} aria-busy="true" aria-label="Carregando postagem">
+          <div className="esqueleto__bloco esqueleto__bloco--titulo" />
+          <div className="esqueleto__bloco esqueleto__bloco--grande" />
+        </div>
+      }
+    >
       <PaginaPostagem />
     </Suspense>
   );

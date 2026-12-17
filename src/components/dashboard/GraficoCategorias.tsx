@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChartBarBig, Table2 } from "lucide-react";
 import { vendasPorCategoria } from "@/data/dashboard";
 import { emReais, emReaisInteiro } from "./formato";
-import { trocaVista } from "./movimento";
+import { CURVA, SAIDA, trocaVista } from "./movimento";
 
 // Ordenadas da maior para a menor; "Outros" sempre por último.
 const dados = [...vendasPorCategoria].sort((a, b) =>
@@ -16,6 +16,17 @@ const maior = Math.max(...dados.map((d) => d.valor));
 
 export function GraficoCategorias({ ordem = 0 }: { ordem?: number }) {
   const [tabela, setTabela] = useState(false);
+  const [ativo, setAtivo] = useState<number | null>(null);
+  const listaRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (ativo === null) return;
+    const fora = (e: PointerEvent) => {
+      if (!listaRef.current?.contains(e.target as Node)) setAtivo(null);
+    };
+    document.addEventListener("pointerdown", fora);
+    return () => document.removeEventListener("pointerdown", fora);
+  }, [ativo]);
 
   return (
     <section
@@ -34,7 +45,10 @@ export function GraficoCategorias({ ordem = 0 }: { ordem?: number }) {
           type="button"
           className="botao botao--discreto botao--p"
           aria-pressed={tabela}
-          onClick={() => setTabela((t) => !t)}
+          onClick={() => {
+            setTabela((t) => !t);
+            setAtivo(null);
+          }}
         >
           {tabela ? (
             <ChartBarBig size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -75,31 +89,61 @@ export function GraficoCategorias({ ordem = 0 }: { ordem?: number }) {
               </tbody>
             </table>
           ) : (
-            <ul className="barras" aria-label="Vendas por categoria em dezembro">
+            <ul ref={listaRef} className="barras" aria-label="Vendas por categoria em dezembro">
               {dados.map((d, j) => {
                 const pct = Math.round((d.valor / total) * 100);
+                const aberta = ativo === j;
                 return (
-                  <li
-                    key={d.categoria}
-                    className="barras__linha"
-                    title={`${d.categoria}: ${emReais(d.valor)} em ${d.livros} livros (${pct}%)`}
-                  >
-                    <span className="barras__rotulo">{d.categoria}</span>
-                    <span className="barras__valor">
-                      {emReaisInteiro(d.valor)}
-                      <span className="barras__pct">{pct}%</span>
-                    </span>
-                    <span className="barras__trilho" aria-hidden="true">
-                      <span
-                        className="barras__barra"
-                        style={
-                          {
-                            "--escala": d.valor / maior,
-                            "--j": j,
-                          } as CSSProperties
-                        }
-                      />
-                    </span>
+                  <li key={d.categoria} className="barras__item">
+                    <button
+                      type="button"
+                      className="barras__linha"
+                      aria-label={`${d.categoria}: ${emReais(d.valor)}, ${d.livros} ${d.livros === 1 ? "livro" : "livros"} (${pct}%)`}
+                      aria-pressed={aberta}
+                      onPointerEnter={() => setAtivo(j)}
+                      onPointerLeave={() => setAtivo((a) => (a === j ? null : a))}
+                      onPointerDown={() => setAtivo(j)}
+                      onFocus={() => setAtivo(j)}
+                      onBlur={() => setAtivo((a) => (a === j ? null : a))}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") setAtivo(null);
+                      }}
+                    >
+                      <span className="barras__rotulo">{d.categoria}</span>
+                      <span className="barras__valor">
+                        {emReaisInteiro(d.valor)}
+                        <span className="barras__pct">{pct}%</span>
+                      </span>
+                      <span className="barras__trilho" aria-hidden="true">
+                        <span
+                          className="barras__barra"
+                          style={
+                            {
+                              "--escala": d.valor / maior,
+                              "--j": j,
+                            } as CSSProperties
+                          }
+                        />
+                      </span>
+                    </button>
+                    <AnimatePresence>
+                      {aberta && (
+                        <div className="barras__dica-ancora" aria-hidden="true">
+                          <motion.div
+                            className="dica"
+                            initial={{ opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, transition: SAIDA }}
+                            transition={{ duration: 0.15, ease: CURVA }}
+                          >
+                            <span className="dica__titulo">{d.categoria}</span>
+                            <span className="dica__valor">
+                              {emReais(d.valor)} · {d.livros} {d.livros === 1 ? "livro" : "livros"}
+                            </span>
+                          </motion.div>
+                        </div>
+                      )}
+                    </AnimatePresence>
                   </li>
                 );
               })}

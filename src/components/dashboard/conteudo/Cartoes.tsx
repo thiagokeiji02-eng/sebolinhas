@@ -47,10 +47,10 @@ export const chaveLayout = (visao: Visao, p: Postagem) =>
   `ct-${visao}-${p.id}-${visao === "quadro" ? p.etapa : diaDe(p.publicacao)}`;
 
 /** Fundo do cartão que se transforma no painel lateral (transição compartilhada). */
-export function Superficie({ chave, raio = 10 }: { chave: string; raio?: number }) {
+export function Superficie({ chave, raio = 10, ativa = true }: { chave: string; raio?: number; ativa?: boolean }) {
   return (
     <motion.span
-      layoutId={chave}
+      layoutId={ativa ? chave : undefined}
       className="ct-superficie"
       style={{ borderRadius: raio }}
       transition={MOLA_RAPIDA}
@@ -90,13 +90,13 @@ export function Arrastavel({
 // ---------- Chip do calendário ----------
 
 export function ChipCalendario({ p, arrastavel = true, fantasma }: { p: Postagem; arrastavel?: boolean; fantasma?: boolean }) {
-  const { hoje, etapas, abrir, expandir, excluir, visao } = useTela();
+  const { hoje, etapas, abrir, expandir, excluir, visao, aberta } = useTela();
   const atrasada = estaAtrasada(p, hoje);
   const etapa = etapas.find((e) => e.id === p.etapa);
   const chave = chaveLayout(visao, p);
   const conteudo = (
     <>
-      {!fantasma && <Superficie chave={chave} raio={8} />}
+      {!fantasma && <Superficie chave={chave} raio={8} ativa={aberta !== p.id} />}
       <button
         type="button"
         className="ct-chip__abrir"
@@ -136,7 +136,7 @@ export function ChipCalendario({ p, arrastavel = true, fantasma }: { p: Postagem
 // ---------- Cartão do quadro ----------
 
 export function CartaoQuadro({ p, fantasma }: { p: Postagem; fantasma?: boolean }) {
-  const { hoje, etapas, abrir, expandir, excluir, visao } = useTela();
+  const { hoje, etapas, abrir, expandir, excluir, visao, aberta } = useTela();
   const atrasada = estaAtrasada(p, hoje);
   const vencido = prazoVencido(p, hoje);
   const prazo = prazoAtual(p);
@@ -144,7 +144,7 @@ export function CartaoQuadro({ p, fantasma }: { p: Postagem; fantasma?: boolean 
   const chave = chaveLayout(visao, p);
   const corpo = (
     <>
-      {!fantasma && <Superficie chave={chave} raio={12} />}
+      {!fantasma && <Superficie chave={chave} raio={12} ativa={aberta !== p.id} />}
       <button
         type="button"
         className="ct-cartao__abrir"
@@ -214,14 +214,14 @@ export function CartaoQuadro({ p, fantasma }: { p: Postagem; fantasma?: boolean 
 
 /** Linha usada na agenda do celular e em listas simples. */
 export function LinhaAgenda({ p }: { p: Postagem }) {
-  const { hoje, etapas, abrir, expandir, excluir, visao } = useTela();
+  const { hoje, etapas, abrir, expandir, excluir, visao, aberta } = useTela();
   const atrasada = estaAtrasada(p, hoje);
   const vencido = prazoVencido(p, hoje);
   const etapa = etapas.find((e) => e.id === p.etapa)!;
   const chave = chaveLayout(visao, p);
   return (
     <div className={`ct-agenda-linha ${atrasada ? "ct-agenda-linha--atrasada" : ""}`} style={{ "--rede": REDES[p.redes[0]]?.cor } as CSSProperties}>
-      <Superficie chave={chave} raio={12} />
+      <Superficie chave={chave} raio={12} ativa={aberta !== p.id} />
       <button type="button" className="ct-agenda-linha__abrir" onClick={() => abrir(p.id, chave)}>
         <span className="ct-agenda-linha__hora tabular">{horaDe(p.publicacao)}</span>
         <span className="ct-agenda-linha__texto">

@@ -1,0 +1,40 @@
+{
+  "id": "_exemplo-memorias-postumas",
+  "titulo": "Não mostro a capa até o final — O autor que dedicou o livro ao verme",
+  "serie": "Não mostro a capa até o final",
+  "redes": ["ig-reels", "tiktok", "yt-shorts"],
+  "formato": "Vídeo 9:16 · até 60 s",
+  "dataPublicacao": "2026-12-21T18:00",
+  "etapaDashboard": "roteiro",
+  "livro": {
+    "idSite": "memorias-postumas",
+    "idDashboard": "b02",
+    "titulo": "Memórias Póstumas de Brás Cubas",
+    "autor": "Machado de Assis",
+    "precoSite": 29,
+    "precoDashboard": 29.9,
+    "linkSite": "/?livro=memorias-postumas",
+    "linkAcervo": "/acervo?livro=memorias-postumas",
+    "capaPublic": "public/livros/exemplo-01/capa.webp"
+  },
+  "responsaveis": {
+    "roteiro": "A definir",
+    "video": "A definir",
+    "animacoes": "A definir",
+    "voz": "A definir",
+    "publicacao": "A definir"
+  },
+  "statusEtapas": {
+    "roteiro": "pronto",
+    "video": "pendente",
+    "animacoes": "pendente",
+    "voz": "pendente",
+    "publicacao": "pronto"
+  },
+  "postagemDashboardId": null,
+  "notas": [
+    "Produção-modelo criada para demonstrar o fluxo completo do canal dark sem rosto.",
+    "Livro confirmado como Disponível e com foto real no dashboard (b02).",
+    "Antes de publicar, alinhar preço entre site (R$ 29,00) e dashboard (R$ 29,90)."
+  ]
+}

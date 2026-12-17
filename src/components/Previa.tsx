@@ -43,6 +43,7 @@ type Props = {
 export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props) {
   const reduzir = useReducedMotion() ?? false;
   const livroRef = useRef<FlipApi>(null);
+  const aberturaTimer = useRef<number | undefined>(undefined);
   const [pagina, setPagina] = useState(0);
   const [retrato, setRetrato] = useState(false);
 
@@ -50,6 +51,8 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
   const anterior = () => livroRef.current?.pageFlip()?.flipPrev();
   const noInicio = pagina <= 0;
   const noFim = pagina >= ULTIMA;
+
+  useEffect(() => () => window.clearTimeout(aberturaTimer.current), []);
 
   // Abriu a prévia ("Folhear o livro"): o foco vai para o título desta vista.
   const titulo = useRef<HTMLHeadingElement>(null);
@@ -74,19 +77,19 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
     <motion.div
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.15 } }}
+      exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_MARCA } }}
       transition={{ duration: 0.3, ease: EASE_MARCA }}
       // Limita pela altura também, para os controles caberem na tela.
       className="flex w-full max-w-[min(820px,calc((100svh-260px)*1.38))] flex-col items-center"
     >
-      <h2 ref={titulo} id="titulo-livro" data-vista="previa" tabIndex={-1} className="sr-only">
+      <h2 ref={titulo} id="titulo-livro-previa" data-vista="previa" tabIndex={-1} className="sr-only">
         Prévia de {livro.titulo}
       </h2>
 
       <motion.div
         animate={{ x: deslocamento }}
         // Desliza junto com a virada da capa: mesma duração, curva de saída suave.
-        transition={{ duration: reduzir ? 0 : 0.7, ease: EASE_MARCA }}
+        transition={{ duration: reduzir ? 0.2 : 0.7, ease: EASE_MARCA }}
         className="w-full will-change-transform"
       >
         <HTMLFlipBook
@@ -102,7 +105,7 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
           minHeight={290}
           maxHeight={580}
           drawShadow
-          flippingTime={reduzir ? 250 : 700}
+          flippingTime={reduzir ? 200 : 700}
           usePortrait
           startZIndex={0}
           autoSize
@@ -119,12 +122,20 @@ export default function Previa({ livro, naSacola, onAdicionar, onVoltar }: Props
           onInit={(e) => {
             setRetrato(e.data?.mode === "portrait");
             // Abre a capa sozinho, como quem pega o livro na mão.
-            window.setTimeout(proxima, reduzir ? 0 : 450);
+            window.clearTimeout(aberturaTimer.current);
+            aberturaTimer.current = window.setTimeout(proxima, reduzir ? 0 : 450);
           }}
         >
           <Folha dura>
             <div className="absolute inset-0 bg-superficie-2">
-              <Image src={livro.capa} alt={`Capa de ${livro.titulo}`} fill sizes="420px" className="object-cover" />
+              <Image
+                src={livro.capa}
+                alt={`Capa de ${livro.titulo}`}
+                fill
+                sizes="420px"
+                unoptimized={livro.capa.startsWith("/api/capa")}
+                className="object-cover"
+              />
             </div>
           </Folha>
 

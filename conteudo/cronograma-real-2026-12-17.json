@@ -1,0 +1,416 @@
+{
+  "atualizadoEm": "2026-12-17",
+  "fonte": "Sebolinhas — Plano de conteúdo e cronograma de postagens.pdf",
+  "postagens": [
+    {
+      "id": "p-hush-hush-trailer",
+      "titulo": "Trailer animado: Sussurro (Hush, Hush)",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Trailer animado · Vídeo 9:16 (1 min 39 s)",
+      "publicacao": "2026-12-17T19:00",
+      "prazos": {
+        "roteiro": "2026-12-15",
+        "captacao": "2026-12-16",
+        "edicao": "2026-12-16",
+        "revisao": "2026-12-16",
+        "agendado": "2026-12-17"
+      },
+      "etapa": "agendado",
+      "status": "em-dia",
+      "responsavel": "Thiago",
+      "livros": ["L111", "L108", "L109", "L110"],
+      "legenda": "Ele sabia mais sobre ela do que deveria…\n\nUm anjo caído, chuva na estrada e um mistério que você não larga até a última página. A saga Sussurro (Hush, Hush) está disponível no acervo do @sebolinhas_.",
+      "hashtags": ["sebolinhas", "hushhush", "sussurro", "seboonline", "dicasdeleitura"],
+      "blocos": [
+        { "id": "hh-1", "tipo": "titulo", "texto": "Especificação final aprovada (v2)" },
+        { "id": "hh-2", "tipo": "lista", "texto": "Voz oficial: ElevenLabs \"Maven - True Crime & Mystery Narrator\", com legendas sincronizadas palavra por palavra via Whisper." },
+        { "id": "hh-3", "tipo": "lista", "texto": "Vídeo 1080×1920, 30 fps, 1 min 39 s, áudio em -14 LUFS com trilha \"Motions To Dark (Mystery)\" e efeitos sonoros." },
+        { "id": "hh-4", "tipo": "lista", "texto": "Capa real de Sussurro / Hush, Hush + cena 14 com cartão animado @sebolinhas_." },
+        { "id": "hh-5", "tipo": "titulo", "texto": "Stories do dia e publicação" },
+        { "id": "hh-6", "tipo": "texto", "texto": "Publicar às 19h e repostar no TikTok. Nos Stories, compartilhar o Reel com a enquete: \"Patch: confiaria ou fugiria?\" + link do WhatsApp." }
+      ],
+      "checklist": [
+        { "id": "hh-c1", "texto": "Voz ElevenLabs Maven aprovada", "feito": true },
+        { "id": "hh-c2", "texto": "Legendas sincronizadas via Whisper", "feito": true },
+        { "id": "hh-c3", "texto": "Trilha e efeitos sonoros (-14 LUFS)", "feito": true },
+        { "id": "hh-c4", "texto": "Vídeo v2 com capa real e cartão @sebolinhas_ aprovado", "feito": true },
+        { "id": "hh-c5", "texto": "Definir frase de gancho na capa/abertura do Reels", "feito": false },
+        { "id": "hh-c6", "texto": "Compartilhar nos Stories com enquete do Patch", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-19-presentes-natal",
+      "titulo": "5 livros para dar de presente neste Natal",
+      "redes": ["ig-feed"],
+      "formato": "Carrossel de lista · 5 a 8 lâminas",
+      "publicacao": "2026-12-19T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L026", "L048", "L049", "L018", "L052"],
+      "legenda": "5 livros para dar de presente neste Natal.\n\nHistórias emocionantes e atemporais que funcionam para criança, adolescente ou adulto — todos em ótimo estado no acervo do @sebolinhas_. Chama no WhatsApp para reservar o seu antes do Natal.",
+      "hashtags": ["sebolinhas", "presentedenatal", "dicadelivro", "seboonline", "livrosusados"],
+      "blocos": [
+        { "id": "p19-1", "tipo": "titulo", "texto": "Estrutura do carrossel (esforço médio · 1 a 2 h)" },
+        { "id": "p19-2", "tipo": "lista", "texto": "Capa: \"5 livros para dar de presente neste Natal\" sobre foto limpa dos exemplares." },
+        { "id": "p19-3", "tipo": "lista", "texto": "1 lâmina por livro com foto real da capa, estado de conservação, preço definido e 1 frase curta de por que presentear." },
+        { "id": "p19-4", "tipo": "lista", "texto": "Stories do dia: caixinha \"Para quem você ainda precisa achar presente?\" + \"chegou hoje\" + link do WhatsApp." }
+      ],
+      "checklist": [
+        { "id": "p19-c1", "texto": "Definir preço dos 5 exemplares", "feito": false },
+        { "id": "p19-c2", "texto": "Fotografar as 5 capas com luz natural", "feito": false },
+        { "id": "p19-c3", "texto": "Montar lâminas do carrossel e revisar legenda", "feito": false },
+        { "id": "p19-c4", "texto": "Agendar para sábado 19/12 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-20-kit-percy-jackson",
+      "titulo": "Kit completo: Percy Jackson e os Olimpianos (5 volumes)",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Kit da saga · Vídeo 9:16",
+      "publicacao": "2026-12-20T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L122", "L123", "L124", "L125", "L126"],
+      "legenda": "A saga inteira do Percy Jackson, os 5 livros juntos.\n\nSérie completa de O Ladrão de Raios até O Último Olimpiano disponível como kit único no @sebolinhas_. Quem leva a estante grega completa garante desconto no conjunto.",
+      "hashtags": ["sebolinhas", "percyjackson", "rickriordan", "sagacompleta", "seboonline"],
+      "blocos": [
+        { "id": "p20-1", "tipo": "titulo", "texto": "Roteiro visual rápido (esforço baixo · até 30 min)" },
+        { "id": "p20-2", "tipo": "lista", "texto": "Cena: os 5 volumes caindo um a um na mesa e se alinhando em ordem (L122 a L126), com preço do kit na tela." },
+        { "id": "p20-3", "tipo": "lista", "texto": "Texto na tela: \"A saga inteira do Percy Jackson, os 5 livros juntos\"." },
+        { "id": "p20-4", "tipo": "lista", "texto": "Stories do dia: quiz/enquete \"De qual chalé você seria?\" compartilhando o Reel." }
+      ],
+      "checklist": [
+        { "id": "p20-c1", "texto": "Definir preço fechado do kit com os 5 volumes", "feito": false },
+        { "id": "p20-c2", "texto": "Gravar os 5 volumes caindo/alinhando na mesa", "feito": false },
+        { "id": "p20-c3", "texto": "Editar com preço na tela e subir nos Reels + TikTok", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-22-nostalgia-2012",
+      "titulo": "Estante de 2012: sagas sobrenaturais",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Reel de nostalgia · Vídeo 9:16",
+      "publicacao": "2026-12-22T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L028", "L033", "L111", "L037", "L016", "L046"],
+      "legenda": "Se você foi adolescente em 2012, essa estante é sua.\n\nCrepúsculo, Fallen, Hush, Hush, Os Imortais, A Hospedeira e 16 Luas: todos disponíveis no @sebolinhas_. Qual desses marcou a sua época?",
+      "hashtags": ["sebolinhas", "nostalgia2012", "booktokbrasil", "sagasjuvenis", "seboonline"],
+      "blocos": [
+        { "id": "p22-1", "tipo": "titulo", "texto": "Gravação simples (esforço baixo · até 30 min)" },
+        { "id": "p22-2", "tipo": "lista", "texto": "Livros empilhados ou passando na mão em cortes rápidos no ritmo de uma música marcante de 2010–2014." },
+        { "id": "p22-3", "tipo": "lista", "texto": "Texto na tela: \"Se você foi adolescente em 2012, essa estante é sua\"." },
+        { "id": "p22-4", "tipo": "lista", "texto": "Stories do dia: enquete \"Time Edward ou Time Jacob?\" e caixinha de qual saga o seguidor nunca terminou." }
+      ],
+      "checklist": [
+        { "id": "p22-c1", "texto": "Separar os 6 títulos principais na bancada", "feito": false },
+        { "id": "p22-c2", "texto": "Escolher música da época em alta no Reels/TikTok", "feito": false },
+        { "id": "p22-c3", "texto": "Gravar, legendar com valores e agendar para 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-24-asmr-natal",
+      "titulo": "ASMR e bastidores: embalando pedidos de Natal",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "ASMR e bastidores · Vídeo 9:16",
+      "publicacao": "2026-12-24T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [],
+      "legenda": "Embalando os últimos pedidos antes do Natal.\n\nSom do papel kraft, livro higienizado e carinho em cada pacote que sai aqui do @sebolinhas_. Boas festas e boas leituras!",
+      "hashtags": ["sebolinhas", "asmrlivros", "bastidoressebo", "natal", "seboonline"],
+      "blocos": [
+        { "id": "p24-1", "tipo": "titulo", "texto": "ASMR orgânico (esforço baixo · até 30 min)" },
+        { "id": "p24-2", "tipo": "lista", "texto": "Captação com áudio ambiente limpo (sem música alta): limpar capa, folhear rápido, embrulhar no kraft, colar etiqueta." },
+        { "id": "p24-3", "tipo": "lista", "texto": "Humaniza o sebo na véspera de Natal e mostra cuidado com exemplares usados." },
+        { "id": "p24-4", "tipo": "lista", "texto": "Stories do dia: foto de pacote pronto + mensagem rápida de Feliz Natal e link do acervo." }
+      ],
+      "checklist": [
+        { "id": "p24-c1", "texto": "Separar bancada limpa com kraft e pedidos", "feito": false },
+        { "id": "p24-c2", "texto": "Gravar take próximo captando o som do papel e das páginas", "feito": false },
+        { "id": "p24-c3", "texto": "Editar cortes curtos de 20–30 s e publicar às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-26-livro-x-filme-sparks",
+      "titulo": "Livro × filme: Diário de uma Paixão e Um Amor para Recordar",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Livro × filme · Vídeo 9:16",
+      "publicacao": "2026-12-26T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L014", "L021"],
+      "legenda": "O livro é melhor que o filme? Comenta.\n\nDiário de uma Paixão e Um Amor para Recordar (Nicholas Sparks) estão disponíveis no @sebolinhas_ para quem chorou no filme e agora quer ler a história completa.",
+      "hashtags": ["sebolinhas", "nicholassparks", "livroxfilme", "romances", "seboonline"],
+      "blocos": [
+        { "id": "p26-1", "tipo": "titulo", "texto": "Comparação rápida (esforço baixo · até 30 min)" },
+        { "id": "p26-2", "tipo": "lista", "texto": "Abrir com pôster ou referência do filme no celular/tela e cortar para os exemplares reais na mão." },
+        { "id": "p26-3", "tipo": "lista", "texto": "Texto na tela: \"O livro é melhor que o filme? Comenta\"." },
+        { "id": "p26-4", "tipo": "lista", "texto": "Stories do dia: enquete \"Viu o filme ou leu o livro primeiro?\"." }
+      ],
+      "checklist": [
+        { "id": "p26-c1", "texto": "Confirmar preço e estado de Diário de uma Paixão e Um Amor para Recordar", "feito": false },
+        { "id": "p26-c2", "texto": "Gravar transição pôster/cena do filme para livro na mão", "feito": false },
+        { "id": "p26-c3", "texto": "Publicar às 19h respondendo os primeiros comentários", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-27-carrossel-praia",
+      "titulo": "Livros leves para ler na praia",
+      "redes": ["ig-feed"],
+      "formato": "Carrossel de lista · 5 a 8 lâminas",
+      "publicacao": "2026-12-27T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L004", "L005", "L081", "L088", "L071"],
+      "legenda": "Livros leves para ler na praia.\n\nComédia romântica e leituras de conforto para aproveitar as férias de fim de ano: Marian Keyes (Melancia, Férias!, Sushi, Tem Alguém Aí?) e Onze Minutos, disponíveis no @sebolinhas_.",
+      "hashtags": ["sebolinhas", "leiturasdeferias", "mariankeyes", "dicadelivro", "seboonline"],
+      "blocos": [
+        { "id": "p27-1", "tipo": "titulo", "texto": "Carrossel leve de verão (esforço médio · 1 a 2 h)" },
+        { "id": "p27-2", "tipo": "lista", "texto": "5 lâminas com capa real de cada título + 1 frase leve descrevendo o clima da história." },
+        { "id": "p27-3", "tipo": "lista", "texto": "Incluir preço e conservação em cada card para facilitar a compra direta." },
+        { "id": "p27-4", "tipo": "lista", "texto": "Stories do dia: enquete sobre leitura de férias + link do WhatsApp." }
+      ],
+      "checklist": [
+        { "id": "p27-c1", "texto": "Definir preços dos 4 Marian Keyes + Onze Minutos", "feito": false },
+        { "id": "p27-c2", "texto": "Fotografar capas e montar carrossel", "feito": false },
+        { "id": "p27-c3", "texto": "Agendar para domingo 27/12 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-29-tier-list-sparks",
+      "titulo": "Ranking dos 12 livros do Nicholas Sparks",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Tier list ou ranking · Vídeo 9:16",
+      "publicacao": "2026-12-29T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L006", "L007", "L009", "L011", "L014", "L021", "L022", "L023", "L024", "L025", "L089", "L090"],
+      "legenda": "Ranking do Nicholas Sparks: do triste ao que acabou comigo.\n\nTemos 12 títulos do Nicholas Sparks no @sebolinhas_ — e o seu favorito provavelmente está aqui na mesa. Concorda com a ordem?",
+      "hashtags": ["sebolinhas", "nicholassparks", "tierlistlivros", "romance", "seboonline"],
+      "blocos": [
+        { "id": "p29-1", "tipo": "titulo", "texto": "Tier list presencial (esforço médio · 1 a 2 h)" },
+        { "id": "p29-2", "tipo": "lista", "texto": "Organizar os 12 livros em fileiras na mesa de \"chorei pouco\" até \"acabou comigo\", mostrando rápido as capas." },
+        { "id": "p29-3", "tipo": "lista", "texto": "Texto na tela: \"Ranking do Nicholas Sparks: do triste ao que acabou comigo\"." },
+        { "id": "p29-4", "tipo": "lista", "texto": "Stories do dia: carrossel/enquete \"Qual livro do Nicholas Sparks mais te fez chorar?\"." }
+      ],
+      "checklist": [
+        { "id": "p29-c1", "texto": "Reunir os 12 exemplares de Nicholas Sparks do estoque", "feito": false },
+        { "id": "p29-c2", "texto": "Definir preços individuais e possível pacote", "feito": false },
+        { "id": "p29-c3", "texto": "Gravar ranking na mesa e postar terça 29/12 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2026-12-31-saga-2027",
+      "titulo": "Uma saga inteira para começar 2027: Mochileiro e Jogos Vorazes",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Reel de nostalgia · Vídeo 9:16",
+      "publicacao": "2026-12-31T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L061", "L062", "L063", "L064", "L065", "L058", "L059", "L060"],
+      "legenda": "Uma saga inteira para começar 2027.\n\nO Guia do Mochileiro das Galáxias (5 volumes completos) e Jogos Vorazes (trilogia completa) esperando na estante do @sebolinhas_. Qual delas você maratona primeiro em janeiro?",
+      "hashtags": ["sebolinhas", "jogosvorazes", "guiadomochileiro", "meta2027", "seboonline"],
+      "blocos": [
+        { "id": "p31-1", "tipo": "titulo", "texto": "Gancho de Ano Novo (esforço baixo · até 30 min)" },
+        { "id": "p31-2", "tipo": "lista", "texto": "Alternar entre as duas pilhas completas na mesa: os 5 do Mochileiro e os 3 de Jogos Vorazes." },
+        { "id": "p31-3", "tipo": "lista", "texto": "Stories do dia: enquete \"Você sobreviveria à arena ou pegaria carona na galáxia?\"." }
+      ],
+      "checklist": [
+        { "id": "p31-c1", "texto": "Definir preço dos dois kits completos", "feito": false },
+        { "id": "p31-c2", "texto": "Gravar as duas sagas alinhadas com preços na tela", "feito": false },
+        { "id": "p31-c3", "texto": "Agendar para quinta 31/12 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-02-citacao-pequeno-principe",
+      "titulo": "Citação para começar o ano: O Pequeno Príncipe",
+      "redes": ["ig-feed"],
+      "formato": "Carrossel de citação · Feed",
+      "publicacao": "2027-01-02T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L026"],
+      "legenda": "Uma frase para começar o ano.\n\nUm trecho de O Pequeno Príncipe direto da nossa estante para abrir 2027 com leveza. Exemplar disponível no @sebolinhas_.",
+      "hashtags": ["sebolinhas", "opequenoprincipe", "citacaoliteraria", "livros", "seboonline"],
+      "blocos": [
+        { "id": "p02-1", "tipo": "titulo", "texto": "Post de citação (esforço baixo · até 30 min)" },
+        { "id": "p02-2", "tipo": "lista", "texto": "Foto nítida do exemplar real de O Pequeno Príncipe com uma frase marcante aplicada de forma limpa (tipografia da marca)." },
+        { "id": "p02-3", "tipo": "lista", "texto": "Lâmina 2 opcional com ficha do exemplar (conservação + preço)." },
+        { "id": "p02-4", "tipo": "lista", "texto": "Stories do dia: caixinha \"Qual livro marcou a sua infância?\"." }
+      ],
+      "checklist": [
+        { "id": "p02-c1", "texto": "Definir preço e conferir edição de O Pequeno Príncipe", "feito": false },
+        { "id": "p02-c2", "texto": "Fotografar exemplar e aplicar frase marcante", "feito": false },
+        { "id": "p02-c3", "texto": "Publicar sábado 02/01 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-03-kit-instrumentos-mortais",
+      "titulo": "Kit completo: Os Instrumentos Mortais (6 volumes)",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Kit da saga · Vídeo 9:16",
+      "publicacao": "2027-01-03T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L116", "L117", "L118", "L119", "L120", "L121"],
+      "legenda": "Os 6 livros de Cidade dos Ossos, juntos.\n\nColeção completa Os Instrumentos Mortais (Cassandra Clare) do volume 1 ao 6 disponível em kit único no @sebolinhas_.",
+      "hashtags": ["sebolinhas", "instrumentosmortais", "cidadedosossos", "cassandraclare", "seboonline"],
+      "blocos": [
+        { "id": "p03-1", "tipo": "titulo", "texto": "Kit da saga (esforço baixo · até 30 min)" },
+        { "id": "p03-2", "tipo": "lista", "texto": "Os 6 volumes caindo um a um na mesa em ordem (Cidade dos Ossos até Cidade do Fogo Celestial), mostrando lombadas e preço do kit." },
+        { "id": "p03-3", "tipo": "lista", "texto": "Stories do dia: enquete \"Jace ou Simon?\" com link do Reel." }
+      ],
+      "checklist": [
+        { "id": "p03-c1", "texto": "Definir preço do kit completo com os 6 livros", "feito": false },
+        { "id": "p03-c2", "texto": "Gravar os 6 volumes caindo/alinhando na mesa", "feito": false },
+        { "id": "p03-c3", "texto": "Postar domingo 03/01 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-05-encontro-cegas-morte-subita",
+      "titulo": "Encontro às cegas: Morte Súbita (J. K. Rowling)",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Encontro às cegas · Vídeo 9:16",
+      "publicacao": "2027-01-05T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L051"],
+      "legenda": "Um livro da autora mais famosa do mundo que quase ninguém leu.\n\nEncontro às cegas literário do @sebolinhas_: veja as 3 pistas na embalagem de papel kraft e tente adivinhar antes da revelação nos Stories de amanhã.",
+      "hashtags": ["sebolinhas", "encontroascegaslivro", "jkrowling", "mortesubita", "seboonline"],
+      "blocos": [
+        { "id": "p05-1", "tipo": "titulo", "texto": "Encontro às cegas (esforço baixo · até 30 min)" },
+        { "id": "p05-2", "tipo": "lista", "texto": "Livro embrulhado em papel kraft com 3 pistas escritas à mão (ex.: autora britânica famosa, cidade pequena inglesa, drama/humor ácido adulto)." },
+        { "id": "p05-3", "tipo": "lista", "texto": "Stories do dia: enquete \"Adivinha qual livro é pelas 3 pistas?\" e revelação no dia seguinte." }
+      ],
+      "checklist": [
+        { "id": "p05-c1", "texto": "Embrulhar Morte Súbita em kraft e escrever 3 pistas", "feito": false },
+        { "id": "p05-c2", "texto": "Gravar vídeo curto mostrando o pacote e as pistas", "feito": false },
+        { "id": "p05-c3", "texto": "Programar revelação nos Stories para 06/01", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-07-dia-do-leitor-tour",
+      "titulo": "Dia do Leitor: tour pela estante do sebolinhas",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "ASMR e bastidores (Dia do Leitor) · Vídeo 9:16",
+      "publicacao": "2027-01-07T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": [],
+      "legenda": "Hoje é Dia do Leitor: vem conhecer a estante.\n\nDe sagas completas de fantasia a clássicos brasileiros e romances que viraram filme — são 126 exemplares garimpados esperando o próximo dono no @sebolinhas_.",
+      "hashtags": ["sebolinhas", "diadoleitor", "seboonline", "estantedelivros", "leitura"],
+      "blocos": [
+        { "id": "p07-1", "tipo": "titulo", "texto": "Tour pela estante (esforço baixo · até 30 min)" },
+        { "id": "p07-2", "tipo": "lista", "texto": "Movimento lento de câmera passando pelas prateleiras principais (sagas juvenis, romances, clássicos), com som ambiente suave." },
+        { "id": "p07-3", "tipo": "lista", "texto": "Texto na tela: \"Hoje é Dia do Leitor: vem conhecer a estante\"." },
+        { "id": "p07-4", "tipo": "lista", "texto": "Stories do dia: caixinha \"Qual livro você está procurando hoje?\" + promoção/condição especial do Dia do Leitor se houver." }
+      ],
+      "checklist": [
+        { "id": "p07-c1", "texto": "Organizar estante para filmagem em plano contínuo", "feito": false },
+        { "id": "p07-c2", "texto": "Gravar tour e adicionar texto de abertura", "feito": false },
+        { "id": "p07-c3", "texto": "Publicar quinta 07/01 às 19h + abrir caixinha nos Stories", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-09-trailer-fallen",
+      "titulo": "Trailer animado: Fallen (Lauren Kate)",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Trailer animado · Vídeo 9:16",
+      "publicacao": "2027-01-09T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L033", "L034", "L035", "L036"],
+      "legenda": "Ela sentia que já o conhecia. De outras vidas.\n\nReformatório Sword & Cross, sombras e uma maldição antiga. Os 4 volumes de Fallen (Fallen, Tormenta, Paixão e Êxtase) estão disponíveis no @sebolinhas_.",
+      "hashtags": ["sebolinhas", "fallen", "laurenkate", "fantasiajuvenil", "seboonline"],
+      "blocos": [
+        { "id": "p09-1", "tipo": "titulo", "texto": "Trailer animado (esforço alto · vários dias)" },
+        { "id": "p09-2", "tipo": "lista", "texto": "Seguir ordem oficial de produção (PIPELINE.md): voz ElevenLabs Maven -> Whisper + frames/cenas animadas -> render -14 LUFS." },
+        { "id": "p09-3", "tipo": "lista", "texto": "Reaproveitar estética sombria e asas animadas do pipeline de Sussurro; fechar com capa real e cartão @sebolinhas_." },
+        { "id": "p09-4", "tipo": "lista", "texto": "Stories do dia: enquete/comparação \"Daniel ou Patch: qual anjo caído?\"." }
+      ],
+      "checklist": [
+        { "id": "p09-c1", "texto": "Escrever texto de narração curto (gancho + mistério Sword & Cross)", "feito": false },
+        { "id": "p09-c2", "texto": "Gerar voz Maven e aprovar ritmo antes de animar", "feito": false },
+        { "id": "p09-c3", "texto": "Montar cenas animadas + fotos reais dos 4 volumes de Fallen", "feito": false },
+        { "id": "p09-c4", "texto": "Finalizar render 1080×1920 (-14 LUFS) + cartão @sebolinhas_", "feito": false },
+        { "id": "p09-c5", "texto": "Publicar sábado 09/01 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-10-carrossel-vestibular",
+      "titulo": "Clássicos do vestibular usados e baratos",
+      "redes": ["ig-feed"],
+      "formato": "Carrossel de lista · 5 a 8 lâminas",
+      "publicacao": "2027-01-10T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L069", "L068", "L077", "L067", "L093"],
+      "legenda": "Clássicos do vestibular usados e baratos.\n\nVidas Secas, O Cortiço, São Bernardo, Memórias de um Sargento de Milícias e Capitães da Areia — exemplares conferidos e com preço acessível para a volta às aulas no @sebolinhas_.",
+      "hashtags": ["sebolinhas", "vestibular", "classicosbrasileiros", "voltaasaulas", "seboonline"],
+      "blocos": [
+        { "id": "p10-1", "tipo": "titulo", "texto": "Lista do vestibular (esforço médio · 1 a 2 h)" },
+        { "id": "p10-2", "tipo": "lista", "texto": "Abrir temporada de volta às aulas com 5 clássicos muito cobrados e preço claro em cada lâmina." },
+        { "id": "p10-3", "tipo": "lista", "texto": "Stories do dia: caixinha \"Qual livro da lista do seu vestibular falta você ler?\" + link do WhatsApp." }
+      ],
+      "checklist": [
+        { "id": "p10-c1", "texto": "Definir preços acessíveis dos 5 clássicos brasileiros", "feito": false },
+        { "id": "p10-c2", "texto": "Fotografar as capas reais", "feito": false },
+        { "id": "p10-c3", "texto": "Montar carrossel e publicar domingo 10/01 às 19h", "feito": false }
+      ]
+    },
+    {
+      "id": "p-2027-01-12-kit-herois-olimpo-kane",
+      "titulo": "Kit da saga: Os Heróis do Olimpo (5) + As Crônicas dos Kane (2)",
+      "redes": ["ig-reels", "tiktok"],
+      "formato": "Kit da saga · Vídeo 9:16",
+      "publicacao": "2027-01-12T19:00",
+      "prazos": {},
+      "etapa": "ideia",
+      "status": "em-dia",
+      "responsavel": null,
+      "livros": ["L112", "L113", "L114", "L053", "L115", "L102", "L103"],
+      "legenda": "Terminou Percy Jackson? A história continua.\n\nOs Heróis do Olimpo (5 volumes completos) e As Crônicas dos Kane (2 livros de Rick Riordan) disponíveis no @sebolinhas_. Chama no WhatsApp para montar seu kit.",
+      "hashtags": ["sebolinhas", "heroisdoolimpo", "rickriordan", "cronicasdoskane", "seboonline"],
+      "blocos": [
+        { "id": "p12-1", "tipo": "titulo", "texto": "Continuação do Riordanverso (esforço baixo · até 30 min)" },
+        { "id": "p12-2", "tipo": "lista", "texto": "Volumes de Os Heróis do Olimpo (L112–L115 e L053) + O Trono de Fogo e A Sombra da Serpente alinhados na mesa com preço do kit." },
+        { "id": "p12-3", "tipo": "lista", "texto": "Texto na tela: \"Terminou Percy Jackson? A história continua\"." },
+        { "id": "p12-4", "tipo": "lista", "texto": "Stories do dia: enquete \"Mitologia grega, romana ou egípcia?\"." }
+      ],
+      "checklist": [
+        { "id": "p12-c1", "texto": "Definir preços do kit Heróis do Olimpo (5) e Kane (2)", "feito": false },
+        { "id": "p12-c2", "texto": "Gravar os volumes alinhando na mesa", "feito": false },
+        { "id": "p12-c3", "texto": "Publicar terça 12/01 às 19h", "feito": false }
+      ]
+    }
+  ]
+}

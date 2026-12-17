@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Check,
@@ -14,11 +14,11 @@ import {
   X,
 } from "lucide-react";
 import { livroPorId, pedidos, type Pedido, type SituacaoPedido } from "@/data/dashboard";
-import { Abas } from "./Abas";
+import { Abas, idAba } from "./Abas";
 import { CapaMini } from "./CapaMini";
 import { ChipSituacao, SeloEstado } from "./Selos";
 import { diaMes, emReais, relativo, subtotal, totalPedido } from "./formato";
-import { MOLA, linhaTabela } from "./movimento";
+import { CURVA, SAIDA, linhaTabela } from "./movimento";
 import { Periodo, dentroDoPeriodo, type PeriodoId } from "./Periodo";
 
 type Aba = "todos" | SituacaoPedido;
@@ -36,13 +36,78 @@ export function PedidosTela() {
   const [periodo, setPeriodo] = useState<PeriodoId>("tudo");
   const [selecionado, setSelecionado] = useState<number | null>(1057);
   const [gaveta, setGaveta] = useState(false);
+  const [ehGaveta, setEhGaveta] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const listaSectionRef = useRef<HTMLElement>(null);
+  const detalheAsideRef = useRef<HTMLElement>(null);
+  const ultimoFocoRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!gaveta) return;
-    const fechar = (e: KeyboardEvent) => e.key === "Escape" && setGaveta(false);
-    window.addEventListener("keydown", fechar);
-    return () => window.removeEventListener("keydown", fechar);
-  }, [gaveta]);
+    const el = containerRef.current;
+    if (!el) return;
+    const atualizar = () => {
+      const estreito = el.clientWidth < 1000;
+      setEhGaveta(estreito);
+      if (!estreito) setGaveta(false);
+    };
+    const obs = new ResizeObserver(atualizar);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const fechar = useCallback(() => {
+    const emDesktop = (containerRef.current?.clientWidth ?? 0) >= 1000;
+    setGaveta(false);
+    if (emDesktop) {
+      setSelecionado(null);
+    } else {
+      requestAnimationFrame(() => ultimoFocoRef.current?.focus());
+    }
+  }, []);
+
+  useEffect(() => {
+    const listaEl = listaSectionRef.current;
+    const modalAtivo = ehGaveta && gaveta;
+    if (listaEl) listaEl.inert = modalAtivo;
+    if (!modalAtivo) return;
+
+    const frame = requestAnimationFrame(() => {
+      const alvo = detalheAsideRef.current?.querySelector<HTMLElement>(
+        'button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])',
+      );
+      alvo?.focus();
+    });
+
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        fechar();
+        return;
+      }
+      if (e.key !== "Tab" || !detalheAsideRef.current) return;
+      const focaveis = Array.from(
+        detalheAsideRef.current.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => {
+      cancelAnimationFrame(frame);
+      if (listaEl) listaEl.inert = false;
+      window.removeEventListener("keydown", aoTeclar);
+    };
+  }, [ehGaveta, gaveta, fechar]);
 
   const ordenados = [...pedidos].sort((a, b) => b.numero - a.numero);
   const base = ordenados.filter((p) => {
@@ -58,13 +123,28 @@ export function PedidosTela() {
   const pedido = pedidos.find((p) => p.numero === selecionado) ?? null;
 
   const abrir = (n: number) => {
+    ultimoFocoRef.current = document.activeElement as HTMLElement | null;
     setSelecionado(n);
     setGaveta(true);
   };
 
+  const modalAtivo = ehGaveta && gaveta && pedido !== null;
+  const mostrarSelecionado = !ehGaveta || gaveta;
+
   return (
-    <div className="pedidos" data-detalhe={pedido ? "sim" : "nao"} data-gaveta={gaveta ? "aberta" : "fechada"}>
-      <section className="cartao cartao--tabela entra" style={{ "--i": 1 } as CSSProperties} aria-label="Lista de pedidos">
+    <div
+      ref={containerRef}
+      className="pedidos"
+      data-detalhe={pedido ? "sim" : "nao"}
+      data-gaveta={gaveta ? "aberta" : "fechada"}
+    >
+      <section
+        ref={listaSectionRef}
+        className="cartao cartao--tabela entra"
+        style={{ "--i": 1 } as CSSProperties}
+        aria-label="Lista de pedidos"
+        inert={modalAtivo || undefined}
+      >
         <div className="filtros">
           <div className="campo campo--busca">
             <label htmlFor="busca-pedidos">Buscar</label>
@@ -85,6 +165,7 @@ export function PedidosTela() {
         <div className="tabela-topo">
           <Abas
             grupo="pedidos"
+            idBase="aba-pedidos"
             rotulo="Situação do pedido"
             controla="painel-pedidos"
             ativa={aba}
@@ -97,7 +178,7 @@ export function PedidosTela() {
           />
         </div>
 
-        <div id="painel-pedidos" role="tabpanel" className="tabela-rolagem">
+        <div id="painel-pedidos" role="tabpanel" aria-labelledby={idAba("aba-pedidos", aba)} className="tabela-rolagem">
           {lista.length === 0 ? (
             <p className="vazio-curto">Nenhum pedido nesse filtro.</p>
           ) : (
@@ -121,17 +202,20 @@ export function PedidosTela() {
               </thead>
               <tbody>
                 <AnimatePresence initial={false}>
-                  {lista.map((p, i) => (
+                  {lista.map((p, i) => {
+                    const estaSelecionado = mostrarSelecionado && p.numero === selecionado;
+                    return (
                     <motion.tr
                       key={p.numero}
                       {...linhaTabela(i)}
-                      data-selecionado={p.numero === selecionado ? "sim" : undefined}
+                      data-selecionado={estaSelecionado ? "sim" : undefined}
                       onClick={() => abrir(p.numero)}
                     >
                       <td>
                         <button
                           type="button"
                           className="link-pedido"
+                          aria-pressed={estaSelecionado}
                           onClick={(e) => {
                             e.stopPropagation();
                             abrir(p.numero);
@@ -162,7 +246,8 @@ export function PedidosTela() {
                         <ChipSituacao situacao={p.situacao} />
                       </td>
                     </motion.tr>
-                  ))}
+                    );
+                  })}
                 </AnimatePresence>
               </tbody>
             </table>
@@ -170,26 +255,27 @@ export function PedidosTela() {
         </div>
       </section>
 
-      <div className="pedidos__veu" aria-hidden="true" onClick={() => setGaveta(false)} />
+      <div className="pedidos__veu" aria-hidden="true" onClick={fechar} />
 
-      <aside className="pedidos__detalhe" aria-label="Detalhe do pedido">
+      <aside
+        ref={detalheAsideRef}
+        className="pedidos__detalhe"
+        role={modalAtivo ? "dialog" : undefined}
+        aria-modal={modalAtivo || undefined}
+        aria-hidden={ehGaveta && !gaveta ? true : undefined}
+        aria-label={pedido ? `Detalhe do pedido #${pedido.numero}` : "Detalhe do pedido"}
+      >
         <AnimatePresence mode="popLayout" initial={false}>
           {pedido && (
             <motion.div
               key={pedido.numero}
               className="cartao detalhe"
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -8 }}
-              transition={MOLA}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: SAIDA }}
+              transition={{ duration: 0.22, ease: CURVA }}
             >
-              <Detalhe
-                pedido={pedido}
-                fechar={() => {
-                  setGaveta(false);
-                  if (window.matchMedia("(min-width: 1200px)").matches) setSelecionado(null);
-                }}
-              />
+              <Detalhe pedido={pedido} fechar={fechar} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -217,7 +303,7 @@ function Detalhe({ pedido: p, fechar }: { pedido: Pedido; fechar: () => void }) 
           </p>
         </div>
         <button type="button" className="botao-icone" onClick={fechar} aria-label="Fechar detalhe do pedido">
-          <X size={20} strokeWidth={1.75} />
+          <X size={20} strokeWidth={1.75} aria-hidden="true" />
         </button>
       </header>
 

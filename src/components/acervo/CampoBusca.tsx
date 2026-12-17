@@ -182,7 +182,7 @@ export function CampoBusca({
             data-lenis-prevent
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+            exit={{ opacity: 0, transition: { duration: 0.1, ease: EASE_MARCA } }}
             transition={{ duration: 0.15, ease: EASE_MARCA }}
             className="absolute inset-x-0 top-[calc(100%+6px)] z-40 max-h-[min(70vh,480px)] overflow-y-auto overscroll-contain rounded-m border border-borda bg-superficie p-1.5 text-left shadow-2"
           >
@@ -193,8 +193,15 @@ export function CampoBusca({
                   item(
                     { tipo: "livro", livro },
                     <>
-                      <span className="relative h-[46px] w-8 shrink-0 overflow-hidden rounded-[3px] bg-superficie-2">
-                        <Image src={livro.capa} alt="" fill sizes="32px" className="object-cover" />
+                      <span className="relative h-[46px] w-8 shrink-0 overflow-hidden rounded-p bg-superficie-2">
+                        <Image
+                          src={livro.capa}
+                          alt=""
+                          fill
+                          sizes="32px"
+                          unoptimized={livro.capa.startsWith("/api/capa")}
+                          className="object-cover"
+                        />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium text-texto">{livro.titulo}</span>

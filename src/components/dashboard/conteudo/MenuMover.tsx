@@ -44,7 +44,7 @@ export function MenuMover({
         className={`botao-icone ${pequeno ? "botao-icone--p" : ""} ct-mais`}
         aria-label={`Mover ou abrir: ${titulo}`}
         title="Mover para…"
-        aria-haspopup="menu"
+        aria-haspopup="dialog"
         aria-expanded={aberto}
         onClick={(e) => {
           e.stopPropagation();
@@ -55,7 +55,7 @@ export function MenuMover({
       >
         <Ellipsis size={18} strokeWidth={1.75} aria-hidden="true" />
       </button>
-      <Flutuante aberto={aberto} aoFechar={fechar} ancora={botao} rotulo={`Ações de ${titulo}`} largura={248} alinhar="fim">
+      <Flutuante aberto={aberto} aoFechar={fechar} ancora={botao} rotulo={`Ações de ${titulo}`} largura={248} papel="dialog" alinhar="fim">
         <div className="ct-menu" onClick={(e) => e.stopPropagation()}>
           {aoAbrir && (
             <button type="button" role="menuitem" className="ct-menu__item" onClick={() => (fechar(), aoAbrir())}>
@@ -124,8 +124,12 @@ export function MenuMover({
                 type="button"
                 role="menuitem"
                 className={`ct-menu__item ct-menu__item--perigo`}
-                onClick={() => {
-                  if (!confirmar) return setConfirmar(true);
+                onClick={(e) => {
+                  if (!confirmar) {
+                    setConfirmar(true);
+                    e.currentTarget.scrollIntoView({ block: "nearest" });
+                    return;
+                  }
                   fechar();
                   aoExcluir();
                 }}

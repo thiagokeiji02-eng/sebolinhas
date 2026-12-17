@@ -38,6 +38,7 @@ export function Capa({
         alt=""
         fill
         sizes={tamanhos}
+        unoptimized={livro.capa.startsWith("/api/capa")}
         draggable={false}
         className="object-cover select-none"
       />

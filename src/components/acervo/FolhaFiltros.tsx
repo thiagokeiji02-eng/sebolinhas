@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { motion, useDragControls } from "motion/react";
+import { motion, useDragControls, useIsPresent } from "motion/react";
 import type { Livro } from "@/data/livros";
 import { contagens, filtrar, FILTROS_VAZIOS, type Filtros } from "@/lib/filtrosAcervo";
-import { travarRolagem } from "@/lib/travaRolagem";
+import { useModal } from "@/lib/useModal";
 import { IconeFechar } from "../Icones";
-import { ABRIR, EASE_MARCA } from "../movimento";
+import { EASE_MARCA } from "../movimento";
 import { PainelFiltros } from "./PainelFiltros";
 
 type Props = {
@@ -34,6 +34,8 @@ export function FolhaFiltros({ livros, filtros, onAplicar, onFechar }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
   const arrastar = useDragControls();
   const idTitulo = useId();
+  const presente = useIsPresent();
+  useModal(caixa, presente);
 
   const total = useMemo(() => filtrar(livros, rascunho).length, [livros, rascunho]);
   const numeros = useMemo(() => contagens(livros, rascunho), [livros, rascunho]);
@@ -46,8 +48,6 @@ export function FolhaFiltros({ livros, filtros, onAplicar, onFechar }: Props) {
 
   useEffect(() => {
     titulo.current?.focus({ preventScroll: true });
-    // Trava com contador (lib/travaRolagem): nunca deixa a página presa.
-    return travarRolagem();
   }, []);
 
   useEffect(() => {
@@ -64,53 +64,38 @@ export function FolhaFiltros({ livros, filtros, onAplicar, onFechar }: Props) {
   }, []);
 
   useEffect(() => {
+    if (!presente) return;
     const teclas = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onFechar();
-        return;
-      }
-      // Mantém o Tab dentro da folha (nos dois sentidos). Só conta o que o Tab alcança:
-      // tabindex="-1" (o título) e campos desabilitados ficam de fora.
-      if (e.key !== "Tab" || !caixa.current) return;
-      const focaveis = Array.from(
-        caixa.current.querySelectorAll<HTMLElement>(
-          "button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])",
-        ),
-      ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
-      if (focaveis.length === 0) return;
-      const primeiro = focaveis[0];
-      const ultimoFocavel = focaveis[focaveis.length - 1];
-      const ativo = document.activeElement;
-      const dentro = ativo instanceof Node && caixa.current.contains(ativo) && focaveis.includes(ativo as HTMLElement);
-      if (e.shiftKey && (ativo === primeiro || !dentro)) {
-        e.preventDefault();
-        ultimoFocavel.focus();
-      } else if (!e.shiftKey && (ativo === ultimoFocavel || !dentro)) {
-        e.preventDefault();
-        primeiro.focus();
-      }
+      if (e.key === "Escape") onFechar();
     };
     window.addEventListener("keydown", teclas);
     return () => window.removeEventListener("keydown", teclas);
-  }, [onFechar]);
+  }, [onFechar, presente]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby={idTitulo} className="fixed inset-0 z-50 lg:hidden">
+    <div
+      ref={caixa}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={presente ? idTitulo : undefined}
+      aria-hidden={presente ? undefined : true}
+      data-lenis-prevent
+      className={`fixed inset-0 z-50 lg:hidden ${presente ? "" : "pointer-events-none"}`}
+    >
       <motion.div
         aria-hidden
         onClick={onFechar}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={ABRIR}
+        exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE_MARCA } }}
+        transition={{ duration: 0.24, ease: EASE_MARCA }}
         className="absolute inset-0 bg-tinta/55"
       />
       <motion.div
-        ref={caixa}
-        initial={{ y: "100%" }}
-        animate={{ y: 0 }}
-        exit={{ y: "100%", transition: { duration: 0.22, ease: EASE_MARCA } }}
-        transition={{ duration: 0.32, ease: EASE_MARCA }}
+        initial={{ opacity: 0, y: "100%" }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: "100%", transition: { duration: 0.16, ease: EASE_MARCA } }}
+        transition={{ duration: 0.24, ease: EASE_MARCA }}
         drag="y"
         dragListener={false}
         dragControls={arrastar}

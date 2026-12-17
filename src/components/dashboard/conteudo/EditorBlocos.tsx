@@ -27,7 +27,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Bloco, TipoBloco } from "@/data/conteudo";
-import { CURVA, MOLA_RAPIDA } from "../movimento";
+import { CURVA, MOLA_RAPIDA, SAIDA } from "../movimento";
 import { Caixa } from "./Caixa";
 import { novoId } from "./loja";
 
@@ -428,7 +428,7 @@ function ItemBloco({
       data-feito={bloco.feito || undefined}
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease: CURVA } }}
-      exit={{ opacity: 0, transition: { duration: 0.12 } }}
+      exit={{ opacity: 0, transition: SAIDA }}
       transition={MOLA_RAPIDA}
       whileDrag={{ scale: 1.01 }}
       onDragStart={() => setArrastando(true)}
@@ -617,7 +617,7 @@ function MenuBarra({
       className="ct-barra-menu"
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1, transition: { duration: 0.18, ease: CURVA } }}
-      exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.1 } }}
+      exit={{ opacity: 0, scale: 0.98, transition: SAIDA }}
       style={{ transformOrigin: "left top" }}
     >
       <p className="ct-barra-menu__titulo">Blocos</p>

@@ -1,0 +1,38 @@
+{
+  "id": "AAAA-MM-DD_slug-do-livro_formato",
+  "titulo": "Título interno do vídeo",
+  "serie": "Não mostro a capa até o final",
+  "redes": ["ig-reels", "tiktok", "yt-shorts"],
+  "formato": "Vídeo 9:16 · até 60 s",
+  "dataPublicacao": "AAAA-MM-DDTHH:mm",
+  "etapaDashboard": "ideia",
+  "livro": {
+    "idSite": "slug-do-livro-no-site",
+    "idDashboard": "b00",
+    "titulo": "Título exato do livro",
+    "autor": "Autor(a)",
+    "precoSite": 0,
+    "precoDashboard": 0,
+    "linkSite": "/?livro=slug-do-livro-no-site",
+    "linkAcervo": "/acervo?livro=slug-do-livro-no-site",
+    "capaPublic": "public/livros/exemplo-01/capa.webp"
+  },
+  "responsaveis": {
+    "roteiro": "A definir",
+    "video": "A definir",
+    "animacoes": "A definir",
+    "voz": "A definir",
+    "publicacao": "A definir"
+  },
+  "statusEtapas": {
+    "roteiro": "pendente",
+    "video": "pendente",
+    "animacoes": "pendente",
+    "voz": "pendente",
+    "publicacao": "pendente"
+  },
+  "postagemDashboardId": null,
+  "notas": [
+    "Conferido em conteudo/acervo/DISPONIVEIS.md antes de iniciar."
+  ]
+}

@@ -12,8 +12,23 @@ import {
   type KeyboardEvent,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Bell, BellOff, RotateCcw, SendHorizontal } from "lucide-react";
+import {
+  ArrowLeft,
+  Bell,
+  BellOff,
+  CheckCircle2,
+  Clock3,
+  MessageCircle,
+  RotateCcw,
+  SendHorizontal,
+  Star,
+  Tag,
+  TriangleAlert,
+  User,
+  UserCheck,
+} from "lucide-react";
 import { Abas } from "../Abas";
+import { ChipSituacao } from "../Selos";
 import { CURVA, SAIDA, linhaTabela } from "../movimento";
 import { canalAtendimento, recomecarPrototipo } from "@/lib/sac/canal";
 import { ATENDENTE } from "@/lib/sac/config";
@@ -178,7 +193,8 @@ export function CaixaAtendimento() {
       empilhou.current = true;
     }
     // No celular a lista some e a conversa ocupa o lugar: leva a pessoa até o topo dela.
-    if (window.matchMedia("(max-width: 899px)").matches) {
+    const larguraContainer = document.querySelector(".atd")?.clientWidth ?? window.innerWidth;
+    if (larguraContainer <= 759) {
       requestAnimationFrame(() => document.querySelector(".atd-conversa")?.scrollIntoView({ block: "start" }));
     }
   };
@@ -279,8 +295,13 @@ export function CaixaAtendimento() {
           </ul>
         </section>
 
-        {selecionada ? (
-          <>
+        <section
+          className="cartao atd-conversa entra"
+          style={{ "--i": 2 } as CSSProperties}
+          aria-labelledby={selecionada ? "atd-nome" : undefined}
+          aria-label={selecionada ? undefined : "Conversa"}
+        >
+          {selecionada ? (
             <ConversaAberta
               key={selecionada.id}
               c={selecionada}
@@ -288,13 +309,18 @@ export function CaixaAtendimento() {
               vista={vista}
               aoVoltar={voltarParaLista}
             />
-            <DadosUteis c={selecionada} />
-          </>
-        ) : (
-          <section className="cartao atd-conversa entra" style={{ "--i": 2 } as CSSProperties}>
-            <p className="atd-vazio">Escolha uma conversa na lista.</p>
-          </section>
-        )}
+          ) : (
+            <motion.p
+              key="vazio"
+              className="atd-vazio"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.15, ease: CURVA } }}
+            >
+              Escolha uma conversa na lista.
+            </motion.p>
+          )}
+        </section>
+        {selecionada && <DadosUteis c={selecionada} />}
       </div>
     </>
   );
@@ -334,12 +360,42 @@ function ItemFila({
       </span>
       {ultima && <span className="atd-item__previa">{ultima.texto}</span>}
       <span className="atd-item__meta">
-        {c.prioridade === "alta" && c.estado !== "encerrada" && <span className="chip chip--erro">Reclamação</span>}
-        {c.assunto && c.assunto !== "reclamacao" && <span className="chip chip--neutro">{nomeDaIntencao(c.assunto)}</span>}
-        {nova && <span className="chip atd-chip-nova">Mensagem nova</span>}
-        {c.estado === "atendendo" && <span className="chip chip--sucesso">Com {c.atendente}</span>}
-        {c.foraDoHorario && c.estado === "esperando" && <span className="chip chip--aviso">Recado</span>}
-        {c.avaliacao !== undefined && <span className="chip chip--info">Nota {c.avaliacao}</span>}
+        {c.prioridade === "alta" && c.estado !== "encerrada" && (
+          <span className="chip chip--erro">
+            <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" />
+            Reclamação
+          </span>
+        )}
+        {c.assunto && c.assunto !== "reclamacao" && (
+          <span className="chip chip--neutro">
+            <Tag size={14} strokeWidth={1.75} aria-hidden="true" />
+            {nomeDaIntencao(c.assunto)}
+          </span>
+        )}
+        {nova && (
+          <span className="chip atd-chip-nova">
+            <MessageCircle size={14} strokeWidth={1.75} aria-hidden="true" />
+            Mensagem nova
+          </span>
+        )}
+        {c.estado === "atendendo" && (
+          <span className="chip chip--sucesso">
+            <UserCheck size={14} strokeWidth={1.75} aria-hidden="true" />
+            Com {c.atendente}
+          </span>
+        )}
+        {c.foraDoHorario && c.estado === "esperando" && (
+          <span className="chip chip--aviso">
+            <Clock3 size={14} strokeWidth={1.75} aria-hidden="true" />
+            Recado
+          </span>
+        )}
+        {c.avaliacao !== undefined && (
+          <span className="chip chip--info">
+            <Star size={14} strokeWidth={1.75} aria-hidden="true" />
+            Nota {c.avaliacao}
+          </span>
+        )}
         <span>{paginaLegivel(c.pagina)}</span>
       </span>
     </button>
@@ -367,7 +423,8 @@ function ConversaAberta({
 }) {
   const clienteDigitando = useDigitando(c.id, "cliente");
   const historico = useRef<HTMLDivElement>(null);
-  const secao = useRef<HTMLElement>(null);
+  const secao = useRef<HTMLDivElement>(null);
+  const [vistas] = useState<Set<string>>(() => new Set(c.mensagens.map((m) => m.id)));
   const total = c.mensagens.length;
 
   // Conversa na tela (não escondida atrás da lista no celular) e aba visível = lida.
@@ -401,16 +458,17 @@ function ConversaAberta({
   ].filter(Boolean);
 
   return (
-    <section
+    <motion.div
       ref={secao}
-      className="cartao atd-conversa entra"
-      style={{ "--i": 2 } as CSSProperties}
-      aria-labelledby="atd-nome"
+      className="atd-conversa__corpo"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { duration: 0.15, ease: CURVA } }}
+      exit={{ opacity: 0, transition: { duration: 0.15, ease: CURVA } }}
     >
       <header className="atd-conversa__topo">
         <div className="atd-conversa__quem">
           <button type="button" className="botao-icone atd-voltar" onClick={aoVoltar} aria-label="Voltar para a lista">
-            <ArrowLeft size={20} strokeWidth={1.75} />
+            <ArrowLeft size={20} strokeWidth={1.75} aria-hidden="true" />
           </button>
           <div>
             <h2 id="atd-nome" className="atd-conversa__nome">
@@ -420,10 +478,18 @@ function ConversaAberta({
           </div>
         </div>
         <div className="atd-conversa__acoes">
+          <button
+            type="button"
+            className="botao botao--discreto botao--p atd-ir-dados"
+            onClick={() => document.getElementById("atd-dados")?.scrollIntoView({ block: "start" })}
+          >
+            <User size={14} strokeWidth={1.75} aria-hidden="true" />
+            Dados úteis
+          </button>
           {(c.estado === "esperando" || c.estado === "robo") && (
             <button
               type="button"
-              className={`botao botao--p ${c.estado === "esperando" ? "botao--principal" : "botao--secundario"}`}
+              className={`botao botao--p atd-assumir-topo ${c.estado === "esperando" ? "botao--principal" : "botao--secundario"}`}
               onClick={() => agirAqui(c.id, assumir)}
             >
               Assumir
@@ -441,6 +507,7 @@ function ConversaAberta({
           )}
           {c.estado === "encerrada" && (
             <span className="chip chip--neutro">
+              <CheckCircle2 size={14} strokeWidth={1.75} aria-hidden="true" />
               {c.avaliacao !== undefined ? `Encerrada · nota ${c.avaliacao} de 5` : "Encerrada · sem nota ainda"}
             </span>
           )}
@@ -449,23 +516,26 @@ function ConversaAberta({
 
       <div className="atd-historico" ref={historico}>
         <ol className="atd-msgs" aria-label="Histórico da conversa" role="log" aria-live="polite">
-          {c.mensagens.map((m) => (
-            <motion.li
-              key={m.id}
-              className="atd-msg"
-              data-autor={m.autor}
-              initial={agora && m.em > agora ? { opacity: 0, y: 6 } : false}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: CURVA } }}
-            >
-              <MensagemHistorico m={m} />
-            </motion.li>
-          ))}
+          {c.mensagens.map((m) => {
+            const ehNova = !vistas.has(m.id);
+            return (
+              <motion.li
+                key={m.id}
+                className="atd-msg"
+                data-autor={m.autor}
+                initial={ehNova ? { opacity: 0, y: 6 } : false}
+                animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: CURVA } }}
+              >
+                <MensagemHistorico m={m} />
+              </motion.li>
+            );
+          })}
         </ol>
         {clienteDigitando && <p className="atd-digitando">{nomeDe(c)} está digitando…</p>}
       </div>
 
       <Escrever c={c} vista={vista} />
-    </section>
+    </motion.div>
   );
 }
 
@@ -807,31 +877,35 @@ function DadosUteis({ c }: { c: Conversa }) {
   const pedidosDela = [...numeros].map(pedidoPorNumero).filter((p) => p !== undefined);
 
   return (
-    <aside className="cartao atd-dados entra" style={{ "--i": 3 } as CSSProperties} aria-label="Dados úteis">
+    <aside id="atd-dados" className="cartao atd-dados entra" style={{ "--i": 3 } as CSSProperties} aria-label="Dados úteis">
       <div className="atd-dados__bloco">
         <h3 className="atd-dados__titulo">Contato</h3>
-        <dl>
-          <dt>Nome</dt>
-          <dd>{nomeDe(c)}</dd>
+        <dl className="atd-dados__dl">
+          <div>
+            <dt>Nome</dt>
+            <dd>{nomeDe(c)}</dd>
+          </div>
           {c.whatsapp && (
-            <>
+            <div>
               <dt>WhatsApp</dt>
               <dd>{c.whatsapp}</dd>
-            </>
+            </div>
           )}
           {c.email && (
-            <>
+            <div>
               <dt>E-mail</dt>
               <dd>{c.email}</dd>
-            </>
+            </div>
           )}
-          <dt>Página</dt>
-          <dd>{paginaLegivel(c.pagina)}</dd>
+          <div>
+            <dt>Página</dt>
+            <dd>{paginaLegivel(c.pagina)}</dd>
+          </div>
           {c.avaliacao !== undefined && (
-            <>
+            <div>
               <dt>Nota</dt>
               <dd className="atd-estrelas">{c.avaliacao} de 5</dd>
-            </>
+            </div>
           )}
         </dl>
       </div>
@@ -847,7 +921,7 @@ function DadosUteis({ c }: { c: Conversa }) {
                 <Link href="/dashboard/pedidos" className="link-pedido">
                   #{p.numero}
                 </Link>
-                <span className="chip chip--neutro">{p.situacao}</span>
+                <ChipSituacao situacao={p.situacao} />
               </div>
               <span className="texto-2">{titulosDoPedido(p).join(", ")}</span>
               <span className="texto-3">

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { AnimatePresence, animate, motion, useReducedMotion, useSpring } from "motion/react";
 import { ChartLine, Table2 } from "lucide-react";
 import { vendasPorMes } from "@/data/dashboard";
-import { Abas, type Aba } from "./Abas";
-import { emReais } from "./formato";
+import { Abas, idAba, type Aba } from "./Abas";
+import { emReaisInteiro } from "./formato";
 import { CURVA, MOLA, SAIDA, linhaTabela, trocaVista } from "./movimento";
 import { Numero, Roleta } from "./Numeros";
 
@@ -77,6 +77,7 @@ export function GraficoVendasMes({ ordem = 0 }: { ordem?: number }) {
         <div className="cartao__ferramentas">
           <Abas
             grupo="vendas-janela"
+            idBase="aba-vendas"
             rotulo="Período do gráfico"
             controla="painel-vendas-mes"
             ativa={janela}
@@ -99,7 +100,7 @@ export function GraficoVendasMes({ ordem = 0 }: { ordem?: number }) {
         </div>
       </header>
 
-      <div id="painel-vendas-mes" role="tabpanel">
+      <div id="painel-vendas-mes" role="tabpanel" aria-labelledby={idAba("aba-vendas", janela)}>
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div key={tabela ? "tabela" : "grafico"} {...trocaVista}>
             {tabela ? <TabelaVendas meses={meses} /> : <Linha meses={meses} />}
@@ -129,7 +130,7 @@ function TabelaVendas({ meses }: { meses: number }) {
             {visiveis.map((m, i) => (
               <motion.tr key={m.mes} {...linhaTabela(i)}>
                 <td className="capitalizar">{m.mesLongo}</td>
-                <td className="num">{emReais(m.valor)}</td>
+                <td className="num">{emReaisInteiro(m.valor)}</td>
               </motion.tr>
             ))}
           </AnimatePresence>
@@ -231,6 +232,15 @@ function Linha({ meses }: { meses: number }) {
     e.preventDefault();
   };
 
+  useEffect(() => {
+    if (indice === null) return;
+    const fora = (e: globalThis.PointerEvent) => {
+      if (!caixa.current?.contains(e.target as Node)) setIndice(null);
+    };
+    document.addEventListener("pointerdown", fora);
+    return () => document.removeEventListener("pointerdown", fora);
+  }, [indice]);
+
   const ponto = indice !== null ? visiveis[indice] : null;
   const ultimo = visiveis[n - 1];
 
@@ -241,8 +251,9 @@ function Linha({ meses }: { meses: number }) {
         height={ALTURA}
         viewBox={`0 0 ${largura} ${ALTURA}`}
         role="img"
-        aria-label={`Vendas por mês: de ${emReais(visiveis[0].valor)} em ${visiveis[0].mesLongo} a ${emReais(ultimo.valor)} em dezembro até agora. Use as setas para ler cada mês.`}
+        aria-label={`Vendas por mês: de ${emReaisInteiro(visiveis[0].valor)} em ${visiveis[0].mesLongo} a ${emReaisInteiro(ultimo.valor)} em dezembro até agora. Use as setas para ler cada mês.`}
         tabIndex={0}
+        onPointerDown={aoMover}
         onPointerMove={aoMover}
         onPointerLeave={() => setIndice(null)}
         onFocus={() => indice === null && mostrar(n - 1, true)}
@@ -302,7 +313,7 @@ function Linha({ meses }: { meses: number }) {
           aria-hidden="true"
           data-oculto={ponto ? "sim" : "nao"}
         >
-          {emReais(ultimo.valor)}
+          {emReaisInteiro(ultimo.valor)}
         </text>
 
         <motion.circle
@@ -333,13 +344,13 @@ function Linha({ meses }: { meses: number }) {
         {ponto && (
           <>
             <span className="dica__titulo capitalizar">{ponto.mesLongo}</span>
-            <span className="dica__valor">{emReais(ponto.valor)}</span>
+            <span className="dica__valor">{emReaisInteiro(ponto.valor)}</span>
           </>
         )}
       </motion.div>
 
       <p className="sr-only" aria-live="polite">
-        {ponto ? `${ponto.mesLongo}: ${emReais(ponto.valor)}` : ""}
+        {ponto ? `${ponto.mesLongo}: ${emReaisInteiro(ponto.valor)}` : ""}
       </p>
     </div>
   );

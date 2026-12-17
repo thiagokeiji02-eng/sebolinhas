@@ -11,9 +11,10 @@ import {
   type FormEvent,
   type KeyboardEvent as KeyboardEventReact,
 } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import { MessageCircle, SendHorizontal, X } from "lucide-react";
 import { Simbolo } from "@/components/Logo";
+import { EASE_MARCA } from "../movimento";
 import { CHAVE_MINHA, canalAtendimento } from "@/lib/sac/canal";
 import { LIMITE_MENSAGEM, estaNoHorario } from "@/lib/sac/config";
 import { R } from "@/lib/sac/intencoes";
@@ -32,7 +33,6 @@ import type { Mensagem } from "@/lib/sac/tipos";
 import { MensagemChat } from "./MensagemChat";
 import "./sac.css";
 
-const CURVA = [0.2, 0, 0, 1] as const;
 const CHAVE_VISITOU = "sebolinhas:sac:visitou";
 const CHAVE_ROTULO = "sebolinhas:sac:rotulo"; // sessionStorage: mostra "Fale com a gente" nesta visita
 /** sessionStorage: livros abertos nesta visita antes de existir uma conversa (entram só na próxima). */
@@ -45,10 +45,12 @@ const CHAVE_LIDAS = "sebolinhas:sac:lidas";
 /** id do título na ficha do livro (src/components/LivroAberto.tsx, aria-labelledby). */
 const ID_TITULO_FICHA = "titulo-livro";
 
-/** Chat de atendimento do site. Não aparece no dashboard. */
+/** Chat de atendimento do site. Não aparece no dashboard nem nas telas de login. */
 export function AtendimentoSite() {
   const caminho = usePathname();
-  if (caminho.startsWith("/dashboard")) return null;
+  if (caminho.startsWith("/dashboard") || caminho.startsWith("/entrar") || caminho.startsWith("/auth")) {
+    return null;
+  }
   return <Chat caminho={caminho} />;
 }
 
@@ -70,6 +72,7 @@ const guardar = (k: string, v: string, sessao = false) => {
 type Pendente = { texto: string; comando?: string; avisos: Mensagem[] };
 
 function Chat({ caminho }: { caminho: string }) {
+  const reduzir = useReducedMotion() ?? false;
   const [aberto, setAberto] = useState(false);
   const [minhaId, setMinhaId] = useState<string | null>(null);
   const [rotulo, setRotulo] = useState(false);
@@ -165,8 +168,24 @@ function Chat({ caminho }: { caminho: string }) {
       // Rolagem travada por outro (trava com contador em travaRolagem.ts), sem contar a do próprio chat.
       setOculto(!!dialogo || (rolagemTravada() && !minhaTrava.current));
       // Só a ficha do livro (LivroAberto) conta como "livro visto"; outros diálogos só escondem o botão.
-      const ficha = dialogo?.getAttribute("aria-labelledby") === ID_TITULO_FICHA;
-      const titulo = ficha ? document.getElementById(ID_TITULO_FICHA)?.textContent?.trim() : undefined;
+      let titulo: string | undefined;
+      if (dialogo && !dialogo.hasAttribute("data-saindo")) {
+        const elTitulo = dialogo.hasAttribute("data-livro-titulo")
+          ? dialogo
+          : dialogo.querySelector<HTMLElement>("[data-livro-titulo]");
+        if (elTitulo) {
+          const attr = elTitulo.getAttribute("data-livro-titulo")?.trim();
+          titulo = attr || (elTitulo.getAttribute("data-vista") !== "previa" ? elTitulo.textContent?.trim() : undefined);
+        } else if (dialogo.getAttribute("aria-labelledby") === ID_TITULO_FICHA) {
+          const h = dialogo.querySelector<HTMLElement>(`#${ID_TITULO_FICHA}`) ?? document.getElementById(ID_TITULO_FICHA);
+          if (h && h.getAttribute("data-vista") !== "previa") {
+            const textoTitulo = h.textContent?.trim();
+            if (textoTitulo && (h.hasAttribute("data-vista") || !textoTitulo.startsWith("Prévia de "))) {
+              titulo = textoTitulo;
+            }
+          }
+        }
+      }
       if (titulo) anotarVisto(titulo);
       // Barras fixas no pé da tela (marcadas com data-sac-desviar) empurram o botão para cima.
       let maior = 0;
@@ -248,13 +267,26 @@ function Chat({ caminho }: { caminho: string }) {
   }, [esperandoNoHorario, noHorario, minhaId]);
 
   // Celular: o painel ocupa a tela. Trava a rolagem do site por trás com a trava compartilhada
-  // (contador), marcando que a trava é nossa para o widget não se esconder de si mesmo.
+  // (contador), marcando que a trava é nossa para o widget não se esconder de si mesmo, e deixa
+  // o restante da página inert enquanto o painel está aberto.
   const painelVisivel = aberto && !oculto && !!conversa;
   useEffect(() => {
     if (!painelVisivel || !celular) return;
     minhaTrava.current = true;
     const soltar = travarRolagem();
+    const marcados: Element[] = [];
+    const raizSac = painelRef.current?.closest("[data-sac]");
+    let atual: Element | null = raizSac ?? null;
+    while (atual && atual !== document.body && atual.parentElement) {
+      for (const irmao of Array.from(atual.parentElement.children)) {
+        if (irmao === atual || irmao.tagName === "SCRIPT" || irmao.hasAttribute("inert")) continue;
+        irmao.setAttribute("inert", "");
+        marcados.push(irmao);
+      }
+      atual = atual.parentElement;
+    }
     return () => {
+      marcados.forEach((el) => el.removeAttribute("inert"));
       minhaTrava.current = false;
       soltar();
     };
@@ -338,8 +370,8 @@ function Chat({ caminho }: { caminho: string }) {
   useLayoutEffect(() => {
     const el = rolagemRef.current;
     if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: total > 0 && aberto ? "smooth" : "auto" });
-  }, [total, roboDigitando, equipeDigitando, aberto]);
+    el.scrollTo({ top: el.scrollHeight, behavior: !reduzir && total > 0 && aberto ? "smooth" : "auto" });
+  }, [total, roboDigitando, equipeDigitando, aberto, reduzir]);
 
   /* ---------- Enviar ---------- */
 
@@ -429,8 +461,9 @@ function Chat({ caminho }: { caminho: string }) {
               aria-label={`Fale com a gente: abrir o chat de atendimento${rotuloNovas}`}
               aria-haspopup="dialog"
               initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1, transition: { duration: 0.2, ease: CURVA } }}
-              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.12, ease: CURVA } }}
+              animate={{ opacity: 1, scale: 1, transition: { duration: 0.2, ease: EASE_MARCA } }}
+              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.12, ease: EASE_MARCA } }}
+              whileTap={reduzir ? undefined : { scale: 0.96 }}
             >
               <MessageCircle size={24} strokeWidth={1.75} aria-hidden="true" />
               {!soIcone && <span aria-hidden="true">Fale com a gente</span>}
@@ -460,9 +493,17 @@ function Chat({ caminho }: { caminho: string }) {
               tabIndex={-1}
               onKeyDown={teclas}
               data-lenis-prevent
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.24, ease: CURVA } }}
-              exit={{ opacity: 0, scale: 0.98, y: 8, transition: { duration: 0.14, ease: CURVA } }}
+              initial={celular ? { opacity: 0, y: 16 } : { opacity: 0, scale: 0.96, y: 12 }}
+              animate={
+                celular
+                  ? { opacity: 1, y: 0, transition: { duration: 0.24, ease: EASE_MARCA } }
+                  : { opacity: 1, scale: 1, y: 0, transition: { duration: 0.24, ease: EASE_MARCA } }
+              }
+              exit={
+                celular
+                  ? { opacity: 0, y: 12, transition: { duration: 0.16, ease: EASE_MARCA } }
+                  : { opacity: 0, scale: 0.98, y: 8, transition: { duration: 0.14, ease: EASE_MARCA } }
+              }
             >
               <header className="sac-topo">
                 <span className="sac-topo__simbolo" aria-hidden="true">
@@ -499,7 +540,7 @@ function Chat({ caminho }: { caminho: string }) {
                         className="sac-msg"
                         data-autor={m.autor}
                         initial={nova ? { opacity: 0, y: 8 } : false}
-                        animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: CURVA } }}
+                        animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: EASE_MARCA } }}
                       >
                         <MensagemChat
                           m={m}
@@ -529,8 +570,8 @@ function Chat({ caminho }: { caminho: string }) {
                       className="sac-msg"
                       style={{ marginTop: 8 }}
                       initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: CURVA } }}
-                      exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                      animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_MARCA } }}
+                      exit={{ opacity: 0, transition: { duration: 0.1, ease: EASE_MARCA } }}
                     >
                       <span className="sac-digitando" aria-hidden="true">
                         <span />
