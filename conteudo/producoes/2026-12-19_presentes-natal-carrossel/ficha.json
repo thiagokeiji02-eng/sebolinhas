@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-19_presentes-natal-carrossel",
+  "titulo": "5 livros para dar de presente neste Natal",
+  "serie": "Carrossel de lista",
+  "redes": ["ig-feed"],
+  "formato": "Carrossel 7 lâminas · 1080×1350 (4:5)",
+  "dataPublicacao": "2026-12-19T19:00",
+  "etapaDashboard": "ideia",
+  "postagemDashboardId": "p-2026-12-19-presentes-natal",
+  "livros": [
+    { "idDashboard": "L048", "titulo": "Extraordinário", "autor": "R. J. Palacio", "estado": "Bom", "preco": null },
+    { "idDashboard": "L049", "titulo": "A Menina que Roubava Livros", "autor": "Markus Zusak", "estado": "Bom", "preco": null },
+    { "idDashboard": "L018", "titulo": "As Crônicas de Nárnia", "autor": "C. S. Lewis", "estado": "Bom", "preco": null },
+    { "idDashboard": "L052", "titulo": "A Invenção de Hugo Cabret", "autor": "Brian Selznick", "estado": "Bom", "preco": null },
+    { "idDashboard": null, "titulo": "Mulherzinhas", "autor": "Louisa May Alcott", "estado": "A confirmar", "preco": null }
+  ],
+  "responsaveis": {
+    "roteiro": "Claude Code (PC Thiago)",
+    "arte": "Claude Code (PC Thiago)",
+    "publicacao": "A definir"
+  },
+  "statusEtapas": {
+    "copy": "pronto",
+    "capas": "pronto (provisórias por IA)",
+    "laminas": "pronto (preços em aberto)",
+    "legenda": "pronto",
+    "stories": "roteiro pronto"
+  },
+  "notas": [
+    "O Dashboard ainda lista L026 O Pequeno Príncipe como 5º livro; o Thiago escolheu Mulherzinhas em 17/12/2026.",
+    "Mulherzinhas não está no acervo: cadastrar antes de publicar.",
+    "Capas geradas por IA (SDXL base, ComfyUI local) são provisórias: trocar pelas fotos reais quando tem_foto = true.",
+    "Preços: preencher PRECOS em arte/montar.mjs e rodar de novo."
+  ]
+}

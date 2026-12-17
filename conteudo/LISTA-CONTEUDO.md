@@ -32,7 +32,7 @@
 
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
-| `p-2026-12-19-presentes-natal` `[~]` | 5 livros para dar de presente neste Natal (carrossel Feed, 7 lâminas) | `L048`, `L049`, `L018`, `L052` + *Mulherzinhas* (fora do acervo; escolha do Thiago no lugar de `L026`) | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-19_presentes-natal-carrossel/` | 17/12/2026 |
+| — | _Nenhum item em produção neste momento._ | — | — | — | — |
 
 ---
 
@@ -211,3 +211,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 17/12/2026 | Antigravity (PC Thiago) | Integração direta Dashboard (Supabase) → documentos de conteúdo (`scripts/sincronizar-dashboard-conteudo.mjs`, `npm run conteudo:sincronizar` e `npm run conteudo:vigiar`) e primeira sincronização ao vivo executada (16 postagens + 126 livros reais). |
 | 17/12/2026 | Antigravity (PC Thiago) | Atualizada regra provisória de capas ilustradas por IA (enquanto não houver fotos oficiais) em `PIPELINE.md`, `identidade-dark.md`, `animacoes-e-video.md` e `LISTA-CONTEUDO.md`, com 4 referências visuais salvas em `conteudo/biblioteca/referencias-capas/`. |
 | 17/12/2026 | Claude Code (PC Thiago) | Assumida `p-2026-12-19-presentes-natal` (`[~]`), pasta `conteudo/producoes/2026-12-19_presentes-natal-carrossel/`. Thiago trocou o 5º livro do Dashboard (`L026` O Pequeno Príncipe) por *Mulherzinhas*, que ainda não está cadastrado no acervo. |
+| 17/12/2026 | Claude Code (PC Thiago) | `p-2026-12-19-presentes-natal` produzido e **`[!]` bloqueado por pendência**: 7 lâminas, 5 capas provisórias por IA (SDXL local), copy, legenda e 3 Stories em `conteudo/producoes/2026-12-19_presentes-natal-carrossel/`. **Antes de publicar:** (1) definir os 5 preços e gerar de novo com `arte/montar.mjs`; (2) cadastrar *Mulherzinhas* no acervo e conferir o estado; (3) no Dashboard, trocar `L026` por *Mulherzinhas* nesta postagem. |
