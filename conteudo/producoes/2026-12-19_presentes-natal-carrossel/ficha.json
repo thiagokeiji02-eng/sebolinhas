@@ -30,6 +30,7 @@
     "O Dashboard ainda lista L026 O Pequeno Príncipe como 5º livro; o Thiago escolheu Mulherzinhas em 17/12/2026.",
     "Mulherzinhas não está no acervo: cadastrar antes de publicar.",
     "Capas geradas por IA (SDXL base, ComfyUI local) são provisórias: trocar pelas fotos reais quando tem_foto = true.",
-    "Preços: preencher PRECOS em arte/montar.mjs e rodar de novo."
+    "Preços: preencher PRECOS em arte/montar.mjs e rodar de novo.",
+    "17/12/2026: o Thiago trouxe as capas de divulgação das editoras (6 livros, incluindo L026 O Pequeno Príncipe), organizadas em conteudo/biblioteca/capas/. Editoras batem com o acervo, exceto L026 (a confirmar). Decidido: Gemini substitui o ComfyUI. As lâminas ainda usam as ilustrações SDXL; refazer com as capas reais depois da aprovação de docs/proposta-fluxo-instagram.md e da escolha do 5º livro."
   ]
 }
