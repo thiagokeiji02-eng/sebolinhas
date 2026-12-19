@@ -48,9 +48,15 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
       return;
     }
     setEnviando(true);
-    const ok = await adicionarProcuraSe({ livro, whatsapp, filtros });
+    const resultado = await adicionarProcuraSe({ livro, whatsapp, filtros });
     setEnviando(false);
-    if (!ok) {
+    if (resultado === "limite") {
+      setErros({
+        geral: "Já recebemos muitos pedidos em pouco tempo. Se você já pediu, pode deixar que estamos procurando; senão, tente de novo mais tarde ou fale com a gente pelo chat.",
+      });
+      return;
+    }
+    if (resultado === "erro") {
       setErros({ geral: "Não consegui guardar o pedido agora. Tente de novo ou fale com a gente pelo chat." });
       return;
     }

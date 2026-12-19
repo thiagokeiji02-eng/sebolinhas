@@ -1,7 +1,9 @@
 # Status do projeto
 
-Última atualização: **19/12/2026**, branch `marca-sebolinhas`, por Claude Code (Frente B).
+Última atualização: **19/12/2026**, branch `marca-sebolinhas`, por Antigravity (commit das correções da revisão Codex, Regra 9 e produções de conteúdo).
 **Regra (AGENTS.md, regra 6):** leia este arquivo ao começar e atualize-o ao terminar qualquer tarefa.
+
+**Equipe de agentes:** por decisão do Thiago em 19/12/2026, o Codex também passa a fazer parte do time que trabalha neste projeto, junto com Claude Code e Antigravity. O Codex leu as regras e a documentação principal e revisou o commit `734b15f`; nesta tarefa, não alterou código de produto.
 
 ## Site da loja
 
@@ -81,8 +83,8 @@
 - **Supabase + Vercel provisionados e integrados (16/12, por Antigravity — proposta aprovada em `docs/proposta-publicacao-conteudo-acervo.md`):**
   - Projeto Supabase **`sebolinhas`** criado (`sa-east-1`, plano Free): migrations `criar_esquema_inicial_sebolinhas` e `adicionar_indices_atualizado_por` aplicadas com tabelas `perfis`, `etapas_conteudo`, `postagens` e `livros`, *triggers*, RLS estrito (`TO authenticated` + vínculo em `perfis`), Realtime habilitado e acervo real importado (**126 livros reais `L001`–`L126`** com preços em `0`/a definir e 6 marcados `Conferir título` em observações + postagem aprovada **`p-hush-hush-trailer`** em `postagens`, além de cópia canônica em `conteudo/acervo/inventario-real-2026-12-16.json`). *Advisors* de segurança com 0 alertas e leitura REST anônima bloqueada (`HTTP 401`).
   - Camada de autenticação em `src/lib/supabase/` (`config.ts`, `cliente.ts`, `servidor.ts`, `sessao.ts`, `proxy.ts`), Next.js 16 `src/proxy.ts` protegendo todo o app para equipe logada, e telas `/entrar`, `/auth/redefinir`, `/auth/confirmar` e `/auth/sair`.
-  - Projeto Vercel **`sebolinhas`** publicado em produção (**`https://sebolinhas-theta.vercel.app`** — time `sebolinhas`, Hobby gratuito; deploy atual `dpl_BxPzcRFxZNk2HnACVwjkNBvnJtMV` pronto), com `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_WHATSAPP_LOJA` configuradas e `.vercelignore` corrigido (ancorado na raiz `/conteudo` para não ignorar `src/app/dashboard/conteudo` e `src/components/dashboard/conteudo`).
-  - **Validações após a última edição (17/12, por Antigravity):** `npm.cmd run build` concluído sem erros e deploy `dpl_BxPzcRFxZNk2HnACVwjkNBvnJtMV` pronto em `https://sebolinhas-theta.vercel.app` já com `NEXT_PUBLIC_WHATSAPP_LOJA` (`(18) 99135-1731`) ativa para o botão **"Pedir pelo WhatsApp"**. Em `public.postagens`, todas as **16 postagens reais do plano de conteúdo (17/12/2026 a 12/01/2027)** às 19h estão sincronizadas com `126` livros reais + `2` perfis.
+  - Projeto Vercel **`sebolinhas`** publicado em produção (**`https://sebolinhas-theta.vercel.app`** — time `sebolinhas`, Hobby gratuito; deploy atual `dpl_5Asrf6n9EvTrbjYUUSCQqWMxBZ4z` pronto), com `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_WHATSAPP_LOJA` configuradas e `.vercelignore` corrigido (ancorado na raiz `/conteudo` para não ignorar `src/app/dashboard/conteudo` e `src/components/dashboard/conteudo`).
+  - **Validações após a última edição (19/12, por Antigravity):** `npx.cmd tsc --noEmit`, `npm.cmd run lint` e `npm.cmd run build` da **Rodada 1 conjunta (Frente A1 + Frente B, commit `734b15f`)** concluídos com 0 erros e 0 avisos; servidor local (`http://localhost:3000`) reiniciado com o build novo. Após o Thiago conectar a conta GitHub `thiagokeiji02-eng` à Vercel, o deploy **`dpl_5Asrf6n9EvTrbjYUUSCQqWMxBZ4z`** foi **publicado com sucesso (`READY`)** em `https://sebolinhas-theta.vercel.app`.
   - **Falta apenas:** configurar `https://sebolinhas-theta.vercel.app` em **Authentication → URL Configuration** no Supabase (`Site URL` e *Redirect URLs* com `/auth/confirmar`) + confirmar *"Allow new users to sign up"* desligado, e testar edição simultânea nos dois aparelhos (PC do Thiago + celular/PC da esposa).
 - O SAC sincroniza o site e o dashboard só no mesmo navegador (`localStorage` + `BroadcastChannel`),
   por trás da interface `CanalAtendimento`, que pode ser trocada por um backend real.
@@ -97,6 +99,42 @@
 - No dev server, a primeira visita a uma rota mostra o esqueleto de carregamento por cerca de 250 ms
   (compilação). Às vezes o Turbopack serve CSS velho.
 - Não há testes automatizados.
+
+### Revisão cruzada do commit `734b15f` (19/12/2026, por Codex)
+
+Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se e `connection()`), migration RLS e scripts de post. Revisão somente; nenhum código de produto foi alterado.
+
+**Bugs / prioridade alta**
+- `[P1]` **A fila offline de Procuram-se pode perder um pedido recém-salvo.** `reenviarProcuramSePendentes()` lê a fila uma vez, aguarda vários envios e depois grava `restantes`. Se `adicionarProcuraSe()` falhar no banco nesse intervalo, ele acrescenta um novo pedido ao `localStorage`, mas a gravação final do reenvio pode sobrescrever esse pedido. Arquivo: `src/lib/procuramSe.ts` (`reenviarProcuramSePendentes` / `adicionarProcuraSe`). Proteger a atualização da fila contra concorrência (e entre abas) antes de considerar concluída a garantia de não perder pedidos.
+
+**Ajustes recomendados**
+- `[P2]` **O reenvio pode criar pedidos duplicados.** Se o Supabase inserir o registro mas a resposta se perder, o cliente interpreta como falha e conserva o item para reenvio; a tabela não tem chave de idempotência. Considere incluir um ID estável do cliente e impor unicidade no banco.
+- `[P2]` **A rota anônima de inserção não tem limite de frequência.** As policies restringem campos e situação, e bloqueiam leitura/edição para visitantes, mas qualquer cliente anônimo pode enviar registros válidos repetidamente. Adicionar limitação de taxa/abuso antes de expor o formulário publicamente.
+- `[P2]` **O gerador local de lâminas interpola conteúdo diretamente em HTML.** `scripts/post/montar.mjs` insere título, autor, legenda e textos de `laminas.json`/acervo sem escape (`linhas 98–171`) e abre o HTML pelo Chrome com `--allow-file-access-from-files`. Conteúdo editável no Dashboard ou nos arquivos pode injetar marcação/script no render local; escapar texto e atributos antes de gerar HTML e evitar habilitar acesso a arquivos locais.
+- `[P2]` **Catálogo vazio no Supabase cai silenciosamente para livros de exemplo.** Em `src/lib/sac/catalogo.ts`, `!data || data.length === 0` mantém `origem = "exemplo"`. Se o banco estiver acessível, mas não houver livros não vendidos, o robô pode recomendar exemplares fictícios como se fossem do catálogo real. Distinguir falha de consulta de resultado vazio e tratar vazio como catálogo real vazio.
+
+**Correções (`[x]` 19/12/2026, por Claude Code; commitado em 19/12/2026 por Antigravity):**
+- `[P1]` Fila offline (`src/lib/procuramSe.ts`): toda alteração da fila agora relê o `localStorage`, aplica a mudança e grava dentro de uma trava `navigator.locks` (`sebolinhas:procuram-se:fila`), o que vale também entre abas. O reenvio usa uma segunda trava com `ifAvailable`, então só uma aba reenvia por vez, e cada envio que dá certo remove só o seu id. A lista antiga `sebolinhas:procuram-se` é migrada dentro da trava. Teste no Chrome com Supabase falso: a versão `734b15f` perde o pedido B (bug reproduzido); a versão nova mantém o pedido.
+- `[P2]` Idempotência: cada pedido ganha um `cliente_id` (UUID gerado no navegador) que segue com ele na fila. A resposta 23505 (já existe) conta como enviado. Na migration nova há uma coluna com índice único. Teste: uma resposta perdida não duplica o pedido.
+- `[P2]` Limite de envios: um trigger `before insert` (`procuram_se_limitar_envios`, `security definer`, com `pg_advisory_xact_lock`) aceita no máximo 5 pedidos por WhatsApp a cada 24 h e 30 pedidos no total a cada 10 min. A equipe (quem está em `perfis`) fica isenta. Quando o limite é atingido, o formulário (`PecaProcura.tsx`, no mesmo visual) mostra uma mensagem própria e o pedido **não** vai para a fila.
+- `[P2]` `scripts/post/montar.mjs`:
+  - todo texto e todo atributo passam por escape, e a CTA e o texto aceitam só `<b>`;
+  - números do CSS são validados;
+  - foi incluída uma meta CSP sem scripts;
+  - saiu o `--allow-file-access-from-files`.
+  O render de teste do carrossel de Natal saiu idêntico, e um título malicioso aparece como texto.
+- `[P2]` `src/lib/sac/catalogo.ts`: a lista de exemplo só é usada quando a consulta falha. Um resultado vazio vira catálogo real vazio.
+- **Ação pendente (Thiago):** aplicar `supabase/migrations/20261219150000_procuram_se_idempotencia_limite.sql` no SQL Editor **antes do próximo deploy**. Sem ela, o insert com `cliente_id` falha, o pedido fica na fila do navegador e só chega ao banco depois que a migration existir.
+- **Não feito / riscos:**
+  - não há limite por IP; antes de abrir ao público, recomendo um CAPTCHA (Cloudflare Turnstile);
+  - durante um ataque, o teto geral de 30 pedidos a cada 10 min também bloqueia clientes de verdade;
+  - `src/lib/acervo/servidor.ts` (vitrine, área da A1) também troca um resultado vazio pela lista de exemplo e não foi alterado.
+- Validação: `npx tsc --noEmit` ok, `npm run lint` ok, 6 cenários da fila passaram. Sem build nem deploy.
+
+**Pontos ok / validação**
+- Migration `procuram_se`: RLS ativado; visitantes têm apenas `INSERT` nas colunas `livro`, `whatsapp`, `filtros` e policy exige `situacao = 'novo'` + `atualizado_por IS NULL`; leitura, atualização de situação e exclusão exigem usuário autenticado com linha em `perfis`. Não encontrei, na leitura estática, caminho de leitura anônima ou alteração de outros campos.
+- `npx tsc --noEmit` (via `node_modules/.bin/tsc.cmd`): passou. ESLint nos arquivos TS/TSX alterados: passou sem mensagens. Não rodei `npm run build` nem deploy durante esta revisão, conforme pedido; a validação anterior do commit está registrada acima.
+- Sacola: o commit já registra bombardeio prévio em `1440×900` e `375×812` para a Frente B, com segunda rodada sem bugs. Nesta revisão não fiz nova sessão visual em 375 px; análise responsiva da Frente A1 foi estática, sem identificar overflow horizontal evidente nas classes alteradas. Falta validar a UI de sagas em navegador a 375 px como parte do bombardeio conjunto.
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
@@ -147,6 +185,7 @@
        6. CEP incompleto sumia da mensagem sem avisar. Agora aparece a dica "Falta completar o CEP (8 números)…".
        2ª rodada: 0 bugs. **Ponto em aberto:** em conexão muito lenta (50 KB/s), o toque na sacola antes do JS carregar não faz nada. Medido no `next dev` (bundle sem minificar); vale repetir no build de produção. **Combinado com a Frente A1:** `Acervo.tsx` precisa continuar passando a lista **completa** para `registrarCatalogo()`. Uma lista filtrada faria a sacola tirar livros fora do filtro.
      - Validações: `npx tsc --noEmit` e `npm run lint` limpos. Não rodei `npm run build` nem deploy.
+   - **Publicação (19/12, por Claude Code, a pedido do Thiago):** as frentes A1 e B e o conteúdo pendente foram commitados e enviados ao GitHub (`734b15f`), com `tsc` e `lint` limpos. **Deploy em produção bloqueado pela Vercel** (`TEAM_ACCESS_REQUIRED`): a CLI deste PC está logada como `sdiaslu01`, e o autor do commit (e-mail do Thiago) não é membro do time `sebolinhas` no plano Hobby. O site no ar não mudou. **Próximo passo:** o Thiago entra na CLI com a conta dona do time ou decide como dar acesso. Depois, rodar `npx vercel deploy --prod` (o build roda na Vercel, sem mexer no `.next` local que serve a porta 3000).
 
 ### Rodada 2 — Próxima fila (aguardando conclusão da Rodada 1)
 
@@ -177,3 +216,4 @@
 - Regra complementar para o Antigravity alinhada em `.agents/rules/atualizar-status.md` (e regra global local da máquina) seguindo o protocolo de 5 pontos de `docs/STATUS.md`, sem alterar o `AGENTS.md` (fonte única das regras).
 - **Regra 7 adicionada em `AGENTS.md` (17/12/2026, decidida pelo Thiago, registrada por Antigravity):** próximos passos sugeridos só entram na seção **"Próximos passos aprovados"** de `docs/STATUS.md` após aprovação do Thiago, ordenados por prioridade com estado (`[ ]`, `[~]` + agente/arquivos, `[x]` + data/agente) para orientar Claude Code, Antigravity e qualquer outro agente. Regra complementar alinhada em `.agents/rules/atualizar-status.md`.
 - **Regra 8 adicionada em `AGENTS.md` (17/12/2026, decidida pelo Thiago, registrada por Antigravity):** `conteudo/LISTA-CONTEUDO.md` é a passagem de bastão única de conteúdo entre Antigravity (PC Thiago), Claude Code (PC Thiago) e Claude Code (PC Esposa), com trava `[~]` por agente + PC, **sincronização obrigatória com o Dashboard (Supabase)** antes de gerar conteúdo (o Dashboard sempre vence em datas, livros, etapa e legenda) e sincronização da pasta `conteudo/` via GitHub privado (`git pull --rebase` ao começar e commit/push apenas de `conteudo/` ao encerrar). Regra complementar alinhada em `.agents/rules/atualizar-lista-conteudo.md`.
+- **Regra 9 atualizada em `AGENTS.md` (19/12/2026, decisão do Thiago registrada por Codex):** quando houver passagem de bastão, o prompt completo deve vir em um bloco de código Markdown separado, pronto para copiar e enviar; a resposta também informa qual IA abrir e ações manuais necessárias. Regra complementar alinhada em `.agents/rules/atualizar-status.md`.

@@ -33,5 +33,10 @@ a preserva.
 | `L048-extraordinario.jpg` | Extraordinário | divulgação | Intrínseca | 696×1000 | Intrínseca: bate com o acervo. |
 | `L049-a-menina-que-roubava-livros.jpg` | A Menina que Roubava Livros | divulgação | Intrínseca | 698×1000 | Intrínseca: bate com o acervo. |
 | `L052-a-invencao-de-hugo-cabret.jpg` | A Invenção de Hugo Cabret | divulgação | SM | 999×1600 | SM: bate com o acervo. |
+| `L122-o-ladrao-de-raios.jpg` | O Ladrão de Raios | divulgação | A confirmar | 262×394 | Resolução baixa: usar pequena. |
+| `L123-o-mar-de-monstros.jpg` | O Mar de Monstros | divulgação | A confirmar | 267×384 | Resolução baixa: usar pequena. |
+| `L124-a-maldicao-do-tita.jpg` | A Maldição do Titã | divulgação | A confirmar | 264×394 | Resolução baixa: usar pequena. |
+| `L125-a-batalha-do-labirinto.jpg` | A Batalha do Labirinto | divulgação | A confirmar | 264×384 | Resolução baixa: usar pequena. |
+| `L126-o-ultimo-olimpiano.jpg` | O Último Olimpiano | divulgação | A confirmar | 261×394 | Resolução baixa: usar pequena. |
 | `SEM-ID-mulherzinhas.jpg` | Mulherzinhas | divulgação | não cadastrado | 462×664 | Capa Via Leitura (edição integral). Cadastrado no Dashboard em 17/12; falta sincronizar para ganhar o ID. Resolução baixa: usar pequena. |
 <!-- tabela:fim -->

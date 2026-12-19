@@ -3,6 +3,7 @@
 // Catálogo que o robô do SAC consulta. Começa com a lista de exemplo e, assim que o chat abre,
 // troca pelos livros reais do Supabase (os mesmos que aparecem em / e /acervo: tudo que não foi vendido).
 // Se o Supabase não estiver configurado ou a leitura falhar, o robô continua com a lista de exemplo.
+// Se a leitura der certo e vier vazia (nada à venda), o catálogo fica vazio: nunca exemplo.
 
 import { livros as livrosExemplo, type Livro } from "@/data/livros";
 import { bancoParaLivroSite, type RegistroLivroBanco } from "@/lib/acervo/adaptador";
@@ -35,7 +36,10 @@ export function carregarCatalogoSac(): Promise<void> {
         .neq("situacao", "Vendido")
         .order("entrada", { ascending: false })
         .order("titulo", { ascending: true });
-      if (error || !data || data.length === 0) return;
+      // Falha de consulta (rede, permissão): fica a lista de exemplo.
+      // Resposta vazia é o catálogo real vazio (tudo vendido): o robô não pode oferecer livros de
+      // exemplo como se estivessem à venda, então a lista passa a ser vazia mesmo.
+      if (error || !Array.isArray(data)) return;
       const hoje = new Date().toISOString().slice(0, 10);
       catalogo = (data as RegistroLivroBanco[]).map((r) => bancoParaLivroSite(r, hoje));
       origem = "supabase";

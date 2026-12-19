@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-20_percy-jackson-adivinha-a-saga_reels",
+  "titulo": "Adivinha a saga só por essa história (Percy Jackson e os Olimpianos)",
+  "serie": "Adivinha a saga",
+  "redes": ["ig-reels", "tiktok"],
+  "formato": "Vídeo 9:16 · 70 a 85 s",
+  "dataPublicacao": "2026-12-20T19:00",
+  "etapaDashboard": "captacao",
+  "postagemDashboardId": "p-2026-12-20-kit-percy-jackson",
+  "livros": [
+    { "idDashboard": "L122", "titulo": "O Ladrão de Raios", "capa": "conteudo/biblioteca/capas/L122-o-ladrao-de-raios.jpg" },
+    { "idDashboard": "L123", "titulo": "O Mar de Monstros", "capa": "conteudo/biblioteca/capas/L123-o-mar-de-monstros.jpg" },
+    { "idDashboard": "L124", "titulo": "A Maldição do Titã", "capa": "conteudo/biblioteca/capas/L124-a-maldicao-do-tita.jpg" },
+    { "idDashboard": "L125", "titulo": "A Batalha do Labirinto", "capa": "conteudo/biblioteca/capas/L125-a-batalha-do-labirinto.jpg" },
+    { "idDashboard": "L126", "titulo": "O Último Olimpiano", "capa": "conteudo/biblioteca/capas/L126-o-ultimo-olimpiano.jpg" }
+  ],
+  "responsaveis": { "roteiro": "Thiago (roteiro enviado em 19/12)", "video": "Claude Code (PC Thiago)", "animacoes": "Claude Code (PC Thiago)", "voz": "A definir", "publicacao": "Thiago" },
+  "statusEtapas": { "roteiro": "pronto (aprovado pelo Thiago)", "video": "frames de teste no ComfyUI", "animacoes": "pendente", "voz": "pendente", "publicacao": "texto pronto no roteiro" },
+  "notas": [
+    "19/12/2026: o Thiago pediu para seguir as regras do próprio roteiro neste vídeo (substituem as sugestões de ajuste). Única troca: Sebolinhas → sebolinhas, que o próprio roteiro pedia para corrigir.",
+    "Imagens geradas nos motores locais (ComfyUI, SDXL, RTX 4050), a pedido do Thiago, em vez do Gemini.",
+    "Substitui o conceito anterior da pauta (5 volumes caindo na mesa). No Dashboard, a pauta continua com os livros L122 a L126.",
+    "Cena 9 pede foto real dos exemplares: ainda sem foto (tem_foto false). Provisório: capas de divulgação de conteudo/biblioteca/capas/.",
+    "Preço do kit ainda não definido."
+  ]
+}

@@ -111,9 +111,9 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
    - **Sempre que alterar qualquer coisa** (código do site ou do dashboard, documentos em `docs/`,
      propostas, decisões de conceito ou de regras), atualize o `docs/STATUS.md` antes de encerrar a
      tarefa, mesmo que ela tenha ficado pela metade.
-   - **O que registrar:** a data em "Última atualização" e quem atualizou (`por Claude Code` ou
-     `por Antigravity`); o que ficou pronto e o que foi alterado ou decidido; o que está em andamento
-     e em quais arquivos; bugs novos; próximos passos.
+   - **O que registrar:** a data em "Última atualização" e quem atualizou (`por Claude Code`,
+     `por Antigravity` ou `por Codex`); o que ficou pronto e o que foi alterado ou decidido; o que está
+     em andamento e em quais arquivos; bugs novos; próximos passos.
    - Edite as seções que já existem, mantendo o formato. Não apague o que o outro agente escreveu; se
      algo dele ficou desatualizado por causa do seu trabalho, corrija e diga que foi você.
    - Este `AGENTS.md` é a fonte única das regras e só muda quando o Thiago decidir uma regra nova.
@@ -154,6 +154,30 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
      outro PC; resolva preservando as atualizações dos dois computadores.
    - **Confirmação:** ao fim de toda resposta que envolver a lista ou criação de conteúdo, confirme em
      uma linha: `conteudo/LISTA-CONTEUDO.md atualizado`.
+9. **Fluxo do time de IAs (Antigravity, Claude Code, Codex e Gemini) e passagem de bastão ao Thiago.**
+   - **Papéis sugeridos para aproveitar o melhor de cada IA:**
+     - **Antigravity:** UI/UX visual, animações suaves, navegador integrado, MCPs (Vercel e Supabase),
+       build/deploy e coordenação das rodadas.
+     - **Claude Code:** arquitetura, regras de negócio complexas, propostas detalhadas
+       (`docs/proposta-*.md`), fluxos ponta a ponta e bombardeios com Playwright.
+     - **Codex:** revisão cruzada (*code review* / QA do `git diff` antes ou depois das rodadas),
+       SQL/migrations/RLS, scripts utilitários, testes automatizados e correções cirúrgicas de bugs.
+     - **Gemini:** geração visual e criativa para marketing (`conteudo/`, capas provisórias
+       ilustradas, ideias de carrosséis e ganchos para o `@sebolinhas_`).
+   - **Execução coordenada:** frentes paralelas sempre em **arquivos exclusivos** (Regra 2). Apenas
+     **1 agente por vez** executa `npm run build` ou `vercel deploy --prod` (nunca dois buildando ou
+     publicando ao mesmo tempo). Toda atualização em `docs/STATUS.md` leva autoria explícita
+     (`por Antigravity`, `por Claude Code` ou `por Codex`).
+   - **Passagem de bastão explícita para o Thiago (obrigatória):** sempre que uma IA terminar sua
+     parte ou precisar passar o trabalho para outra IA, deve entregar no fim da resposta um bloco
+     curto e direto dizendo **exatamente o que fazer**. O prompt deve estar completo e pronto para
+     copiar, dentro de uma caixa Markdown separada (bloco de código), sem depender de instruções
+     espalhadas pelo restante da resposta:
+     1. **Qual IA abrir** (Antigravity, Claude Code, Codex ou Gemini);
+     2. **O prompt pronto para copiar e colar**, em bloco de código próprio, citando `AGENTS.md`,
+        `docs/STATUS.md`, o escopo e os arquivos envolvidos;
+     3. **Qualquer ação manual do Thiago** antes ou depois (ex.: aprovar proposta, rodar SQL no
+        Supabase ou testar uma tela no navegador).
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de
