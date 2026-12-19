@@ -43,7 +43,7 @@ Identity Services e pela API REST do Calendar.
 | Chave | Conteúdo |
 |---|---|
 | `sebolinhas:sacola` | itens da sacola (`src/lib/sacola.ts`) |
-| `sebolinhas:procuram-se` | pedidos do "A gente procura para você" (`src/lib/procuramSe.ts`) |
+| `sebolinhas:procuram-se:pendentes` | fila de pedidos do "A gente procura para você" que ainda não chegaram à tabela `procuram_se` do Supabase (`src/lib/procuramSe.ts`) |
 | `sebolinhas:conteudo` | postagens editadas no dashboard, com versão de esquema |
 | `sebolinhas:sac:*` | conversas e preferências do SAC (`src/lib/sac/`) |
 

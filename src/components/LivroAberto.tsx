@@ -2,14 +2,15 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { formatarPreco, separarEstado, type Livro } from "@/data/livros";
+import { formatarPreco, separarEstado, slugSaga, type Livro } from "@/data/livros";
 import { useModal } from "@/lib/useModal";
 import { Capa } from "./Capa";
 import { BotaoSacola } from "./BotaoSacola";
 import { SeloEstado, SeloNovidade } from "./SeloEstado";
-import { IconeFechar, IconeLivroAberto } from "./Icones";
+import { IconeCheck, IconeFechar, IconeLivroAberto, IconeSacola } from "./Icones";
 import { ABRIR, EASE_MARCA } from "./movimento";
 
 // O folheador mexe direto no DOM, então só carrega no navegador.
@@ -27,6 +28,12 @@ type Props = {
   /** "Você também pode gostar": até 4 livros parecidos. */
   sugestoes?: Livro[];
   onEscolherSugestao?: (livro: Livro) => void;
+  /** Outros volumes da mesma saga/coleção (quando houver 2+ disponíveis). */
+  volumesSaga?: Livro[];
+  /** IDs atualmente na sacola, para calcular quantos volumes da saga faltam. */
+  idsSacola?: string[];
+  /** Adiciona vários livros de uma vez à sacola (botão de kit completo). */
+  onAdicionarVarios?: (ids: string[]) => void;
 };
 
 /**
@@ -44,6 +51,9 @@ export function LivroAberto({
   voar = true,
   sugestoes = [],
   onEscolherSugestao,
+  volumesSaga = [],
+  idsSacola = [],
+  onAdicionarVarios,
 }: Props) {
   const [modo, setModo] = useState<"detalhes" | "previa">("detalhes");
   const [livroAnterior, setLivroAnterior] = useState(livro.id);
@@ -171,12 +181,25 @@ export function LivroAberto({
                     <Detalhes
                       livro={livro}
                       naSacola={naSacola}
+                      totalSaga={volumesSaga.length}
                       onAdicionar={onAdicionar}
                       onRemover={onRemover}
                       onVerSacola={onVerSacola}
                       onFolhear={() => setModo("previa")}
                     />
                   </div>
+                  {livro.saga && volumesSaga.length >= 2 && onEscolherSugestao && (
+                    <FaixaSaga
+                      livroAtual={livro}
+                      saga={livro.saga}
+                      volumes={volumesSaga}
+                      idsSacola={idsSacola}
+                      onEscolher={onEscolherSugestao}
+                      onAdicionarVarios={onAdicionarVarios}
+                      onVerSacola={onVerSacola}
+                      onFechar={onFechar}
+                    />
+                  )}
                   {sugestoes.length > 0 && onEscolherSugestao && (
                     <TambemPodeGostar livros={sugestoes} onEscolher={onEscolherSugestao} />
                   )}
@@ -209,6 +232,7 @@ const entrada = {
 function Detalhes({
   livro,
   naSacola,
+  totalSaga = 0,
   onAdicionar,
   onRemover,
   onVerSacola,
@@ -216,12 +240,18 @@ function Detalhes({
 }: {
   livro: Livro;
   naSacola: boolean;
+  totalSaga?: number;
   onAdicionar: () => void;
   onRemover?: () => void;
   onVerSacola?: () => void;
   onFolhear: () => void;
 }) {
   const { descricao } = separarEstado(livro.estado);
+  const temSeloSaga = Boolean(livro.saga && totalSaga >= 2);
+  const rotuloSaga =
+    livro.saga && /^cole[çc][ãa]o\s/i.test(livro.saga)
+      ? `${livro.saga} · ${totalSaga} volumes`
+      : `Saga · ${livro.saga} · ${totalSaga} volumes`;
   return (
     <motion.div
       initial="oculto"
@@ -230,9 +260,14 @@ function Detalhes({
       transition={{ staggerChildren: 0.03, delayChildren: 0.06 }}
       className="mx-auto w-full max-w-[34rem] text-left lg:max-w-none"
     >
-      {livro.novidade && (
-        <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mb-3">
-          <SeloNovidade />
+      {(livro.novidade || temSeloSaga) && (
+        <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mb-3 flex flex-wrap items-center gap-2">
+          {livro.novidade && <SeloNovidade />}
+          {temSeloSaga && (
+            <span className="inline-flex items-center rounded-pilula bg-verde-suave px-2.5 py-1 text-xs font-semibold text-verde-acao tabular-nums">
+              {rotuloSaga}
+            </span>
+          )}
         </motion.div>
       )}
       <motion.h2
@@ -286,6 +321,138 @@ function Detalhes({
         </button>
       </motion.div>
     </motion.div>
+  );
+}
+
+function precoCurto(valor: number) {
+  return valor > 0 ? formatarPreco(valor) : "A combinar";
+}
+
+function FaixaSaga({
+  livroAtual,
+  saga,
+  volumes,
+  idsSacola,
+  onEscolher,
+  onAdicionarVarios,
+  onVerSacola,
+  onFechar,
+}: {
+  livroAtual: Livro;
+  saga: string;
+  volumes: Livro[];
+  idsSacola: string[];
+  onEscolher: (livro: Livro) => void;
+  onAdicionarVarios?: (ids: string[]) => void;
+  onVerSacola?: () => void;
+  onFechar: () => void;
+}) {
+  const naSacola = new Set(idsSacola);
+  const faltantes = volumes.filter((v) => !naSacola.has(v.id));
+  const outros = volumes.filter((v) => v.id !== livroAtual.id);
+  const ehColecao = /^cole[çc][ãa]o\s/i.test(saga);
+  const tituloSecao = ehColecao ? `Faz parte de ${saga}` : `Faz parte da saga ${saga}`;
+  const slug = slugSaga(saga);
+
+  return (
+    <motion.section
+      aria-labelledby="titulo-saga"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_MARCA } }}
+      transition={{ duration: 0.28, delay: 0.14, ease: EASE_MARCA }}
+      className="mt-10 border-t border-borda pt-8 md:mt-12"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 id="titulo-saga" className="titulo text-[22px] leading-[30px]">
+            {tituloSecao}
+          </h3>
+          <p className="mt-1 text-sm text-texto-2 tabular-nums">
+            {volumes.length} volumes disponíveis no acervo
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {faltantes.length > 0 && onAdicionarVarios ? (
+            <button
+              type="button"
+              onClick={() => onAdicionarVarios(faltantes.map((v) => v.id))}
+              className="pressionavel inline-flex min-h-11 items-center gap-2 rounded-m bg-verde-acao px-4 text-sm font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
+            >
+              <IconeSacola width={18} height={18} />
+              {faltantes.length === volumes.length
+                ? `Adicionar os ${volumes.length} volumes à sacola`
+                : faltantes.length === 1
+                  ? "Adicionar o volume restante à sacola"
+                  : `Adicionar os ${faltantes.length} restantes à sacola`}
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex min-h-11 items-center gap-1.5 rounded-m bg-verde-suave px-4 text-sm font-semibold text-verde-acao tabular-nums">
+                <IconeCheck width={18} height={18} />
+                Todos os {volumes.length} volumes na sacola
+              </span>
+              {onVerSacola && (
+                <button
+                  type="button"
+                  onClick={onVerSacola}
+                  className="pressionavel inline-flex min-h-11 items-center rounded-m border border-borda bg-superficie px-4 text-sm font-semibold text-texto hover:bg-superficie-2"
+                >
+                  Ver sacola
+                </button>
+              )}
+            </div>
+          )}
+
+          <Link
+            href={`/acervo?saga=${encodeURIComponent(slug)}`}
+            onClick={onFechar}
+            className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-verde-acao underline underline-offset-4 hover:text-verde-acao-hover"
+          >
+            Ver só esta saga no acervo
+          </Link>
+        </div>
+      </div>
+
+      {outros.length > 0 && (
+        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 md:gap-x-6">
+          {outros.map((l) => {
+            const incluido = naSacola.has(l.id);
+            return (
+              <li key={l.id}>
+                <button
+                  type="button"
+                  onClick={() => onEscolher(l)}
+                  className="group flex w-full flex-col rounded-m text-left"
+                >
+                  <span className="relative block aspect-[472/684] w-full overflow-hidden rounded-p bg-superficie-2 shadow-1 transition-transform duration-200 ease-marca group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                    <Image
+                      src={l.capa}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 200px, 45vw"
+                      unoptimized={l.capa.startsWith("/api/capa")}
+                      className="object-cover"
+                    />
+                  </span>
+                  <span className="mt-2.5 line-clamp-2 text-[15px] leading-5 font-medium text-texto">{l.titulo}</span>
+                  <span className="mt-0.5 truncate text-sm text-texto-2">{l.autor}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="font-semibold tabular-nums">{precoCurto(l.preco)}</span>
+                    {incluido && (
+                      <span className="rounded-pilula bg-verde-suave px-2 py-0.5 text-[11px] font-semibold text-verde-acao">
+                        Na sacola
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </motion.section>
   );
 }
 

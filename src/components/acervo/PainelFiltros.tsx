@@ -2,12 +2,14 @@
 
 import { useId, type ReactNode } from "react";
 import { GENEROS, IDADES } from "@/data/categorias";
-import { CONSERVACOES } from "@/data/livros";
+import { CONSERVACOES, type InfoSaga } from "@/data/livros";
 import { alternar, FAIXAS_PRECO, ORDENS, type Contagens, type Filtros } from "@/lib/filtrosAcervo";
 
 type Props = {
   filtros: Filtros;
   contagens: Contagens;
+  /** Sagas e coleções com 2+ volumes disponíveis no acervo. */
+  sagas?: InfoSaga[];
   /**
    * Recebe uma função (filtros atuais → novos), não um objeto pronto: assim cliques
    * rápidos em sequência partem sempre do estado mais novo, nunca de um render velho.
@@ -22,7 +24,7 @@ type Props = {
  * Caixas e botões de opção nativos (teclado e leitor de tela de graça), na cor da marca,
  * com a linha inteira clicável (44 px) e a contagem de livros de cada opção.
  */
-export function PainelFiltros({ filtros, contagens, onMudar, comOrdem = false }: Props) {
+export function PainelFiltros({ filtros, contagens, sagas = [], onMudar, comOrdem = false }: Props) {
   // Nomes únicos: a coluna e a folha podem estar no documento ao mesmo tempo.
   const uid = useId();
   return (
@@ -54,6 +56,37 @@ export function PainelFiltros({ filtros, contagens, onMudar, comOrdem = false }:
           />
         ))}
       </Grupo>
+
+      {sagas.length > 0 && (
+        <Grupo titulo="Sagas e coleções">
+          <Opcao
+            tipo="radio"
+            nome={`${uid}-saga`}
+            rotulo="Qualquer livro"
+            marcado={filtros.saga === null}
+            onMudar={() => onMudar((f) => ({ ...f, saga: null }))}
+          />
+          <Opcao
+            tipo="radio"
+            nome={`${uid}-saga`}
+            rotulo="Só livros de sagas e coleções"
+            quantidade={contagens.saga.get("todas") ?? 0}
+            marcado={filtros.saga === "todas"}
+            onMudar={() => onMudar((f) => ({ ...f, saga: "todas" }))}
+          />
+          {sagas.map((s) => (
+            <Opcao
+              key={s.slug}
+              tipo="radio"
+              nome={`${uid}-saga`}
+              rotulo={s.nome}
+              quantidade={contagens.saga.get(s.slug) ?? 0}
+              marcado={filtros.saga === s.slug}
+              onMudar={() => onMudar((f) => ({ ...f, saga: s.slug }))}
+            />
+          ))}
+        </Grupo>
+      )}
 
       <Grupo titulo="Idade do leitor">
         {IDADES.map((i) => (

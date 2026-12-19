@@ -10,7 +10,12 @@
     "conteudo:sincronizar": "node scripts/sincronizar-dashboard-conteudo.mjs",
     "conteudo:vigiar": "node scripts/sincronizar-dashboard-conteudo.mjs --vigiar",
     "conteudo:sincronizar:exemplo": "node scripts/sincronizar-acervo-conteudo.mjs",
-    "acervo:importar": "node scripts/importar-registro.mjs"
+    "acervo:importar": "node scripts/importar-registro.mjs",
+    "post:status": "node scripts/post/status.mjs",
+    "post:novo": "node scripts/post/novo.mjs",
+    "post:montar": "node scripts/post/montar.mjs",
+    "post:conferir": "node scripts/post/conferir.mjs",
+    "capas:organizar": "node scripts/post/capas.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

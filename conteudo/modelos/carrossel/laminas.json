@@ -1,0 +1,20 @@
+{
+  "_leia": "Textos de cada lâmina. Modelos: capa-lista, livro, fechamento, texto. Campos que contam no limite de 25 palavras por lâmina: titulo, subtitulo, fita, ideal, frase, texto, cta. Título, autor, estado e preço do livro vêm da ficha.json. 'fundo' é opcional: imagem do Gemini (imagens/...). 'capaReels' só se o post também for para o Reels.",
+  "laminas": [
+    {
+      "modelo": "capa-lista",
+      "topo": "<preencher: rótulo curto, ex.: Especial de Natal>",
+      "titulo": "{{TITULO}}",
+      "subtitulo": "<preencher>",
+      "fita": "Exemplares únicos",
+      "livros": []
+    },
+    {
+      "modelo": "fechamento",
+      "titulo": "<preencher>",
+      "texto": "<preencher>",
+      "cta": "Comente <b>QUERO</b> ou chame no WhatsApp pelo link da bio.",
+      "livros": []
+    }
+  ]
+}

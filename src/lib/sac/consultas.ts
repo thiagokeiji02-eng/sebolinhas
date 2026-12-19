@@ -1,8 +1,8 @@
-// Consultas que o robô faz nos dados de exemplo (só leitura).
-// Em produção, estas três funções viram chamadas ao backend (pedidos, acervo e frete).
+// Consultas que o robô faz (só leitura). Livros: catálogo real do Supabase (./catalogo.ts);
+// pedidos e frete ainda são dados de exemplo.
 
 import { HOJE, livroPorId, pedidos, type Pedido } from "@/data/dashboard";
-import { livros } from "@/data/livros";
+import { livrosDoCatalogo } from "./catalogo";
 import { GENEROS, IDADES, linkAcervo, type Genero, type Idade } from "@/data/categorias";
 import { bate, normalizar, palavras } from "./texto";
 import type { ResultadoLivro } from "./tipos";
@@ -214,6 +214,7 @@ export function buscarLivros(texto: string): {
   }
 
   const termos = todos.filter((t) => !usadas.has(t));
+  const livros = livrosDoCatalogo();
   // Quando a pessoa citou idade ou gênero, só valem livros daquela prateleira.
   const naPrateleira = livros.filter(
     (l) => (!i || campo(l, "idade") === i) && (!g || campo(l, "genero") === g),

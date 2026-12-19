@@ -78,15 +78,23 @@ export function ProvedorSacola({
     setCatalogoExtra((atual) => (atual === lista ? atual : lista));
   }, []);
 
+  // Assim que o catálogo chega, tira da sacola o que foi vendido ou saiu do estoque. Sem isto o
+  // contador do cabeçalho contava livros indisponíveis até a pessoa abrir a sacola.
+  // O aviso fica guardado e aparece na próxima vez que ela abrir.
+  useEffect(() => {
+    if (catalogo.length === 0) return;
+    const retirados = sincronizarDisponiveis(new Set(catalogo.map((l) => l.id)));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reflete uma sincronização externa (localStorage × catálogo)
+    if (retirados.length > 0) setRetiradosAviso((n) => n + retirados.length);
+  }, [catalogo, ids, sincronizarDisponiveis]);
+
   const abrirSacola = useCallback(
     (origem?: HTMLElement | null) => {
       origemFocoRef.current = origem ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       devolverFocoRef.current = true;
       if (catalogo.length > 0) {
         const retirados = sincronizarDisponiveis(new Set(catalogo.map((l) => l.id)));
-        setRetiradosAviso(retirados.length);
-      } else {
-        setRetiradosAviso(0);
+        if (retirados.length > 0) setRetiradosAviso((n) => n + retirados.length);
       }
       setAberta(true);
     },
@@ -96,6 +104,7 @@ export function ProvedorSacola({
   const fecharSacola = useCallback((devolverFoco = true) => {
     devolverFocoRef.current = devolverFoco;
     setAberta(false);
+    setRetiradosAviso(0);
   }, []);
 
   const abrirLivro = useCallback((livro: Livro) => {
@@ -204,9 +213,11 @@ function SacolaGaveta({
   const [cep, setCep] = useState("");
   const [confirmarLimpar, setConfirmarLimpar] = useState(false);
   const [avisoCopia, setAvisoCopia] = useState<null | "copiada" | "sem-numero" | "erro">(null);
-  const [removido, setRemovido] = useState<{ livro: Livro; indice: number } | null>(null);
+  // Removidos nos últimos 5 s (em ordem). "Desfazer" devolve todos, cada um na posição de antes.
+  const [removidos, setRemovidos] = useState<{ livro: Livro; indice: number }[]>([]);
   const timerRemovidoRef = useRef<number | undefined>(undefined);
   const timerCopiaRef = useRef<number | undefined>(undefined);
+  const timerLimparRef = useRef<number | undefined>(undefined);
 
   useModal(caixaRef, presente);
 
@@ -219,6 +230,7 @@ function SacolaGaveta({
     return () => {
       window.clearTimeout(timerRemovidoRef.current);
       window.clearTimeout(timerCopiaRef.current);
+      window.clearTimeout(timerLimparRef.current);
       aoSairCompletamente();
     };
   }, [aoSairCompletamente]);
@@ -248,17 +260,31 @@ function SacolaGaveta({
   const handleRemoverItem = (livro: Livro, indice: number) => {
     onRemover(livro.id);
     setConfirmarLimpar(false);
-    setRemovido({ livro, indice });
+    setRemovidos((atual) => [...atual, { livro, indice }]);
     window.clearTimeout(timerRemovidoRef.current);
-    timerRemovidoRef.current = window.setTimeout(() => setRemovido(null), 5000);
+    timerRemovidoRef.current = window.setTimeout(() => setRemovidos([]), 5000);
     requestAnimationFrame(() => desfazerRef.current?.focus({ preventScroll: true }));
   };
 
   const handleDesfazer = () => {
-    if (!removido) return;
+    if (removidos.length === 0) return;
     window.clearTimeout(timerRemovidoRef.current);
-    onRestaurar(removido.livro.id, removido.indice);
-    setRemovido(null);
+    // Do último para o primeiro: cada índice foi medido na lista daquele momento.
+    for (const { livro, indice } of [...removidos].reverse()) onRestaurar(livro.id, indice);
+    setRemovidos([]);
+  };
+
+  // "Limpar sacola" pede um segundo toque; se ele não vier em 4 s, desarma.
+  const handleLimpar = () => {
+    window.clearTimeout(timerLimparRef.current);
+    if (!confirmarLimpar) {
+      setConfirmarLimpar(true);
+      timerLimparRef.current = window.setTimeout(() => setConfirmarLimpar(false), 4000);
+      return;
+    }
+    setConfirmarLimpar(false);
+    setRemovidos([]);
+    onLimpar();
   };
 
   const handleCopiar = async (origemSemNumero = false) => {
@@ -338,7 +364,7 @@ function SacolaGaveta({
         </header>
 
         {/* Avisos discretos (exemplares vendidos retirados ou desfazer remoção) */}
-        {(retiradosAviso > 0 || removido) && (
+        {(retiradosAviso > 0 || removidos.length > 0) && (
           <div className="shrink-0 space-y-2 border-b border-borda bg-superficie-2 px-5 py-3">
             {retiradosAviso > 0 && (
               <div role="status" className="flex items-start justify-between gap-3 rounded-m bg-aviso-fundo px-3 py-2 text-sm text-aviso">
@@ -350,22 +376,30 @@ function SacolaGaveta({
                 <button
                   type="button"
                   onClick={onDispensarAviso}
-                  className="shrink-0 font-semibold underline underline-offset-2"
+                  className="-my-2 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-p px-2 font-semibold underline underline-offset-2"
                 >
                   Ok
                 </button>
               </div>
             )}
-            {removido && (
+            {removidos.length > 0 && (
               <div role="status" className="flex items-center justify-between gap-3 rounded-m bg-superficie px-3 py-2 text-sm text-texto-2 ring-1 ring-borda">
                 <span className="min-w-0 truncate">
-                  Removido: <strong className="font-medium text-texto">{removido.livro.titulo}</strong>
+                  {removidos.length === 1 ? (
+                    <>
+                      Removido: <strong className="font-medium text-texto">{removidos[0].livro.titulo}</strong>
+                    </>
+                  ) : (
+                    <>
+                      Removidos: <strong className="font-medium text-texto">{removidos.length} livros</strong>
+                    </>
+                  )}
                 </span>
                 <button
                   ref={desfazerRef}
                   type="button"
                   onClick={handleDesfazer}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-p px-2.5 font-semibold text-verde-acao hover:bg-verde-suave"
+                  className="-my-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-p px-2.5 font-semibold text-verde-acao hover:bg-verde-suave"
                 >
                   <Undo2 size={15} strokeWidth={1.75} aria-hidden />
                   Desfazer
@@ -427,7 +461,7 @@ function SacolaGaveta({
                       <button
                         type="button"
                         onClick={() => handleVerLivro(livro)}
-                        className="text-left font-medium leading-5 text-texto hover:underline"
+                        className="-my-3 inline-flex min-h-11 items-center text-left font-medium leading-5 text-texto hover:underline"
                       >
                         <span className="line-clamp-2">{livro.titulo}</span>
                       </button>
@@ -483,15 +517,21 @@ function SacolaGaveta({
                 type="text"
                 inputMode="numeric"
                 autoComplete="postal-code"
-                maxLength={9}
                 placeholder="00000-000"
                 value={cep}
+                aria-describedby={cep.length > 0 && cep.replace(/\D/g, "").length < 8 ? `${idCep}-dica` : undefined}
                 onChange={(e) => setCep(formatarCep(e.target.value))}
                 className="h-11 w-36 rounded-m border border-borda-campo bg-superficie px-3 text-base text-texto tabular-nums placeholder:text-texto-3 focus:border-verde-acao focus:outline-2 focus:outline-offset-1 focus:outline-foco"
               />
             </div>
 
-            <p className="text-xs text-texto-3">Frete e entrega combinados no WhatsApp.</p>
+            {cep.length > 0 && cep.replace(/\D/g, "").length < 8 ? (
+              <p id={`${idCep}-dica`} className="text-xs text-aviso">
+                Falta completar o CEP (8 números). Sem ele, o frete é combinado no WhatsApp.
+              </p>
+            ) : (
+              <p className="text-xs text-texto-3">Frete e entrega combinados no WhatsApp.</p>
+            )}
 
             {urlWhatsapp ? (
               <a
@@ -550,15 +590,7 @@ function SacolaGaveta({
 
               <button
                 type="button"
-                onClick={() => {
-                  if (!confirmarLimpar) {
-                    setConfirmarLimpar(true);
-                    return;
-                  }
-                  setConfirmarLimpar(false);
-                  setRemovido(null);
-                  onLimpar();
-                }}
+                onClick={handleLimpar}
                 className={`inline-flex min-h-11 items-center rounded-m px-2.5 text-sm font-medium ${
                   confirmarLimpar
                     ? "bg-erro-fundo font-semibold text-erro"

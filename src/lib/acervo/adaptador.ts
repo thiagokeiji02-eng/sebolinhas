@@ -140,6 +140,20 @@ export function ehCapaPlaceholder(url: string | null | undefined): boolean {
   return !url || url.startsWith("/livros/exemplo-");
 }
 
+/** Extrai "Saga: <Nome>" ou "Coleção <Nome>" do campo observacoes (antes do primeiro "·"). */
+export function extrairSaga(observacoes: string | null | undefined): string | undefined {
+  if (!observacoes) return undefined;
+  const primeiraParte = observacoes.split("·")[0]?.trim() ?? "";
+  if (/^saga\s*:/i.test(primeiraParte)) {
+    const nome = primeiraParte.replace(/^saga\s*:\s*/i, "").trim();
+    return nome || undefined;
+  }
+  if (/^cole[çc][ãa]o\s+/i.test(primeiraParte)) {
+    return primeiraParte || undefined;
+  }
+  return undefined;
+}
+
 export function urlCapaGenerica({
   id,
   titulo,
@@ -200,6 +214,7 @@ export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE
     proporcao: 472 / 684,
     altura: Number(r.altura) || 0.94,
     novidade: dias >= 0 && dias <= DIAS_NOVIDADE,
+    saga: extrairSaga(r.observacoes),
   };
 }
 

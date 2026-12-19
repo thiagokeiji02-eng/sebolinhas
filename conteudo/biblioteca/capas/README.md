@@ -1,33 +1,37 @@
 # Capas dos livros — biblioteca compartilhada
 
 Uma imagem de capa por livro do acervo, reaproveitada por qualquer postagem (carrossel, Reels, Stories).
-As produções em `conteudo/producoes/` **apontam para cá**, sem copiar a imagem.
+As produções em `conteudo/producoes/` **apontam para cá** pela `ficha.json`, sem copiar a imagem.
 
-## Como adicionar capas novas (Thiago ou esposa)
-1. Solte a imagem em `_entrada/` com qualquer nome (ex.: `o pequeno príncipe.jpeg`).
-2. O próximo agente que pegar conteúdo renomeia e move para esta pasta, seguindo a regra abaixo, e
-   atualiza a tabela.
+## Como adicionar capas novas
+1. Solte a imagem em `_entrada/` com o título do livro no nome, do jeito que vier (ex.: `o pequeno príncipe.jpeg`).
+   - Foto real do exemplar do sebo: ponha `foto` no nome (ex.: `extraordinário foto.jpg`).
+   - Dois livros com o mesmo título: comece o nome pelo ID (ex.: `L048 extraordinário.jpg`).
+2. Rode `npm run capas:organizar` (ou deixe para o próximo agente: o `npm run post:status` avisa).
+   O script acha o livro no acervo, renomeia, move para cá, atualiza as fichas dos posts e refaz a tabela.
 
-## Regra de nome
-`<idDashboard>-<titulo-sem-acento>.jpg`, tudo em minúsculas, exceto o ID. Exemplo: `L048-extraordinario.jpg`.
-- O ID vem de `conteudo/acervo/disponiveis.json` (o mesmo do Dashboard e do link `/?livro=ID`).
-- Livro que ainda não está no acervo: `SEM-ID-<titulo>.jpg`. Troque pelo ID quando ele for cadastrado.
-- Foto real do exemplar do sebo (quando houver): `<id>-<titulo>-foto.jpg`. Ela tem prioridade sobre a capa
-  de divulgação.
+## Regra de nome (o script aplica sozinho)
+`<ID>-<titulo-sem-acento>.jpg`, por exemplo `L048-extraordinario.jpg`. Foto real: `L048-extraordinario-foto.jpg`.
+Livro ainda fora do acervo: `SEM-ID-<titulo>.jpg`. Quando ele for cadastrado e o Dashboard sincronizado, o
+script troca pelo ID.
 
 ## Ordem de preferência nas artes
-1. **Foto real do exemplar** (`-foto.jpg`): mostra o livro que a pessoa vai receber.
-2. **Capa de divulgação da editora** (esta pasta), desde que a **editora bata com a do acervo**.
-3. **Ilustração gerada pelo Gemini**, sem texto, só quando não houver nenhuma das duas.
+1. **Foto real do exemplar** (`-foto`): mostra o livro que a pessoa vai receber.
+2. **Capa de divulgação da editora**, desde que a **editora bata com a do acervo**.
+3. Sem nenhuma das duas, o `post:montar` desenha um cartão verde com o título e marca o post como rascunho.
+   O Gemini **não** desenha capa de livro.
 
 ## Capas cadastradas
-| Arquivo | Livro | Editora da capa | Editora no acervo | Tamanho | Observação |
-|---|---|---|---|---|---|
-| `L018-as-cronicas-de-narnia.jpg` | As Crônicas de Nárnia (volume único) | WMF Martins Fontes | WMF Martins Fontes | 584×900 | ok |
-| `L026-o-pequeno-principe.jpg` | O Pequeno Príncipe | HarperKids | A confirmar | 447×447 | Foto de produto com fundo branco e baixa resolução. Confirmar se é a edição do exemplar. |
-| `L048-extraordinario.jpg` | Extraordinário | Intrínseca | Intrínseca | 696×1000 | ok |
-| `L049-a-menina-que-roubava-livros.jpg` | A Menina que Roubava Livros | Intrínseca | Intrínseca | 698×1000 | ok |
-| `L052-a-invencao-de-hugo-cabret.jpg` | A Invenção de Hugo Cabret | SM | SM | 999×1600 | ok |
-| `SEM-ID-mulherzinhas.jpg` | Mulherzinhas | Via Leitura | não cadastrado | 462×664 | Cadastrar no acervo. Resolução baixa: nas lâminas, usar em até ~420 px de largura. |
+A tabela é refeita pelo `npm run capas:organizar`. A coluna **Observação** pode ser editada à mão: o script
+a preserva.
 
-Adicionadas em 17/12/2026 por Thiago; organizadas por Claude Code (PC Thiago).
+<!-- tabela:inicio -->
+| Arquivo | Livro | Tipo | Editora no acervo | Tamanho | Observação |
+|---|---|---|---|---|---|
+| `L018-as-cronicas-de-narnia.jpg` | As Crônicas de Nárnia | divulgação | WMF Martins Fontes | 584×900 | Volume único, WMF: bate com o acervo. |
+| `L026-o-pequeno-principe.jpg` | O Pequeno Príncipe | divulgação | A confirmar | 447×447 | Foto de produto (HarperKids) com fundo branco e baixa resolução. Confirmar a edição do exemplar. |
+| `L048-extraordinario.jpg` | Extraordinário | divulgação | Intrínseca | 696×1000 | Intrínseca: bate com o acervo. |
+| `L049-a-menina-que-roubava-livros.jpg` | A Menina que Roubava Livros | divulgação | Intrínseca | 698×1000 | Intrínseca: bate com o acervo. |
+| `L052-a-invencao-de-hugo-cabret.jpg` | A Invenção de Hugo Cabret | divulgação | SM | 999×1600 | SM: bate com o acervo. |
+| `SEM-ID-mulherzinhas.jpg` | Mulherzinhas | divulgação | não cadastrado | 462×664 | Capa Via Leitura (edição integral). Cadastrado no Dashboard em 17/12; falta sincronizar para ganhar o ID. Resolução baixa: usar pequena. |
+<!-- tabela:fim -->

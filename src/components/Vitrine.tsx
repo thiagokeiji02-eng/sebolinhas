@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
-import { livrosDaEstante, parecidos, type Livro } from "@/data/livros";
+import { livrosDaEstante, livrosDaSaga, parecidos, type Livro } from "@/data/livros";
 import { useSacola } from "@/lib/sacola";
 import { useFicha } from "./acervo/useFicha";
 import { Cabecalho } from "./Cabecalho";
@@ -151,6 +151,9 @@ function VitrineConteudo({
             onFechar={fechar}
             sugestoes={parecidos(aberto, livros)}
             onEscolherSugestao={trocar}
+            volumesSaga={livrosDaSaga(aberto, livros)}
+            idsSacola={sacola}
+            onAdicionarVarios={(ids) => ids.forEach((id) => adicionar(id))}
           />
         )}
       </AnimatePresence>

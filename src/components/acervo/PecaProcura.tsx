@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { adicionarProcuraSe } from "@/lib/procuramSe";
+import { adicionarProcuraSe, reenviarProcuramSePendentes } from "@/lib/procuramSe";
 import { formatarWhatsapp, validarWhatsapp } from "@/lib/whatsapp";
 import { IconeCheck } from "../Icones";
 import { EASE_MARCA } from "../movimento";
@@ -17,7 +17,7 @@ type Props = {
 
 /**
  * "Não achou? A gente procura para você": nome do livro + WhatsApp.
- * O pedido vai para a lista "Procuram-se" (lib/procuramSe), que o dashboard lê.
+ * O pedido vai para a tabela "procuram_se" do Supabase (lib/procuramSe), que o dashboard lê.
  */
 export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
   const id = useId();
@@ -25,8 +25,15 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
   const [whatsapp, setWhatsapp] = useState("");
   const [erros, setErros] = useState<{ livro?: string; whatsapp?: string; geral?: string }>({});
   const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
-  const enviar = () => {
+  // Pedidos que ficaram no navegador numa visita sem rede sobem agora.
+  useEffect(() => {
+    void reenviarProcuramSePendentes();
+  }, []);
+
+  const enviar = async () => {
+    if (enviando) return;
     const novos: typeof erros = {};
     if (livro.trim().length < 2) novos.livro = "Escreva o nome do livro (e o autor, se souber).";
     const zap = validarWhatsapp(whatsapp);
@@ -40,8 +47,11 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
       document.getElementById(`${id}-whatsapp`)?.focus();
       return;
     }
-    if (!adicionarProcuraSe({ livro, whatsapp, filtros })) {
-      setErros({ geral: "Não consegui guardar o pedido neste navegador. Tente de novo ou fale com a gente pelo chat." });
+    setEnviando(true);
+    const ok = await adicionarProcuraSe({ livro, whatsapp, filtros });
+    setEnviando(false);
+    if (!ok) {
+      setErros({ geral: "Não consegui guardar o pedido agora. Tente de novo ou fale com a gente pelo chat." });
       return;
     }
     setEnviado(true);
@@ -77,7 +87,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
             exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
             onSubmit={(e) => {
               e.preventDefault();
-              enviar();
+              void enviar();
             }}
           >
             <p className="titulo text-[22px] leading-[30px]">Não achou? A gente procura para você</p>
@@ -139,9 +149,10 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
             <div className="mt-5 flex flex-wrap gap-3">
               <button
                 type="submit"
-                className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
+                aria-disabled={enviando}
+                className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover aria-disabled:opacity-70"
               >
-                Me avise quando chegar
+                {enviando ? "Anotando..." : "Me avise quando chegar"}
               </button>
               {onCancelar && (
                 <button

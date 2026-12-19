@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { LIVROS_POR_PAGINA, parecidos, type Livro } from "@/data/livros";
+import { LIVROS_POR_PAGINA, livrosDaSaga, parecidos, sagasDisponiveis, type Livro } from "@/data/livros";
 import { procuradosAgora, type Procurado } from "@/data/procurados";
 import { quisDizer, semAspas } from "@/lib/busca";
 import {
@@ -167,9 +167,11 @@ export function Acervo({ livros }: { livros: Livro[] }) {
     if (foco) focoDepois.current = foco;
   };
 
+  const sagas = useMemo(() => sagasDisponiveis(livros), [livros]);
+  const sagasValidas = useMemo(() => new Set(sagas.map((s) => s.slug)), [sagas]);
   const resultado = useMemo(() => ordenar(filtrar(livros, filtros), filtros.ordem), [livros, filtros]);
   const numeros = useMemo(() => contagens(livros, filtros), [livros, filtros]);
-  const chips = chipsAtivos(filtros);
+  const chips = chipsAtivos(filtros, sagas);
   const filtrado = temFiltro(filtros);
 
   // Tela vazia com busca: o termo existe fora destes filtros? Ou há uma aproximação?
@@ -225,7 +227,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
 
   /** Depois de tirar o chip `i`: o próximo chip, senão "Limpar tudo", senão a contagem. */
   const focoAposTirar = (novo: Filtros, i: number): AlvoFoco => {
-    const restantes = chipsAtivos(novo);
+    const restantes = chipsAtivos(novo, sagas);
     if (restantes.length === 0) return { tipo: "contagem" };
     const proximo = restantes[i];
     return proximo ? { tipo: "chip", chave: proximo.chave } : { tipo: "limpar" };
@@ -280,33 +282,53 @@ export function Acervo({ livros }: { livros: Livro[] }) {
           />
         </div>
 
-        {procurados.length > 0 && (
+        {(procurados.length > 0 || sagas.length > 0) && (
           <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2.5">
-            <p className="mr-1 text-sm font-medium text-texto-3">Procurados agora:</p>
-            <ul className="contents">
-              {procurados.map((p) => {
-                const alvo = filtrosDoProcurado(p, tela.ordem);
-                const ativo = escreverFiltros(alvo) === escreverFiltros({ ...tela, q: texto });
-                return (
-                  <li key={p.rotulo}>
-                    <button
-                      type="button"
-                      aria-pressed={ativo}
-                      onClick={() =>
-                        aplicar((f) => (ativo ? { ...FILTROS_VAZIOS, ordem: f.ordem } : { ...alvo, ordem: f.ordem }))
-                      }
-                      className={`alvo-toque pressionavel inline-flex h-9 items-center rounded-pilula border px-3.5 text-sm font-medium ${
-                        ativo
-                          ? "border-verde-acao bg-verde-suave text-verde-acao"
-                          : "border-borda bg-superficie text-texto hover:border-verde-acao"
-                      }`}
-                    >
-                      {p.rotulo}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            {sagas.length > 0 && (
+              <button
+                type="button"
+                aria-pressed={filtros.saga === "todas"}
+                onClick={() =>
+                  aplicar((f) => ({ ...f, saga: f.saga === "todas" ? null : "todas" }))
+                }
+                className={`alvo-toque pressionavel inline-flex h-9 items-center rounded-pilula border px-3.5 text-sm font-semibold tabular-nums ${
+                  filtros.saga === "todas"
+                    ? "border-verde-acao bg-verde-acao text-superficie"
+                    : "border-verde-acao/50 bg-verde-suave text-verde-acao hover:border-verde-acao"
+                }`}
+              >
+                Sagas e kits ({sagas.length})
+              </button>
+            )}
+            {procurados.length > 0 && (
+              <>
+                <p className="mr-1 ml-1 text-sm font-medium text-texto-3">Procurados agora:</p>
+                <ul className="contents">
+                  {procurados.map((p) => {
+                    const alvo = filtrosDoProcurado(p, tela.ordem);
+                    const ativo = escreverFiltros(alvo) === escreverFiltros({ ...tela, q: texto });
+                    return (
+                      <li key={p.rotulo}>
+                        <button
+                          type="button"
+                          aria-pressed={ativo}
+                          onClick={() =>
+                            aplicar((f) => (ativo ? { ...FILTROS_VAZIOS, ordem: f.ordem } : { ...alvo, ordem: f.ordem }))
+                          }
+                          className={`alvo-toque pressionavel inline-flex h-9 items-center rounded-pilula border px-3.5 text-sm font-medium ${
+                            ativo
+                              ? "border-verde-acao bg-verde-suave text-verde-acao"
+                              : "border-borda bg-superficie text-texto hover:border-verde-acao"
+                          }`}
+                        >
+                          {p.rotulo}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -320,7 +342,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             <h2 id={`${uid}-filtros`} className="sr-only">
               Filtros
             </h2>
-            <PainelFiltros filtros={filtros} contagens={numeros} onMudar={aplicar} />
+            <PainelFiltros filtros={filtros} contagens={numeros} sagas={sagas} onMudar={aplicar} />
           </div>
         </aside>
 
@@ -429,7 +451,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
 
           <div className="mt-6 md:mt-8">
             {resultado.length > 0 ? (
-              <GradeLivros livros={visiveis} abertoId={abertoId} onAbrir={abrir} />
+              <GradeLivros livros={visiveis} abertoId={abertoId} sagasValidas={sagasValidas} onAbrir={abrir} />
             ) : (
               <div className="flex flex-col items-center py-10 text-center md:py-14">
                 <Simbolo className="h-16 w-auto" />
@@ -574,6 +596,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
           <FolhaFiltros
             livros={livros}
             filtros={{ ...tela, q: texto }}
+            sagas={sagas}
             onAplicar={(f, porLayout) => {
               setFolhaAberta(false);
               // Virou computador: o botão da folha some, então o foco vai para a contagem.
@@ -604,6 +627,9 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             onFechar={fechar}
             sugestoes={parecidos(aberto, livros)}
             onEscolherSugestao={trocar}
+            volumesSaga={livrosDaSaga(aberto, livros)}
+            idsSacola={sacola}
+            onAdicionarVarios={(ids) => ids.forEach((id) => adicionar(id))}
           />
         )}
       </AnimatePresence>

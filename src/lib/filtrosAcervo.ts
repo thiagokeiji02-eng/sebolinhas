@@ -1,5 +1,5 @@
 import { GENEROS, IDADES, type Genero, type Idade } from "@/data/categorias";
-import { CONSERVACOES, porChegada, type Conservacao, type Livro } from "@/data/livros";
+import { CONSERVACOES, porChegada, sagasDisponiveis, slugSaga, type Conservacao, type InfoSaga, type Livro } from "@/data/livros";
 import { livroCombina, semAspas } from "./busca";
 
 /*
@@ -33,6 +33,7 @@ export type Filtros = {
   idade: Idade[];
   estado: Conservacao[];
   preco: FaixaPreco | null;
+  saga: string | null;
   ordem: Ordem;
 };
 
@@ -42,6 +43,7 @@ export const FILTROS_VAZIOS: Filtros = {
   idade: [],
   estado: [],
   preco: null,
+  saga: null,
   ordem: "recentes",
 };
 
@@ -59,12 +61,14 @@ function lista<T extends string>(params: Leitor, nome: string, validos: readonly
 export function lerFiltros(params: Leitor): Filtros {
   const preco = params.get("preco");
   const ordem = params.get("ordem");
+  const sagaRaw = params.get("saga")?.trim() ?? "";
   return {
     q: (params.get("q") ?? "").slice(0, 120),
     genero: lista(params, "genero", GENEROS.map((g) => g.slug)),
     idade: lista(params, "idade", IDADES.map((i) => i.slug)),
     estado: lista(params, "estado", CONSERVACOES.map((c) => c.slug)),
     preco: FAIXAS_PRECO.find((f) => f.slug === preco)?.slug ?? null,
+    saga: sagaRaw ? slugSaga(sagaRaw) || null : null,
     ordem: ORDENS.find((o) => o.slug === ordem)?.slug ?? "recentes",
   };
 }
@@ -91,6 +95,7 @@ export function escreverFiltros(filtros: Filtros) {
   if (f.idade.length) p.set("idade", f.idade.join(","));
   if (f.estado.length) p.set("estado", f.estado.join(","));
   if (f.preco) p.set("preco", f.preco);
+  if (f.saga) p.set("saga", f.saga);
   if (f.ordem !== "recentes") p.set("ordem", f.ordem);
   // Vírgulas legíveis no endereço.
   const texto = p.toString().replace(/%2C/g, ",");
@@ -98,7 +103,7 @@ export function escreverFiltros(filtros: Filtros) {
 }
 
 /** Parâmetros da URL que são filtros; os outros (como ?livro= da ficha) ficam intactos. */
-const CHAVES_FILTRO = ["q", "genero", "idade", "estado", "preco", "ordem"];
+const CHAVES_FILTRO = ["q", "genero", "idade", "estado", "preco", "saga", "ordem"];
 
 /**
  * Troca só os filtros numa busca de URL, preservando o resto (ex.: "?livro=dom-casmurro"):
@@ -114,22 +119,33 @@ export function trocarFiltros(busca: string, f: Filtros) {
 }
 
 export function temFiltro(f: Filtros) {
-  return Boolean(f.q.trim() || f.genero.length || f.idade.length || f.estado.length || f.preco);
+  return Boolean(f.q.trim() || f.genero.length || f.idade.length || f.estado.length || f.preco || f.saga);
 }
 
-type Faceta = "genero" | "idade" | "estado" | "preco";
+type Faceta = "genero" | "idade" | "estado" | "preco" | "saga";
 
 /** Aplica todos os filtros, menos `ignorar` (usado para contar as opções de uma faceta). */
 export function filtrar(livros: Livro[], f: Filtros, ignorar?: Faceta) {
   const faixa = FAIXAS_PRECO.find((x) => x.slug === f.preco);
-  return livros.filter(
-    (l) =>
+  const validas = sagasDisponiveis(livros);
+  const sagasValidas = new Set(validas.map((s) => s.slug));
+  return livros.filter((l) => {
+    const slugLivro = l.saga ? slugSaga(l.saga) : "";
+    const bateSaga =
+      ignorar === "saga" ||
+      !f.saga ||
+      (f.saga === "todas"
+        ? Boolean(slugLivro && sagasValidas.has(slugLivro))
+        : slugLivro === f.saga && sagasValidas.has(f.saga));
+    return (
       (ignorar === "genero" || f.genero.length === 0 || f.genero.includes(l.genero)) &&
       (ignorar === "idade" || f.idade.length === 0 || f.idade.includes(l.idade)) &&
       (ignorar === "estado" || f.estado.length === 0 || f.estado.includes(l.conservacao)) &&
       (ignorar === "preco" || !faixa || faixa.cabe(l.preco)) &&
-      livroCombina(l, f.q),
-  );
+      bateSaga &&
+      livroCombina(l, f.q)
+    );
+  });
 }
 
 export function ordenar(livros: Livro[], ordem: Ordem) {
@@ -152,6 +168,8 @@ export function contagens(livros: Livro[], f: Filtros) {
   const porIdade = new Map<string, number>();
   const porEstado = new Map<string, number>();
   const porPreco = new Map<string, number>();
+  const porSaga = new Map<string, number>();
+  const sagasValidas = new Set(sagasDisponiveis(livros).map((s) => s.slug));
   for (const l of filtrar(livros, f, "genero")) porGenero.set(l.genero, (porGenero.get(l.genero) ?? 0) + 1);
   for (const l of filtrar(livros, f, "idade")) porIdade.set(l.idade, (porIdade.get(l.idade) ?? 0) + 1);
   for (const l of filtrar(livros, f, "estado")) porEstado.set(l.conservacao, (porEstado.get(l.conservacao) ?? 0) + 1);
@@ -159,13 +177,23 @@ export function contagens(livros: Livro[], f: Filtros) {
     const faixa = FAIXAS_PRECO.find((x) => x.cabe(l.preco));
     if (faixa) porPreco.set(faixa.slug, (porPreco.get(faixa.slug) ?? 0) + 1);
   }
-  return { genero: porGenero, idade: porIdade, estado: porEstado, preco: porPreco };
+  for (const l of filtrar(livros, f, "saga")) {
+    if (!l.saga) continue;
+    const slug = slugSaga(l.saga);
+    if (!sagasValidas.has(slug)) continue;
+    porSaga.set("todas", (porSaga.get("todas") ?? 0) + 1);
+    porSaga.set(slug, (porSaga.get(slug) ?? 0) + 1);
+  }
+  return { genero: porGenero, idade: porIdade, estado: porEstado, preco: porPreco, saga: porSaga };
 }
 
 export type Contagens = ReturnType<typeof contagens>;
 
 /** Rótulos dos filtros ativos, para os chips removíveis acima da grade. */
-export function chipsAtivos(f: Filtros): { chave: string; rotulo: string; remover: (f: Filtros) => Filtros }[] {
+export function chipsAtivos(
+  f: Filtros,
+  sagas?: InfoSaga[],
+): { chave: string; rotulo: string; remover: (f: Filtros) => Filtros }[] {
   const chips: { chave: string; rotulo: string; remover: (f: Filtros) => Filtros }[] = [];
   if (f.q.trim()) {
     // Sem aspas duplicadas quando a própria busca veio entre aspas ("dom casmurro").
@@ -191,6 +219,13 @@ export function chipsAtivos(f: Filtros): { chave: string; rotulo: string; remove
   if (f.preco) {
     const nome = FAIXAS_PRECO.find((x) => x.slug === f.preco)?.nome ?? f.preco;
     chips.push({ chave: "preco", rotulo: nome, remover: (x) => ({ ...x, preco: null }) });
+  }
+  if (f.saga) {
+    const nome =
+      f.saga === "todas"
+        ? "Sagas e coleções"
+        : sagas?.find((s) => s.slug === f.saga)?.nome ?? f.saga;
+    chips.push({ chave: "saga", rotulo: nome, remover: (x) => ({ ...x, saga: null }) });
   }
   return chips;
 }

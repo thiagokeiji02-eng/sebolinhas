@@ -28,6 +28,7 @@ import {
   responderComRobo,
 } from "@/lib/sac/acoes";
 import { useConversas, useDigitando } from "@/lib/sac/usar";
+import { carregarCatalogoSac } from "@/lib/sac/catalogo";
 import { ouvirTrava, rolagemTravada, travarRolagem } from "@/lib/travaRolagem";
 import type { Mensagem } from "@/lib/sac/tipos";
 import { MensagemChat } from "./MensagemChat";
@@ -101,6 +102,14 @@ function Chat({ caminho }: { caminho: string }) {
   const conversa = minhaId ? conversas.find((c) => c.id === minhaId) : undefined;
   const equipeDigitando = useDigitando(conversa?.id, "equipe");
   const visiveis = conversa ? conversa.mensagens.filter((m) => m.autor !== "nota") : [];
+
+  // Livros reais para o robô buscar (fica na lista de exemplo se o Supabase não responder).
+  // Espera a página ficar ociosa para não disputar a rede com a vitrine.
+  useEffect(() => {
+    const ocioso = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500));
+    const id = ocioso(() => void carregarCatalogoSac());
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id);
+  }, []);
 
   // Primeira carga: conversa guardada, primeira visita, horário de teste.
   useEffect(() => {

@@ -38,6 +38,8 @@ export type Livro = {
    * Calculado a partir de `chegouEm`; não preencha à mão.
    */
   novidade: boolean;
+  /** Nome da saga ou coleção (extraído de `observacoes` no Supabase), quando houver. */
+  saga?: string;
 };
 
 /**
@@ -182,20 +184,66 @@ export function livrosDaEstante(lista: Livro[] = livros, maximo = 12) {
   return ordenados.slice(0, Math.min(8, maximo));
 }
 
+export type InfoSaga = {
+  slug: string;
+  nome: string;
+  quantidade: number;
+};
+
+/** Transforma o nome da saga em slug de URL legível (ex.: "Hush, Hush" → "hush-hush"). */
+export function slugSaga(nome: string): string {
+  return nome
+    .toLocaleLowerCase("pt-BR")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function compararIdLivro(a: Livro, b: Livro) {
+  return a.id.localeCompare(b.id, "pt-BR", { numeric: true });
+}
+
+/** Sagas e coleções com pelo menos 2 volumes disponíveis na lista. */
+export function sagasDisponiveis(lista: Livro[] = livros): InfoSaga[] {
+  const mapa = new Map<string, InfoSaga>();
+  for (const l of lista) {
+    if (!l.saga) continue;
+    const slug = slugSaga(l.saga);
+    if (!slug) continue;
+    const atual = mapa.get(slug);
+    if (atual) atual.quantidade += 1;
+    else mapa.set(slug, { slug, nome: l.saga, quantidade: 1 });
+  }
+  return Array.from(mapa.values())
+    .filter((s) => s.quantidade >= 2)
+    .sort((a, b) => b.quantidade - a.quantidade || a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+/** Todos os volumes disponíveis da mesma saga (incluindo o livro atual), se houver 2+. */
+export function livrosDaSaga(livro: Livro, lista: Livro[] = livros): Livro[] {
+  if (!livro.saga) return [];
+  const alvo = slugSaga(livro.saga);
+  if (!alvo) return [];
+  const volumes = lista.filter((l) => l.saga && slugSaga(l.saga) === alvo).sort(compararIdLivro);
+  return volumes.length >= 2 ? volumes : [];
+}
+
 /**
  * "Você também pode gostar": até 4 livros da MESMA faixa de idade, sem repetir autor
- * (nem o autor do livro aberto). Primeiro os do mesmo gênero; se faltar, completa com
- * outros gêneros da mesma idade. Nunca mistura idades (um livro adulto não aparece
- * para um infantil e vice-versa): melhor sugerir menos de 4 do que errar a idade.
+ * (nem o autor do livro aberto) e sem repetir volumes da mesma saga.
  */
 export function parecidos(livro: Livro, lista: Livro[] = livros, quantidade = 4) {
   const escolhidos: Livro[] = [];
   const autores = new Set([livro.autor]);
+  const slugProprio = livro.saga ? slugSaga(livro.saga) : "";
   const etapas: ((l: Livro) => boolean)[] = [
     (l) => l.genero === livro.genero && l.idade === livro.idade,
     (l) => l.idade === livro.idade,
   ];
-  const candidatos = [...lista].filter((l) => l.idade === livro.idade).sort(porChegada);
+  const candidatos = [...lista]
+    .filter((l) => l.idade === livro.idade && (!slugProprio || !l.saga || slugSaga(l.saga) !== slugProprio))
+    .sort(porChegada);
   for (const criterio of etapas) {
     for (const l of candidatos) {
       if (escolhidos.length >= quantidade) return escolhidos;

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { motion, useDragControls, useIsPresent } from "motion/react";
-import type { Livro } from "@/data/livros";
+import type { InfoSaga, Livro } from "@/data/livros";
 import { contagens, filtrar, FILTROS_VAZIOS, type Filtros } from "@/lib/filtrosAcervo";
 import { useModal } from "@/lib/useModal";
 import { IconeFechar } from "../Icones";
@@ -12,6 +12,7 @@ import { PainelFiltros } from "./PainelFiltros";
 type Props = {
   livros: Livro[];
   filtros: Filtros;
+  sagas?: InfoSaga[];
   /** `porLayout`: a folha fechou sozinha porque a tela virou layout de computador. */
   onAplicar: (filtros: Filtros, porLayout?: boolean) => void;
   onFechar: () => void;
@@ -28,7 +29,7 @@ const LAYOUT_COMPUTADOR = "(min-width: 1024px)";
  * alargar a janela), ela fecha sozinha APLICANDO o rascunho: a coluna de filtros
  * que aparece mostra as mesmas escolhas, e a pessoa não perde o que marcou.
  */
-export function FolhaFiltros({ livros, filtros, onAplicar, onFechar }: Props) {
+export function FolhaFiltros({ livros, filtros, sagas = [], onAplicar, onFechar }: Props) {
   const [rascunho, setRascunho] = useState(filtros);
   const titulo = useRef<HTMLHeadingElement>(null);
   const caixa = useRef<HTMLDivElement>(null);
@@ -137,7 +138,7 @@ export function FolhaFiltros({ livros, filtros, onAplicar, onFechar }: Props) {
         </div>
 
         <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-borda px-4 py-5">
-          <PainelFiltros filtros={rascunho} contagens={numeros} onMudar={setRascunho} comOrdem />
+          <PainelFiltros filtros={rascunho} contagens={numeros} sagas={sagas} onMudar={setRascunho} comOrdem />
         </div>
 
         <div className="shrink-0 border-t border-borda px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">

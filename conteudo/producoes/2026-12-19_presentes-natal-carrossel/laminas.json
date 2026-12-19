@@ -1,0 +1,52 @@
+{
+  "_leia": "Textos de cada lâmina. Modelos: capa-lista, livro, fechamento, texto. Campos que contam no limite de 25 palavras por lâmina: titulo, subtitulo, fita, ideal, frase, texto, cta. Título, autor, estado e preço do livro vêm da ficha.json. 'fundo' é opcional: imagem do Gemini (imagens/...).",
+  "laminas": [
+    {
+      "modelo": "capa-lista",
+      "topo": "Especial de Natal",
+      "titulo": "5 livros para dar de presente neste Natal",
+      "subtitulo": "Histórias atemporais garimpadas no acervo da sebolinhas",
+      "fita": "Exemplares únicos",
+      "fundo": "imagens/fundo-capa.png",
+      "livros": ["L048", "L049", "L018", "L052", "mulherzinhas"]
+    },
+    {
+      "modelo": "livro",
+      "livro": "L048",
+      "ideal": "crianças a partir de 10 anos e famílias",
+      "frase": "Uma história sobre gentileza e coragem para a família comentar no jantar."
+    },
+    {
+      "modelo": "livro",
+      "livro": "L049",
+      "ideal": "quem ama histórias que ficam na memória",
+      "frase": "Narrado pela própria Morte, é o presente para quem acredita que palavras salvam."
+    },
+    {
+      "modelo": "livro",
+      "livro": "L018",
+      "ideal": "leitores de 8 a 80 anos",
+      "frase": "Um guarda-roupa, um inverno sem fim e um mundo inteiro para atravessar nas férias."
+    },
+    {
+      "modelo": "livro",
+      "livro": "L052",
+      "ideal": "crianças curiosas e fãs de cinema",
+      "frase": "Contado em palavras e centenas de desenhos, um mistério em Paris para ler como um filme."
+    },
+    {
+      "modelo": "livro",
+      "livro": "mulherzinhas",
+      "ideal": "irmãs, mães, filhas e amigas",
+      "frase": "Quatro irmãs e um clássico que começa no Natal e atravessa gerações."
+    },
+    {
+      "modelo": "fechamento",
+      "topo": "Especial de Natal",
+      "titulo": "Presente com história e exemplar único",
+      "texto": "Aqui é sebo: só existe 1 exemplar de cada título.",
+      "cta": "Comente <b>NATAL</b> ou chame no WhatsApp da bio.",
+      "livros": ["L048", "L049", "L018", "L052", "mulherzinhas"]
+    }
+  ]
+}
