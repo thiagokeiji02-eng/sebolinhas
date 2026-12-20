@@ -111,6 +111,21 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
      só sobem depois do ok do Thiago; até lá, registre no STATUS quais arquivos estão alterados e
      ainda não enviados. Se o pull der conflito, mescle preservando os dois lados (sem `reset`,
      `checkout` ou `push --force`).
+   - **Ciclo de cada etapa (decidido pelo Thiago em 20/12/2026), para todos os agentes de todos os
+     computadores:**
+     1. **Puxar:** `git pull --rebase` (ou `git pull --ff-only`, se houver arquivos de outro agente
+        ainda não enviados) e ler `docs/STATUS.md` antes de escolher o que fazer.
+     2. **Conferir quem está fazendo o quê:** nunca pegue uma etapa marcada `[~]` por outro agente ou
+        computador; escolha outra ou pergunte ao Thiago.
+     3. **Marcar antes de começar:** registre a etapa como `[~]` no `docs/STATUS.md`, com agente +
+        computador (ex.: `Claude Code (PC Thiago)`, `Claude Code (PC Esposa)`,
+        `Antigravity (PC Thiago)`) e os arquivos em que vai mexer, e faça commit e `git push` do
+        STATUS **antes** de mexer em qualquer outro arquivo.
+     4. **Finalizar e avisar:** ao concluir a etapa, troque para `[x]` (com data, agente + computador e
+        o que ficou pronto) e faça commit e `git push` do STATUS na hora. Se parar no meio, deixe `[~]`
+        com o que falta, ou volte para `[ ]` se outro agente puder assumir.
+     5. **Repetir** o ciclo para a etapa seguinte: uma etapa por vez, sempre puxando antes e enviando
+        depois, para que o GitHub mostre o tempo todo o que está em andamento e o que já terminou.
 5. **Conferir antes de entregar:** `npx tsc --noEmit`, `npm run lint` e o fluxo no navegador.
 6. **`docs/STATUS.md` é a passagem de bastão** entre o Claude Code, o Antigravity e qualquer outro
    agente. É o **único** arquivo de status do projeto: não crie outro (nada de STATUS na raiz,
