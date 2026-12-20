@@ -25,6 +25,9 @@ create table if not exists privado.segredos (
   valor text not null
 );
 revoke all on privado.segredos from public, anon, authenticated;
+-- Proteção extra (o schema já fica fora da API e sem permissões). As funções abaixo rodam
+-- como o dono da tabela, e o RLS não vale para o dono: elas continuam lendo a senha.
+alter table privado.segredos enable row level security;
 
 insert into privado.segredos (nome, valor)
 values ('pedidos_servidor', encode(extensions.gen_random_bytes(32), 'hex'))
