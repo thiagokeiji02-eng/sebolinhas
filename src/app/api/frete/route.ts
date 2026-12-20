@@ -52,7 +52,10 @@ export async function POST(request: Request) {
   const supabase = await criarClienteServidor();
   if (!supabase) return erro(503, "frete-indisponivel");
   const { data, error } = await supabase.from("livros_vitrine").select("id, preco").in("id", ids);
-  if (error || !Array.isArray(data)) return erro(503, "frete-indisponivel");
+  if (error || !Array.isArray(data)) {
+    console.error("[frete] falha ao ler livros_vitrine:", error?.code, error?.message);
+    return erro(503, "frete-indisponivel");
+  }
   const achados = new Map((data as { id: string; preco: number }[]).map((l) => [l.id, Number(l.preco) || 0]));
   const faltando = ids.filter((id) => !achados.has(id));
   if (faltando.length) return erro(409, "livro-indisponivel", { livros: faltando });
@@ -69,6 +72,7 @@ export async function POST(request: Request) {
   if (!resultado.ok) {
     if (resultado.motivo === "pacote-grande") return erro(422, "pacote-grande");
     if (resultado.motivo === "cep-sem-entrega") return erro(422, "cep-sem-entrega");
+    if (resultado.motivo === "nao-configurado") console.error("[frete] MELHOR_ENVIO_TOKEN ausente");
     return erro(503, "frete-indisponivel");
   }
   if (cache.size > 2000) cache.clear();

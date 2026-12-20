@@ -30,7 +30,7 @@ export type ResultadoCotacao =
 const SERVICOS = [1, 2, 3, 4];
 const URL_BASE = {
   sandbox: "https://sandbox.melhorenvio.com.br",
-  producao: "https://melhorenvio.com.br",
+  producao: "https://www.melhorenvio.com.br",
 } as const;
 
 export function freteConfigurado(): boolean {
@@ -93,10 +93,16 @@ export async function cotarFrete(cepDestino: string, quantidade: number, valorLi
       signal: AbortSignal.timeout(8000),
       cache: "no-store",
     });
-  } catch {
+  } catch (e) {
+    console.error("[frete] Melhor Envio sem resposta:", e instanceof Error ? e.name : "erro");
     return { ok: false, motivo: "falhou" };
   }
-  if (!resposta.ok) return { ok: false, motivo: "falhou" };
+  if (!resposta.ok) {
+    // Registra só o status e o começo da resposta (nunca o token), para diagnosticar pela Vercel.
+    const trecho = (await resposta.text().catch(() => "")).slice(0, 200).replace(/\s+/g, " ");
+    console.error(`[frete] Melhor Envio respondeu ${resposta.status} (${ambiente}): ${trecho}`);
+    return { ok: false, motivo: "falhou" };
+  }
 
   let dados: unknown;
   try {
@@ -104,7 +110,10 @@ export async function cotarFrete(cepDestino: string, quantidade: number, valorLi
   } catch {
     return { ok: false, motivo: "falhou" };
   }
-  if (!Array.isArray(dados)) return { ok: false, motivo: "falhou" };
+  if (!Array.isArray(dados)) {
+    console.error("[frete] resposta inesperada do Melhor Envio:", JSON.stringify(dados).slice(0, 200));
+    return { ok: false, motivo: "falhou" };
+  }
 
   const opcoes: OpcaoFrete[] = [];
   for (const s of dados as RespostaServico[]) {
