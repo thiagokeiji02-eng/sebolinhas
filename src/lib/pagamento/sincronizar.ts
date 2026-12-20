@@ -12,6 +12,7 @@ export type ResultadoSincronia =
  */
 export async function sincronizarOrder(orderId: string, codigoEsperado?: string): Promise<ResultadoSincronia> {
   const order = await buscarOrder(orderId);
+  if (order === "inexistente") return { estado: "nada" };
   if (!order) return { estado: "falhou" };
   if (!/^SB-\d+$/.test(order.codigo)) return { estado: "nada" }; // order que não é do site
   if (codigoEsperado && order.codigo !== codigoEsperado) {

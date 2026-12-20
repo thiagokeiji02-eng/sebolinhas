@@ -142,15 +142,21 @@ export function situacaoDaOrder(status: string, detalhe: string): SituacaoPagame
   return null;
 }
 
-/** Busca a order direto na API (nunca confiamos no corpo do aviso). */
-export async function buscarOrder(id: string): Promise<OrderConsultada | null> {
-  if (!/^[A-Za-z0-9_-]{1,80}$/.test(id) || !token()) return null;
+/**
+ * Busca a order direto na API (nunca confiamos no corpo do aviso).
+ * "inexistente": o Mercado Pago não conhece a order (aviso simulado do painel, ou inventado).
+ * null: falhou (rede, token), vale tentar de novo.
+ */
+export async function buscarOrder(id: string): Promise<OrderConsultada | "inexistente" | null> {
+  if (!/^[A-Za-z0-9_-]{1,80}$/.test(id)) return "inexistente";
+  if (!token()) return null;
   try {
     const resp = await fetch(`${API()}/v1/orders/${encodeURIComponent(id)}`, {
       headers: { Authorization: `Bearer ${token()}` },
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     });
+    if (resp.status === 404) return "inexistente";
     if (!resp.ok) {
       console.error("[mercado pago] buscar order:", resp.status);
       return null;
