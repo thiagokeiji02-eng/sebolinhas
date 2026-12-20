@@ -1,6 +1,6 @@
 # Status do projeto
 
-Última atualização: **20/12/2026**, branch `marca-sebolinhas`, por Claude Code (PC Esposa): notebook PC Esposa configurado e regra de sincronização entre computadores registrada na Regra 4 do `AGENTS.md`.
+Última atualização: **20/12/2026**, branch `marca-sebolinhas`, por Claude Code (PC Thiago): Fase 3 do pagamento, compras de teste e correção do status `in_review` (antes: Claude Code (PC Esposa), sincronização entre computadores).
 **Regra (AGENTS.md, regra 6):** leia este arquivo ao começar e atualize-o ao terminar qualquer tarefa.
 
 **Equipe de agentes:** por decisão do Thiago em 19/12/2026, o Codex também passa a fazer parte do time que trabalha neste projeto, junto com Claude Code e Antigravity. O Codex leu as regras e a documentação principal e revisou o commit `734b15f`; nesta tarefa, não alterou código de produto.
@@ -238,7 +238,8 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
     - Testada num ambiente falso (Supabase rodando a migration real em PGlite, Mercado Pago, Melhor Envio e ViaCEP falsos): 126 de 126 em 1440 e 375 px, incluindo corrida de 5 pessoas pelo mesmo livro, livro reservado no meio do caminho, recusa e nova tentativa, boleto, aviso repetido e aviso falso.
     - Correção junto: o chat do layout raiz (`AtendimentoSite`) agora fica num `<Suspense>`, exigido pelo Next 16 na primeira rota dinâmica pública.
     - **Configurado em 20/12 (conferido por Claude Code):** migration de pedidos aplicada (visitante não lê `pedidos`, senha errada recusada, `privado` fora da API), `PEDIDOS_SEGREDO` e `MERCADO_PAGO_WEBHOOK_SECRET` na Vercel, aviso cadastrado no Mercado Pago (evento Order) e redeploy feito. `/api/pagamento/criar` já passa da checagem de configuração.
-    - **Pendente (Thiago):** colocar os livros a R$ 2 (dashboard → Acervo → Alterar preços; hoje nenhum livro tem preço) e fazer a compra de teste numa janela anônima, com o cartão de teste e o titular APRO.
+    - **Compras de teste (20/12, por Claude Code, PC Thiago):** livros a R$ 2 feitos pelo Thiago. SB-1001 venceu sem pagamento e o aviso automático do Mercado Pago cancelou o pedido e devolveu os livros (aviso real funcionando). SB-1002 e SB-1003 pagos com cartão de teste ficaram `in_review` (análise antifraude do Mercado Pago); o site não conhecia esse status e mostrava "não concluído". Corrigido: `in_review` conta como pendente, segura os livros por 3 dias e mostra "Pagamento em análise" (`740a7e7`); o resumo diz "Forma de pagamento" até a aprovação (`4a5c142`). Log de diagnóstico de cada order em `sincronizar.ts` (`b957fa3`).
+    - **Pendente (Thiago):** uma compra de teste paga com **saldo da conta compradora de teste ou Pix** (cartão em teste caiu em análise duas vezes), para ver o pedido virar "Pago" e o livro sair da vitrine. Depois disso, Fase 3 `[x]`.
   - **Fase 4 `[ ]`:** dashboard de pedidos reais e bombardeio final.
   - **Achado:** os 127 livros do banco estão com preço R$ 0,00 (o site mostra "A combinar"). O pagamento online só vai aceitar livros com preço.
   - **Pendente (Thiago):** criar as contas Melhor Envio e Mercado Pago e cadastrar os preços.
