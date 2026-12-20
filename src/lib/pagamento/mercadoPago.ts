@@ -136,7 +136,8 @@ const FORMAS: Record<string, string> = {
 /** Traduz a situação da order para o que o banco entende. null = ainda não há o que registrar. */
 export function situacaoDaOrder(status: string, detalhe: string): SituacaoPagamento | null {
   if (status === "processed" && (detalhe === "accredited" || detalhe === "processed" || !detalhe)) return "aprovado";
-  if (status === "action_required" || status === "processing") return "pendente";
+  // in_review: análise antifraude do Mercado Pago (pode levar até 2 dias).
+  if (status === "action_required" || status === "processing" || status === "in_review") return "pendente";
   if (status === "failed" || status === "canceled" || status === "expired") return "recusado";
   // created: ninguém pagou ainda. refunded / charged_back: a equipe resolve no painel do Mercado Pago.
   return null;

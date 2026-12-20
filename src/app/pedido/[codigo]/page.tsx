@@ -99,7 +99,7 @@ function NaoEncontrado() {
 function Pedido({ pedido }: { pedido: PedidoPublico }) {
   const pago = pedido.situacao === "Pago" || pedido.situacao === "Enviado" || pedido.situacao === "Entregue";
   const emAnalise =
-    pedido.situacao === "Aguardando pagamento" && /^(action_required|processing)/.test(pedido.mpStatus ?? "");
+    pedido.situacao === "Aguardando pagamento" && /^(action_required|processing|in_review)/.test(pedido.mpStatus ?? "");
   const whatsapp = linkWhatsapp(pedido.codigo);
   const reservaValendo = pedido.reservaValendo;
 
