@@ -31,9 +31,8 @@ export function carregarCatalogoSac(): Promise<void> {
     if (!supabase) return;
     try {
       const { data, error } = await supabase
-        .from("livros")
+        .from("livros_vitrine")
         .select("*")
-        .neq("situacao", "Vendido")
         .order("entrada", { ascending: false })
         .order("titulo", { ascending: true });
       // Falha de consulta (rede, permissão): fica a lista de exemplo.

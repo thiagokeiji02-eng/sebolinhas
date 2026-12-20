@@ -2,10 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { obterConfigSupabase, sanitizarDestino, supabaseConfigurado } from "./config";
 
-const ROTAS_PUBLICAS = ["/entrar", "/auth/redefinir", "/auth/confirmar", "/auth/sair"];
+// Decisão do Thiago (19/12/2026): a loja (/, /acervo e o resto do site) é aberta a qualquer visitante.
+// Só o dashboard exige login. Os livros públicos vêm da vista livros_vitrine (sem dados internos).
+const ROTAS_PROTEGIDAS = ["/dashboard"];
 
-function ehRotaPublica(pathname: string): boolean {
-  return ROTAS_PUBLICAS.some((prefixo) => pathname === prefixo || pathname.startsWith(`${prefixo}/`));
+function ehRotaProtegida(pathname: string): boolean {
+  return ROTAS_PROTEGIDAS.some((prefixo) => pathname === prefixo || pathname.startsWith(`${prefixo}/`));
 }
 
 function copiarCookies(origem: NextResponse, destino: NextResponse) {
@@ -45,7 +47,7 @@ export async function atualizarSessao(request: NextRequest) {
   const autenticado = Boolean(data?.claims?.sub);
   const { pathname, search } = request.nextUrl;
 
-  if (!autenticado && !ehRotaPublica(pathname)) {
+  if (!autenticado && ehRotaProtegida(pathname)) {
     const destinoLogin = request.nextUrl.clone();
     destinoLogin.pathname = "/entrar";
     destinoLogin.search = "";

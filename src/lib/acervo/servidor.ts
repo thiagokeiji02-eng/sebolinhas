@@ -22,13 +22,16 @@ export async function carregarLivrosSiteServidor(): Promise<LivroSite[]> {
 
   try {
     const { data, error } = await supabase
-      .from("livros")
+      // Vista pública (migration 20261219200000): só livros à venda, sem dados internos.
+      // Funciona para visitantes sem login e para a equipe logada.
+      .from("livros_vitrine")
       .select("*")
-      .neq("situacao", "Vendido")
       .order("entrada", { ascending: false })
       .order("titulo", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    // Falha de consulta: fica a lista de exemplo. Resposta vazia é o acervo real vazio (tudo
+    // vendido): o site público não pode mostrar livros de exemplo como se estivessem à venda.
+    if (error || !Array.isArray(data)) {
       return livrosExemploSite;
     }
 
