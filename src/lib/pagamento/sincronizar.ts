@@ -14,6 +14,8 @@ export async function sincronizarOrder(orderId: string, codigoEsperado?: string)
   const order = await buscarOrder(orderId);
   if (order === "inexistente") return { estado: "nada" };
   if (!order) return { estado: "falhou" };
+  // Diagnóstico: só código, situação e forma (sem dados pessoais).
+  console.log("[pagamento] order", order.id, order.codigo, `${order.status}/${order.statusDetail}`, order.forma ?? "-", "→", order.situacao ?? "nada");
   if (!/^SB-\d+$/.test(order.codigo)) return { estado: "nada" }; // order que não é do site
   if (codigoEsperado && order.codigo !== codigoEsperado) {
     console.error("[pagamento] order de outro pedido:", order.codigo, "≠", codigoEsperado);
