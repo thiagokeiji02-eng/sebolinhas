@@ -1,0 +1,201 @@
+/*
+ * Pedidos no Supabase, SÓ NO SERVIDOR (rotas /api/...). Chama as funções da migration
+ * 20261220120000_pedidos_pagamento.sql com a senha do servidor PEDIDOS_SEGREDO, que fica
+ * só na Vercel (sem NEXT_PUBLIC_, nunca vai para o navegador).
+ */
+
+import { createClient } from "@supabase/supabase-js";
+import { obterConfigSupabase, supabaseConfigurado } from "@/lib/supabase/config";
+
+export type DadosCliente = { nome: string; whatsapp: string; email?: string };
+
+export type Endereco = {
+  cep: string;
+  logradouro: string;
+  numero: string;
+  complemento?: string;
+  bairro: string;
+  cidade: string;
+  uf: string;
+};
+
+export type DadosEntrega =
+  | { tipo: "retirada" }
+  | { tipo: "envio"; endereco: Endereco; frete: number; servicoId: number; servico: string; prazo: string };
+
+export type PedidoCriado = {
+  id: string;
+  codigo: string;
+  token: string;
+  subtotal: number;
+  frete: number;
+  total: number;
+  reservaAte: string;
+};
+
+export type ErroPedido =
+  | { motivo: "livro-indisponivel"; livros: string[] }
+  | { motivo: "livro-sem-preco"; livros: string[] }
+  | { motivo: "dados-invalidos" | "sacola-invalida" | "muitos-pedidos" | "nao-configurado" | "falhou" };
+
+export type ResultadoPedido = { ok: true; pedido: PedidoCriado } | ({ ok: false } & ErroPedido);
+
+export type SituacaoPagamento = "aprovado" | "pendente" | "recusado";
+
+/** Cliente sem sessão de usuário: as funções conferem a senha, não quem está logado. */
+function clienteBanco() {
+  if (!supabaseConfigurado()) return null;
+  const { url, chave } = obterConfigSupabase();
+  return createClient(url, chave, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+function segredo() {
+  return process.env.PEDIDOS_SEGREDO?.trim() || "";
+}
+
+export function pedidosConfigurados() {
+  return supabaseConfigurado() && Boolean(segredo());
+}
+
+const listaDe = (mensagem: string) =>
+  (mensagem.split(":")[1] ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+export async function criarPedido(livros: string[], cliente: DadosCliente, entrega: DadosEntrega): Promise<ResultadoPedido> {
+  const banco = clienteBanco();
+  if (!banco || !segredo()) return { ok: false, motivo: "nao-configurado" };
+
+  const pEntrega =
+    entrega.tipo === "retirada"
+      ? { tipo: "retirada" }
+      : {
+          tipo: "envio",
+          endereco: entrega.endereco,
+          frete: entrega.frete,
+          servico_id: entrega.servicoId,
+          servico: entrega.servico,
+          prazo: entrega.prazo,
+        };
+
+  const { data, error } = await banco.rpc("pedidos_criar", {
+    p_segredo: segredo(),
+    p_livros: livros,
+    p_cliente: { nome: cliente.nome, whatsapp: cliente.whatsapp, email: cliente.email ?? null },
+    p_entrega: pEntrega,
+  });
+
+  if (error) {
+    const m = error.message ?? "";
+    if (m.startsWith("livro_indisponivel")) return { ok: false, motivo: "livro-indisponivel", livros: listaDe(m) };
+    if (m.startsWith("livro_sem_preco")) return { ok: false, motivo: "livro-sem-preco", livros: listaDe(m) };
+    if (m.startsWith("dados_invalidos")) return { ok: false, motivo: "dados-invalidos" };
+    if (m.startsWith("sacola_invalida")) return { ok: false, motivo: "sacola-invalida" };
+    if (m.startsWith("muitos_pedidos_abertos")) return { ok: false, motivo: "muitos-pedidos" };
+    console.error("[pedidos] falha ao criar:", error.code, m.slice(0, 120));
+    return { ok: false, motivo: "falhou" };
+  }
+
+  const r = data as {
+    id: string;
+    codigo: string;
+    token: string;
+    subtotal: number | string;
+    frete: number | string;
+    total: number | string;
+    reserva_ate: string;
+  };
+  return {
+    ok: true,
+    pedido: {
+      id: r.id,
+      codigo: r.codigo,
+      token: r.token,
+      subtotal: Number(r.subtotal),
+      frete: Number(r.frete),
+      total: Number(r.total),
+      reservaAte: r.reserva_ate,
+    },
+  };
+}
+
+/** Guarda o id da order do Mercado Pago no pedido. */
+export async function vincularPagamento(codigo: string, mpOrderId: string): Promise<boolean> {
+  const banco = clienteBanco();
+  if (!banco || !segredo()) return false;
+  const { error } = await banco.rpc("pedidos_vincular_mp", { p_segredo: segredo(), p_codigo: codigo, p_mp_order_id: mpOrderId });
+  if (error) console.error("[pedidos] falha ao vincular pagamento:", error.code, error.message?.slice(0, 120));
+  return !error;
+}
+
+/** Registra o resultado do pagamento (webhook). Devolve a situação final do pedido ou null se falhou. */
+export async function registrarPagamento(dados: {
+  codigo: string;
+  situacao: SituacaoPagamento;
+  mpStatus: string;
+  pagamentoId: string | null;
+  forma: string | null;
+  valor: number | null;
+}): Promise<string | null> {
+  const banco = clienteBanco();
+  if (!banco || !segredo()) return null;
+  const { data, error } = await banco.rpc("pedidos_registrar_pagamento", {
+    p_segredo: segredo(),
+    p_codigo: dados.codigo,
+    p_status: dados.situacao,
+    p_mp_status: dados.mpStatus,
+    p_pagamento_id: dados.pagamentoId,
+    p_forma: dados.forma,
+    p_valor: dados.valor,
+  });
+  if (error) {
+    console.error("[pedidos] falha ao registrar pagamento:", error.code, error.message?.slice(0, 120));
+    return null;
+  }
+  return typeof data === "string" ? data : null;
+}
+
+export type PedidoPublico = {
+  codigo: string;
+  situacao: "Aguardando pagamento" | "Pago" | "Enviado" | "Entregue" | "Cancelado";
+  entrega: "retirada" | "envio";
+  freteServico: string | null;
+  fretePrazo: string | null;
+  frete: number;
+  subtotal: number;
+  total: number;
+  reservaAte: string;
+  mpStatus: string | null;
+  formaPagamento: string | null;
+  rastreio: string | null;
+  criadoEm: string;
+  itens: { titulo: string; autor: string | null; preco: number }[];
+};
+
+/** Pedido para a página /pedido/[codigo]?t=token. null se o token não existe. */
+export async function consultarPedido(token: string): Promise<PedidoPublico | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(token)) return null;
+  const banco = clienteBanco();
+  if (!banco) return null;
+  const { data, error } = await banco.rpc("pedidos_consultar", { p_token: token });
+  if (error || !data) return null;
+  const r = data as Record<string, unknown>;
+  const itens = Array.isArray(r.itens) ? (r.itens as { titulo: string; autor: string | null; preco: number | string }[]) : [];
+  return {
+    codigo: String(r.codigo),
+    situacao: r.situacao as PedidoPublico["situacao"],
+    entrega: r.entrega as PedidoPublico["entrega"],
+    freteServico: (r.frete_servico as string | null) ?? null,
+    fretePrazo: (r.frete_prazo as string | null) ?? null,
+    frete: Number(r.frete),
+    subtotal: Number(r.subtotal),
+    total: Number(r.total),
+    reservaAte: String(r.reserva_ate),
+    mpStatus: (r.mp_status as string | null) ?? null,
+    formaPagamento: (r.forma_pagamento as string | null) ?? null,
+    rastreio: (r.rastreio as string | null) ?? null,
+    criadoEm: String(r.criado_em),
+    itens: itens.map((i) => ({ titulo: i.titulo, autor: i.autor, preco: Number(i.preco) })),
+  };
+}

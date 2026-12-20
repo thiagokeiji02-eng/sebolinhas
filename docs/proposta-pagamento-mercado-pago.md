@@ -152,7 +152,15 @@ e. **WhatsApp:** **sai da sacola**. Continua só na opção "Retirar com a gente
    - a rota confere no banco quantos livros existem e quanto valem, guarda a cotação por 10 min e tem limite por IP;
    - testado com um Melhor Envio falso: 9 de 9 cenários passaram.
    - Sem `MELHOR_ENVIO_TOKEN`, a rota responde `frete-indisponivel`.
-2. **Pedidos e reserva** `[ ]`: migration `pedidos`/`pedido_itens`, reserva de 30 min numa única operação do banco e liberação automática.
+2. **Pedidos e reserva** `[~]` (20/12, Claude Code):
+   - migration `supabase/migrations/20261220120000_pedidos_pagamento.sql`:
+     - tabelas `pedidos` e `pedido_itens`;
+     - funções `pedidos_criar` (reserva tudo ou nada, por 30 min), `pedidos_liberar_vencidos`, `pedidos_vincular_mp`, `pedidos_registrar_pagamento` e `pedidos_consultar` (pelo token do link);
+     - senha do servidor em `privado.segredos`;
+     - `pg_cron` a cada 5 min, se estiver ligado;
+   - testada num Postgres embutido (PGlite): 30 de 30 cenários passaram;
+   - `src/lib/pedidos/servidor.ts` chama as funções;
+   - **falta:** o Thiago aplicar a migration e cadastrar `PEDIDOS_SEGREDO` na Vercel.
 3. **Sacola e Mercado Pago** `[ ]`: etapa "Pagar agora", rota `/api/pagamento/criar`, webhook e página `/pedido/[codigo]`, tudo no ambiente de testes.
 4. **Dashboard e bombardeio** `[ ]`: Pedidos reais, aviso de pedido pago e os testes da Regra 3.
 
