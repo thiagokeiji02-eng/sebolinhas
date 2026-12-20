@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Pencil, Search } from "lucide-react";
 import { livros as livrosExemplo, type Estado, type Livro } from "@/data/dashboard";
@@ -36,10 +36,13 @@ export function TabelaAcervo({
   livros = livrosExemplo,
   aoEditar,
   carregando = false,
+  aoMudarFiltrados,
 }: {
   livros?: Livro[];
   aoEditar?: (id: string) => void;
   carregando?: boolean;
+  /** Recebe os códigos dos livros que passam nos filtros e na aba atuais. */
+  aoMudarFiltrados?: (ids: string[]) => void;
 }) {
   const [aba, setAba] = useState<Aba>("todos");
   const [busca, setBusca] = useState("");
@@ -70,6 +73,10 @@ export function TabelaAcervo({
     return dentroDoPeriodo(l.entrada, periodo);
   });
   const lista = base.filter(filtrosAba[aba]);
+  const chaveFiltrados = lista.map((l) => l.id).join("|");
+  useEffect(() => {
+    aoMudarFiltrados?.(chaveFiltrados ? chaveFiltrados.split("|") : []);
+  }, [chaveFiltrados, aoMudarFiltrados]);
   const totalPaginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
   const paginaAtual = Math.min(pagina, totalPaginas);
   const visiveis = lista.slice((paginaAtual - 1) * POR_PAGINA, paginaAtual * POR_PAGINA);

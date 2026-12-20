@@ -357,6 +357,56 @@ export const acoesAcervo = {
     return salvo;
   },
 
+  /**
+   * Troca o preço de vários livros de uma vez. Livros vendidos nunca mudam (o preço deles é
+   * histórico de venda). Devolve quantos livros foram alterados de fato.
+   */
+  async alterarPrecoEmMassa(ids: string[], preco: number): Promise<number> {
+    const valor = Math.round(preco * 100) / 100;
+    if (!Number.isFinite(valor) || valor < 0 || valor > 100000) throw new Error("Preço inválido.");
+    const alvo = new Set(
+      estado.registros.filter((r) => ids.includes(r.id) && r.situacao !== "Vendido").map((r) => r.id),
+    );
+    if (alvo.size === 0) return 0;
+
+    if (!supabaseConfigurado()) {
+      estado = {
+        ...estado,
+        registros: estado.registros.map((r) => (alvo.has(r.id) ? { ...r, preco: valor } : r)),
+      };
+      salvarLocal();
+      avisar();
+      return alvo.size;
+    }
+
+    const supabase = obterClienteNavegador();
+    if (!supabase) throw new Error("Supabase indisponível.");
+    const { data: userData } = await supabase.auth.getUser();
+    const lista = Array.from(alvo);
+    const alterados = new Map<string, RegistroLivroBanco>();
+    // Em lotes, para a URL do filtro não ficar grande demais.
+    for (let i = 0; i < lista.length; i += 100) {
+      const lote = lista.slice(i, i + 100);
+      const { data, error } = await supabase
+        .from("livros")
+        .update({ preco: valor, atualizado_por: userData?.user?.id ?? null })
+        .in("id", lote)
+        .neq("situacao", "Vendido")
+        .select("*");
+      if (error) throw error;
+      for (const row of data ?? []) {
+        const salvo = normalizarRowBanco(row as Record<string, unknown>);
+        alterados.set(salvo.id, salvo);
+      }
+    }
+    estado = {
+      ...estado,
+      registros: estado.registros.map((r) => alterados.get(r.id) ?? r),
+    };
+    avisar();
+    return alterados.size;
+  },
+
   async excluir(id: string): Promise<void> {
     if (!supabaseConfigurado()) {
       estado = { ...estado, registros: estado.registros.filter((r) => r.id !== id) };

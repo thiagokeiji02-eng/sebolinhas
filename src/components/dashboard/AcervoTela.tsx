@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CheckCircle2, Download, Plus, RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { CheckCircle2, Download, Plus, RefreshCw, Tags } from "lucide-react";
 import { useAcervo } from "@/lib/acervo/loja";
 import { CabecalhoPagina } from "./CabecalhoPagina";
 import { EditorLivro } from "./EditorLivro";
+import { PrecoEmMassa } from "./PrecoEmMassa";
 import { TabelaAcervo } from "./TabelaAcervo";
 
 function escaparCsv(valor: string | number | null | undefined): string {
@@ -17,6 +18,9 @@ export function AcervoTela() {
   const [editorAberto, setEditorAberto] = useState(false);
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [massaAberta, setMassaAberta] = useState(false);
+  const [idsFiltrados, setIdsFiltrados] = useState<string[]>([]);
+  const fecharMassa = useCallback(() => setMassaAberta(false), []);
 
   useEffect(() => {
     if (!aviso) return;
@@ -78,6 +82,15 @@ export function AcervoTela() {
               <Download size={20} strokeWidth={1.75} aria-hidden="true" />
               Exportar
             </button>
+            <button
+              type="button"
+              className="botao botao--discreto"
+              onClick={() => setMassaAberta(true)}
+              disabled={registros.length === 0}
+            >
+              <Tags size={20} strokeWidth={1.75} aria-hidden="true" />
+              Alterar preços
+            </button>
             <button type="button" className="botao botao--principal" onClick={abrirNovo}>
               <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
               Cadastrar livro
@@ -103,7 +116,20 @@ export function AcervoTela() {
         </div>
       )}
 
-      <TabelaAcervo livros={livrosPainel} aoEditar={abrirEdicao} carregando={carregando} />
+      <TabelaAcervo
+        livros={livrosPainel}
+        aoEditar={abrirEdicao}
+        carregando={carregando}
+        aoMudarFiltrados={setIdsFiltrados}
+      />
+
+      <PrecoEmMassa
+        aberto={massaAberta}
+        registros={registros}
+        idsFiltrados={idsFiltrados}
+        aoFechar={fecharMassa}
+        aoConcluir={(msg) => setAviso(msg)}
+      />
 
       <EditorLivro
         aberto={editorAberto}
