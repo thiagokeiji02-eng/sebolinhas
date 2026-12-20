@@ -224,7 +224,9 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
             : pedido.fretePrazo
               ? `Entrega em ${pedido.fretePrazo}, contados a partir do envio.`
               : null}
-          {pedido.formaPagamento ? ` Pago com: ${pedido.formaPagamento}.` : ""}
+          {pedido.formaPagamento
+            ? ` ${pedido.situacao === "Aguardando pagamento" || pedido.situacao === "Cancelado" ? "Forma de pagamento" : "Pago com"}: ${pedido.formaPagamento}.`
+            : ""}
           {pedido.rastreio ? ` Rastreio: ${pedido.rastreio}.` : ""}
         </p>
       </section>
