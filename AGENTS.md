@@ -101,6 +101,16 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
    `reset` para desfazer o trabalho de outro agente. Mensagens de commit em português. (Única
    exceção: sincronização da pasta `conteudo/` prevista na Regra 8 quando o remoto GitHub estiver
    configurado.)
+   - **Sincronização entre computadores (decidida pelo Thiago em 20/12/2026):** o GitHub
+     (`origin`, branch `marca-sebolinhas`) é o ponto de encontro do PC Thiago e do PC Esposa.
+     **Ao começar qualquer tarefa**, rode `git pull --rebase` antes de ler o `docs/STATUS.md`.
+     **Status e conteúdo vão na hora:** ao assumir, pausar ou terminar uma tarefa, faça commit e
+     `git push` só de `docs/STATUS.md`, `docs/` e `conteudo/`, para o outro PC saber o que está em
+     andamento (`[~]`), o que foi feito e o que falta. **Código só com aprovação:** como todo push na
+     `marca-sebolinhas` publica o site, mudanças em `src/`, `public/`, `supabase/` ou configuração
+     só sobem depois do ok do Thiago; até lá, registre no STATUS quais arquivos estão alterados e
+     ainda não enviados. Se o pull der conflito, mescle preservando os dois lados (sem `reset`,
+     `checkout` ou `push --force`).
 5. **Conferir antes de entregar:** `npx tsc --noEmit`, `npm run lint` e o fluxo no navegador.
 6. **`docs/STATUS.md` é a passagem de bastão** entre o Claude Code, o Antigravity e qualquer outro
    agente. É o **único** arquivo de status do projeto: não crie outro (nada de STATUS na raiz,

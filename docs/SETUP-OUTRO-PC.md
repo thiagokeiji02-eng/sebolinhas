@@ -82,7 +82,8 @@ Todas já estão copiadas dentro do projeto e versionadas para sincronizar via `
 1. Instalar **Git for Windows** e **Node.js (LTS)**.
 2. Rodar no PowerShell:
    ```powershell
-   git clone <URL_DO_REPO_PRIVADO> c:\Projetos\Sebo
+   git config --global core.longpaths true   # sem isto o clone falha: caminhos de .claude/skills/ passam do limite do Windows
+   git clone https://github.com/thiagokeiji02-eng/sebolinhas.git c:\Projetos\Sebo
    cd c:\Projetos\Sebo
    git checkout marca-sebolinhas
    npm install
