@@ -1,6 +1,6 @@
 # Proposta: lista "Procuram-se" no dashboard
 
-**Status:** aguardando aprovação do Thiago (Regra 1). Frente B3, por Claude Code, em 19/12/2026.
+**Status:** aprovada pelo Thiago em 20/12/2026 e implementada por Claude Code no mesmo dia (veja `docs/STATUS.md`, Frente B3). Frente B3, por Claude Code.
 
 ## O que já está pronto, sem tela nova
 - Os pedidos do "Não achou? A gente procura para você" (`/acervo`) agora vão para a tabela `procuram_se` do Supabase. O SQL está em `supabase/migrations/20261219120000_criar_procuram_se.sql` e **ainda precisa ser aplicado**.

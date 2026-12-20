@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } f
 import { LayoutGroup, MotionConfig, motion } from "motion/react";
 import {
   Bell,
+  BookSearch,
   CalendarDays,
   ChartColumn,
   ExternalLink,
@@ -24,6 +25,7 @@ import {
 } from "lucide-react";
 import { LogoProvisorio } from "./LogoProvisorio";
 import { ContadorAtendimento } from "./atendimento/ContadorAtendimento";
+import { ContadorProcuramSe } from "./procuram-se/ContadorProcuramSe";
 import { MOLA, sessao } from "./movimento";
 import { pedidos, perguntas } from "@/data/dashboard";
 import { obterClienteNavegador } from "@/lib/supabase/cliente";
@@ -33,6 +35,7 @@ const paraEnviar = pedidos.filter((p) => p.situacao === "Pago").length;
 const itens = [
   { href: "/dashboard", rotulo: "Visão geral", Icone: LayoutDashboard },
   { href: "/dashboard/acervo", rotulo: "Acervo", Icone: LibraryBig },
+  { href: "/dashboard/procuram-se", rotulo: "Procuram-se", Icone: BookSearch },
   { href: "/dashboard/pedidos", rotulo: "Pedidos", Icone: ShoppingBag, contador: paraEnviar },
   { href: "/dashboard/atendimento", rotulo: "Atendimento", Icone: MessagesSquare },
   { href: "/dashboard/conteudo", rotulo: "Conteúdo", Icone: CalendarDays },
@@ -347,6 +350,7 @@ export function Painel({ children }: { children: ReactNode }) {
                           </span>
                         ) : null}
                         {href === "/dashboard/atendimento" && <ContadorAtendimento />}
+                        {href === "/dashboard/procuram-se" && <ContadorProcuramSe />}
                       </Link>
                     </li>
                   );

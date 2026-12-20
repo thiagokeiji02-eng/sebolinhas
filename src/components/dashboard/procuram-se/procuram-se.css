@@ -1,0 +1,324 @@
+/*
+  Tela "Procuram-se" do dashboard (pedidos do "A gente procura para você").
+  Prefixo .ps-, sempre dentro de .painel, usando os tokens de dashboard.css.
+  Este CSS pode carregar antes do dashboard.css (o contador do menu o importa), por isso
+  as regras que mexem em .botao usam duas classes. Desktop: linhas em grade, como uma tabela. Até 767 px: cartões empilhados.
+*/
+
+.painel {
+  /* Contador do menu: pedidos novos (verde suave, sem o vermelho de urgência do Atendimento). */
+  .menu__contador.ps-contador {
+    background: var(--verde-suave);
+    border-color: var(--verde-suave);
+    color: var(--verde-acao-hover);
+  }
+
+  .ps-faixa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+    padding: 10px 12px 10px 16px;
+    border-radius: var(--raio-m);
+    background: var(--aviso-fundo);
+    color: var(--aviso);
+    font-size: 14px;
+    line-height: 20px;
+    span {
+      flex: 1 1 240px;
+    }
+  }
+
+  .ps-abas {
+    margin-bottom: 4px;
+  }
+
+  /* ---------- Linhas ---------- */
+  .ps-cabeca,
+  .ps-item {
+    display: grid;
+    /* Ações com largura fixa: o cabeçalho e todas as linhas ficam nas mesmas colunas. */
+    grid-template-columns: minmax(0, 1fr) 150px 150px 432px;
+    align-items: center;
+    gap: 16px;
+  }
+  .ps-cabeca {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto-3);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .ps-cabeca__acoes {
+    text-align: right;
+  }
+  .ps-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ps-item {
+    min-height: 64px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--borda);
+    &:last-child {
+      border-bottom: 0;
+    }
+    &[data-situacao="avisado"] .ps-item__titulo {
+      color: var(--texto-2);
+    }
+  }
+  .ps-item__livro {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .ps-item__titulo {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .ps-item__extras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    &:empty {
+      display: none;
+    }
+  }
+  .ps-item__whats,
+  .ps-item__data {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .ps-rotulo-estreito {
+    display: none;
+  }
+
+  /* Selo de cobre: o livro pedido já está no acervo. */
+  .ps-selo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: var(--raio-pilula);
+    background: var(--cobre-suave);
+    color: var(--cobre-texto);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cobre) 45%, transparent);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--foco);
+      outline-offset: 2px;
+    }
+  }
+
+  /* ---------- Ações ---------- */
+  .ps-item__acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .botao.ps-acao {
+    gap: 6px;
+    padding: 0 14px;
+  }
+  .ps-acao__curto {
+    display: none;
+  }
+  .ps-confirma {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .botao.ps-perigo {
+    border-color: var(--erro);
+    color: var(--erro);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--erro-fundo);
+      }
+    }
+  }
+
+  .ps-mais {
+    position: relative;
+  }
+  .ps-mais__menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 20;
+    min-width: 180px;
+    padding: 4px;
+    border-radius: var(--raio-m);
+    background: var(--superficie);
+    box-shadow:
+      var(--sombra-3),
+      0 0 0 1px var(--borda);
+  }
+  .ps-mais__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--raio-p);
+    background: transparent;
+    color: var(--erro);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    &:hover,
+    &:focus-visible {
+      background: var(--erro-fundo);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--foco);
+      outline-offset: -2px;
+    }
+  }
+
+  /* ---------- Carregando ---------- */
+  .ps-esqueleto {
+    display: grid;
+    gap: 12px;
+  }
+  .ps-esqueleto__linha {
+    height: 56px;
+  }
+
+  /* ---------- Aviso com "Desfazer" ---------- */
+  .ps-aviso-area {
+    position: fixed;
+    left: 50%;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 40;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .ps-aviso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 10px 16px;
+    border-radius: var(--raio-m);
+    background: var(--tinta);
+    color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+    box-shadow: var(--sombra-3);
+    pointer-events: auto;
+    span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    &[data-erro="sim"] {
+      background: var(--erro);
+    }
+  }
+  .ps-aviso__desfazer {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--raio-p);
+    background: transparent;
+    color: var(--broto, #7dba5e);
+    font-weight: 700;
+    &:hover,
+    &:focus-visible {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 0;
+    }
+  }
+
+  /* ---------- Telas médias: ações só com o texto curto ---------- */
+  @media (max-width: 1279px) {
+    .ps-cabeca,
+    .ps-item {
+      grid-template-columns: minmax(0, 1fr) 140px 130px 280px;
+    }
+    .ps-acao__longo {
+      display: none;
+    }
+    .ps-acao__curto {
+      display: inline;
+    }
+  }
+
+  /* ---------- Celular: cartões ---------- */
+  @media (max-width: 767px) {
+    .ps-cabeca {
+      display: none;
+    }
+    .ps-lista {
+      display: grid;
+      gap: 12px;
+    }
+    .ps-item {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 14px;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-m);
+      background: var(--superficie);
+      &:last-child {
+        border-bottom: 1px solid var(--borda);
+      }
+    }
+    .ps-rotulo-estreito {
+      display: inline;
+      color: var(--texto-3);
+    }
+    .ps-item__acoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr 44px;
+      margin-top: 8px;
+    }
+    .botao.ps-acao {
+      height: 44px;
+      width: 100%;
+    }
+    .botao-icone.ps-mais__botao {
+      width: 44px;
+      height: 44px;
+    }
+    .ps-confirma {
+      grid-column: 1 / -1;
+      justify-content: stretch;
+      span {
+        flex-basis: 100%;
+      }
+      .botao.botao {
+        flex: 1;
+        height: 44px;
+      }
+    }
+    /* Abas viram chips que rolam na horizontal. */
+    .ps-abas .abas {
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+  }
+}

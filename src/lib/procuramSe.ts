@@ -248,25 +248,50 @@ const doBanco = (r: RegistroProcura): PedidoProcura => ({
   criadoEm: r.criado_em,
 });
 
-/** Pedidos, do mais novo para o mais antigo. Lista vazia sem Supabase ou sem permissão. */
-export async function listarProcuramSe(): Promise<PedidoProcura[]> {
+/**
+ * Pedidos, do mais novo para o mais antigo. Lista vazia sem Supabase.
+ * Devolve null quando a leitura falha (rede, permissão), para a tela manter a última lista
+ * e avisar, em vez de mostrar "nenhum pedido".
+ */
+export async function listarProcuramSe(): Promise<PedidoProcura[] | null> {
   const supabase = obterClienteNavegador();
   if (!supabase) return [];
-  const { data, error } = await supabase
-    .from(TABELA)
-    .select("id, livro, whatsapp, filtros, situacao, criado_em")
-    .order("criado_em", { ascending: false })
-    .limit(500);
-  if (error || !data) return [];
-  return (data as RegistroProcura[]).map(doBanco);
+  try {
+    const { data, error } = await supabase
+      .from(TABELA)
+      .select("id, livro, whatsapp, filtros, situacao, criado_em")
+      .order("criado_em", { ascending: false })
+      .limit(500);
+    if (error || !Array.isArray(data)) return null;
+    return (data as RegistroProcura[]).map(doBanco);
+  } catch {
+    return null;
+  }
+}
+
+/** Apaga um pedido (só a equipe, pela RLS). Devolve false se não apagou. */
+export async function apagarProcuraSe(id: string): Promise<boolean> {
+  const supabase = obterClienteNavegador();
+  if (!supabase) return false;
+  try {
+    const { error, count } = await supabase.from(TABELA).delete({ count: "exact" }).eq("id", id);
+    return !error && count !== 0;
+  } catch {
+    return false;
+  }
 }
 
 /** Marca um pedido como "avisado" (ou volta para "novo"). Devolve false se não gravou. */
 export async function marcarProcuraSe(id: string, situacao: PedidoProcura["situacao"]): Promise<boolean> {
   const supabase = obterClienteNavegador();
   if (!supabase) return false;
-  const { error } = await supabase.from(TABELA).update({ situacao }).eq("id", id);
-  return !error;
+  try {
+    const { error, count } = await supabase.from(TABELA).update({ situacao }, { count: "exact" }).eq("id", id);
+    // count 0 = a RLS não deixou (ou o pedido já foi apagado em outro aparelho).
+    return !error && count !== 0;
+  } catch {
+    return false;
+  }
 }
 
 /** Avisa quando a tabela muda (pedido novo ou marcado em outro aparelho). Devolve a função para parar. */
