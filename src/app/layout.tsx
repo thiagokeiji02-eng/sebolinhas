@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { AtendimentoSite } from "@/components/sac/AtendimentoSite";
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         {/* Chat de atendimento (SAC). Some sozinho no /dashboard e com a ficha de um livro aberta. */}
-        <AtendimentoSite />
+        {/* Suspense: o chat lê o endereço (usePathname), o que nas rotas dinâmicas (/pedido/[codigo]) só existe na hora. */}
+        <Suspense fallback={null}>
+          <AtendimentoSite />
+        </Suspense>
       </body>
     </html>
   );

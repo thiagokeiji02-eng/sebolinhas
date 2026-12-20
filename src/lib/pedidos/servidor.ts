@@ -120,11 +120,16 @@ export async function criarPedido(livros: string[], cliente: DadosCliente, entre
   };
 }
 
-/** Guarda o id da order do Mercado Pago no pedido. */
-export async function vincularPagamento(codigo: string, mpOrderId: string): Promise<boolean> {
+/** Guarda o id da order e o link de pagamento do Mercado Pago no pedido. */
+export async function vincularPagamento(codigo: string, mpOrderId: string, checkoutUrl: string | null): Promise<boolean> {
   const banco = clienteBanco();
   if (!banco || !segredo()) return false;
-  const { error } = await banco.rpc("pedidos_vincular_mp", { p_segredo: segredo(), p_codigo: codigo, p_mp_order_id: mpOrderId });
+  const { error } = await banco.rpc("pedidos_vincular_mp", {
+    p_segredo: segredo(),
+    p_codigo: codigo,
+    p_mp_order_id: mpOrderId,
+    p_checkout_url: checkoutUrl,
+  });
   if (error) console.error("[pedidos] falha ao vincular pagamento:", error.code, error.message?.slice(0, 120));
   return !error;
 }
@@ -166,11 +171,16 @@ export type PedidoPublico = {
   subtotal: number;
   total: number;
   reservaAte: string;
+  /** A reserva ainda não venceu (conta do banco, sem depender do relógio do servidor). */
+  reservaValendo: boolean;
   mpStatus: string | null;
   formaPagamento: string | null;
   rastreio: string | null;
   criadoEm: string;
-  itens: { titulo: string; autor: string | null; preco: number }[];
+  mpOrderId: string | null;
+  /** Link para pagar de novo; só vem enquanto a reserva vale. */
+  checkoutUrl: string | null;
+  itens: { livroId: string; titulo: string; autor: string | null; preco: number }[];
 };
 
 /** Pedido para a página /pedido/[codigo]?t=token. null se o token não existe. */
@@ -181,7 +191,9 @@ export async function consultarPedido(token: string): Promise<PedidoPublico | nu
   const { data, error } = await banco.rpc("pedidos_consultar", { p_token: token });
   if (error || !data) return null;
   const r = data as Record<string, unknown>;
-  const itens = Array.isArray(r.itens) ? (r.itens as { titulo: string; autor: string | null; preco: number | string }[]) : [];
+  const itens = Array.isArray(r.itens)
+    ? (r.itens as { livro_id: string; titulo: string; autor: string | null; preco: number | string }[])
+    : [];
   return {
     codigo: String(r.codigo),
     situacao: r.situacao as PedidoPublico["situacao"],
@@ -192,10 +204,21 @@ export async function consultarPedido(token: string): Promise<PedidoPublico | nu
     subtotal: Number(r.subtotal),
     total: Number(r.total),
     reservaAte: String(r.reserva_ate),
+    reservaValendo: r.reserva_valendo === true,
     mpStatus: (r.mp_status as string | null) ?? null,
     formaPagamento: (r.forma_pagamento as string | null) ?? null,
     rastreio: (r.rastreio as string | null) ?? null,
     criadoEm: String(r.criado_em),
-    itens: itens.map((i) => ({ titulo: i.titulo, autor: i.autor, preco: Number(i.preco) })),
+    mpOrderId: (r.mp_order_id as string | null) ?? null,
+    checkoutUrl: (r.mp_checkout_url as string | null) ?? null,
+    itens: itens.map((i) => ({ livroId: String(i.livro_id), titulo: i.titulo, autor: i.autor, preco: Number(i.preco) })),
   };
+}
+
+/** Devolve os livros na hora quando o Mercado Pago nem chegou a abrir o pagamento. */
+export async function cancelarSemPagamento(codigo: string): Promise<void> {
+  const banco = clienteBanco();
+  if (!banco || !segredo()) return;
+  const { error } = await banco.rpc("pedidos_cancelar_sem_pagamento", { p_segredo: segredo(), p_codigo: codigo });
+  if (error) console.error("[pedidos] falha ao cancelar sem pagamento:", error.code, error.message?.slice(0, 120));
 }

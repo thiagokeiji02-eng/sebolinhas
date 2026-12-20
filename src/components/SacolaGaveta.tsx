@@ -27,6 +27,8 @@ import {
 import { formatarPreco } from "@/data/livros";
 import { useModal } from "@/lib/useModal";
 import { IconeCheck, IconeFechar, IconeSacola, IconeSeta } from "./Icones";
+import { EtapaPagamento } from "./sacola/EtapaPagamento";
+import { PARCELAS_MAXIMAS } from "@/data/loja";
 import { EASE_MARCA } from "./movimento";
 
 type ContextoSacolaUi = {
@@ -211,6 +213,7 @@ function SacolaGaveta({
   const idCep = useId();
 
   const [cep, setCep] = useState("");
+  const [etapa, setEtapa] = useState<"sacola" | "pagamento">("sacola");
   const [confirmarLimpar, setConfirmarLimpar] = useState(false);
   const [avisoCopia, setAvisoCopia] = useState<null | "copiada" | "sem-numero" | "erro">(null);
   // Removidos nos últimos 5 s (em ordem). "Desfazer" devolve todos, cada um na posição de antes.
@@ -256,6 +259,9 @@ function SacolaGaveta({
 
   const { soma, comPreco, semPreco } = useMemo(() => resumoPrecosSacola(itens), [itens]);
   const urlWhatsapp = useMemo(() => linkWhatsappSacola(itens, cep), [itens, cep]);
+  // Pagamento online só quando todos os livros têm preço; "A combinar" segue pelo WhatsApp.
+  const pagavel = itens.length > 0 && comPreco === itens.length;
+  const emPagamento = etapa === "pagamento" && !carregandoCatalogo;
 
   const handleRemoverItem = (livro: Livro, indice: number) => {
     onRemover(livro.id);
@@ -345,7 +351,7 @@ function SacolaGaveta({
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-borda px-5 py-4">
           <div className="flex items-baseline gap-2.5">
             <h2 id={idTitulo} className="titulo text-[22px] leading-[30px] text-texto">
-              Sua sacola
+              {emPagamento ? "Finalizar pedido" : "Sua sacola"}
             </h2>
             <span className="text-sm font-medium text-texto-3 tabular-nums">
               {ids.length === 0 ? "vazia" : ids.length === 1 ? "1 livro" : `${ids.length} livros`}
@@ -409,8 +415,20 @@ function SacolaGaveta({
           </div>
         )}
 
+        {emPagamento && (
+          <EtapaPagamento
+            itens={itens}
+            onVoltar={() => setEtapa("sacola")}
+            onRemover={onRemover}
+          />
+        )}
+
         {/* Lista de exemplares ou estado vazio */}
-        <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+        <div
+          data-lenis-prevent
+          hidden={emPagamento}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4"
+        >
           {carregandoCatalogo ? (
             <div aria-busy="true" className="space-y-3 py-4">
               {ids.map((id) => (
@@ -489,8 +507,62 @@ function SacolaGaveta({
           )}
         </div>
 
-        {/* Rodapé fixo com subtotal, CEP opcional e ações */}
-        {itens.length > 0 && (
+        {/* Rodapé com subtotal e "Pagar agora" (todos os livros com preço) */}
+        {itens.length > 0 && !emPagamento && pagavel && (
+          <footer className="shrink-0 space-y-3 border-t border-borda bg-superficie-2 px-5 py-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-sm font-medium text-texto-2">Subtotal</span>
+              <p className="text-lg font-semibold text-texto tabular-nums">{formatarPreco(soma)}</p>
+            </div>
+            <p className="text-xs leading-5 text-texto-3">
+              Frete ou retirada na próxima etapa. Pix, cartão em até {PARCELAS_MAXIMAS}x ou boleto pelo Mercado Pago.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setRemovidos([]);
+                setEtapa("pagamento");
+              }}
+              className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
+            >
+              Pagar agora
+              <IconeSeta />
+            </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={() => void handleCopiar(false)}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-m px-2 text-sm font-medium text-texto-2 hover:bg-superficie hover:text-texto"
+              >
+                {avisoCopia === "copiada" ? (
+                  <>
+                    <IconeCheck width={16} height={16} />
+                    Lista copiada
+                  </>
+                ) : (
+                  <>
+                    <Copy size={15} strokeWidth={1.75} aria-hidden />
+                    Copiar lista do pedido
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleLimpar}
+                className={`inline-flex min-h-11 items-center rounded-m px-2.5 text-sm font-medium ${
+                  confirmarLimpar
+                    ? "bg-erro-fundo font-semibold text-erro"
+                    : "text-texto-3 hover:bg-superficie hover:text-erro"
+                }`}
+              >
+                {confirmarLimpar ? "Confirmar limpeza" : "Limpar sacola"}
+              </button>
+            </div>
+          </footer>
+        )}
+
+        {/* Rodapé antigo (algum livro "A combinar"): pedido pelo WhatsApp, com CEP opcional */}
+        {itens.length > 0 && !emPagamento && !pagavel && (
           <footer className="shrink-0 space-y-3 border-t border-borda bg-superficie-2 px-5 py-4">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-sm font-medium text-texto-2">
@@ -530,7 +602,11 @@ function SacolaGaveta({
                 Falta completar o CEP (8 números). Sem ele, o frete é combinado no WhatsApp.
               </p>
             ) : (
-              <p className="text-xs text-texto-3">Frete e entrega combinados no WhatsApp.</p>
+              <p className="text-xs text-texto-3">
+                {comPreco > 0
+                  ? "Livros “a combinar” não têm pagamento online: o pedido segue pelo WhatsApp."
+                  : "Frete e entrega combinados no WhatsApp."}
+              </p>
             )}
 
             {urlWhatsapp ? (

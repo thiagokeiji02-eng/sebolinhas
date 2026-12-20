@@ -152,7 +152,7 @@ e. **WhatsApp:** **sai da sacola**. Continua só na opção "Retirar com a gente
    - a rota confere no banco quantos livros existem e quanto valem, guarda a cotação por 10 min e tem limite por IP;
    - testado com um Melhor Envio falso: 9 de 9 cenários passaram.
    - Sem `MELHOR_ENVIO_TOKEN`, a rota responde `frete-indisponivel`.
-2. **Pedidos e reserva** `[~]` (20/12, Claude Code):
+2. **Pedidos e reserva** `[~]` (migration ampliada na Fase 3 com o link de pagamento, `reserva_valendo` e `pedidos_cancelar_sem_pagamento`; 39 de 39 testes) (20/12, Claude Code):
    - migration `supabase/migrations/20261220120000_pedidos_pagamento.sql`:
      - tabelas `pedidos` e `pedido_itens`;
      - funções `pedidos_criar` (reserva tudo ou nada, por 30 min), `pedidos_liberar_vencidos`, `pedidos_vincular_mp`, `pedidos_registrar_pagamento` e `pedidos_consultar` (pelo token do link);
@@ -161,7 +161,10 @@ e. **WhatsApp:** **sai da sacola**. Continua só na opção "Retirar com a gente
    - testada num Postgres embutido (PGlite): 30 de 30 cenários passaram;
    - `src/lib/pedidos/servidor.ts` chama as funções;
    - **falta:** o Thiago aplicar a migration e cadastrar `PEDIDOS_SEGREDO` na Vercel.
-3. **Sacola e Mercado Pago** `[ ]`: etapa "Pagar agora", rota `/api/pagamento/criar`, webhook e página `/pedido/[codigo]`, tudo no ambiente de testes.
+3. **Sacola e Mercado Pago** `[~]` (20/12, Claude Code): código pronto e publicado, testado num ambiente falso (126 de 126 verificações).
+   - Mudanças em relação ao plano, por causa da API de Orders: o **e-mail é obrigatório** (a API exige `payer.email`); o frete vai como **item "Frete (Correios PAC)"** (a API não tem `shipments.cost`); o endereço do aviso é cadastrado no **painel do Mercado Pago**, não no pedido.
+   - Segurança: o aviso nunca é tomado como verdade; o site consulta a order na API com o próprio token. A página do pedido faz a mesma consulta, então funciona mesmo sem o aviso configurado.
+   - **Falta (Thiago):** aplicar a migration, cadastrar `PEDIDOS_SEGREDO`, conferir se o `MERCADO_PAGO_ACCESS_TOKEN` é o de **teste**, cadastrar o aviso e testar uma compra com cartão de teste.
 4. **Dashboard e bombardeio** `[ ]`: Pedidos reais, aviso de pedido pago e os testes da Regra 3.
 
 **Pré-requisito descoberto em 20/12:** os 127 livros do banco estão com **preço R$ 0,00**; o site mostra "A combinar". O pagamento online só aceita livros com preço. Livros "A combinar" ficam fora do "Pagar agora", e a sacola avisa e oferece o WhatsApp. Antes de abrir o pagamento ao público, os preços precisam estar cadastrados; o item 3 aprovado, de edição de preço em lote, ajuda nisso.

@@ -233,7 +233,12 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
     - Testada em PGlite com réplica mínima do Supabase: 30 de 30 cenários passaram.
     - Novo `src/lib/pedidos/servidor.ts`.
     - **Pendente (Thiago):** (1) opcional, ligar `pg_cron` em Database → Extensions; (2) aplicar a migration no SQL Editor; (3) copiar o valor mostrado no fim para a Vercel como `PEDIDOS_SEGREDO` (Secret, Production e Preview).
-  - **Fases 3 e 4 `[ ]`:** sacola e Mercado Pago (confirmar a API de Orders na doc oficial), depois dashboard e bombardeio. Arquivos previstos: `src/app/api/pagamento/`, `src/lib/pagamento/`, `src/app/pedido/`, `SacolaGaveta.tsx`, `src/lib/sacola.ts` e `PedidosTela.tsx`.
+  - **Preço em massa `[x]` (20/12, por Claude Code):** botão "Alterar preços" no Acervo do dashboard (todos à venda, só sem preço ou os filtrados), com confirmação; vendidos nunca mudam. 68 de 68 testes. Publicado (`026f0b7`).
+  - **Fase 3 `[~]` (sacola e Mercado Pago, 20/12, por Claude Code):** etapa "Pagar agora" na sacola (dados, entrega com frete do Melhor Envio + endereço pelo ViaCEP, ou retirada com WhatsApp), `POST /api/pagamento/criar`, aviso `POST /api/pagamento/aviso` e página `/pedido/SB-xxxx?t=…`.
+    - Testada num ambiente falso (Supabase rodando a migration real em PGlite, Mercado Pago, Melhor Envio e ViaCEP falsos): 126 de 126 em 1440 e 375 px, incluindo corrida de 5 pessoas pelo mesmo livro, livro reservado no meio do caminho, recusa e nova tentativa, boleto, aviso repetido e aviso falso.
+    - Correção junto: o chat do layout raiz (`AtendimentoSite`) agora fica num `<Suspense>`, exigido pelo Next 16 na primeira rota dinâmica pública.
+    - **Pendente (Thiago):** aplicar a migration de pedidos (versão nova), cadastrar `PEDIDOS_SEGREDO`, conferir se o token do Mercado Pago é o de teste, cadastrar o aviso `https://sebolinhas-mu.vercel.app/api/pagamento/aviso` (evento Order) e `MERCADO_PAGO_WEBHOOK_SECRET`, colocar os livros a R$ 2 pelo dashboard e fazer uma compra de teste.
+  - **Fase 4 `[ ]`:** dashboard de pedidos reais e bombardeio final.
   - **Achado:** os 127 livros do banco estão com preço R$ 0,00 (o site mostra "A combinar"). O pagamento online só vai aceitar livros com preço.
   - **Pendente (Thiago):** criar as contas Melhor Envio e Mercado Pago e cadastrar os preços.
 

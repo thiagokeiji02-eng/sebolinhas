@@ -1,11 +1,12 @@
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { cotarFrete, type OpcaoFrete } from "@/lib/frete/melhorEnvio";
 import { LIVROS_POR_PACOTE, cepValido } from "@/lib/frete/pacote";
+import { buscarCep, type EnderecoCep } from "@/lib/frete/viaCep";
 
 /*
  * POST /api/frete  { cep: "79621040", livros: ["L101", "L102"] }
- * → 200 { opcoes: OpcaoFrete[] }
- * → 4xx/5xx { erro: "cep-invalido" | "sacola-invalida" | "livro-indisponivel" | "pacote-grande"
+ * → 200 { opcoes: OpcaoFrete[], endereco: { logradouro, bairro, cidade, uf } | null }
+ * → 4xx/5xx { erro: "cep-invalido" | "cep-inexistente" | "sacola-invalida" | "livro-indisponivel" | "pacote-grande"
  *             | "cep-sem-entrega" | "frete-indisponivel" | "muitas-consultas", livros?: string[] }
  *
  * Quantidade e valor dos livros vêm do banco (vista livros_vitrine), nunca do navegador.
@@ -51,7 +52,14 @@ export async function POST(request: Request) {
 
   const supabase = await criarClienteServidor();
   if (!supabase) return erro(503, "frete-indisponivel");
-  const { data, error } = await supabase.from("livros_vitrine").select("id, preco").in("id", ids);
+  const cepLimpo = cep.replace(/\D/g, "");
+  const [{ data, error }, cepInfo] = await Promise.all([
+    supabase.from("livros_vitrine").select("id, preco").in("id", ids),
+    buscarCep(cepLimpo),
+  ]);
+  // CEP que não existe para aqui. Se o ViaCEP estiver fora, segue: a pessoa digita o endereço.
+  if (!cepInfo.ok && cepInfo.motivo === "inexistente") return erro(422, "cep-inexistente");
+  const endereco: EnderecoCep | null = cepInfo.ok ? cepInfo.endereco : null;
   if (error || !Array.isArray(data)) {
     console.error("[frete] falha ao ler livros_vitrine:", error?.code, error?.message);
     return erro(503, "frete-indisponivel");
@@ -61,11 +69,10 @@ export async function POST(request: Request) {
   if (faltando.length) return erro(409, "livro-indisponivel", { livros: faltando });
 
   const valor = [...achados.values()].reduce((s, v) => s + v, 0);
-  const cepLimpo = cep.replace(/\D/g, "");
   const chave = `${cepLimpo}:${ids.length}:${Math.ceil(valor)}`;
   const guardado = cache.get(chave);
   if (guardado && Date.now() - guardado.quando < CACHE_MS) {
-    return Response.json({ opcoes: guardado.opcoes }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json({ opcoes: guardado.opcoes, endereco }, { headers: { "Cache-Control": "no-store" } });
   }
 
   const resultado = await cotarFrete(cepLimpo, ids.length, valor);
@@ -77,5 +84,5 @@ export async function POST(request: Request) {
   }
   if (cache.size > 2000) cache.clear();
   cache.set(chave, { quando: Date.now(), opcoes: resultado.opcoes });
-  return Response.json({ opcoes: resultado.opcoes }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ opcoes: resultado.opcoes, endereco }, { headers: { "Cache-Control": "no-store" } });
 }

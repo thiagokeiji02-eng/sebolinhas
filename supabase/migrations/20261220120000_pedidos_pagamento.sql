@@ -293,7 +293,16 @@ revoke all on function public.pedidos_criar(text, text[], jsonb, jsonb) from pub
 grant execute on function public.pedidos_criar(text, text[], jsonb, jsonb) to anon, authenticated;
 
 -- ---------- Guardar o id do pagamento no Mercado Pago (só o servidor) ----------
-create or replace function public.pedidos_vincular_mp(p_segredo text, p_codigo text, p_mp_order_id text)
+-- Versão antiga (3 argumentos), caso uma cópia anterior desta migration já tenha rodado.
+drop function if exists public.pedidos_vincular_mp(text, text, text);
+alter table public.pedidos add column if not exists mp_checkout_url text;
+
+create or replace function public.pedidos_vincular_mp(
+  p_segredo      text,
+  p_codigo       text,
+  p_mp_order_id  text,
+  p_checkout_url text default null
+)
 returns void
 language plpgsql
 security definer
@@ -303,12 +312,47 @@ begin
   if not privado.segredo_confere(p_segredo) then
     raise exception 'segredo_invalido' using errcode = 'P0001';
   end if;
-  update public.pedidos set mp_order_id = left(p_mp_order_id, 80)
+  update public.pedidos
+     set mp_order_id = left(p_mp_order_id, 80),
+         -- Só links do próprio Mercado Pago (o botão "Tentar de novo" leva para cá).
+         mp_checkout_url = case
+           when p_checkout_url ~ '^https://([a-z0-9-]+\.)*mercadopago\.com(\.[a-z]{2})?/' then left(p_checkout_url, 500)
+           else null
+         end
    where codigo = p_codigo and situacao = 'Aguardando pagamento';
 end;
 $$;
-revoke all on function public.pedidos_vincular_mp(text, text, text) from public;
-grant execute on function public.pedidos_vincular_mp(text, text, text) to anon, authenticated;
+revoke all on function public.pedidos_vincular_mp(text, text, text, text) from public;
+grant execute on function public.pedidos_vincular_mp(text, text, text, text) to anon, authenticated;
+
+-- ---------- Desistir de um pedido que nem chegou ao Mercado Pago (só o servidor) ----------
+-- Usado quando o Mercado Pago falha ao abrir o pagamento: devolve os livros na hora, sem esperar 30 min.
+create or replace function public.pedidos_cancelar_sem_pagamento(p_segredo text, p_codigo text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_pedido public.pedidos%rowtype;
+begin
+  if not privado.segredo_confere(p_segredo) then
+    raise exception 'segredo_invalido' using errcode = 'P0001';
+  end if;
+  select * into v_pedido from public.pedidos
+   where codigo = p_codigo and situacao = 'Aguardando pagamento' and mp_order_id is null
+   for update;
+  if not found then
+    return;
+  end if;
+  update public.livros
+     set situacao = 'Disponível', reserva_ate = null, reservado_para = null
+   where situacao = 'Reservado' and reservado_para = 'Pedido ' || v_pedido.codigo || ' (online)';
+  update public.pedidos set situacao = 'Cancelado', cancelado_em = now() where id = v_pedido.id;
+end;
+$$;
+revoke all on function public.pedidos_cancelar_sem_pagamento(text, text) from public;
+grant execute on function public.pedidos_cancelar_sem_pagamento(text, text) to anon, authenticated;
 
 -- ---------- Registrar o resultado do pagamento (webhook, só o servidor) ----------
 -- p_status: aprovado · pendente · recusado. Pode ser chamado várias vezes com o mesmo aviso.
@@ -423,8 +467,12 @@ as $$
     'forma_pagamento', p.forma_pagamento,
     'rastreio', p.rastreio,
     'criado_em', p.criado_em,
+    'mp_order_id', p.mp_order_id,
+    'reserva_valendo', p.reserva_ate > now(),
+    -- O link de pagamento só aparece enquanto ainda dá para pagar.
+    'mp_checkout_url', case when p.situacao = 'Aguardando pagamento' and p.reserva_ate > now() then p.mp_checkout_url end,
     'itens', coalesce((
-      select jsonb_agg(jsonb_build_object('titulo', i.titulo, 'autor', i.autor, 'preco', i.preco) order by i.titulo)
+      select jsonb_agg(jsonb_build_object('livro_id', i.livro_id, 'titulo', i.titulo, 'autor', i.autor, 'preco', i.preco) order by i.titulo)
         from public.pedido_itens i where i.pedido_id = p.id
     ), '[]'::jsonb)
   )
