@@ -293,7 +293,7 @@ precisa de prova: procurar "[pagamento] aviso order" nos logs da Vercel.
 - **Acessibilidade:** contraste aprovado, foco visível, "Pular para o conteúdo" e animação reduzida respeitada.
 - **Código:** tipos, lint e dependências sem nenhum problema. As páginas quase não "pulam" ao carregar.
 
-## 10. Ordem sugerida (aguardando o ok do Thiago)
+## 10. Ordem sugerida (pacote 1 aprovado pelo Thiago em 21/12/2026; os outros aguardam)
 
 1. **Parar de informar errado e fechar a segurança** (consertos pequenos): itens 3, 8 a 10, 13 a 16, 23 a 26 e a faixa "dados de
    exemplo" do 28.
