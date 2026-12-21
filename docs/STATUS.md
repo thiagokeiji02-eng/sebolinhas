@@ -144,6 +144,8 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
+- `[~]` **Estante de 2012: troca de A Hospedeira (`L016`) por Academia de Vampiros (`L047`) (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago, que autorizou mexer na pauta do PC Thiago; arquivos: `conteudo/producoes/2026-12-22_estante-de-2012_reels/01-roteiro.md`, `ficha.json`, `conteudo/LISTA-CONTEUDO.md`, `conteudo/CALENDARIO.md`):** o Thiago pediu para apagar `L016` do acervo e pôr outro livro no vídeo. PC Thiago: não mexa nessa pasta até esta linha virar `[x]`.
+
 - Criada a pasta `conteudo/` dedicada à produção de vídeos (formato canal dark / sem rosto) e postagens das redes sociais, compartilhada entre Thiago, Antigravity e Claude Code:
   - `conteudo/README.md`, `conteudo/PIPELINE.md` (papéis a definir para Roteiro, Vídeo, Animações, Voz e Texto da publicação), `conteudo/CALENDARIO.md`, `conteudo/biblioteca/identidade-dark.md` e `conteudo/.gitignore` (ignora `.mp4`, `.wav`, `.mp3`, projetos de edição).
   - `conteudo/modelos/`: 5 templates (`ficha-producao.json`, `roteiro-dark.md`, `animacoes-e-video.md`, `voz-e-audio.md`, `publicacao.md`).
