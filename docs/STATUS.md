@@ -244,6 +244,8 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
   - **Achado:** os 127 livros do banco estão com preço R$ 0,00 (o site mostra "A combinar"). O pagamento online só vai aceitar livros com preço.
   - **Pendente (Thiago):** criar as contas Melhor Envio e Mercado Pago e cadastrar os preços.
 
+- `[~]` **Auditoria completa do site, da loja e do dashboard (pedida pelo Thiago em 20/12, em andamento por Claude Code (PC Thiago)):** procurar erros, incoerências, o que falta, o que pode melhorar e o que está certo. **Só leitura:** nenhum código muda e nenhum pedido é criado no banco real. Único arquivo novo: `docs/auditoria-2026-12-20.md`.
+
 ## Próximos passos (histórico anterior à Regra 7)
 
 1. **Finalizar URL no Supabase + testar em 2 aparelhos:** abrir `Authentication → URL Configuration` no Supabase e adicionar `https://sebolinhas-theta.vercel.app` (`Site URL`) e `https://sebolinhas-theta.vercel.app/auth/confirmar` (*Redirect URLs*), confirmar *Allow new users to sign up* desligado e testar em 2 sessões simultâneas (PC do Thiago + celular/PC da esposa) a edição em tempo real em **Conteúdo** e **Acervo**.
