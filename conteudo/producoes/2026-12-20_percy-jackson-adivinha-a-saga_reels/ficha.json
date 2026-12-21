@@ -46,10 +46,10 @@
   },
   "statusEtapas": {
     "roteiro": "pronto (narração nova enviada pelo Thiago em 20/12)",
-    "video": "v1 renderizado; aguardando aprovação final do Thiago",
+    "video": "pronto (aprovado e entregue em 20/12)",
     "animacoes": "pronto (12 cenas)",
     "voz": "pronto (Antonio, reaproveitada da versão lantern3 do estúdio)",
-    "publicacao": "texto pronto no roteiro"
+    "publicacao": "falta publicar; legenda e comentário em 01-roteiro.md"
   },
   "notas": [
     "19/12/2026: o Thiago pediu para seguir as regras do próprio roteiro neste vídeo (substituem as sugestões de ajuste). Única troca: Sebolinhas → sebolinhas, que o próprio roteiro pedia para corrigir.",
@@ -57,6 +57,7 @@
     "Substitui o conceito anterior da pauta (5 volumes caindo na mesa). No Dashboard, a pauta continua com os livros L122 a L126.",
     "Cena 9 pede foto real dos exemplares: ainda sem foto (tem_foto false). Provisório: capas de divulgação de conteudo/biblioteca/capas/.",
     "Preço do kit ainda não definido.",
-    "20/12/2026: visual refeito em 2.5D com silhuetas (Regra 10). Quadros em midia/previa-silhueta/. Substitui os frames do ComfyUI. O roteiro novo pede para não mostrar as capas no fechamento."
+    "20/12/2026: visual refeito em 2.5D com silhuetas (Regra 10). Quadros em midia/previa-silhueta/. Substitui os frames do ComfyUI. O roteiro novo pede para não mostrar as capas no fechamento.",
+    "20/12/2026: entregue em Videos/Estudio/02_finalizados/2026-12-20_sebolinhas-adivinha-percy_silhueta-v1.mp4 (PC Thiago)."
   ]
 }

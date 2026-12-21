@@ -1,7 +1,8 @@
 # Storyboard: "Adivinha a saga" em 2.5D com silhuetas
 
 **Status (20/12/2026, Claude Code, PC Thiago):** visual aprovado pelo Thiago; **vídeo completo v1 renderizado** (80,3 s,
-1080×1920, 30 fps, -13,9 LUFS, pico -1,8 dBFS), **aguardando a aprovação final**. Arquivo local (fora do Git):
+1080×1920, 30 fps, -13,9 LUFS, pico -1,8 dBFS), **aprovado pelo Thiago e entregue** em `Videos/Estudio/02_finalizados/2026-12-20_sebolinhas-adivinha-percy_silhueta-v1.mp4` (com `_legenda.srt`,
+`_CREDITOS.txt` e folha). **Falta publicar.** Cópia local (fora do Git):
 `midia/percy-silhueta_v1.mp4`; folha de quadros em `midia/folha-v1.jpg`.
 
 Substitui os frames de 19/12 (ComfyUI, em `midia/frames/`), que não seguem a Regra 10 do `AGENTS.md`. O roteiro também
@@ -35,6 +36,6 @@ mudou: vale a narração de 20/12, que começa com "Você consegue adivinhar que
 | 12 | 74–80,3 s | Arte esmaecida, logo, slogan, @sebolinhas_, "a saga inteira no site" | Acorde final sobre a logo; sem capas | Pronta |
 
 ## Próximas etapas
-1. Aprovação do Thiago (ou ajustes por número de cena).
-2. Entrega com `entregar-video` em `02_finalizados`, capa do post e publicação.
+1. Definir a nova data de publicação no Dashboard (a prevista era 20/12, 19h) e publicar (Thiago).
+2. Decidir se a voz fica (Antonio, Edge TTS, sem licença comercial explícita).
 Para refazer: render com `core/render/video.mjs` (lemo-opuscar) em `out/mudo.mp4`, depois `bash finaliza.sh`.
