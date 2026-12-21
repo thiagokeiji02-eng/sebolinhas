@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **20/12/2026**, por **Claude Code (PC Thiago)**.
+Última atualização: **21/12/2026**, por **Claude Code (PC Esposa)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -33,7 +33,7 @@
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
 | `p-2026-12-20-kit-percy-jackson` | Adivinha a saga só por essa história (vídeo 9:16) | `L122`–`L126` Percy Jackson e os Olimpianos | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-20_percy-jackson-adivinha-a-saga_reels/` | 20/12/2026 |
-| `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L111`, `L037`, `L016`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 20/12/2026 |
+| `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L111`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 20/12/2026 |
 
 ---
 
@@ -49,7 +49,7 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | `p-hush-hush-trailer` | `[x]` publicado | 17/12/2026 19h (qui) | Trailer animado · Vídeo 9:16 (1 min 39 s) | Reels, TikTok | Trailer animado: Sussurro (Hush, Hush) | `L111` Sussurro; `L108` Crescendo; `L109` Silêncio; `L110` Finale | Thiago | 17/12/2026 16:56 por thiago.keiji02 |
 | `p-2026-12-19-presentes-natal` | `[ ]` ideia | 19/12/2026 19h (sáb) | Carrossel de lista · 5 a 8 lâminas | Feed | 5 livros para dar de presente neste Natal | `L048` Extraordinário; `L049` A Menina que Roubava Livros; `L018` As Crônicas de Nárnia; `L052` A Invenção de Hugo Cabret; `L026` O Pequeno Príncipe | — | 17/12/2026 16:57 por thiago.keiji02 |
 | `p-2026-12-20-kit-percy-jackson` | `[ ]` ideia | 20/12/2026 19h (dom) | Kit da saga · Vídeo 9:16 | Reels, TikTok | Kit completo: Percy Jackson e os Olimpianos (5 volumes) | `L122` O Ladrão de Raios; `L123` O Mar de Monstros; `L124` A Maldição do Titã; `L125` A Batalha do Labirinto; `L126` O Último Olimpiano | — | 17/12/2026 05:10 |
-| `p-2026-12-22-nostalgia-2012` | `[ ]` ideia | 22/12/2026 19h (ter) | Reel de nostalgia · Vídeo 9:16 | Reels, TikTok | Estante de 2012: sagas sobrenaturais | `L028` Crepúsculo; `L033` Fallen; `L111` Sussurro; `L037` Para Sempre; `L016` A Hospedeira; `L046` 16 Luas | — | 17/12/2026 05:10 |
+| `p-2026-12-22-nostalgia-2012` | `[ ]` ideia | 22/12/2026 19h (ter) | Reel de nostalgia · Vídeo 9:16 | Reels, TikTok | Estante de 2012: sagas sobrenaturais | `L028` Crepúsculo; `L033` Fallen; `L111` Sussurro; `L037` Para Sempre; `L047` Academia de Vampiros; `L046` 16 Luas | — | 17/12/2026 05:10 |
 | `p-2026-12-24-asmr-natal` | `[ ]` ideia | 24/12/2026 19h (qui) | ASMR e bastidores · Vídeo 9:16 | Reels, TikTok | ASMR e bastidores: embalando pedidos de Natal | — | — | 17/12/2026 05:10 |
 | `p-2026-12-26-livro-x-filme-sparks` | `[ ]` ideia | 26/12/2026 19h (sáb) | Livro × filme · Vídeo 9:16 | Reels, TikTok | Livro × filme: Diário de uma Paixão e Um Amor para Recordar | `L014` Diário de uma Paixão; `L021` Um Amor para Recordar | — | 17/12/2026 05:10 |
 | `p-2026-12-27-carrossel-praia` | `[ ]` ideia | 27/12/2026 19h (dom) | Carrossel de lista · 5 a 8 lâminas | Feed | Livros leves para ler na praia | `L004` Melancia; `L005` Férias!; `L081` Sushi; `L088` Tem Alguém Aí?; `L071` Onze Minutos | — | 17/12/2026 05:10 |
@@ -76,7 +76,7 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
   - Notas/blocos: Roteiro visual rápido (esforço baixo · até 30 min) / Cena: os 5 volumes caindo um a um na mesa e se alinhando em ordem (L122 a L126), com preço do kit n… / Texto na tela: "A saga inteira do Percy Jackson, os 5 livros juntos".
   - Checklist: 0/3 itens concluídos
 - **`p-2026-12-22-nostalgia-2012` — Estante de 2012: sagas sobrenaturais** (22/12/2026 19h (ter) · etapa `ideia`)
-  - Livros selecionados no dashboard: `L028` Crepúsculo (Disponível, A definir) | `L033` Fallen (Disponível, A definir) | `L111` Sussurro (Disponível, A definir) | `L037` Para Sempre (Disponível, A definir) | `L016` A Hospedeira (Disponível, A definir) | `L046` 16 Luas (Disponível, A definir)
+  - Livros selecionados no dashboard: `L028` Crepúsculo (Disponível, A definir) | `L033` Fallen (Disponível, A definir) | `L111` Sussurro (Disponível, A definir) | `L037` Para Sempre (Disponível, A definir) | `L047` Academia de Vampiros — volume 1 (Disponível, A definir) | `L046` 16 Luas (Disponível, A definir)
   - Legenda: Se você foi adolescente em 2012, essa estante é sua.
   - Notas/blocos: Gravação simples (esforço baixo · até 30 min) / Livros empilhados ou passando na mão em cortes rápidos no ritmo de uma música marcante de 2010–2014. / Texto na tela: "Se você foi adolescente em 2012, essa estante é sua".
   - Checklist: 0/3 itens concluídos
@@ -177,7 +177,7 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 
 | ID | Status | Livro(s) | Título e autor | Formato dark | Curiosidade / gancho de plot (sem spoiler) | Gancho (0–3 s) | Pasta em `producoes/` | Agente / PC |
 |---|---|---|---|---|---|---|---|---|
-| `ID-16` | `[ ]` | `L016` | A Hospedeira — Stephenie Meyer | Não mostro a capa até o final | Alienígenas assumem corpos humanos, mas a dona original do corpo se recusa a ir embora e as duas mentes dividem o mesmo corpo. | "A Terra foi invadida por seres que assumem corpos humanos. O problema é quando uma invasora entra num corpo… e a dona original se recusa a desaparecer." | — | — |
+| `ID-16` | `[!]` livro retirado do acervo em 21/12/2026 | `L016` | A Hospedeira — Stephenie Meyer | Não mostro a capa até o final | Alienígenas assumem corpos humanos, mas a dona original do corpo se recusa a ir embora e as duas mentes dividem o mesmo corpo. | "A Terra foi invadida por seres que assumem corpos humanos. O problema é quando uma invasora entra num corpo… e a dona original se recusa a desaparecer." | — | — |
 | `ID-17` | `[ ]` | `L058`–`L060` | Jogos Vorazes (trilogia completa) — Suzanne Collins | Curiosidade de origem + kit | A autora criou a história zapeando a TV entre um reality show e imagens reais da Guerra do Iraque. | "Uma noite, a autora estava trocando de canal entre um reality show e a cobertura real de uma guerra — e as duas coisas se misturaram na cabeça dela." | — | — |
 | `ID-18` | `[ ]` | `L061`–`L065` | O Guia do Mochileiro das Galáxias (5 volumes) — Douglas Adams | Sinopse envolvente + kit | Tratores demolindo a casa minutos antes de alienígenas anunciarem a demolição do planeta inteiro pelo mesmo motivo. | "Imagina acordar numa quinta-feira com tratores demolindo a sua casa — e cinco minutos depois naves alienígenas avisarem que vão demolir o planeta inteiro pelo mesmo motivo." | — | — |
 | `ID-19` | `[ ]` | `L105` | Shada — Gareth Roberts (roteiro de Douglas Adams) | Garimpo raro / Curiosidade nerd | Episódio de *Doctor Who* escrito pelo autor de *O Guia do Mochileiro* cancelado por uma greve na BBC em 1979 e recuperado décadas depois. | "Esse livro nasceu de um episódio escrito pelo autor de O Guia do Mochileiro que uma greve na TV cancelou no meio — e ficou perdido por mais de 30 anos." | — | — |
@@ -221,3 +221,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 20/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson` (`[~]`): visual aprovado pelo Thiago; **vídeo completo v1 renderizado** (12 cenas, 80,3 s, com voz, trilha e efeitos), **aguardando aprovação final**. O MP4 está só no PC Thiago; folha de quadros em `midia/folha-v1.jpg`. |
 | 20/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson` (`[~]`): **vídeo aprovado pelo Thiago e entregue** em `02_finalizados/2026-12-20_sebolinhas-adivinha-percy_silhueta-v1.mp4` (PC Thiago). **Falta publicar:** a data prevista (20/12, 19h) já passou e precisa ser ajustada no Dashboard. |
 | 20/12/2026 | Claude Code (PC Thiago) | Assumida `p-2026-12-22-nostalgia-2012` (`[~]`), pasta `conteudo/producoes/2026-12-22_estante-de-2012_reels/`. Roteiro e storyboard da versão animada em 2.5D escritos, **aguardando aprovação do Thiago**. Dashboard não sincronizado (falta credencial neste PC); dados de 17/12. |
+| 21/12/2026 | Claude Code (PC Esposa) | A pedido do Thiago, em `p-2026-12-22-nostalgia-2012` (pauta do PC Thiago): saiu `L016` A Hospedeira (o cadastro será apagado do acervo) e entrou `L047` Academia de Vampiros — volume 1. Trocados a pista e a cena 6 do roteiro, a lista de títulos, a ficha e o calendário. Falta a mesma troca na postagem do Dashboard (livros e legenda), senão a próxima sincronização traz A Hospedeira de volta. `ID-16` marcada `[!]`. |
