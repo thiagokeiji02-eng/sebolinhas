@@ -33,6 +33,7 @@
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
 | `p-2026-12-20-kit-percy-jackson` | Adivinha a saga só por essa história (vídeo 9:16) | `L122`–`L126` Percy Jackson e os Olimpianos | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-20_percy-jackson-adivinha-a-saga_reels/` | 20/12/2026 |
+| `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L111`, `L037`, `L016`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 20/12/2026 |
 
 ---
 
@@ -219,3 +220,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 20/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson` (`[~]`): visual refeito em **2.5D com silhuetas** (Regra 10), com a narração nova do Thiago. Storyboard de 12 cenas aprovado; 7 quadros de prévia em `midia/previa-silhueta/`, **aguardando aprovação do visual**. Substitui os frames do ComfyUI. Faltam 6 cenas, som e render. O Dashboard não foi sincronizado nesta sessão. |
 | 20/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson` (`[~]`): visual aprovado pelo Thiago; **vídeo completo v1 renderizado** (12 cenas, 80,3 s, com voz, trilha e efeitos), **aguardando aprovação final**. O MP4 está só no PC Thiago; folha de quadros em `midia/folha-v1.jpg`. |
 | 20/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson` (`[~]`): **vídeo aprovado pelo Thiago e entregue** em `02_finalizados/2026-12-20_sebolinhas-adivinha-percy_silhueta-v1.mp4` (PC Thiago). **Falta publicar:** a data prevista (20/12, 19h) já passou e precisa ser ajustada no Dashboard. |
+| 20/12/2026 | Claude Code (PC Thiago) | Assumida `p-2026-12-22-nostalgia-2012` (`[~]`), pasta `conteudo/producoes/2026-12-22_estante-de-2012_reels/`. Roteiro e storyboard da versão animada em 2.5D escritos, **aguardando aprovação do Thiago**. Dashboard não sincronizado (falta credencial neste PC); dados de 17/12. |
