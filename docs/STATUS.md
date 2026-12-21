@@ -46,6 +46,8 @@
 
 ## Dashboard
 
+- `[~]` **Pesquisa de preços do acervo (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** preço mínimo e máximo do livro usado em cada título do acervo, comparado com o livro novo, para ajudar a precificar.
+
 **Pronto (no commit `10852a0`)**
 - Telas Visão geral, Acervo, Pedidos, Clientes, Relatórios e Configurações, com dados de exemplo
   ("hoje" fixo em 15/12/2026).
