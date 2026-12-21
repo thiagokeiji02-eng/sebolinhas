@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **20/12/2026**, por **Claude Code (PC Esposa)**.
+Última atualização: **20/12/2026**, por **Claude Code (PC Thiago)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -32,7 +32,7 @@
 
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
-| `p-2026-12-20-kit-percy-jackson` | Adivinha a saga só por essa história (vídeo 9:16) | `L122`–`L126` Percy Jackson e os Olimpianos | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-20_percy-jackson-adivinha-a-saga_reels/` | 19/12/2026 |
+| `p-2026-12-20-kit-percy-jackson` | Adivinha a saga só por essa história (vídeo 9:16) | `L122`–`L126` Percy Jackson e os Olimpianos | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-20_percy-jackson-adivinha-a-saga_reels/` | 20/12/2026 |
 
 ---
 
@@ -216,3 +216,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 19/12/2026 | Claude Code (PC Thiago) | Assumida `p-2026-12-20-kit-percy-jackson` (`[~]`) com o roteiro "Adivinha a saga" enviado pelo Thiago (as regras do roteiro valem para este vídeo). Capas L122–L126 na biblioteca. 10 frames de teste gerados no ComfyUI local (SDXL, RTX 4050) e storyboard em `midia/storyboard.jpg`, **aguardando aprovação**. Cenas 1, 6 e 8 fracas: proposta de filmar o livro real (1, 8, 9) e animar o calendário (6). Faltam voz, preço do kit e foto real. |
 | 20/12/2026 | Claude Code (PC Esposa) | **Regra nova do Thiago para todos os vídeos:** animação 2.5D feita em código (não é 3D realista nem imagem de IA), personagens em silhueta escura com contorno de luz (rim light). Vence o prompt; mudanças de estilo só como sugestão, aprovada antes de renderizar. Registrada na Regra 10 do `AGENTS.md`, em `PIPELINE.md` (seção 4, item 6) e em `biblioteca/identidade-dark.md` (seção 6). Atenção: os frames de teste de `p-2026-12-20-kit-percy-jackson` foram gerados por IA (SDXL) e não seguem a regra. |
 | 20/12/2026 | Claude Code (PC Esposa) | **Exceção na Regra 10 (decisão do Thiago):** a capa provisória por IA pode aparecer só no fechamento do vídeo (revelação do livro), enquanto não houver foto oficial. As cenas animadas nunca usam imagem de IA. |
+| 20/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson` (`[~]`): visual refeito em **2.5D com silhuetas** (Regra 10), com a narração nova do Thiago. Storyboard de 12 cenas aprovado; 7 quadros de prévia em `midia/previa-silhueta/`, **aguardando aprovação do visual**. Substitui os frames do ComfyUI. Faltam 6 cenas, som e render. O Dashboard não foi sincronizado nesta sessão. |
