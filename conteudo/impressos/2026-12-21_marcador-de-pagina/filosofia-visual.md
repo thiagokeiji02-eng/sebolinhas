@@ -1,0 +1,13 @@
+# Crescimento Silencioso
+
+**Movimento visual da peça impressa da sebolinhas**
+
+Crescimento Silencioso parte de uma ideia simples: tudo o que cresce de verdade cresce devagar e em linha. O formato alongado não é limite, é caule. A composição nasce embaixo, num ponto pequeno e sólido, e sobe em traços finos e constantes até quase tocar a borda de cima, como um broto que passou a noite inteira se esticando. O espaço vazio ao redor não é sobra: é o ar de que a planta precisa. Cada milímetro de respiro é calculado com o mesmo cuidado do traço, porque a calma é o próprio assunto.
+
+A forma vem de poucas linhas de espessura constante e pontas redondas, sempre a mesma pena, nunca um traço trêmulo ou decorativo. As curvas são lentas, abrem-se em leque com a precisão de um desenho técnico de botânica, como se cada uma tivesse sido medida, refeita e medida de novo até assentar no lugar exato. Ao lado delas corre um sistema de marcas miúdas, réguas, contagens, pequenos traços de medição, que transformam o crescimento em observação: o registro paciente de algo que muda um pouco a cada dia. Nada é ilustrado; tudo é anotado.
+
+A cor é quase silêncio. Um fundo claro e frio, cor de gelo, uma tinta verde-escura que pesa só onde precisa, e uma família de verdes que vai do sólido ao quase transparente, como folhas em idades diferentes. Uma única nota quente, um cobre pequeno e preciso, aparece uma vez e marca um ponto, nunca uma área. O verso inverte o mundo: o escuro vira chão e o claro vira luz, como a página de um livro lido de noite. Não há textura, papel velho nem envelhecimento falso: a matéria é limpa e a idade está no gesto, não na superfície.
+
+A tipografia é rara e entra como parte do desenho. Uma serifa macia e generosa aparece em poucas palavras, grande o bastante para ter presença, leve o bastante para não gritar. Uma sans discreta, em corpo pequeno e espaçamento aberto, faz o papel das etiquetas de um herbário: identifica, data, aponta. Nenhuma frase explica; cada palavra está onde está porque a composição pediu ali um peso, um respiro ou uma pausa. Texto e traço obedecem à mesma grade e às mesmas margens, e nada encosta em nada.
+
+O resultado tem de parecer feito à mão por alguém no topo do ofício, depois de incontáveis horas de ajuste: o alinhamento óptico corrigido milímetro a milímetro, a distância entre as marcas de medição refeita até soar como ritmo, a curva de cada folha retocada até não haver um ponto fora do lugar. É uma execução de mestre, meticulosamente calibrada, em que a ausência de excesso é o maior sinal de trabalho. Quem segura a peça deve sentir, sem saber dizer por quê, que ela foi pensada com paciência, a mesma paciência de quem lê um livro devagar.

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>sebolinhas · marcador de página 5 × 15 cm</title>
+<!-- Arte do marcador de página. Medidas em milímetros: 50 × 150 mm de corte + 3 mm de sangria
+     de cada lado (56 × 156 mm). Área segura: 5 mm para dentro do corte.
+     Gerar arquivos: node gerar.mjs (usa o Chrome sem janela). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=DM+Sans:opsz,wght@9..40,400..700&display=block" rel="stylesheet">
+<style>
+  @page { size: 56mm 156mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  .pagina { width: 56mm; height: 156mm; overflow: hidden; break-after: page; }
+  .pagina:last-child { break-after: auto; }
+  svg { display: block; width: 56mm; height: 156mm; }
+
+  .fraunces { font-family: "Fraunces", serif; font-variation-settings: "SOFT" 100; font-optical-sizing: auto; }
+  .dmsans { font-family: "DM Sans", sans-serif; }
+
+  /* Modos para gerar PNG de um lado só (#frente, #verso) ou a prévia com guias (#guia). */
+  body.so-frente #verso, body.so-verso #frente { display: none; }
+  body.guia { background: #E3E7E3; display: flex; gap: 14mm; padding: 10mm; width: max-content; }
+  body.guia .pagina { break-after: auto; box-shadow: 0 0.6mm 2.4mm rgba(28,43,34,.18); }
+  .guias { display: none; }
+  body.guia .guias { display: inline; }
+</style>
+</head>
+<body>
+
+<!-- ============================== FRENTE ============================== -->
+<section class="pagina" id="frente">
+<svg viewBox="0 0 56 156" xmlns="http://www.w3.org/2000/svg">
+  <rect width="56" height="156" fill="#EEF1EE"/>
+
+  <!-- régua de crescimento: um traço a cada 2 mm, mais longo a cada 1 cm -->
+  <g id="regua" stroke="#2F6B2B" stroke-width="0.16" stroke-linecap="round" opacity="0.5"></g>
+  <!-- a nota de cobre: o ponto onde a leitura parou -->
+  <line x1="46.6" y1="62" x2="43.2" y2="62" stroke="#C2783F" stroke-width="0.34" stroke-linecap="round"/>
+
+  <!-- três folhas de cebolinha, traço constante e pontas redondas -->
+  <g fill="none" stroke="#3D8B37" stroke-width="1.55" stroke-linecap="round">
+    <path d="M28 116 V18"/>
+    <path d="M26.1 115.6 C25.1 88 21.4 59 15.6 30.5"/>
+    <path d="M29.9 115.6 C30.9 88 34.6 59 40.4 30.5"/>
+  </g>
+
+  <!-- livro aberto, a mesma peça do símbolo -->
+  <path transform="translate(28 112) scale(0.47) translate(-25 -90)"
+        d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z"
+        fill="#1C2B22"/>
+
+  <!-- nome (provisório até o logo oficial) e sobretítulo -->
+  <text x="28" y="132" text-anchor="middle" class="fraunces" font-weight="500"
+        font-size="6.4" letter-spacing="-0.06" fill="#1C2B22">sebolinhas</text>
+  <text x="28" y="137.7" text-anchor="middle" class="dmsans" font-weight="600"
+        font-size="1.7" letter-spacing="0.38" fill="#2F6B2B">SEBO ONLINE</text>
+
+  <g class="guias" fill="none" stroke-width="0.15">
+    <rect x="3" y="3" width="50" height="150" stroke="#C2783F" stroke-dasharray="1 0.7"/>
+    <rect x="8" y="8" width="40" height="140" stroke="#2F6B2B" stroke-dasharray="0.4 0.6" opacity="0.6"/>
+  </g>
+</svg>
+</section>
+
+<!-- ============================== VERSO =============================== -->
+<section class="pagina" id="verso">
+<svg viewBox="0 0 56 156" xmlns="http://www.w3.org/2000/svg">
+  <rect width="56" height="156" fill="#1C2B22"/>
+
+  <!-- o slogan -->
+  <g class="fraunces" font-weight="400" font-size="4.7" letter-spacing="-0.03" fill="#EEF1EE">
+    <text x="10" y="22">onde a</text>
+    <text x="10" y="28.2">realidade</text>
+    <text x="10" y="34.4">e a imaginação</text>
+    <text x="10" y="40.6" fill="#7DBA5E" font-style="italic">se encontram</text>
+  </g>
+  <line x1="10" y1="50" x2="16" y2="50" stroke="#7DBA5E" stroke-width="0.3" stroke-linecap="round"/>
+
+  <!-- campos para anotar à mão -->
+  <g class="dmsans" font-weight="600" font-size="1.7" letter-spacing="0.34" fill="#7DBA5E">
+    <text x="10" y="64">LIVRO</text>
+    <text x="10" y="93">PAREI NA PÁGINA</text>
+  </g>
+  <g stroke="#EEF1EE" stroke-opacity="0.34" stroke-width="0.2" stroke-linecap="round">
+    <line x1="10" y1="73" x2="46" y2="73"/>
+    <line x1="10" y1="80.5" x2="46" y2="80.5"/>
+    <line x1="10" y1="102" x2="28" y2="102"/>
+  </g>
+
+  <!-- assinatura: símbolo em negativo + nome + perfil -->
+  <g transform="translate(10.4 122.2) scale(0.112)">
+    <g fill="none" stroke="#7DBA5E" stroke-width="8" stroke-linecap="round">
+      <path d="M25 4 V92"/>
+      <path d="M22.5 90 C20 66 14 42 7 18"/>
+      <path d="M27.5 90 C30 66 36 42 43 18"/>
+    </g>
+    <path d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z" fill="#EEF1EE"/>
+  </g>
+  <text x="19.6" y="131.2" class="fraunces" font-weight="500" font-size="4.8"
+        letter-spacing="-0.04" fill="#EEF1EE">sebolinhas</text>
+  <text x="19.7" y="135.6" class="dmsans" font-weight="500" font-size="1.9"
+        letter-spacing="0.06" fill="#7DBA5E">@sebolinhas_</text>
+
+  <g class="guias" fill="none" stroke-width="0.15">
+    <rect x="3" y="3" width="50" height="150" stroke="#C2783F" stroke-dasharray="1 0.7"/>
+    <rect x="8" y="8" width="40" height="140" stroke="#7DBA5E" stroke-dasharray="0.4 0.6" opacity="0.6"/>
+  </g>
+</svg>
+</section>
+
+<script>
+  // régua: de 18 a 108 mm, um traço a cada 2 mm; a cada 10 mm, o dobro do tamanho
+  const regua = document.getElementById("regua");
+  for (let y = 18; y <= 108.001; y += 2) {
+    const longo = Math.round(y - 18) % 10 === 0;
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", 46.6); l.setAttribute("x2", 46.6 - (longo ? 1.9 : 0.95));
+    l.setAttribute("y1", y); l.setAttribute("y2", y);
+    regua.appendChild(l);
+  }
+  const modo = location.hash.slice(1);
+  if (modo === "frente") document.body.classList.add("so-frente");
+  if (modo === "verso") document.body.classList.add("so-verso");
+  if (modo === "guia") document.body.classList.add("guia");
+</script>
+</body>
+</html>
