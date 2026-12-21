@@ -46,7 +46,7 @@
 
 ## Dashboard
 
-- `[~]` **Pesquisa de preços do acervo (21/12/2026, parcial, por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** usado mínimo e máximo e novo mais barato, na Estante Virtual. **Feito:** `L001` a `L013`. **Falta:** os outros 113 livros: depois de umas 40 consultas seguidas a Estante Virtual passou a responder "Access Denied" (bloqueio não contornado); Amazon e Mercado Livre também bloqueiam consulta automática. Conferir `L012` (um DVD do filme entrou entre os anúncios). Achado: os 126 livros estão a R$ 2,00 no site, valor provisório.
+- `[~]` **Pesquisa de preços do acervo (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** usado mínimo e máximo e novo mais barato, na Estante Virtual. **Feito:** `L001` a `L013` (13 de 126). **Em andamento:** os outros, na ordem do ranking de prioridade do documento (primeiro os livros das próximas postagens: Estante de 2012, Percy Jackson, Sparks, Mochileiro/Jogos Vorazes, Instrumentos Mortais...), em ritmo cadenciado (um livro a cada 1 a 2 minutos) pelo navegador do app neste PC; para sozinha se o site recusar de novo. Na primeira rodada a Estante Virtual respondeu "Access Denied" depois de ~40 buscas seguidas (bloqueio não contornado). A tabela é atualizada e enviada a cada 30 minutos. `L012` vai ser conferido de novo (um DVD entrou entre os anúncios).
 
 **Pronto (no commit `10852a0`)**
 - Telas Visão geral, Acervo, Pedidos, Clientes, Relatórios e Configurações, com dados de exemplo
