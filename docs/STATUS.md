@@ -1,6 +1,6 @@
 # Status do projeto
 
-Última atualização: **20/12/2026**, branch `marca-sebolinhas`, por Claude Code (PC Esposa): Regra 10 do `AGENTS.md` (identidade fixa dos vídeos: 2.5D em código, silhuetas com rim light), a pedido do Thiago. *(Antes, por Claude Code (PC Thiago): ciclo de cada etapa na Regra 4 e Fase 3 do pagamento marcada com agente, computador e arquivos.)*
+Última atualização: **20/12/2026**, branch `marca-sebolinhas`, por Claude Code (PC Thiago): "Visão geral" do `AGENTS.md` corrigida a pedido do Thiago (não é mais "protótipo sem backend"; diz o que está no Supabase, no servidor e o que ainda é de exemplo). `AGENTS.md` alterado neste PC e ainda não enviado ao GitHub, aguardando o ok do Thiago. *(Antes, por Claude Code (PC Esposa): Regra 10 do `AGENTS.md` (identidade fixa dos vídeos: 2.5D em código, silhuetas com rim light), a pedido do Thiago; e, por Claude Code (PC Thiago): ciclo de cada etapa na Regra 4 e Fase 3 do pagamento marcada com agente, computador e arquivos.)*
 **Regra (AGENTS.md, regra 6):** leia este arquivo ao começar e atualize-o ao terminar qualquer tarefa.
 
 **Equipe de agentes:** por decisão do Thiago em 19/12/2026, o Codex também passa a fazer parte do time que trabalha neste projeto, junto com Claude Code e Antigravity. O Codex leu as regras e a documentação principal e revisou o commit `734b15f`; nesta tarefa, não alterou código de produto.
