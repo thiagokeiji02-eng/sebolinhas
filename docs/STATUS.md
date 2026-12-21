@@ -144,6 +144,8 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
+- `[~]` **Arte de marcador de página com a identidade da marca (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `conteudo/impressos/2026-12-21_marcador-de-pagina/`):** frente e verso para gráfica, 5 × 15 cm (PDF com sangria de 3 mm e PNG).
+
 - `[x]` **Estante de 2012: A Hospedeira (`L016`) trocada por Academia de Vampiros — volume 1 (`L047`) (21/12/2026, por Claude Code (PC Esposa), a pedido do Thiago):** no roteiro (pista e cena 6: internato nas montanhas nevadas, a amiga protetora com a estaca, luz branco-neve e carmim; lista de títulos; vento na neve), na `ficha.json`, em `conteudo/LISTA-CONTEUDO.md` e em `conteudo/CALENDARIO.md`. O roteiro continua aguardando a aprovação do Thiago, e a pauta volta para o Claude Code (PC Thiago).
   - **Pendente no Dashboard (o Thiago):** trocar o livro e a legenda da postagem `p-2026-12-22-nostalgia-2012` em `/dashboard/conteudo` (o Dashboard vence na sincronização) e depois apagar `L016` em Acervo (botão "Excluir", clicar duas vezes). Este PC não tem acesso ao Supabase.
   - **Achado (não corrigido):** no site publicado, `L016` e `L047` aparecem com preço **R$ 2,00** e ano **2000**. Parece um valor padrão aplicado a vários livros; vale conferir os preços e anos do acervo.
