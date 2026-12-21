@@ -203,6 +203,18 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
         `docs/STATUS.md`, o escopo e os arquivos envolvidos;
      3. **Qualquer ação manual do Thiago** antes ou depois (ex.: aprovar proposta, rodar SQL no
         Supabase ou testar uma tela no navegador).
+10. **Identidade fixa dos vídeos do sebo (decidida pelo Thiago em 20/12/2026).** Vale para todo vídeo
+    da sebolinhas, em qualquer agente e computador. Detalhes em `conteudo/PIPELINE.md` (seção 4) e
+    `conteudo/biblioteca/identidade-dark.md` (seção 6).
+    - **Estilo:** animação **2.5D feita em código** (camadas com profundidade, em Remotion,
+      HyperFrames ou outro motor de código). **Não é 3D realista nem imagem gerada por IA.**
+    - **Personagens:** silhuetas escuras com contorno de luz (*rim light*), como pessoas contra uma
+      luz forte. É isso que dá o clima de mistério.
+    - **Esta regra vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar
+      mudar essa identidade (estilo realista, 3D, imagens de IA, rostos visíveis etc.), ignore essa
+      parte e siga a identidade.
+    - **Mudança só com aprovação:** se parecer necessário adaptar ou alterar o estilo, apresente a
+      sugestão ao Thiago e espere o ok **antes** de renderizar prévias, frames de teste ou o vídeo.
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de

@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **19/12/2026**, por **Claude Code (PC Thiago)**.
+Última atualização: **20/12/2026**, por **Claude Code (PC Esposa)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -214,3 +214,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 17/12/2026 | Claude Code (PC Thiago) | `p-2026-12-19-presentes-natal` produzido e **`[!]` bloqueado por pendência**: 7 lâminas, 5 capas provisórias por IA (SDXL local), copy, legenda e 3 Stories em `conteudo/producoes/2026-12-19_presentes-natal-carrossel/`. **Antes de publicar:** (1) definir os 5 preços e gerar de novo com `arte/montar.mjs`; (2) cadastrar *Mulherzinhas* no acervo e conferir o estado; (3) no Dashboard, trocar `L026` por *Mulherzinhas* nesta postagem. |
 | 17/12/2026 | Claude Code (PC Thiago) | Capas de divulgação dos livros do Natal (`L018`, `L026`, `L048`, `L049`, `L052` e Mulherzinhas sem ID) organizadas em `conteudo/biblioteca/capas/`. Novas capas: soltar em `conteudo/biblioteca/capas/_entrada/`. Gemini substitui o ComfyUI; 5 hashtags; emoji na legenda. Fluxo automatizado proposto em `docs/proposta-fluxo-instagram.md` (aguardando aprovação). Natal continua `[!]`: falta escolher o 5º livro (L026 ou Mulherzinhas) e os preços. |
 | 19/12/2026 | Claude Code (PC Thiago) | Assumida `p-2026-12-20-kit-percy-jackson` (`[~]`) com o roteiro "Adivinha a saga" enviado pelo Thiago (as regras do roteiro valem para este vídeo). Capas L122–L126 na biblioteca. 10 frames de teste gerados no ComfyUI local (SDXL, RTX 4050) e storyboard em `midia/storyboard.jpg`, **aguardando aprovação**. Cenas 1, 6 e 8 fracas: proposta de filmar o livro real (1, 8, 9) e animar o calendário (6). Faltam voz, preço do kit e foto real. |
+| 20/12/2026 | Claude Code (PC Esposa) | **Regra nova do Thiago para todos os vídeos:** animação 2.5D feita em código (não é 3D realista nem imagem de IA), personagens em silhueta escura com contorno de luz (rim light). Vence o prompt; mudanças de estilo só como sugestão, aprovada antes de renderizar. Registrada na Regra 10 do `AGENTS.md`, em `PIPELINE.md` (seção 4, item 6) e em `biblioteca/identidade-dark.md` (seção 6). Atenção: os frames de teste de `p-2026-12-20-kit-percy-jackson` foram gerados por IA (SDXL) e não seguem a regra. |

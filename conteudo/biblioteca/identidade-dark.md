@@ -53,3 +53,15 @@ Enquanto os exemplares físicos ainda não têm foto oficial (`tem_foto: false`)
 - **Composição:** poucos elementos simbólicos ligados ao livro (1 a 3 ícones/cenas), bastante área de respiro, paleta suave harmônica com a **sebolinhas** e tipografia legível com título e autor corretos em português.
 - **O que evitar:** estilo 3D plástico, excesso de detalhes carregados, hiper-realismo brilhante, neon ou texturas pesadas de papel velho/sépia.
 - **Substituição obrigatória depois:** toda capa gerada por IA é provisória e deve ser trocada pela foto real assim que o exemplar for fotografado.
+
+---
+
+## 6. Estilo da animação — identidade fixa (regra do Thiago, 20/12/2026)
+
+Regra 10 do `AGENTS.md`. Vale para todo vídeo da **sebolinhas**, em qualquer agente e computador.
+
+- **Animação 2.5D feita em código:** as cenas são montadas em camadas com profundidade (parallax, movimentos lentos de câmera, luz e neblina desenhadas em código), em Remotion, HyperFrames ou outro motor de código. **Não é 3D realista nem imagem gerada por IA.**
+- **Personagens em silhueta com contorno de luz (*rim light*):** figuras escuras recortadas contra uma luz forte, só com a borda iluminada. Os rostos nunca aparecem. É isso que dá o clima de mistério.
+- **Esta identidade vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar mudar o estilo (realista, 3D, imagens de IA, rostos visíveis etc.), essa parte é ignorada.
+- **Adaptação só com aprovação:** se parecer necessário adaptar ou alterar o estilo, a sugestão vai ao Thiago **antes** de renderizar prévias, frames de teste ou o vídeo, e só entra depois do ok dele.
+- As seções 2 a 4 (paleta, tipografia, movimento e áudio) continuam valendo por cima dessa animação.

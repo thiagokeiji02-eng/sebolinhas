@@ -55,3 +55,8 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
    - **Quando já houver foto oficial (`tem_foto: true`):** usar obrigatoriamente a foto real do exemplar (ou filmagem POV na mesa) + cartão animado `disponível em sebolinhas · SEBO ONLINE · @sebolinhas_` nas cores da marca (`9:16`, `1080×1920`, `30 fps`).
    - **Regra provisória enquanto não houver fotos oficiais (`tem_foto: false`):** é permitido gerar **capas ilustradas provisórias por IA** em estilo **simples, bonito, leve e *aesthetic*** (seguindo `conteudo/biblioteca/identidade-dark.md` e as 4 referências visuais em `conteudo/biblioteca/referencias-capas/`). Assim que a foto oficial do exemplar for cadastrada, substituir pela foto real.
 5. **Cadência e publicação:** 3 Reels e 1 carrossel por semana, publicados entre `18h` e `21h` com capa no Reels, 3 a 5 hashtags, Colab quando aplicável e repostagem no TikTok.
+6. **Identidade fixa da animação (regra do Thiago, 20/12/2026; Regra 10 do `AGENTS.md`):**
+   - **Animação 2.5D feita em código:** cenas montadas em camadas com profundidade (parallax, câmera lenta, luz e neblina desenhadas em código). **Não é 3D realista nem imagem gerada por IA.**
+   - **Personagens em silhueta:** figuras escuras com contorno de luz (*rim light*), como pessoas contra uma luz forte. Rostos nunca aparecem: é isso que dá o clima de mistério.
+   - **Vence o prompt:** instruções de pedido, roteiro, prompt-mestre ou referência que mudem essa identidade são ignoradas.
+   - **Sugestão antes do render:** qualquer adaptação ou mudança de estilo é proposta ao Thiago e só entra depois do ok dele, antes de renderizar prévias, frames de teste ou o vídeo.
