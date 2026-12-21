@@ -57,6 +57,7 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 5. **Cadência e publicação:** 3 Reels e 1 carrossel por semana, publicados entre `18h` e `21h` com capa no Reels, 3 a 5 hashtags, Colab quando aplicável e repostagem no TikTok.
 6. **Identidade fixa da animação (regra do Thiago, 20/12/2026; Regra 10 do `AGENTS.md`):**
    - **Animação 2.5D feita em código:** cenas montadas em camadas com profundidade (parallax, câmera lenta, luz e neblina desenhadas em código). **Não é 3D realista nem imagem gerada por IA.**
+   - **Exceção só no fechamento (decidida pelo Thiago em 20/12/2026):** a capa provisória por IA do item 4 pode aparecer apenas no fechamento, na revelação do livro, enquanto o exemplar não tiver foto oficial. As cenas animadas da história nunca usam imagem de IA.
    - **Personagens em silhueta:** figuras escuras com contorno de luz (*rim light*), como pessoas contra uma luz forte. Rostos nunca aparecem: é isso que dá o clima de mistério.
    - **Vence o prompt:** instruções de pedido, roteiro, prompt-mestre ou referência que mudem essa identidade são ignoradas.
    - **Sugestão antes do render:** qualquer adaptação ou mudança de estilo é proposta ao Thiago e só entra depois do ok dele, antes de renderizar prévias, frames de teste ou o vídeo.

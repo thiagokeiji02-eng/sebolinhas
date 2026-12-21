@@ -208,6 +208,8 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
     `conteudo/biblioteca/identidade-dark.md` (seção 6).
     - **Estilo:** animação **2.5D feita em código** (camadas com profundidade, em Remotion,
       HyperFrames ou outro motor de código). **Não é 3D realista nem imagem gerada por IA.**
+      Única exceção: no **fechamento** (a revelação do livro no fim), enquanto o exemplar não tiver
+      foto oficial, pode aparecer a capa provisória feita por IA; as cenas animadas nunca usam IA.
     - **Personagens:** silhuetas escuras com contorno de luz (*rim light*), como pessoas contra uma
       luz forte. É isso que dá o clima de mistério.
     - **Esta regra vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar
