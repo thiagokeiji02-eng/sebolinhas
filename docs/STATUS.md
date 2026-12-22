@@ -46,7 +46,7 @@
 
 ## Dashboard
 
-- `[~]` **Pesquisa de preços do acervo (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** usado mínimo e máximo e novo mais barato, na Estante Virtual. **Feito:** `L001` a `L013` (13 de 126). **Em andamento:** os outros, na ordem do ranking de prioridade do documento (primeiro os livros das próximas postagens: Estante de 2012, Percy Jackson, Sparks, Mochileiro/Jogos Vorazes, Instrumentos Mortais...), em ritmo cadenciado (um livro a cada 1 a 2 minutos) pelo navegador do app neste PC; para sozinha se o site recusar de novo. Na primeira rodada a Estante Virtual respondeu "Access Denied" depois de ~40 buscas seguidas (bloqueio não contornado). A tabela é atualizada e enviada a cada 30 minutos. `L012` vai ser conferido de novo (um DVD entrou entre os anúncios).
+- `[~]` **Pesquisa de preços do acervo (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** usado mínimo, típico (mediana) e máximo e o novo mais barato. **Fonte principal agora: Enjoei** (pedido do Thiago para sair da Estante Virtual), um livro a cada 20 a 35 s pelo navegador do app neste PC, na ordem do ranking de prioridade do documento; a tabela é atualizada e enviada a cada 30 minutos. **Estante Virtual:** só `L001` a `L013` (bloqueou com "Access Denied" depois de ~40 buscas; não contornado). **Amazon e Mercado Livre:** bloqueiam consulta automática no navegador do app; o Thiago pediu para usar o Claude in Chrome, que ainda não estava conectado.
 
 **Pronto (no commit `10852a0`)**
 - Telas Visão geral, Acervo, Pedidos, Clientes, Relatórios e Configurações, com dados de exemplo
