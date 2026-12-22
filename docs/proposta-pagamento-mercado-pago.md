@@ -40,13 +40,17 @@ Usaremos o **Checkout Pro**: a pessoa termina o pagamento numa página segura do
 4. Na volta, aparece uma página **/pedido/[código]**:
    - **"Pagamento aprovado!"**, com o resumo do pedido e o botão "Falar com a gente no WhatsApp";
    - **"Pagamento em análise"**, quando é boleto ou o cartão está em revisão: o livro fica guardado por 3 dias;
-   - **"Pagamento não concluído"**, com o botão "Tentar de novo". O livro fica reservado por mais 30 minutos.
+   - **"Pagamento não concluído"**, com o botão "Tentar de novo", enquanto a reserva ainda vale (veja os prazos abaixo);
+   - **"Pagamento recebido"**, com aviso, quando o pagamento chegou mas um livro já tinha sido vendido: a página pede que a pessoa fale com a gente para receber o dinheiro de volta.
 
 **Livro único:** cada exemplar só existe uma vez, então ninguém pode pagar um livro que outra pessoa acabou de comprar.
-- Quando o pedido é criado, os livros ficam **reservados por 30 minutos**.
-- Se alguém tentar pagar um livro reservado, aparece "Esse livro acabou de ser reservado por outra pessoa" e ele sai da sacola.
+- Quando o pedido é criado, os livros ficam reservados. **Prazos (pacote 1 da auditoria, 21/12):** contam da criação do pedido e não renovam com visitas: **30 min** para começar a pagar; **60 min** com Pix gerado ou forma desconhecida; **3 dias** com boleto ou pagamento em análise. Pagamento recusado volta ao prazo de 30 ou 60 min.
+- Se alguém tentar pagar um livro reservado, aparece que ele não está mais disponível e ele fica fora do pedido.
 - Pagamento aprovado: o livro vira **Vendido** e some da vitrine.
-- Pagamento recusado ou prazo vencido: a reserva cai sozinha e o livro volta para a vitrine.
+- Prazo vencido, cobrança vencida ou cancelada: o pedido é cancelado e os livros voltam para a vitrine.
+- **Limites (pacote 1):** no máximo 12 livros por pedido (acima disso, o pedido segue pelo WhatsApp) e 3 pedidos em aberto por WhatsApp. Na Vercel também há limites por origem do acesso; o banco guarda só um resumo dela, apagado depois que o pedido fecha.
+- **Chave `PAGAMENTO_ONLINE` (pacote 1):** o pagamento pelo site só aparece com `NEXT_PUBLIC_PAGAMENTO_ONLINE=ligado` na Vercel. Desligado, a sacola leva o pedido para o WhatsApp.
+- **Ordem para ativar (pacote 1):** publicar o código primeiro e depois rodar `supabase/migrations/20261221120000_pedidos_prazo_e_limites.sql` no SQL Editor. A migration de 20/12 não deve ser rodada de novo depois dela. **Decisão pendente do Thiago:** manter ou tirar o boleto (a compensação pode passar dos 3 dias de reserva), antes de ligar a chave.
 
 **Celular (375 px):** a etapa de dados ocupa a gaveta inteira, com campos grandes e o teclado numérico no WhatsApp e no CEP. O botão de pagar fica fixo no rodapé, com 48 px.
 
@@ -91,7 +95,7 @@ Usaremos o **Checkout Pro**: a pessoa termina o pagamento numa página segura do
     - busca o pagamento na API do Mercado Pago, sem confiar no corpo do aviso;
     - atualiza o pedido e marca os livros como Vendido ou devolve a reserva;
     - recebe o mesmo aviso duas vezes sem dar problema.
-  - Reservas vencidas são liberadas por uma função agendada no Supabase (`pg_cron`, a cada 5 minutos).
+  - Reservas vencidas são liberadas por uma função agendada no Supabase (`pg_cron`, a cada 5 minutos, se estiver ligado), ao criar um pedido e quando a loja encontra uma reserva vencida.
 - **Segredos:** `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET` e `MELHOR_ENVIO_TOKEN` ficam só nas variáveis de ambiente da Vercel, **nunca** com `NEXT_PUBLIC_`. O servidor grava no banco com uma função `security definer` específica, sem a service role.
 - **Testes:**
   - primeiro com as **credenciais de teste** do Mercado Pago (cartões e Pix de mentira), cobrindo pagamento aprovado, recusado, em análise, duas pessoas comprando o mesmo livro, aviso repetido e aviso falso;

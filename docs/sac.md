@@ -1,10 +1,44 @@
-# SAC: protótipo do chat e da caixa de atendimento
+# SAC: chat da loja e caixa de atendimento
 
-Documento técnico do protótipo da seção 7 de `proposta-acervo-categorias-sac.md`.
-Estado: **protótipo** (decidido em 15/12/2026). Funciona de verdade, mas a conversa só passa do
-site para o dashboard **no mesmo navegador**, em duas abas.
+Documento técnico do chat da seção 7 de `proposta-acervo-categorias-sac.md`.
 
-## Como testar
+## Estado atual (21/12/2026, pacote 1 da auditoria)
+
+> Código pronto e testado, ainda não publicado: espera o ok do Thiago (veja `docs/STATUS.md`).
+
+O chat da loja é **só atendimento automático**: a chave `EQUIPE_NO_CHAT` (`src/lib/sac/config.ts`) está
+desligada, porque as conversas ficam no navegador de quem escreve e nunca chegam à equipe.
+- O robô responde o que sabe, sem inventar: nada de situação de pedido, frete calculado, prazo, horário
+  de atendimento ou endereço fictício. Pagamento, frete e reserva mudam conforme `PAGAMENTO_ONLINE`.
+- Quando o assunto precisa de gente (pedido, troca, cobrança, reclamação, venda de livros, "quero falar
+  com alguém", duas mensagens não entendidas, dois "não" ao "Isso resolveu?"), aparece o botão "Chamar no
+  WhatsApp" com a mensagem já escrita, levando o texto da pessoa e o código do pedido. Sem
+  `NEXT_PUBLIC_WHATSAPP_LOJA`, o botão leva ao Instagram (`CONTATO`).
+- Busca no acervo (`buscarLivros` em `consultas.ts`, com `src/lib/busca.ts`): saga, autor, gênero, idade,
+  erros de digitação; mostra "Reservado" e "A combinar". Com o acervo fora do ar, avisa e não mostra
+  livros de exemplo.
+- **"Avise quando chegar" grava de verdade** na tabela `procuram_se` (`adicionarProcuraSe`) e só confirma
+  depois de gravar. Sem conexão, o pedido fica na fila do navegador e é reenviado na próxima visita. O mesmo
+  livro e WhatsApp não são enviados duas vezes na mesma página; se demorar mais de 12 s, o robô avisa que a
+  conexão está lenta e confirma quando terminar. O nome gravado sai sem artigo/preposição em minúscula no
+  começo ("do Monteiro Lobato" vira "livros de Monteiro Lobato").
+- **Código do pedido acompanha a conversa** (`pedidosCitados` em `robo.ts`): depois que a pessoa cita um
+  pedido, toda mensagem pronta para o WhatsApp leva o código e um resumo curto do que ela já disse.
+- Respostas próprias para "A combinar" (assunto `preco`), "a capa é essa mesmo?" (`PERGUNTA_FOTO`), "o livro
+  é usado?" (`PERGUNTA_USADO`), defeito ("veio rasgado", "molhado", "faltando página", "veio outro livro") e
+  cliente bravo (insultos, "kd", "esperando", "faz N dias"): estes dois últimos vão direto ao WhatsApp, sem
+  botões de assunto.
+- A conversa do visitante usa as chaves `sebolinhas:sac:*:v2`; as antigas são apagadas na primeira carga.
+- A tela `/dashboard/atendimento` mostra só **conversas de exemplo** (canal à parte,
+  `sebolinhas:sac:exemplos:v1`, criado só por ela), com a faixa "Dados de exemplo". O menu não mostra
+  contador nem toca aviso.
+
+**Antes de ligar `EQUIPE_NO_CHAT`:** (1) trocar a implementação de `canal.ts` por um servidor que a equipe
+leia (veja "Trocar o canal por um backend real"); (2) pôr o horário real em `HORARIO`/`HORARIO_TEXTO`;
+(3) rever os textos de privacidade em `intencoes.ts`. Ligada, voltam a fila "Aguardando vocês", o recado
+fora do horário, a nota, o contador e os avisos do painel. O resto deste documento descreve esse modo.
+
+## Como testar o modo com a equipe (só com `EQUIPE_NO_CHAT = true`, num ambiente de teste)
 
 1. Abra o site (`/`) numa aba e `/dashboard/atendimento` em outra, no mesmo navegador.
 2. No site, clique no botão verde do canto e converse. Quando o robô passa a conversa para a equipe,
@@ -14,10 +48,7 @@ site para o dashboard **no mesmo navegador**, em duas abas.
    e Encerrar (o site pede a nota de 1 a 5).
 4. **Fora do horário sem mexer no relógio:** abra qualquer página com `?sac-horario=fora`
    (ou `=dentro`; `=auto` volta ao relógio). A escolha fica salva no navegador.
-5. "Recomeçar exemplos (protótipo)", no dashboard, apaga tudo e volta às 5 conversas de exemplo.
-
-Números de pedido úteis (de `src/data/dashboard.ts`): 1053 (enviado), 1054 (pago há 2 dias e não
-postado = atrasado), 1050 (entregue), 9999 (não existe). CEP sem entrega de exemplo: 53990-000.
+5. "Recomeçar exemplos (protótipo)", no dashboard, volta às conversas de exemplo.
 
 ## Arquitetura
 
@@ -34,14 +65,14 @@ site (qualquer página menos /dashboard)        dashboard (/dashboard/**)
 | Arquivo | O que tem |
 |---|---|
 | `src/lib/sac/tipos.ts` | Formato de `Conversa` e `Mensagem` (o contrato com um backend futuro). |
-| `src/lib/sac/config.ts` | **Horário de atendimento** (um lugar só), fuso, nome da atendente, parâmetro de teste. |
+| `src/lib/sac/config.ts` | **`EQUIPE_NO_CHAT`**, `CONTATO` (WhatsApp ou Instagram), horário de atendimento (só vale com a equipe no chat), fuso, nome da atendente, parâmetro de teste. |
 | `src/lib/sac/intencoes.ts` | **Assuntos, gatilhos e todas as respostas do robô** (tabela 7.3 e mensagens 7.2/7.4/7.6). |
 | `src/lib/sac/robo.ts` | Lógica do robô: detectar assunto, desambiguar, "Isso resolveu?" e as regras de passagem 7.4. |
 | `src/lib/sac/texto.ts` | Normalização (acentos, maiúsculas, letras esticadas), tolerância a erros, máscara de cartão/CPF. |
-| `src/lib/sac/consultas.ts` | Consulta de pedido, estimativa de frete (fictícia) e busca no acervo (só leitura). |
+| `src/lib/sac/consultas.ts` | Leitura do texto (código de pedido, CEP, idade, nome do livro) e busca no acervo (`buscarLivros`). Não consulta pedidos nem calcula frete. |
 | `src/lib/sac/canal.ts` | Interface `CanalAtendimento` e a implementação local do protótipo. |
 | `src/lib/sac/acoes.ts` | Ações: enviar, responder com o robô, recado, nota, assumir, devolver, encerrar. |
-| `src/lib/sac/exemplos.ts` | Conversas de exemplo (criadas na primeira abertura do canal). |
+| `src/lib/sac/exemplos.ts` | Conversas de exemplo do painel, criadas só pela tela Atendimento num canal à parte. Os pedidos citados nelas ficam em `src/components/dashboard/atendimento/pedidosDeExemplo.ts`. |
 | `src/components/sac/*` | Widget do site (botão, painel, mensagens, formulário de recado, nota) e `sac.css` (prefixo `.sac-`). |
 | `src/components/dashboard/atendimento/*` | Caixa, contador do menu, respostas prontas e `atendimento.css` (prefixo `.atd-`, dentro de `.painel`). |
 | `src/app/dashboard/atendimento/page.tsx` | A rota da caixa. |
@@ -80,12 +111,15 @@ atributo `data-sac-desviar` e o botão do chat sobe a altura dela.
   radical (`rastre*`); expressões com espaço valem como frase e pesam mais. Erros de 1 letra já são
   aceitos a partir de 5 letras (2 a partir de 9); palavras parecidas demais que não devem disparar
   ficam em `PARECIDAS_DEMAIS` (`texto.ts`).
-- **Listas de regra humana:** `PROBLEMA_PAGAMENTO`, `NAO_RECEBI`, `LIVRO_RARO`, `EXCECAO_RESERVA`.
-- **Quando passa para a equipe:** chamadas a `passar(...)` em `robo.ts`, cada uma com o motivo que
-  aparece no dashboard.
+- **Listas de regra humana:** `PROBLEMA_PAGAMENTO`, `NAO_RECEBI`, `PEDE_CONTATO`.
+- **Mensagens prontas para o WhatsApp:** `PRONTA` em `intencoes.ts`; o botão sai de `comContato` e
+  `levar` em `robo.ts`.
+- **Quando passa para a equipe** (só com `EQUIPE_NO_CHAT`): chamadas a `passar(...)` em `robo.ts`, cada uma
+  com o motivo que aparece no dashboard.
 - **Respostas prontas do dashboard:** `src/components/dashboard/atendimento/respostasProntas.ts`
-  (marcadores `{nome}`, `{pedido}`, `{rastreio}`, `{atendente}`).
-- **Frete fictício e CEPs sem entrega:** `estimarFrete` e `SEM_ENTREGA` em `consultas.ts`.
+  (marcadores `{nome}`, `{pedido}`, `{rastreio}`, `{atendente}`). Campos entre colchetes, como `[prazo]`,
+  ficam em `CAMPOS_A_COMPLETAR`: o envio só sai depois que a atendente os completa. As respostas não
+  prometem prazos que a loja não definiu.
 
 ## Trocar o canal por um backend real
 
@@ -119,12 +153,11 @@ Para produção (ex.: Supabase, a opção da proposta):
   "Ana" é fixa (`ATENDENTE`).
 - Todas as conversas ficam no `localStorage` do navegador, inclusive no site (qualquer visitante
   daquele navegador poderia lê-las). Não use com dados reais.
-- A regra de 12 meses de guarda (7.6) e o "apagar a pedido" não estão automatizados.
-- Frete e endereço de retirada são **fictícios**; prazo de postagem usado para "atrasado": pago há
-  2 dias ou mais sem envio; PAC enviado há mais de 10 dias, SEDEX há mais de 5.
-- Fotos (troca, venda de livros) não são enviadas pelo chat: o robô pede que sigam com a equipe.
-- O "me avise quando chegar" só guarda o WhatsApp na conversa; não dispara aviso nenhum.
+- O chat não consulta pedidos nem calcula frete: esses assuntos vão para o WhatsApp.
+- Fotos (troca, venda de livros) não são enviadas pelo chat: o robô leva ao WhatsApp.
+- O "me avise quando chegar" grava em `procuram_se`; o aviso em si é mandado pela equipe, à mão, pela
+  tela Procuram-se.
 - O link de cada livro encontrado abre a ficha no acervo (`/acervo?livro=<id>`); o link da prateleira
-  leva ao `/acervo` filtrado por gênero ou idade. Ainda não há busca por texto na URL do acervo.
+  leva ao `/acervo` filtrado (busca, gênero ou idade).
 - Avisos (som e notificação) só tocam com alguma tela do dashboard aberta.
 - Os números de acompanhamento da seção 7.8 ainda não têm tela.

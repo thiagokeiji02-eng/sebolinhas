@@ -39,6 +39,13 @@ A sincronização regenera automaticamente:
 - `conteudo/acervo/dashboard-ao-vivo.json` (snapshot completo do painel com livros resolvidos)
 - `conteudo/acervo/DISPONIVEIS.md` e `conteudo/acervo/disponiveis.json` (estoque real `Disponível` / `Reservado` / `Vendido`)
 
+**O repositório é público (pacote 1 da auditoria, 21/12/2026).** Por isso o script só copia uma lista fixa de
+campos, também dentro dos blocos, checklist e prazos. As observações internas dos livros não saem: viram só
+`saga` e `conferir`. "Última edição" mostra só a data, sem quem editou. Antes de gravar, o script procura
+e-mail, telefone, CPF e links com `token=` nos textos. Se achar, **não grava nada** e diz em qual postagem ou
+livro e em qual campo está. Tire o dado do painel (ou troque o link por um sem token) e rode de novo.
+Números longos, como um ISBN sem hífen, podem disparar a trava: escreva com hífens.
+
 ---
 
 ## Como iniciar uma nova produção

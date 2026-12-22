@@ -1,69 +1,142 @@
 # Arquitetura
 
-Visão concisa. Para regras e convenções, veja `AGENTS.md`.
+Visão concisa. Para regras e convenções, veja `AGENTS.md`; para o andamento, `docs/STATUS.md`.
+
+> **21/12/2026:** este arquivo já descreve o código do pacote 1 da auditoria, que ainda espera o ok do Thiago
+> para ser publicado. Até lá, o site no ar e o GitHub seguem a versão anterior (veja `docs/STATUS.md`).
 
 ## Visão geral
-Um único app **Next.js 16 (App Router)**, ainda sem backend. As páginas são renderizadas no servidor
-quando possível; a interatividade fica em Client Components. Os dados de exemplo são módulos
-TypeScript em `src/data/`. O que o usuário cria ou edita fica no `localStorage`.
+Um único app **Next.js 16 (App Router, `cacheComponents`)**, publicado na Vercel. As páginas são
+renderizadas no servidor quando possível; a interatividade fica em Client Components.
 
 ```
 Navegador ──► Next.js (src/app)
-               ├─ Site:      /            /acervo
-               └─ Dashboard: /dashboard/** (layout próprio, sem o chat do site)
+               ├─ Loja:      /   /acervo   /pedido/[codigo]
+               ├─ Painel:    /dashboard/** (login; layout próprio, sem o chat da loja)
+               ├─ Login:     /entrar   /auth/*
+               └─ API:       /api/frete   /api/pagamento/*   /api/capa
                        │
-          src/data/*.ts (dados de exemplo)  +  localStorage (edições)
+   Supabase (banco, login, tempo real)  +  Melhor Envio (frete)  +  Mercado Pago (pagamento)
+                       │
+   localStorage: sacola, chat da loja, fila do "Procuram-se" e rascunhos
 ```
+
+- **No Supabase:** livros, postagens do Conteúdo, "Procuram-se", pedidos feitos no site e perfis da
+  equipe. A loja lê os livros pela view pública `livros_vitrine` (tudo, menos os vendidos).
+- **Ainda de exemplo** (módulos em `src/data/`): Visão geral, Pedidos e as conversas da tela Atendimento.
+  Essas telas mostram a faixa "Dados de exemplo" (`FaixaExemplo.tsx`).
+- **Banco fora do ar:** a loja mostra "Voltamos já" (`VoltamosJa.tsx`) e nunca põe livros de exemplo à
+  venda. Os livros de exemplo só aparecem no desenvolvimento sem Supabase configurado. Acervo vazio (`[]`) é
+  outra coisa: "A estante está vazia por enquanto". A sacola nunca perde livros por falha do banco nem por um
+  catálogo velho de outra aba; ela guarda o último catálogo bom.
+- **Foto da capa:** a loja só usa a foto quando `tem_foto` está marcado e o endereço é um arquivo do site em
+  `/livros/` (`ehFotoPermitida`, `lib/acervo/adaptador.ts`; é o único caminho de capa liberado em
+  `images.localPatterns`). Fora disso, fica a capa provisória de `/api/capa`, com o selo "Capa ilustrativa". Para
+  usar fotos do Supabase Storage, é preciso liberar o domínio em `images.remotePatterns` e mudar essa função.
 
 ## Rotas
 | Rota | O que é |
 |---|---|
-| `/` | Home: abertura, estante "Chegaram agora", categorias, seções institucionais. |
-| `/acervo` | Acervo completo em grade. Filtros na URL: `?genero=`, `?idade=` e outros. |
-| `/dashboard` | Visão geral (KPIs, vendas por mês, categorias, pedidos que precisam de ação). |
-| `/dashboard/acervo`, `/pedidos`, `/clientes`, `/relatorios`, `/configuracoes` | Telas de gestão. |
-| `/dashboard/conteudo` | Postagens das redes: calendário, quadro, lista e linha do tempo. |
-| `/dashboard/conteudo/postagem?id=…` | Página cheia de uma postagem. O id vai na busca da URL porque uma rota `[id]` com `cacheComponents` quebrava o `usePathname` do layout. |
-| `/dashboard/atendimento` | Caixa de atendimento do SAC. |
+| `/` | Home: abertura, estante de novidades, categorias, seções institucionais. |
+| `/acervo` | Acervo completo em grade. Filtros e busca na URL (`?genero=`, `?idade=`, `?q=`…); `?livro=<id>` abre a ficha. |
+| `/pedido/[codigo]` | Situação de um pedido pago pelo site. |
+| `/entrar`, `/auth/confirmar`, `/auth/redefinir`, `/auth/sair` | Login da equipe e redefinição de senha. |
+| `/dashboard` | Visão geral (dados de exemplo). |
+| `/dashboard/acervo`, `/procuram-se`, `/conteudo` | Telas com dados reais do Supabase. |
+| `/dashboard/pedidos`, `/atendimento` | Telas com dados de exemplo. |
+| `/dashboard/clientes`, `/relatorios`, `/configuracoes` | Ainda vazias. |
+| `/dashboard/conteudo/postagem?id=…` | Página cheia de uma postagem. O id vai na busca porque uma rota `[id]` com `cacheComponents` quebrava o `usePathname` do layout. |
+| `/api/frete` | Cotação de frete (Melhor Envio). |
+| `/api/pagamento/criar`, `/api/pagamento/aviso` | Cria o pedido e abre o pagamento; recebe o aviso do Mercado Pago. |
+| `/api/capa` | Capa provisória (SVG) para livro sem foto. |
 
-Não há rotas de API (`route.ts`) ainda. O Google Agenda é chamado direto do navegador, pelo Google
-Identity Services e pela API REST do Calendar.
+O Google Agenda da tela Conteúdo é chamado direto do navegador (Google Identity Services + API do Calendar).
+
+## Acesso ao painel
+- `src/proxy.ts` (com `src/lib/supabase/proxy.ts`) é a barreira principal: sem sessão, `/dashboard/**` vai
+  para `/entrar?proximo=…`. `sanitizarDestino` (`lib/supabase/config.ts`) só aceita voltar para o painel ou
+  para a redefinição de senha.
+- O layout do painel confere de novo no servidor (`obterSessaoServidor`, `lib/supabase/sessao.ts`):
+  sem sessão vai para `/entrar`; conta sem linha em `perfis` vê "Sua conta não tem acesso ao painel"; banco
+  fora mostra "O banco está acordando". **Toda conta da equipe precisa de uma linha em `perfis`.**
+- Os dados ficam protegidos pela RLS do Supabase. Uma tela que passar a ler dados reais no servidor deve
+  chamar `obterSessaoServidor` perto da leitura.
+- Em produção, sem as variáveis do Supabase, o painel fica fechado (503 no proxy e a tela "O painel não
+  está configurado").
+- "Esqueci a senha" mostra a mesma mensagem para qualquer resposta do servidor (só falta de conexão tem
+  texto próprio) e espera 1 minuto entre pedidos.
+- Cabeçalhos de segurança em `next.config.ts`. A `Permissions-Policy` desliga câmera e microfone, entre
+  outros: se um leitor de código de barras for criado, tire `camera` da lista.
+
+## Pagamento pelo site
+- Chave `PAGAMENTO_ONLINE` (`src/data/loja.ts`), ligada só com `NEXT_PUBLIC_PAGAMENTO_ONLINE=ligado`.
+  **Desligada (padrão):** a sacola leva o pedido para o WhatsApp e `/api/pagamento/criar` responde 503.
+  **Ligada:** a sacola vai ao frete e ao Mercado Pago; pedido com livro "A combinar" ou com mais de
+  `LIVROS_POR_PEDIDO` (12) livros segue pelo WhatsApp.
+- As funções do banco ficam nas migrations `20261220120000_pedidos_pagamento.sql` e
+  `20261221120000_pedidos_prazo_e_limites.sql`. A segunda completa a primeira e roda **depois do código
+  publicado** (o código novo funciona com o banco antigo; o contrário não, com mais de 12 livros). A de 20/12
+  não deve ser rodada de novo depois dela.
+- O prazo da reserva conta da criação do pedido e não renova: 30 min para começar a pagar, 60 min com Pix
+  ou forma desconhecida, 3 dias com boleto ou pagamento em análise (decidido pela forma do aviso atual).
+  Pagamento recusado volta ao prazo de 30/60 min. Cobrança vencida ou cancelada devolve os livros na hora.
+- Limites: 12 livros por pedido e 3 pedidos em aberto por WhatsApp, sempre; na Vercel, também limites por
+  origem do acesso.
+- `pedidos_consultar` devolve `conflito`: pagamento aprovado com algum livro já vendido. A página do pedido
+  mostra "Pagamento recebido" e pede contato para a devolução do dinheiro.
+- Reservas vencidas são soltas por `pedidos_liberar_vencidos()`: pelo pg_cron (se ligado), ao criar um
+  pedido e, depois da resposta, quando a loja vê uma reserva vencida (`lib/acervo/servidor.ts`).
+- A tabela privada `privado.pedidos_origem` guarda só um resumo (não o endereço) de onde veio cada pedido,
+  para os limites por origem; a linha é apagada na primeira limpeza depois que o pedido fecha e passa de
+  24 horas. Fora da Vercel o pedido vai sem origem.
 
 ## Modelo de dados
 | Tipo | Arquivo | Campos principais |
 |---|---|---|
-| `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, ano, estado (texto), conservacao (`otimo`/`bom`/`regular`), genero, idade, chegouEm, preco, capa, paginas[4], novidade (calculada: até 15 dias) |
-| `Genero`, `Idade` | `src/data/categorias.ts` | 14 gêneros e 4 faixas de idade; `linkAcervo()` monta os links filtrados |
-| `Procurado` | `src/data/procurados.ts` | buscas de "Procurados agora" (exemplo, depois virá do dashboard) |
-| `Livro`, `Pedido` (gestão) | `src/data/dashboard.ts` | acervo e pedidos de exemplo do dashboard. **Ainda separados do `Livro` da loja**: unificar quando houver banco |
-| `Postagem`, `Etapa`, `Bloco` | `src/data/conteudo.ts` | postagens das redes, 7 etapas (ideia → publicado), blocos do editor, checklist, prazos |
-| `Conversa`, `Mensagem` | `src/lib/sac/tipos.ts` | conversas do SAC; estados `robo` / `esperando` / `atendendo` / `encerrada` |
+| `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, **ano (`null` = não conferido; a loja esconde)**, estado, conservacao, genero, idade, chegouEm, **preco (0 = "A combinar", via `formatarPrecoLivro`)**, **reservado**, capa + **capaReal**, paginas[4] + **paginasReais**, novidade (até 15 dias), saga |
+| `Genero`, `Idade` | `src/data/categorias.ts` | gêneros e faixas de idade; `linkAcervo()` monta os links filtrados |
+| `Procurado` | `src/data/procurados.ts` | atalhos de "Procurados agora"; os que não trazem livro somem sozinhos |
+| `Livro`, `Pedido` (gestão) | `src/data/dashboard.ts` | acervo do painel (ano também pode ser `null`) e pedidos de exemplo |
+| `Postagem`, `Etapa`, `Bloco` | `src/data/conteudo.ts` | postagens das redes, etapas, blocos do editor, checklist, prazos |
+| `Conversa`, `Mensagem` | `src/lib/sac/tipos.ts` | conversas do chat da loja |
+
+Tabelas do Supabase: `livros` (com `situacao` Disponível / Reservado / Vendido e `reserva_ate`),
+`livros_vitrine` (view pública), `postagens`, `etapas_conteudo`, `procuram_se`, `pedidos`, `pedido_itens`,
+`perfis` e o esquema `privado` (sem acesso pela API).
 
 ## Armazenamento no navegador (`localStorage`)
 | Chave | Conteúdo |
 |---|---|
-| `sebolinhas:sacola` | itens da sacola (`src/lib/sacola.ts`) |
-| `sebolinhas:procuram-se:pendentes` | fila de pedidos do "A gente procura para você" que ainda não chegaram à tabela `procuram_se` do Supabase (`src/lib/procuramSe.ts`) |
-| `sebolinhas:conteudo` | postagens editadas no dashboard, com versão de esquema |
-| `sebolinhas:sac:*` | conversas e preferências do SAC (`src/lib/sac/`) |
+| `sebolinhas:sacola` | ids dos livros da sacola (`src/lib/sacola.ts`). Nunca é esvaziada sozinha por falha do banco. |
+| `sebolinhas:dados-compra` | nome, WhatsApp e e-mail digitados no checkout, para a próxima compra |
+| `sebolinhas:pedido-aberto:v1` | código, link da página, prazo e ids dos livros do último pedido pago pelo site ainda esperando pagamento. A sacola mostra "Continuar o pagamento" enquanto o prazo vale e algum livro dele está reservado; a chave sai sozinha quando o pedido é pago, cancelado ou vence. |
+| `sebolinhas:pedido-link:v1` (`sessionStorage`) | hora do último pedido de link de nova senha nesta aba (espera de 1 minuto) |
+| `sebolinhas:procuram-se:*` | fila do "A gente procura para você" e do "avise quando chegar" que ainda não chegou ao Supabase |
+| `sebolinhas:conteudo`, `sebolinhas:conteudo:pendentes` | postagens editadas no painel |
+| `sebolinhas:sac:conversas:v2`, `:minha:v2`, `:lidas:v2` | conversa do visitante no chat da loja. As chaves v1 e sem versão são apagadas na primeira carga. |
+| `sebolinhas:sac:exemplos:v1` | conversas de exemplo da tela Atendimento (só o painel cria) |
+| `sebolinhas:atd:*:v1` | rascunhos e leitura da tela Atendimento |
 
-## SAC
-- `src/lib/sac/intencoes.ts`: os assuntos, os gatilhos (palavras-chave sem acento) e as respostas.
-- `src/lib/sac/robo.ts`: decide a resposta, a desambiguação e quando a conversa passa para uma pessoa.
-- `src/lib/sac/config.ts`: horário de atendimento (num lugar só).
-- `src/lib/sac/canal.ts`: interface `CanalAtendimento` (listar, obter, criar, atualizar, assinar). A
-  implementação atual usa `localStorage` + `BroadcastChannel`. Para produção, troque só esta
-  implementação por um backend em tempo real. Detalhes em `docs/sac.md`.
+## Chat da loja (SAC)
+- Hoje é **só atendimento automático** (`EQUIPE_NO_CHAT = false` em `src/lib/sac/config.ts`): responde o
+  que sabe, acha livros no acervo (`buscarLivros`, com a busca de `src/lib/busca.ts`) e, quando o assunto
+  precisa de uma pessoa, mostra o botão para o WhatsApp da loja com a mensagem pronta (sem número
+  configurado, o Instagram).
+- O "avise quando chegar" grava na tabela `procuram_se`.
+- `src/lib/sac/intencoes.ts`: assuntos, gatilhos e respostas. `robo.ts`: decide a resposta. `canal.ts`:
+  interface `CanalAtendimento`, hoje com `localStorage`. Detalhes e o que falta para ligar a equipe no chat em
+  `docs/sac.md`.
 
 ## Decisões técnicas
-- **`cacheComponents` ligado:** hooks de URL em Client Components ficam dentro de `<Suspense>`.
-- **Next 16 guarda telas visitadas escondidas** e as mostra de novo ao voltar. As animações de entrada
-  do dashboard são em CSS para reiniciarem sozinhas, e `src/app/dashboard/template.tsx` é só um
-  wrapper.
-- **CSS:** Tailwind 4 com tokens em `globals.css`. A regra de turbopack em `next.config.ts` processa
-  todo `*.css` como CSS global, por isso **CSS Modules não funcionam**: use prefixos de classe.
-- **Animações:** motion (`layoutId` para a capa voar até a ficha e dentro dos filtros, springs sem
-  quique) e CSS para entradas. Só `transform`, `opacity`, `clip-path` e traço de SVG.
+- **`cacheComponents` ligado:** dado de pedido (cookies, banco, data de hoje) só dentro de `<Suspense>`;
+  hooks de URL em Client Components também.
+- **Next 16 guarda telas visitadas escondidas** e as mostra de novo ao voltar. As animações de entrada do
+  dashboard são em CSS para reiniciarem sozinhas, e `src/app/dashboard/template.tsx` é só um wrapper. Por
+  isso, evite `id` fixo em componentes que aparecem em várias telas do painel.
+- **CSS:** Tailwind 4 com tokens em `globals.css`. A regra de turbopack em `next.config.ts` processa todo
+  `*.css` como CSS global, por isso **CSS Modules não funcionam**: use prefixos de classe.
+- **Animações:** motion (`layoutId` para a capa voar até a ficha e dentro dos filtros, springs sem quique) e
+  CSS para entradas. Só `transform`, `opacity`, `clip-path` e traço de SVG.
 - **Rolagem:** Lenis no site, desligado com `prefers-reduced-motion` e em telas de toque.
-- **Sem backend por enquanto:** cada funcionalidade que guarda dados isola o armazenamento numa
-  interface pequena, para trocar por API depois sem mexer na interface do usuário.
+- **Repositório público:** `scripts/sincronizar-dashboard-conteudo.mjs` copia para `conteudo/` só uma lista
+  de colunas permitidas (sem observações internas nem logins).
