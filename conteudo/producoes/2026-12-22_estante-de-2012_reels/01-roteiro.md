@@ -1,7 +1,7 @@
 # Roteiro: Estante de 2012
 
 - **Postagem:** `p-2026-12-22-nostalgia-2012` · terça, 22/12/2026, 19h · Reels e TikTok
-- **Status:** aguardando a aprovação do Thiago. Nada foi gravado nem renderizado.
+- **Status:** roteiro aprovado em 21/12. Voz gravada (66,7 s, mais animada que a do Percy) e quadros de prévia em `midia/folha-previa.jpg`, aguardando aprovação do visual. Vídeo completo ainda não renderizado.
 - **Formato:** 9:16, 1080×1920, 30 fps, cerca de 72 s (cada rodada: pista de 4 a 5 s + 3 s de cronômetro) (a duração exata sai da voz)
 - **Ideia (pedido do Thiago, 21/12):** um **jogo de adivinhação**. Cada pista é uma rodada, com o placar **1/6 … 6/6** no alto da tela. No fim vem a pergunta "E aí, quantos livros você acertou?" e depois o **gabarito**, antes do fechamento no sebo.
 - **Livros:** `L028` Crepúsculo · `L033` Fallen · `L111` Sussurro · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
@@ -54,7 +54,7 @@
 
 ## Legendas, voz e som
 - **Legendas:** até 3 palavras por vez, a 64% da altura, com a palavra-chave em verde. Na cena 9, o quadro de respostas já mostra os títulos, então não há legenda. A legenda fica a 64% da altura e o placar no alto: os dois nunca se cruzam.
-- **Voz:** Maven (ElevenLabs), a oficial do `PIPELINE.md`.
+- **Voz:** Edge `pt-BR-AntonioNeural`, mais rápida e aguda que a do Percy (+12 a +18% e +3 a +8 Hz), escolha do Thiago em 21/12 porque a chave da ElevenLabs (Maven) está vazia neste PC. Sem licença comercial explícita. Prévia em `midia/voz-previa.mp3`.
 - **Trilha:** original, com clima de pop eletrônico de 2012 (sintetizador e bateria leve). Não usa música famosa da época, que tem direitos autorais. Fica mais baixa durante o cronômetro, para o tique-taque aparecer, para na pergunta da cena 8 e volta aberta no gabarito.
 - **Efeitos:** chuva, portão, giz, vozes abafadas, vento na neve e grilos. Do jogo: tique-taque rápido em cada cronômetro (mais rápido no último segundo), um "plim" no zero e um acerto por resposta do gabarito.
 
