@@ -1,7 +1,7 @@
 # Roteiro: Estante de 2012
 
 - **Postagem:** `p-2026-12-22-nostalgia-2012` · terça, 22/12/2026, 19h · Reels e TikTok
-- **Status:** roteiro aprovado em 21/12. Voz gravada (66,7 s, mais animada que a do Percy) e quadros de prévia em `midia/folha-previa.jpg`, aguardando aprovação do visual. Vídeo completo ainda não renderizado.
+- **Status:** vídeo v1 entregue em 21/12 (70,9 s, -13,9 LUFS, render na RTX 4050 com NVENC), aguardando a aprovação final do Thiago. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v1.mp4` (cópia local em `midia/`, fora do git) e folha em `midia/folha-v1.jpg`. Trilha: "Upbeat Happy Corporate" (kornevmusic, Pixabay).
 - **Formato:** 9:16, 1080×1920, 30 fps, cerca de 72 s (cada rodada: pista de 4 a 5 s + 3 s de cronômetro) (a duração exata sai da voz)
 - **Ideia (pedido do Thiago, 21/12):** um **jogo de adivinhação**. Cada pista é uma rodada, com o placar **1/6 … 6/6** no alto da tela. No fim vem a pergunta "E aí, quantos livros você acertou?" e depois o **gabarito**, antes do fechamento no sebo.
 - **Livros:** `L028` Crepúsculo · `L033` Fallen · `L111` Sussurro · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
