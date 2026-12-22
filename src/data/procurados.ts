@@ -12,6 +12,8 @@ import type { FaixaPreco } from "@/lib/filtrosAcervo";
  *
  * Cada atalho aplica uma busca de texto, filtros, ou os dois. Ao clicar, ele
  * substitui o que estiver aplicado (é um ponto de partida, não um filtro a mais).
+ * A página só mostra os que trazem algum livro do acervo de agora: ponha aqui o que
+ * existe na estante, porque um atalho sem livros some sozinho.
  */
 export type Procurado = {
   rotulo: string;
@@ -22,14 +24,14 @@ export type Procurado = {
   preco?: FaixaPreco;
 };
 
-const PROCURADOS_EXEMPLO: Procurado[] = [
-  { rotulo: "Machado de Assis", busca: "Machado de Assis" },
+const PROCURADOS: Procurado[] = [
   { rotulo: "Harry Potter", busca: "Harry Potter" },
+  { rotulo: "Percy Jackson", busca: "Percy Jackson" },
   { rotulo: "Livros para 7 anos", idade: ["infantil"] },
-  { rotulo: "Clarice Lispector", busca: "Clarice Lispector" },
+  { rotulo: "Jorge Amado", busca: "Jorge Amado" },
   { rotulo: "Clássicos até R$ 20", genero: ["classicos"], preco: "ate-20" },
 ];
 
 export function procuradosAgora(): Procurado[] {
-  return PROCURADOS_EXEMPLO;
+  return PROCURADOS;
 }

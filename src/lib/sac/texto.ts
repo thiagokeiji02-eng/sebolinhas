@@ -16,6 +16,23 @@ export function palavras(normalizado: string): string[] {
   return normalizado.split(/[\s.-]+/).filter(Boolean);
 }
 
+/** Abreviações de conversa e a palavra que elas valem. */
+const ABREVIACOES: Record<string, string> = {
+  vcs: "voces", ces: "voces", vc: "voce", pra: "para", pro: "para", ta: "esta", eh: "e", q: "que",
+  qnd: "quando", qdo: "quando", qto: "quanto", n: "nao", nn: "nao", naum: "nao", kd: "cade",
+};
+
+/** As palavras da mensagem, com as abreviações por extenso, para comparar com os gatilhos. */
+export function lerPalavras(texto: string): string[] {
+  return palavras(normalizar(texto)).map((p) => ABREVIACOES[p] ?? p);
+}
+
+/** Corta um texto longo, sem partir letra nem emoji ao meio. */
+export function cortar(texto: string, maximo: number): string {
+  const letras = [...texto];
+  return letras.length > maximo ? `${letras.slice(0, maximo - 1).join("").trimEnd()}…` : texto;
+}
+
 /** Distância de edição com troca de letras vizinhas ("pedidp", "rastreoi"). */
 function distancia(a: string, b: string): number {
   const m = a.length;
@@ -36,7 +53,10 @@ function distancia(a: string, b: string): number {
 }
 
 /** Palavras reais que ficam a um erro de um gatilho e não devem disparar nada. */
-const PARECIDAS_DEMAIS = new Set(["frente", "certo", "perto", "carta", "porta", "conta", "toca", "troco", "pessoal", "suporta", "operadora"]);
+const PARECIDAS_DEMAIS = new Set([
+  "frente", "certo", "perto", "carta", "porta", "conta", "toca", "troco", "pessoal", "suporta", "operadora",
+  "tocar", "vende", "vendem", "segura", "aguardar", "professor", "promessas", "casamento", "algum",
+]);
 
 /**
  * Uma palavra digitada bate com um gatilho?
@@ -94,6 +114,8 @@ export function mascararSensiveis(texto: string): { texto: string; cartao: boole
   let saida = texto.replace(/\b(?:\d[ .-]?){12,18}\d\b/g, (trecho) => {
     const digitos = trecho.replace(/\D/g, "");
     if (digitos.length < 13 || digitos.length > 19) return trecho;
+    // Celular com o 55 do Brasil também tem 13 dígitos.
+    if (/^55\d{2}9\d{8}$/.test(digitos)) return trecho;
     // Cartão: passa no Luhn. Na dúvida (16 dígitos seguidos), esconde também.
     if (!luhn(digitos) && digitos.length !== 16) return trecho;
     cartao = true;

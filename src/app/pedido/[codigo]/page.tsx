@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CascaAcervo } from "@/components/acervo/CascaAcervo";
-import { Rodape } from "@/components/Secoes";
+import { INSTAGRAM, Rodape } from "@/components/Secoes";
 import { LimparSacola } from "@/components/pedido/LimparSacola";
 import { formatarPreco } from "@/data/livros";
 import { RETIRADA } from "@/data/loja";
+import { nomeDaForma } from "@/lib/pagamento/mercadoPago";
 import { sincronizarOrder } from "@/lib/pagamento/sincronizar";
 import { consultarPedido, type PedidoPublico } from "@/lib/pedidos/servidor";
+import { linkWhatsappLoja } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Seu pedido · sebolinhas",
@@ -56,12 +58,14 @@ const hora = (iso: string) =>
     minute: "2-digit",
   });
 
-function linkWhatsapp(codigo: string) {
-  const numero = (process.env.NEXT_PUBLIC_WHATSAPP_LOJA ?? "").replace(/\D/g, "");
-  if (numero.length < 10) return null;
-  const texto = `Olá! Fiz o pedido ${codigo} no site do sebolinhas.`;
-  return `https://wa.me/${numero.startsWith("55") ? numero : `55${numero}`}?text=${encodeURIComponent(texto)}`;
-}
+/** Endereço com "%" quebrado não derruba a página: vira "não encontrado". */
+const decodificar = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
 
 async function ConteudoPedido({ params, searchParams }: Props) {
   const { codigo } = await params;
@@ -69,7 +73,7 @@ async function ConteudoPedido({ params, searchParams }: Props) {
   const token = typeof t === "string" ? t : "";
 
   let pedido = await consultarPedido(token);
-  if (!pedido || pedido.codigo !== decodeURIComponent(codigo)) return <NaoEncontrado />;
+  if (!pedido || pedido.codigo !== decodificar(codigo)) return <NaoEncontrado codigo={codigo} />;
 
   // Voltou do Mercado Pago: confere na hora, sem esperar o aviso.
   if (pedido.situacao === "Aguardando pagamento" && pedido.mpOrderId) {
@@ -79,51 +83,117 @@ async function ConteudoPedido({ params, searchParams }: Props) {
   return <Pedido pedido={pedido} />;
 }
 
-function NaoEncontrado() {
+/** Botão de contato com a loja: WhatsApp com a mensagem pronta ou, sem o número configurado, o Instagram. */
+function BotaoContato({ mensagem, destaque }: { mensagem: string; destaque: boolean }) {
+  const whatsapp = linkWhatsappLoja(mensagem);
+  return (
+    <a
+      href={whatsapp ?? INSTAGRAM}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`pressionavel inline-flex h-12 items-center justify-center rounded-m px-5 font-semibold ${
+        destaque
+          ? "bg-verde-acao text-superficie hover:bg-verde-acao-hover"
+          : "border border-borda bg-superficie text-texto hover:bg-superficie-2"
+      }`}
+    >
+      Falar com a gente no {whatsapp ? "WhatsApp" : "Instagram"}
+      <span className="sr-only"> (abre em nova aba)</span>
+    </a>
+  );
+}
+
+const BOTAO_PRINCIPAL =
+  "pressionavel inline-flex h-12 items-center justify-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover";
+
+function NaoEncontrado({ codigo }: { codigo: string }) {
+  // O código vem do endereço: só entra na mensagem se tiver o formato de um código de pedido.
+  const talvez = decodificar(codigo).trim().toUpperCase();
+  const mensagem = /^SB-\d{1,9}$/.test(talvez)
+    ? `Olá! Não consegui abrir o pedido ${talvez} no site do sebolinhas.`
+    : "Olá! Não consegui abrir meu pedido no site do sebolinhas.";
   return (
     <div>
       <h1 className="titulo text-[32px] leading-10">Pedido não encontrado</h1>
       <p className="mt-3 text-lg leading-7 text-texto-2">
-        Confira se o endereço está completo, do jeito que veio do Mercado Pago. Se precisar, fale com a gente.
+        O link pode estar incompleto. Abra de novo o link inteiro do seu pedido ou fale com a gente, que conferimos
+        para você.
       </p>
-      <Link
-        href="/acervo"
-        className="pressionavel mt-6 inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
-      >
-        Voltar ao acervo
-      </Link>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <BotaoContato mensagem={mensagem} destaque />
+        <Link href="/acervo" className="pressionavel inline-flex h-12 items-center justify-center rounded-m border border-borda bg-superficie px-5 font-semibold text-texto hover:bg-superficie-2">
+          Voltar ao acervo
+        </Link>
+      </div>
     </div>
   );
 }
 
 function Pedido({ pedido }: { pedido: PedidoPublico }) {
   const pago = pedido.situacao === "Pago" || pedido.situacao === "Enviado" || pedido.situacao === "Entregue";
-  const emAnalise =
-    pedido.situacao === "Aguardando pagamento" && /^(action_required|processing|in_review)/.test(pedido.mpStatus ?? "");
-  const whatsapp = linkWhatsapp(pedido.codigo);
   const reservaValendo = pedido.reservaValendo;
+  const aberto = pedido.situacao === "Aguardando pagamento" && reservaValendo;
+  const mp = pedido.mpStatus ?? "";
+  const forma = pedido.formaPagamento ? nomeDaForma(pedido.formaPagamento) : "";
+  // Análise de verdade: antifraude do Mercado Pago, ou cartão (ou outra forma que não seja Pix nem boleto)
+  // sendo processado. Pix ou boleto gerado e ainda não pago é "falta pagar".
+  const emAnalise =
+    aberto &&
+    (/^in_review|pending_review/.test(mp) || (mp.startsWith("processing") && forma !== "" && forma !== "Pix" && forma !== "Boleto"));
+  const faltaPagar = aberto && !emAnalise && /^(action_required|processing)/.test(mp);
+  const linkPagamento = aberto && !emAnalise ? pedido.checkoutUrl : null;
+  // Sem o número configurado, o contato é o Instagram.
+  const mensagem = `Olá! Fiz o pedido ${pedido.codigo} no site do sebolinhas.`;
+  const canal = linkWhatsappLoja(mensagem) ? "WhatsApp" : "Instagram";
+  const retirada = pedido.entrega === "retirada";
+  const rastreioEmDestaque = pedido.situacao === "Enviado" && !retirada && pedido.rastreio ? pedido.rastreio : null;
 
   let titulo: string;
   let texto: string;
   let tom: "sucesso" | "aviso" | "neutro";
-  if (pago) {
+  if (pedido.situacao === "Pago" && pedido.conflito) {
+    // Pagou, mas algum livro já tinha outro destino: a devolução é combinada com a loja.
+    titulo = "Pagamento recebido";
+    texto = `O pagamento chegou, mas um ou mais livros deste pedido já não estavam disponíveis. Fale com a gente pelo ${canal} para receber o dinheiro de volta.`;
+    tom = "aviso";
+  } else if (pedido.situacao === "Enviado" && retirada) {
+    titulo = "Seus livros estão separados";
+    texto = `Combine a retirada com a gente pelo ${canal}.`;
+    tom = "sucesso";
+  } else if (pedido.situacao === "Enviado") {
+    titulo = "Seu pedido foi enviado";
+    texto = rastreioEmDestaque
+      ? "Seus livros estão a caminho. Acompanhe a entrega com o código de rastreio abaixo."
+      : `Seus livros estão a caminho. Se quiser o código de rastreio, peça para a gente pelo ${canal}.`;
+    tom = "sucesso";
+  } else if (pedido.situacao === "Entregue") {
+    titulo = "Pedido entregue";
+    texto = `Seus livros foram entregues. Boa leitura! Se algo não estiver certo, fale com a gente pelo ${canal}.`;
+    tom = "sucesso";
+  } else if (pago) {
     titulo = "Pagamento aprovado!";
-    texto =
-      pedido.entrega === "retirada"
-        ? "Já estamos separando seus livros. Combine a retirada com a gente pelo WhatsApp."
-        : "Já estamos separando seus livros. Avisamos pelo WhatsApp quando forem enviados.";
+    texto = retirada
+      ? `Já estamos separando seus livros. Combine a retirada com a gente pelo ${canal}.`
+      : `Já estamos separando seus livros. Quando eles forem postados, esta página mostra o código de rastreio. Qualquer dúvida, fale com a gente pelo ${canal}.`;
     tom = "sucesso";
   } else if (pedido.situacao === "Cancelado") {
     titulo = "Pedido cancelado";
-    texto = "A reserva venceu antes do pagamento, e os livros voltaram para a vitrine.";
+    texto = "O pagamento não foi concluído, e os livros voltaram para a vitrine.";
     tom = "neutro";
   } else if (emAnalise) {
     titulo = "Pagamento em análise";
-    texto = `Assim que o Mercado Pago confirmar, avisamos você. Seus livros ficam guardados até ${hora(pedido.reservaAte)}.`;
+    texto = `Assim que o Mercado Pago confirmar, esta página mostra o resultado. Seus livros ficam guardados até ${hora(pedido.reservaAte)} (horário de Brasília).`;
+    tom = "aviso";
+  } else if (faltaPagar) {
+    titulo = "Falta pagar";
+    const doQue = forma === "Pix" ? " do Pix" : forma === "Boleto" ? " do boleto" : "";
+    texto = `O pagamento${doQue} ainda não chegou. Seus livros ficam guardados até ${hora(pedido.reservaAte)} (horário de Brasília).${
+      linkPagamento ? "" : ` Se precisar do link de pagamento, fale com a gente pelo ${canal}.`
+    }`;
     tom = "aviso";
   } else if (reservaValendo) {
     titulo = "Pagamento não concluído";
-    texto = pedido.checkoutUrl
+    texto = linkPagamento
       ? `Seus livros continuam separados até ${hora(pedido.reservaAte)} (horário de Brasília). Você pode tentar de novo.`
       : `Seus livros continuam separados até ${hora(pedido.reservaAte)} (horário de Brasília). Fale com a gente para concluir.`;
     tom = "aviso";
@@ -144,14 +214,19 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
       <p className={`mt-4 rounded-m px-4 py-3 text-base leading-6 ${corFaixa}`} role="status">
         {texto}
       </p>
+      {rastreioEmDestaque && (
+        <div className="mt-4 rounded-m border border-borda bg-superficie px-4 py-3">
+          <p className="text-sm text-texto-2">Código de rastreio</p>
+          <p className="mt-1 text-xl leading-7 font-semibold tracking-wide break-all text-texto select-all">
+            {rastreioEmDestaque}
+          </p>
+        </div>
+      )}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        {!pago && pedido.situacao === "Aguardando pagamento" && pedido.checkoutUrl && !emAnalise && (
-          <a
-            href={pedido.checkoutUrl}
-            className="pressionavel inline-flex h-12 items-center justify-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
-          >
-            Tentar de novo ({formatarPreco(pedido.total)})
+        {linkPagamento && (
+          <a href={linkPagamento} className={BOTAO_PRINCIPAL}>
+            {faltaPagar ? "Voltar ao pagamento" : `Tentar de novo (${formatarPreco(pedido.total)})`}
           </a>
         )}
         {emAnalise && (
@@ -162,29 +237,12 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
             Atualizar
           </a>
         )}
-        {whatsapp && (pago || pedido.situacao === "Aguardando pagamento") && (
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`pressionavel inline-flex h-12 items-center justify-center rounded-m px-5 font-semibold ${
-              pago
-                ? "bg-verde-acao text-superficie hover:bg-verde-acao-hover"
-                : "border border-borda bg-superficie text-texto hover:bg-superficie-2"
-            }`}
-          >
-            Falar com a gente no WhatsApp
-            <span className="sr-only"> (abre em nova aba)</span>
-          </a>
-        )}
         {(pedido.situacao === "Cancelado" || (!pago && !reservaValendo && !emAnalise)) && (
-          <Link
-            href="/acervo"
-            className="pressionavel inline-flex h-12 items-center justify-center rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
-          >
+          <Link href="/acervo" className={BOTAO_PRINCIPAL}>
             Voltar ao acervo
           </Link>
         )}
+        <BotaoContato mensagem={mensagem} destaque={pago} />
       </div>
 
       <section aria-labelledby="resumo" className="mt-10 rounded-g border border-borda bg-superficie p-5">
@@ -219,15 +277,18 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
           </div>
         </dl>
         <p className="mt-4 text-sm leading-6 text-texto-2">
-          {pedido.entrega === "retirada"
-            ? `Retirada: ${RETIRADA.endereco}, CEP ${RETIRADA.cep}. ${RETIRADA.horario}.`
-            : pedido.fretePrazo
-              ? `Entrega em ${pedido.fretePrazo}, contados a partir do envio.`
-              : null}
+          {pedido.entrega === "retirada" ? (
+            <>
+              Retirada: {RETIRADA.endereco}, {RETIRADA.cidade}, <span className="whitespace-nowrap">CEP {RETIRADA.cep}</span>.{" "}
+              {RETIRADA.horario}.
+            </>
+          ) : pedido.fretePrazo ? (
+            `Entrega em ${pedido.fretePrazo}, contados a partir do envio.`
+          ) : null}
           {pedido.formaPagamento
-            ? ` ${pedido.situacao === "Aguardando pagamento" || pedido.situacao === "Cancelado" ? "Forma de pagamento" : "Pago com"}: ${pedido.formaPagamento}.`
+            ? ` ${pedido.situacao === "Aguardando pagamento" || pedido.situacao === "Cancelado" ? "Forma de pagamento" : "Pago com"}: ${nomeDaForma(pedido.formaPagamento)}.`
             : ""}
-          {pedido.rastreio ? ` Rastreio: ${pedido.rastreio}.` : ""}
+          {pedido.rastreio && !rastreioEmDestaque ? ` Rastreio: ${pedido.rastreio}.` : ""}
         </p>
       </section>
       <p className="mt-6 text-sm text-texto-3">Guarde este link para acompanhar o pedido.</p>

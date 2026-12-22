@@ -140,6 +140,20 @@ export function ehCapaPlaceholder(url: string | null | undefined): boolean {
   return !url || url.startsWith("/livros/exemplo-");
 }
 
+/**
+ * Foto que a loja consegue mostrar: arquivo do próprio site em `/livros/` (o único caminho de capa
+ * liberado em `images.localPatterns`, no next.config.ts). Outro endereço quebraria a imagem; aí a loja
+ * fica com a capa provisória.
+ */
+export function ehFotoPermitida(url: string | null | undefined): url is string {
+  return !!url && url.startsWith("/livros/") && !url.includes("..") && !/[\s\\?#]/.test(url);
+}
+
+/** Página de exemplo, igual em todos os livros (e não uma foto deste exemplar). */
+export function ehPaginaExemplo(url: string): boolean {
+  return url.startsWith("/livros/paginas-exemplo/");
+}
+
 /** Extrai "Saga: <Nome>" ou "Coleção <Nome>" do campo observacoes (antes do primeiro "·"). */
 export function extrairSaga(observacoes: string | null | undefined): string | undefined {
   if (!observacoes) return undefined;
@@ -192,25 +206,28 @@ export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE
     paginasBanco[3] || PAGINAS_EXEMPLO[3],
   ];
   const dias = diasDesde(r.entrada, hojeRef);
-  const capa =
-    !r.tem_foto || ehCapaPlaceholder(r.capa_url)
-      ? urlCapaGenerica({ id: r.id, titulo: r.titulo, autor: r.autor, categoria: r.categoria })
-      : r.capa_url!;
+  const capaReal = r.tem_foto && !ehCapaPlaceholder(r.capa_url) && ehFotoPermitida(r.capa_url);
+  const capa = capaReal
+    ? r.capa_url!
+    : urlCapaGenerica({ id: r.id, titulo: r.titulo, autor: r.autor, categoria: r.categoria });
 
   return {
     id: r.id,
     titulo: r.titulo,
     autor: r.autor,
     editora: r.editora || "",
-    ano: r.ano ?? 2000,
+    ano: r.ano,
     estado: r.estado,
     conservacao: r.conservacao ?? conservacaoDeEstado(r.estado),
     genero: categoriaParaGenero(r.categoria, r.genero),
     idade: (r.idade || "adulto") as Idade,
     chegouEm: r.entrada,
     preco: Number(r.preco),
+    reservado: r.situacao === "Reservado",
     capa,
+    capaReal,
     paginas,
+    paginasReais: !paginas.some(ehPaginaExemplo),
     proporcao: 472 / 684,
     altura: Number(r.altura) || 0.94,
     novidade: dias >= 0 && dias <= DIAS_NOVIDADE,
@@ -230,7 +247,7 @@ export function bancoParaLivroPainel(r: RegistroLivroBanco): LivroPainel {
     entrada: r.entrada,
     foto: r.tem_foto,
     editora: r.editora || "",
-    ano: r.ano ?? 2000,
+    ano: r.ano,
     reservaAte: r.reserva_ate ?? undefined,
     reservadoPara: r.reservado_para ?? undefined,
   };

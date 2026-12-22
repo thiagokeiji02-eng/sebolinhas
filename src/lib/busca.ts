@@ -6,7 +6,8 @@ import type { Livro } from "@/data/livros";
  *  - acentos, maiúsculas e pontuação: "\"Dom Casmurro,\"" acha "Dom Casmurro";
  *  - iniciais com ponto: "j.k." e "J. K." viram "jk" (como "J.K. Rowling");
  *  - erros de digitação: "harry poter", "dom casmuro" (distância de edição curta);
- *  - nome de categoria: "culinaria" traz os livros de Culinária.
+ *  - nome de categoria: "culinaria" traz os livros de Culinária;
+ *  - nome de saga ou coleção: "percy jackson" traz os volumes, mesmo sem o nome no título.
  * Quando nada bate, quisDizer() acha a aproximação mais parecida por trigramas.
  */
 
@@ -74,9 +75,13 @@ function tolerancia(palavra: string) {
   return 2;
 }
 
-/** A palavra buscada bate com alguma palavra do texto, com tolerância a erro de digitação. */
-function palavraCombina(palavra: string, texto: string, palavrasTexto: string[]) {
+/**
+ * A palavra buscada bate com alguma palavra do texto, com tolerância a erro de digitação.
+ * `exato`: sem tolerância (só o que está escrito igual).
+ */
+function palavraCombina(palavra: string, texto: string, palavrasTexto: string[], exato = false) {
   if (texto.includes(palavra)) return true;
+  if (exato) return false;
   const tol = tolerancia(palavra);
   if (tol === 0) return false;
   return palavrasTexto.some((w) => {
@@ -96,7 +101,7 @@ function textoDoLivro(livro: Livro) {
   let c = cache.get(livro);
   if (!c) {
     const texto = normalizar(
-      `${livro.titulo} ${livro.autor} ${livro.editora} ${NOME_GENERO.get(livro.genero) ?? ""} ${NOME_IDADE.get(livro.idade) ?? ""}`,
+      `${livro.titulo} ${livro.autor} ${livro.editora} ${livro.saga ?? ""} ${NOME_GENERO.get(livro.genero) ?? ""} ${NOME_IDADE.get(livro.idade) ?? ""}`,
     );
     c = { texto, palavras: texto.split(" ") };
     cache.set(livro, c);
@@ -104,12 +109,20 @@ function textoDoLivro(livro: Livro) {
   return c;
 }
 
-/** true se todas as palavras do termo aparecem (ou quase) no título, autor, editora ou categoria. */
-export function livroCombina(livro: Livro, termo: string) {
+/** true se todas as palavras do termo aparecem (ou quase) no título, autor, editora, saga ou categoria. */
+export function livroCombina(livro: Livro, termo: string, exato = false) {
   const palavras = normalizar(termo).split(" ").filter(Boolean);
   if (palavras.length === 0) return true;
   const { texto, palavras: doLivro } = textoDoLivro(livro);
-  return palavras.every((p) => palavraCombina(p, texto, doLivro));
+  return palavras.every((p) => palavraCombina(p, texto, doLivro, exato));
+}
+
+/**
+ * Se algum livro da lista bate com o termo escrito igual, a busca fica só no exato: assim "os imortais"
+ * não traz "Os Instrumentos Mortais". A tolerância a erro vale quando nada bate igual ("persy jakson").
+ */
+export function buscaExata(lista: Livro[], termo: string) {
+  return normalizar(termo).length > 0 && lista.some((l) => livroCombina(l, termo, true));
 }
 
 /** Quanto menor, mais relevante: título que começa com o termo vem primeiro; aproximações por último. */
@@ -153,8 +166,9 @@ export function sugerir(lista: Livro[], termo: string): Sugestoes {
   const t = normalizar(termo);
   if (t.length < 2) return SUGESTOES_VAZIAS;
 
+  const exato = buscaExata(lista, t);
   const achados = lista
-    .filter((l) => livroCombina(l, t))
+    .filter((l) => livroCombina(l, t, exato))
     .sort((a, b) => relevancia(a, t) - relevancia(b, t) || a.titulo.localeCompare(b.titulo, "pt-BR"));
 
   const autores: string[] = [];
@@ -206,7 +220,7 @@ function melhorTrecho(termo: string, nome: string) {
 }
 
 /**
- * A aproximação mais parecida com o termo entre títulos, autores e categorias,
+ * A aproximação mais parecida com o termo entre títulos, autores, sagas e categorias,
  * para oferecer "Você quis dizer …?" quando a busca não acha nada. null se nada
  * chega perto o bastante.
  */
@@ -217,6 +231,7 @@ export function quisDizer(lista: Livro[], termo: string): string | null {
   for (const l of lista) {
     nomes.add(l.titulo);
     nomes.add(l.autor);
+    if (l.saga) nomes.add(l.saga);
   }
   GENEROS.forEach((g) => nomes.add(g.nome));
   IDADES.forEach((i) => nomes.add(i.nome));

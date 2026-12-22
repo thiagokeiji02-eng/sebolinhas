@@ -4,7 +4,7 @@ import { IconeInstagram, IconeSeta } from "./Icones";
 import { Revelar, RevelarGrupo, RevelarItem } from "./Revelar";
 import { SeletorCategorias } from "./categorias/SeletorCategorias";
 import { GENEROS, IDADES } from "@/data/categorias";
-import { livros as livrosExemplo, type Livro } from "@/data/livros";
+import type { Livro } from "@/data/livros";
 
 /* Seções fixas da página inicial, na ordem do guia de marca (página 12). */
 
@@ -49,10 +49,10 @@ export function Abertura() {
 
 /**
  * 4. Categorias: seletor [Tipo de história | Idade do leitor] com cartões que levam
- * ao acervo já filtrado. Contagens e capas saem do acervo (livros.ts); os gêneros
+ * ao acervo já filtrado. Contagens e capas saem do acervo carregado do banco; os gêneros
  * aparecem do que tem mais livros para o que tem menos (empate: ordem de GENEROS).
  */
-export function Categorias({ livros = livrosExemplo }: { livros?: Livro[] }) {
+export function Categorias({ livros }: { livros: Livro[] }) {
   const generos = GENEROS.map((g, ordem) => {
     const doGenero = livros.filter((l) => l.genero === g.slug);
     return { ...g, ordem, total: doGenero.length, capas: doGenero.slice(0, 3).map((l) => l.capa) };
@@ -93,7 +93,7 @@ export function QuemEsta() {
           <p>Sou literalmente apaixonada por livros.</p>
           <p>
             Meu grande sonho sempre foi passar a maior parte do meu tempo lendo e falando sobre eles. O sebolinhas
-            nasceu desse sonho: os livros daqui são do meu acervo, guardados há mais de 15 anos e escolhidos um a um.
+            nasceu desse sonho: os livros daqui são do nosso acervo, guardados há mais de 15 anos e escolhidos um a um.
           </p>
         </RevelarItem>
         <RevelarItem>
@@ -109,15 +109,15 @@ export function QuemEsta() {
 const PASSOS = [
   {
     titulo: "Você escolhe pelo site",
-    texto: "Cada exemplar tem foto de verdade, o estado descrito e preço justo.",
+    texto: "Cada exemplar é único, com o estado informado e preço justo.",
   },
   {
-    titulo: "Eu confiro o estado",
-    texto: "Antes de enviar, olho o livro de novo e embalo com cuidado.",
+    titulo: "A gente confere o estado",
+    texto: "Antes de enviar, olhamos o livro de novo e embalamos com cuidado.",
   },
   {
     titulo: "Você recebe em casa",
-    texto: "O frete é calculado pelo CEP antes de fechar a sacola.",
+    texto: "O frete é calculado pelo seu CEP antes de você pagar.",
   },
 ];
 
@@ -128,7 +128,7 @@ export function ComoFunciona() {
       <Revelar>
         <p className="sobretitulo text-verde-acao">Como funciona</p>
         <h2 id="titulo-como" className="titulo mt-3 text-[26px] leading-[34px] md:text-[32px] md:leading-10">
-          Do meu acervo para a sua estante.
+          Do nosso acervo para a sua estante.
         </h2>
       </Revelar>
       <RevelarGrupo como="ol" className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
@@ -161,7 +161,7 @@ export function Convite() {
           Qual livro você está procurando?
         </h2>
         <p className="mx-auto mt-3 max-w-[48ch] text-texto-2">
-          Se não estiver na estante, me conta. Eu procuro no acervo e te aviso.
+          Se não estiver na estante, conta para a gente. Procuramos no acervo e te avisamos.
         </p>
         <a
           href={INSTAGRAM}
@@ -170,7 +170,7 @@ export function Convite() {
           className="pressionavel mt-8 inline-flex h-12 items-center gap-2 rounded-m border-[1.5px] border-verde-acao bg-superficie px-5 font-semibold text-verde-acao hover:bg-verde-suave"
         >
           <IconeInstagram />
-          Me chama no Instagram
+          Chame a gente no Instagram
         </a>
       </Revelar>
     </section>

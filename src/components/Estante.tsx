@@ -5,14 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { formatarPreco, type Livro } from "@/data/livros";
+import { formatarPrecoLivro, type Livro } from "@/data/livros";
 import { Capa } from "./Capa";
-import { SeloEstado, SeloNovidade } from "./SeloEstado";
+import { SeloEstado, SeloNovidade, SeloReservado } from "./SeloEstado";
 import { IconeSeta } from "./Icones";
 import { EASE_MARCA } from "./movimento";
 
@@ -56,6 +55,23 @@ function useToque() {
   return toque;
 }
 
+/**
+ * "Reduzir movimento" do sistema. Como o useToque, começa falso no servidor e na primeira
+ * renderização do navegador e só depois assume a preferência: assim o HTML do servidor
+ * e o do navegador batem (sem aviso de hidratação).
+ */
+function useReduzirMovimento() {
+  const [reduzir, setReduzir] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const atualizar = () => setReduzir(mq.matches);
+    atualizar();
+    mq.addEventListener("change", atualizar);
+    return () => mq.removeEventListener("change", atualizar);
+  }, []);
+  return reduzir;
+}
+
 /** Curva em sino: 1 no centro do mouse, 0 a partir de ALCANCE. */
 function sino(d: number) {
   const a = Math.abs(d);
@@ -95,7 +111,7 @@ type Props = {
 
 export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
   const toque = useToque();
-  const reduzir = useReducedMotion() ?? false;
+  const reduzir = useReduzirMovimento();
   const [destaque, setDestaque] = useState<Destaque>(null);
   // Livros + cartão do fim, para a lupa tratar o cartão como mais um volume.
   const itens = useMemo(() => (fim ? [...livros, FIM] : livros), [livros, fim]);
@@ -342,7 +358,7 @@ function LivroNaEstante({ livro, oculto, onAbrir, onDestaque, onFoco, onSaida, .
       ref={ref}
       type="button"
       data-livro={livro.id}
-      aria-label={`${livro.titulo}, ${livro.autor}, ${formatarPreco(livro.preco)}${livro.novidade ? ", chegou agora" : ""}`}
+      aria-label={`${livro.titulo}, ${livro.autor}, ${formatarPrecoLivro(livro.preco)}${livro.novidade ? ", chegou agora" : ""}${livro.reservado ? ", reservado" : ""}`}
       onClick={() => ref.current && onAbrir(livro, ref.current)}
       onMouseEnter={() => onDestaque(livro)}
       onFocus={() => {
@@ -413,12 +429,18 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
         >
           <p className="titulo text-[22px] leading-[30px] md:text-2xl md:leading-8">{livro.titulo}</p>
           <p className="mt-1 text-sm text-texto-2">
-            {livro.autor}, <span className="tabular-nums">{livro.ano}</span>
+            {livro.autor}
+            {livro.ano && (
+              <>
+                , <span className="tabular-nums">{livro.ano}</span>
+              </>
+            )}
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-            {livro.novidade && <SeloNovidade />}
+            {/* Um dos dois, para tudo caber numa linha no celular: aqui a novidade já é o título da seção. */}
+            {livro.reservado ? <SeloReservado /> : livro.novidade && <SeloNovidade />}
             <SeloEstado estado={livro.estado} />
-            <p className="text-lg font-semibold tabular-nums">{formatarPreco(livro.preco)}</p>
+            <p className="text-lg font-semibold tabular-nums">{formatarPrecoLivro(livro.preco)}</p>
           </div>
         </motion.div>
       ) : destaque === "fim" ? (

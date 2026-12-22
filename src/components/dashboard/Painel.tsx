@@ -27,16 +27,16 @@ import { LogoProvisorio } from "./LogoProvisorio";
 import { ContadorAtendimento } from "./atendimento/ContadorAtendimento";
 import { ContadorProcuramSe } from "./procuram-se/ContadorProcuramSe";
 import { MOLA, sessao } from "./movimento";
-import { pedidos, perguntas } from "@/data/dashboard";
+import { EQUIPE_NO_CHAT } from "@/lib/sac/config";
 import { obterClienteNavegador } from "@/lib/supabase/cliente";
 
-const paraEnviar = pedidos.filter((p) => p.situacao === "Pago").length;
-
+// O menu e o sino aparecem em todas as telas: só mostram número de verdade (hoje, o do Procuram-se).
+// O do Atendimento volta com EQUIPE_NO_CHAT; os de Pedidos e do sino, quando lerem dados reais.
 const itens = [
   { href: "/dashboard", rotulo: "Visão geral", Icone: LayoutDashboard },
   { href: "/dashboard/acervo", rotulo: "Acervo", Icone: LibraryBig },
   { href: "/dashboard/procuram-se", rotulo: "Procuram-se", Icone: BookSearch },
-  { href: "/dashboard/pedidos", rotulo: "Pedidos", Icone: ShoppingBag, contador: paraEnviar },
+  { href: "/dashboard/pedidos", rotulo: "Pedidos", Icone: ShoppingBag },
   { href: "/dashboard/atendimento", rotulo: "Atendimento", Icone: MessagesSquare },
   { href: "/dashboard/conteudo", rotulo: "Conteúdo", Icone: CalendarDays },
   { href: "/dashboard/clientes", rotulo: "Clientes", Icone: Users },
@@ -322,9 +322,8 @@ export function Painel({ children }: { children: ReactNode }) {
           <nav className="menu__nav">
             <LayoutGroup id="menu">
               <ul>
-                {itens.map(({ href, rotulo, Icone, ...resto }) => {
+                {itens.map(({ href, rotulo, Icone }) => {
                   const eAtivo = ativo(href);
-                  const contador = "contador" in resto ? resto.contador : undefined;
                   return (
                     <li key={href}>
                       <Link
@@ -344,12 +343,7 @@ export function Painel({ children }: { children: ReactNode }) {
                         )}
                         <Icone size={20} strokeWidth={1.75} aria-hidden="true" />
                         <span className="menu__rotulo">{rotulo}</span>
-                        {contador ? (
-                          <span className="menu__contador" aria-label={`${contador} para enviar`}>
-                            {contador}
-                          </span>
-                        ) : null}
-                        {href === "/dashboard/atendimento" && <ContadorAtendimento />}
+                        {href === "/dashboard/atendimento" && EQUIPE_NO_CHAT && <ContadorAtendimento />}
                         {href === "/dashboard/procuram-se" && <ContadorProcuramSe />}
                       </Link>
                     </li>
@@ -409,13 +403,10 @@ export function Painel({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 className="botao-icone barra__sino"
-                aria-label={`Notificações: ${perguntas.length + paraEnviar} novas`}
+                aria-label="Notificações"
                 title="Notificações"
               >
                 <Bell size={20} strokeWidth={1.75} aria-hidden="true" />
-                <span className="barra__ponto" aria-hidden="true">
-                  {perguntas.length + paraEnviar}
-                </span>
               </button>
               <div ref={contaCaixaRef} className="barra__conta-caixa">
                 <button

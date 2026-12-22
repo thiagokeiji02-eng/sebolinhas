@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Plus } from "lucide-react";
 import { indicadores } from "@/data/dashboard";
 import { CabecalhoPagina } from "@/components/dashboard/CabecalhoPagina";
 import { CartaoSemana } from "@/components/dashboard/CartaoSemana";
 import { FaixaAlertas } from "@/components/dashboard/FaixaAlertas";
+import { FaixaExemplo } from "@/components/dashboard/FaixaExemplo";
 import { GraficoCategorias } from "@/components/dashboard/GraficoCategorias";
 import { GraficoVendasMes } from "@/components/dashboard/GraficoVendasMes";
 import { Kpi } from "@/components/dashboard/Kpi";
@@ -15,20 +17,23 @@ export const metadata: Metadata = { title: "Visão geral" };
 export default function VisaoGeral() {
   return (
     <>
+      {/* A faixa vem antes do cabeçalho: no celular, os botões dele ficariam acima do aviso. */}
+      <FaixaExemplo>
+        Os números e as listas desta tela são inventados, só para mostrar como ela vai ficar. Os dados de
+        verdade estão em{" "}
+        <span className="faixa-exemplo__links">
+          <Link href="/dashboard/acervo">Acervo</Link>, <Link href="/dashboard/conteudo">Conteúdo</Link> e{" "}
+          <Link href="/dashboard/procuram-se">Procuram-se</Link>.
+        </span>
+      </FaixaExemplo>
+
       <CabecalhoPagina
-        antes="Terça-feira, 15 de dezembro"
-        titulo="Bom dia"
-        descricao="Quatro pacotes para postar e três leitores esperando resposta."
+        titulo="Visão geral"
         acoes={
-          <>
-            <p className="atualizado texto-3">
-              Atualizado às <span className="tabular">08:40</span>
-            </p>
-            <button type="button" className="botao botao--principal">
-              <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
-              Cadastrar livro
-            </button>
-          </>
+          <button type="button" className="botao botao--principal">
+            <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
+            Cadastrar livro
+          </button>
         }
       />
 

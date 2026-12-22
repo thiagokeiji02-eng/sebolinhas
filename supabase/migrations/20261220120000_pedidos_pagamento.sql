@@ -1,3 +1,6 @@
+-- ATENÇÃO: depois que a 20261221120000_pedidos_prazo_e_limites.sql for rodada, não rode esta de novo:
+-- ela volta as funções de pedidos para a versão antiga. Se rodar, rode a 20261221120000 logo em seguida.
+--
 -- Pedidos reais e reserva de livros para o pagamento online (Mercado Pago), fase 2.
 -- Proposta: docs/proposta-pagamento-mercado-pago.md (aprovada pelo Thiago em 20/12/2026).
 --

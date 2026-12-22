@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useDeferredValue, useId, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { formatarPreco, type Livro } from "@/data/livros";
+import { formatarPrecoLivro, type Livro } from "@/data/livros";
 import { sugerir, type CategoriaSugerida } from "@/lib/busca";
 import { IconeLupa } from "../Icones";
+import { SeloReservado } from "../SeloEstado";
 import { EASE_MARCA } from "../movimento";
 
 type Opcao =
@@ -207,7 +208,10 @@ export function CampoBusca({
                         <span className="block truncate font-medium text-texto">{livro.titulo}</span>
                         <span className="block truncate text-sm text-texto-2">{livro.autor}</span>
                       </span>
-                      <span className="shrink-0 font-semibold tabular-nums">{formatarPreco(livro.preco)}</span>
+                      <span className="flex shrink-0 flex-col items-end">
+                        <span className="font-semibold tabular-nums">{formatarPrecoLivro(livro.preco)}</span>
+                        {livro.reservado && <SeloReservado />}
+                      </span>
                     </>,
                   ),
                 ),

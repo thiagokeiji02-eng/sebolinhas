@@ -16,6 +16,35 @@ function traduzirErroAuth(mensagem: string, status?: number): string {
   return "E-mail ou senha não conferem. Confira e tente de novo.";
 }
 
+// Respostas do pedido de link. Nenhuma diz se o e-mail tem conta: toda resposta do servidor de
+// login, de sucesso ou de erro, vira o mesmo texto. Só a falta de conexão e a espera de um
+// minuto, que não dependem da conta, têm texto próprio.
+const LINK_PEDIDO =
+  "Se esse e-mail estiver cadastrado, enviamos um link para redefinir sua senha. Se não chegar em alguns minutos, confira o spam e peça de novo.";
+const LINK_SEM_REDE = "Não consegui me conectar. Confira sua internet e tente de novo.";
+const LINK_ESPERE = "Ainda não dá para pedir outro link. Espere um minuto e tente de novo.";
+
+// Último pedido de link nesta aba. Fica no sessionStorage para a espera valer depois de recarregar.
+const CHAVE_PEDIDO = "sebolinhas:pedido-link:v1";
+type PedidoLink = { email: string; em: number };
+
+function lerUltimoPedido(): PedidoLink | null {
+  try {
+    const salvo = JSON.parse(sessionStorage.getItem(CHAVE_PEDIDO) ?? "null");
+    return typeof salvo?.email === "string" && typeof salvo?.em === "number" ? salvo : null;
+  } catch {
+    return null;
+  }
+}
+
+function gravarUltimoPedido(pedido: PedidoLink) {
+  try {
+    sessionStorage.setItem(CHAVE_PEDIDO, JSON.stringify(pedido));
+  } catch {
+    // Sem armazenamento (navegação privada, por exemplo): a espera vale até recarregar.
+  }
+}
+
 export function FormularioEntrar() {
   const router = useRouter();
   const params = useSearchParams();
@@ -41,6 +70,7 @@ export function FormularioEntrar() {
 
   const emailRef = useRef<HTMLInputElement>(null);
   const senhaRef = useRef<HTMLInputElement>(null);
+  const ultimoPedido = useRef<PedidoLink>({ email: "", em: 0 });
   const ids = useId();
   const configurado = supabaseConfigurado();
 
@@ -93,6 +123,7 @@ export function FormularioEntrar() {
 
   const enviarReset = async (e: FormEvent) => {
     e.preventDefault();
+    if (enviando) return;
     setErro(null);
     setAvisoReset(null);
     setCampoErro(null);
@@ -105,6 +136,22 @@ export function FormularioEntrar() {
       return;
     }
 
+    // Formato algo@algo.dominio antes de pedir o link.
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(emailLimpo)) {
+      setErro("Confira o e-mail. Ele precisa ser como nome@exemplo.com.");
+      setCampoErro("email");
+      emailRef.current?.focus();
+      return;
+    }
+
+    // Um pedido por minuto para o mesmo e-mail.
+    const chave = emailLimpo.toLowerCase();
+    const ultimo = lerUltimoPedido() ?? ultimoPedido.current;
+    if (ultimo.email === chave && Date.now() - ultimo.em < 60_000) {
+      setErro(LINK_ESPERE);
+      return;
+    }
+
     const supabase = obterClienteNavegador();
     if (!supabase) {
       setErro("O acesso ainda não foi configurado neste ambiente.");
@@ -114,10 +161,18 @@ export function FormularioEntrar() {
     setEnviando(true);
     try {
       const redirectTo = `${window.location.origin}/auth/confirmar?proximo=/auth/redefinir`;
-      await supabase.auth.resetPasswordForEmail(emailLimpo, { redirectTo });
-      setAvisoReset("Se esse e-mail estiver cadastrado, enviamos um link para redefinir sua senha.");
+      const { error } = await supabase.auth.resetPasswordForEmail(emailLimpo, { redirectTo });
+      if (error?.status === 0) {
+        // Status 0 é o pedido que nem chegou ao servidor: dá para tentar de novo na hora.
+        setErro(LINK_SEM_REDE);
+        return;
+      }
+      const pedido = { email: chave, em: Date.now() };
+      ultimoPedido.current = pedido;
+      gravarUltimoPedido(pedido);
+      setAvisoReset(LINK_PEDIDO);
     } catch {
-      setErro("O banco de dados está acordando. Aguarde alguns segundos e tente de novo.");
+      setErro(LINK_SEM_REDE);
     } finally {
       setEnviando(false);
     }
@@ -233,14 +288,15 @@ export function FormularioEntrar() {
                 value={email}
                 aria-invalid={campoErro === "email" ? "true" : undefined}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={enviando}
+                readOnly={enviando}
               />
             </div>
 
+            {/* Sem disabled: se o envio falhar, o foco continua aqui para tentar de novo. */}
             <button
               type="submit"
               className="entrar-botao"
-              disabled={enviando}
+              aria-disabled={enviando}
               aria-busy={enviando ? "true" : undefined}
             >
               {enviando ? "Enviando..." : "Enviar link"}

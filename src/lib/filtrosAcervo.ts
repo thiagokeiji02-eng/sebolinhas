@@ -1,6 +1,6 @@
 import { GENEROS, IDADES, type Genero, type Idade } from "@/data/categorias";
 import { CONSERVACOES, porChegada, sagasDisponiveis, slugSaga, type Conservacao, type InfoSaga, type Livro } from "@/data/livros";
-import { livroCombina, semAspas } from "./busca";
+import { buscaExata, livroCombina, semAspas } from "./busca";
 
 /*
  * Filtros do acervo completo, guardados no endereço da página:
@@ -13,8 +13,9 @@ import { livroCombina, semAspas } from "./busca";
 export type FaixaPreco = "ate-20" | "20-40" | "40-60" | "acima-60";
 export type Ordem = "recentes" | "menor-preco" | "maior-preco" | "titulo";
 
+/** Livro ainda sem preço (0, "A combinar") não entra em nenhuma faixa. */
 export const FAIXAS_PRECO: { slug: FaixaPreco; nome: string; cabe: (preco: number) => boolean }[] = [
-  { slug: "ate-20", nome: "Até R$ 20", cabe: (p) => p <= 20 },
+  { slug: "ate-20", nome: "Até R$ 20", cabe: (p) => p > 0 && p <= 20 },
   { slug: "20-40", nome: "R$ 20 a R$ 40", cabe: (p) => p > 20 && p <= 40 },
   { slug: "40-60", nome: "R$ 40 a R$ 60", cabe: (p) => p > 40 && p <= 60 },
   { slug: "acima-60", nome: "Acima de R$ 60", cabe: (p) => p > 60 },
@@ -129,6 +130,7 @@ export function filtrar(livros: Livro[], f: Filtros, ignorar?: Faceta) {
   const faixa = FAIXAS_PRECO.find((x) => x.slug === f.preco);
   const validas = sagasDisponiveis(livros);
   const sagasValidas = new Set(validas.map((s) => s.slug));
+  const exato = buscaExata(livros, f.q);
   return livros.filter((l) => {
     const slugLivro = l.saga ? slugSaga(l.saga) : "";
     const bateSaga =
@@ -143,7 +145,7 @@ export function filtrar(livros: Livro[], f: Filtros, ignorar?: Faceta) {
       (ignorar === "estado" || f.estado.length === 0 || f.estado.includes(l.conservacao)) &&
       (ignorar === "preco" || !faixa || faixa.cabe(l.preco)) &&
       bateSaga &&
-      livroCombina(l, f.q)
+      livroCombina(l, f.q, exato)
     );
   });
 }
@@ -152,7 +154,8 @@ export function ordenar(livros: Livro[], ordem: Ordem) {
   const copia = [...livros];
   switch (ordem) {
     case "menor-preco":
-      return copia.sort((a, b) => a.preco - b.preco || porChegada(a, b));
+      // Sem preço ("A combinar") vai para o fim: não é o mais barato.
+      return copia.sort((a, b) => (a.preco || Infinity) - (b.preco || Infinity) || porChegada(a, b));
     case "maior-preco":
       return copia.sort((a, b) => b.preco - a.preco || porChegada(a, b));
     case "titulo":

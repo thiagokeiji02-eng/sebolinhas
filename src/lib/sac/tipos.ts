@@ -7,19 +7,22 @@ export type IntencaoId =
   | "frete"
   | "troca"
   | "estado"
+  | "preco"
   | "livro"
   | "pagamento"
   | "vender"
   | "retirada"
   | "reserva"
+  | "confianca"
   | "elogio"
   | "reclamacao"
-  | "humano";
+  | "humano"
+  | "outro";
 
 /** Quem escreveu. "nota" é nota interna: só a equipe vê. "sistema" são avisos ("Ana entrou na conversa"). */
 export type Autor = "cliente" | "robo" | "equipe" | "sistema" | "nota";
 
-export type ResultadoLivro = { id: string; titulo: string; autor: string; preco: number; href: string };
+export type ResultadoLivro = { id: string; titulo: string; autor: string; preco: number; reservado: boolean; href: string };
 
 export type Mensagem = {
   id: string;
@@ -35,6 +38,8 @@ export type Mensagem = {
   livros?: ResultadoLivro[];
   /** Link extra (ex.: acervo filtrado). */
   link?: { rotulo: string; href: string };
+  /** Mostra o botão para falar com a loja (WhatsApp ou Instagram). O texto é a mensagem que já vai escrita. */
+  contato?: string;
   /** Mensagens especiais que o widget desenha como formulário ou botões. */
   tipo?: "recado" | "avaliacao" | "entrou";
 };
@@ -50,15 +55,11 @@ export type EstadoConversa = "robo" | "esperando" | "atendendo" | "encerrada";
 /** O que o robô está esperando ouvir na próxima mensagem. */
 export type Contexto =
   | { tipo: "nada" }
-  | { tipo: "pedido"; tentativas: number }
-  | { tipo: "cep" }
-  | { tipo: "livro"; semAchar: number }
+  | { tipo: "livro" }
   | { tipo: "avisar-livro"; busca: string }
   | { tipo: "avisar-whatsapp"; busca: string }
-  | { tipo: "troca"; tentativas?: number }
-  | { tipo: "vender" }
-  | { tipo: "estado" }
-  | { tipo: "reserva" }
+  /** Acabou de mostrar o botão do WhatsApp: o que a pessoa escrever em seguida entra na mensagem pronta. */
+  | { tipo: "contato"; pronta: string }
   | { tipo: "resolveu"; assunto: IntencaoId }
   | { tipo: "escolher"; opcoes: IntencaoId[]; texto: string };
 
@@ -75,12 +76,9 @@ export type Conversa = {
   nome?: string;
   whatsapp?: string;
   email?: string;
-  /**
-   * Números de pedido que a pessoa informou e que existem. Inclui os citados na fila de espera
-   * e durante o atendimento humano (o robô continua lendo, sem responder).
-   */
+  /** Pedidos de exemplo ligados à conversa. Só a demonstração do dashboard preenche: o chat ainda não consulta pedidos. */
   pedidos: number[];
-  /** Números citados que não existem no sistema (ex.: "#9999"), para a equipe conferir. */
+  /** Códigos de pedido que a pessoa citou com a equipe na conversa (ex.: "SB-1001"), para conferir. */
   pedidosCitados?: string[];
   /** Títulos dos livros que a pessoa abriu no site. */
   livrosVistos: string[];

@@ -31,15 +31,17 @@ import { Abas } from "../Abas";
 import { ChipSituacao } from "../Selos";
 import { CURVA, SAIDA, linhaTabela } from "../movimento";
 import { canalAtendimento, recomecarPrototipo } from "@/lib/sac/canal";
-import { ATENDENTE } from "@/lib/sac/config";
+import { ATENDENTE, EQUIPE_NO_CHAT } from "@/lib/sac/config";
+import { prepararExemplos } from "@/lib/sac/exemplos";
 import { nomeDaIntencao } from "@/lib/sac/intencoes";
 import { assumir, devolverAoRobo, encerrar, enviarDaEquipe } from "@/lib/sac/acoes";
-import { pedidoPorNumero, pedidosDoEmail, titulosDoPedido } from "@/lib/sac/consultas";
+import { pedidoPorNumero, pedidosDoEmail, titulosDoPedido } from "./pedidosDeExemplo";
 import { useConversas, useDigitando } from "@/lib/sac/usar";
 import type { Conversa, Mensagem } from "@/lib/sac/tipos";
 import { RESPOSTAS_PRONTAS, campoPendente, preencher, respostaDoAtalho, type RespostaPronta } from "./respostasProntas";
 import { tocarAviso } from "./ContadorAtendimento";
 import {
+  apagarRascunhos,
   foiAcaoLocal,
   guardarRascunho,
   marcarAcaoLocal,
@@ -126,6 +128,9 @@ export function CaixaAtendimento() {
   // true quando fomos nós que empilhamos a conversa no histórico (então "Voltar" = history.back()).
   const empilhou = useRef(false);
   const [permissao, setPermissao] = useState<NotificationPermission | "indisponivel">("default");
+
+  // Sem a equipe no chat, a tela é uma demonstração: as conversas de exemplo nascem aqui.
+  useEffect(prepararExemplos, []);
 
   // Relógio para "há 6 min" e estado das notificações.
   useEffect(() => {
@@ -216,7 +221,8 @@ export function CaixaAtendimento() {
   return (
     <>
       <div className="atd-barra entra" style={{ "--i": 0 } as CSSProperties}>
-        {permissao !== "indisponivel" && (
+        {/* Os avisos só fazem sentido quando o chat do site chega até vocês. */}
+        {EQUIPE_NO_CHAT && permissao !== "indisponivel" && (
           <button
             type="button"
             className="botao botao--secundario botao--p"
@@ -239,8 +245,9 @@ export function CaixaAtendimento() {
           type="button"
           className="botao botao--discreto botao--p"
           onClick={() => {
-            if (!window.confirm("Apagar as conversas deste navegador e voltar aos exemplos?")) return;
+            if (!window.confirm("Voltar às conversas de exemplo? O que você escreveu nelas some.")) return;
             recomecarPrototipo();
+            apagarRascunhos();
             window.location.reload();
           }}
         >

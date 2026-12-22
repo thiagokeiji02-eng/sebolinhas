@@ -1,19 +1,27 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { canalAtendimento } from "./canal";
+import { canalAtendimento, canalSite, type CanalAtendimento } from "./canal";
 import type { Conversa } from "./tipos";
 
 const NENHUMA: Conversa[] = [];
 
-const assinar = (avisar: () => void) =>
-  canalAtendimento.assinar((e) => {
+const assinar = (canal: CanalAtendimento) => (avisar: () => void) =>
+  canal.assinar((e) => {
     if (e.tipo === "mudou") avisar();
   });
 
-/** Todas as conversas, sempre atualizadas (inclusive quando outra aba muda algo). */
+const assinarAtendimento = assinar(canalAtendimento);
+const assinarSite = assinar(canalSite);
+
+/** Todas as conversas da tela Atendimento, sempre atualizadas (inclusive quando outra aba muda algo). */
 export function useConversas(): Conversa[] {
-  return useSyncExternalStore(assinar, canalAtendimento.listar, () => NENHUMA);
+  return useSyncExternalStore(assinarAtendimento, canalAtendimento.listar, () => NENHUMA);
+}
+
+/** As conversas do chat do site neste navegador, sempre atualizadas. */
+export function useConversasDoSite(): Conversa[] {
+  return useSyncExternalStore(assinarSite, canalSite.listar, () => NENHUMA);
 }
 
 /** Mostra "digitando…" por alguns segundos quando chega o sinal de quem está do outro lado. */
@@ -22,7 +30,9 @@ export function useDigitando(id: string | undefined, quem: "cliente" | "equipe")
   const [agora, setAgora] = useState(0);
   useEffect(() => {
     if (!id) return;
-    return canalAtendimento.assinar((e) => {
+    // O site espera a equipe digitar; o dashboard, o cliente.
+    const canal = quem === "equipe" ? canalSite : canalAtendimento;
+    return canal.assinar((e) => {
       if (e.tipo === "digitando" && e.id === id && e.quem === quem) {
         const t = Date.now();
         setAgora(t);

@@ -3,13 +3,13 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { formatarPreco, separarEstado, slugSaga, type Livro } from "@/data/livros";
+import { formatarPrecoLivro, separarEstado, slugSaga, type Livro } from "@/data/livros";
 import { useModal } from "@/lib/useModal";
 import { Capa } from "./Capa";
 import { BotaoSacola } from "./BotaoSacola";
-import { SeloEstado, SeloNovidade } from "./SeloEstado";
+import { SeloEstado, SeloNovidade, SeloReservado } from "./SeloEstado";
 import { IconeCheck, IconeFechar, IconeLivroAberto, IconeSacola } from "./Icones";
 import { ABRIR, EASE_MARCA } from "./movimento";
 
@@ -65,12 +65,22 @@ export function LivroAberto({
     setLivroAnterior(livro.id);
     setModo("detalhes");
   }
+  // A vista de detalhes só entra depois que a anterior termina de sair (AnimatePresence
+  // mode="wait"). Por isso o foco vai para o título quando ela monta, e não no efeito que
+  // percebe a troca: nessa hora o título ainda não está na tela.
+  const focarTitulo = useRef(false);
+  const aoMontarDetalhes = useCallback((el: HTMLDivElement | null) => {
+    if (!el || !focarTitulo.current) return;
+    focarTitulo.current = false;
+    el.querySelector<HTMLElement>('[data-vista="detalhes"][data-titulo]')?.focus({ preventScroll: true });
+  }, []);
+
   const primeiroLivro = useRef(livro.id);
   useEffect(() => {
     if (!caixa.current || livro.id === primeiroLivro.current) return;
     primeiroLivro.current = "";
     caixa.current.scrollTop = 0;
-    caixa.current.querySelector<HTMLElement>(`[data-titulo="${livro.id}"]`)?.focus({ preventScroll: true });
+    focarTitulo.current = true;
   }, [livro.id]);
 
   // Enquanto a ficha está na tela (e não saindo): rolagem travada pelo contador, resto
@@ -89,11 +99,8 @@ export function LivroAberto({
   useEffect(() => {
     if (modoAnterior.current === modo) return;
     modoAnterior.current = modo;
-    if (modo !== "detalhes") return;
-    caixa.current
-      ?.querySelector<HTMLElement>(`[data-vista="detalhes"][data-titulo="${livro.id}"]`)
-      ?.focus({ preventScroll: true });
-  }, [modo, livro.id]);
+    if (modo === "detalhes") focarTitulo.current = true;
+  }, [modo]);
 
   useEffect(() => {
     if (!presente) return;
@@ -158,26 +165,40 @@ export function LivroAberto({
               {modo === "detalhes" ? (
                 <motion.div
                   key={`detalhes-${livro.id}`}
+                  ref={aoMontarDetalhes}
                   exit={{ opacity: 0, transition: { duration: 0.14, ease: EASE_MARCA } }}
                 >
                   {/* Duas colunas só a partir de 1024 px: entre 768 e 1023 a capa grande cobria o texto. */}
                   <div className="grid items-center gap-8 lg:grid-cols-[auto_minmax(0,26rem)] lg:gap-14">
-                    {voar ? (
-                      <Capa livro={livro} className="mx-auto aspect-[472/684] h-[min(44vh,380px)] lg:h-[min(64vh,520px)]" />
-                    ) : (
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.25, ease: EASE_MARCA }}
-                        className="mx-auto"
-                      >
-                        <Capa
-                          livro={livro}
-                          voar={false}
-                          className="aspect-[472/684] h-[min(44vh,380px)] lg:h-[min(64vh,520px)]"
-                        />
-                      </motion.div>
-                    )}
+                    <div className="mx-auto">
+                      {voar ? (
+                        <Capa livro={livro} className="aspect-[472/684] h-[min(44vh,380px)] lg:h-[min(64vh,520px)]" />
+                      ) : (
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.25, ease: EASE_MARCA }}
+                        >
+                          <Capa
+                            livro={livro}
+                            voar={false}
+                            className="aspect-[472/684] h-[min(44vh,380px)] lg:h-[min(64vh,520px)]"
+                          />
+                        </motion.div>
+                      )}
+                      {/* Só depois do voo da capa, para não disputar a cena com ela. */}
+                      {!livro.capaReal && (
+                        <motion.p
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_MARCA } }}
+                          transition={{ duration: 0.25, delay: 0.3, ease: EASE_MARCA }}
+                          className="mt-2.5 text-center text-[13px] leading-[18px] text-texto-3"
+                        >
+                          Capa ilustrativa
+                        </motion.p>
+                      )}
+                    </div>
                     <Detalhes
                       livro={livro}
                       naSacola={naSacola}
@@ -247,6 +268,11 @@ function Detalhes({
   onFolhear: () => void;
 }) {
   const { descricao } = separarEstado(livro.estado);
+  // Só o que já foi conferido no exemplar: sem ano ou sem editora, a linha não aparece.
+  const dados = [
+    { nome: "Editora", valor: livro.editora },
+    { nome: "Ano", valor: livro.ano },
+  ].filter((d) => d.valor);
   const temSeloSaga = Boolean(livro.saga && totalSaga >= 2);
   const rotuloSaga =
     livro.saga && /^cole[çc][ãa]o\s/i.test(livro.saga)
@@ -260,8 +286,14 @@ function Detalhes({
       transition={{ staggerChildren: 0.03, delayChildren: 0.06 }}
       className="mx-auto w-full max-w-[34rem] text-left lg:max-w-none"
     >
-      {(livro.novidade || temSeloSaga) && (
+      {(livro.reservado || livro.novidade || temSeloSaga) && (
         <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mb-3 flex flex-wrap items-center gap-2">
+          {/* O botão já diz "Reservado" e o motivo: o selo fica só para quem vê. */}
+          {livro.reservado && (
+            <span aria-hidden className="inline-flex">
+              <SeloReservado />
+            </span>
+          )}
           {livro.novidade && <SeloNovidade />}
           {temSeloSaga && (
             <span className="inline-flex items-center rounded-pilula bg-verde-suave px-2.5 py-1 text-xs font-semibold text-verde-acao tabular-nums">
@@ -290,7 +322,7 @@ function Detalhes({
         transition={{ duration: 0.28, ease: EASE_MARCA }}
         className="mt-6 text-[28px] leading-9 font-semibold tabular-nums"
       >
-        {formatarPreco(livro.preco)}
+        {formatarPrecoLivro(livro.preco)}
       </motion.p>
 
       <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mt-4 rounded-m bg-superficie-2 p-4">
@@ -298,19 +330,32 @@ function Detalhes({
         {descricao && <p className="mt-2 text-texto-2">{descricao}</p>}
       </motion.div>
 
-      <motion.dl
-        variants={entrada}
-        transition={{ duration: 0.28, ease: EASE_MARCA }}
-        className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 border-t border-borda text-sm"
-      >
-        <dt className="border-b border-borda py-2.5 text-texto-3">Editora</dt>
-        <dd className="border-b border-borda py-2.5">{livro.editora}</dd>
-        <dt className="py-2.5 text-texto-3">Ano</dt>
-        <dd className="py-2.5 tabular-nums">{livro.ano}</dd>
-      </motion.dl>
+      {dados.length > 0 && (
+        <motion.dl
+          variants={entrada}
+          transition={{ duration: 0.28, ease: EASE_MARCA }}
+          className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 border-t border-borda text-sm"
+        >
+          {dados.map((d, i) => {
+            const linha = i < dados.length - 1 ? "border-b border-borda" : "";
+            return (
+              <Fragment key={d.nome}>
+                <dt className={`${linha} py-2.5 text-texto-3`}>{d.nome}</dt>
+                <dd className={`${linha} py-2.5 tabular-nums`}>{d.valor}</dd>
+              </Fragment>
+            );
+          })}
+        </motion.dl>
+      )}
 
       <motion.div variants={entrada} transition={{ duration: 0.28, ease: EASE_MARCA }} className="mt-8 flex flex-wrap gap-3">
-        <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} onRemover={onRemover} onVerSacola={onVerSacola} />
+        <BotaoSacola
+          naSacola={naSacola}
+          reservado={livro.reservado}
+          onAdicionar={onAdicionar}
+          onRemover={onRemover}
+          onVerSacola={onVerSacola}
+        />
         <button
           type="button"
           onClick={onFolhear}
@@ -324,8 +369,12 @@ function Detalhes({
   );
 }
 
-function precoCurto(valor: number) {
-  return valor > 0 ? formatarPreco(valor) : "A combinar";
+/** "4 volumes disponíveis no acervo e 1 reservado". A faixa só existe com 2 volumes ou mais. */
+function contagemDaSaga(disponiveis: number, reservados: number) {
+  if (disponiveis === 0) return `Os ${reservados} volumes estão reservados`;
+  const livres = disponiveis === 1 ? "1 volume disponível no acervo" : `${disponiveis} volumes disponíveis no acervo`;
+  if (reservados === 0) return livres;
+  return `${livres} e ${reservados} ${reservados === 1 ? "reservado" : "reservados"}`;
 }
 
 function FaixaSaga({
@@ -348,7 +397,9 @@ function FaixaSaga({
   onFechar: () => void;
 }) {
   const naSacola = new Set(idsSacola);
-  const faltantes = volumes.filter((v) => !naSacola.has(v.id));
+  // Reservado aparece na fileira, mas não entra na conta nem no "Adicionar os N volumes".
+  const disponiveis = volumes.filter((v) => !v.reservado);
+  const faltantes = disponiveis.filter((v) => !naSacola.has(v.id));
   const outros = volumes.filter((v) => v.id !== livroAtual.id);
   const ehColecao = /^cole[çc][ãa]o\s/i.test(saga);
   const tituloSecao = ehColecao ? `Faz parte de ${saga}` : `Faz parte da saga ${saga}`;
@@ -369,7 +420,7 @@ function FaixaSaga({
             {tituloSecao}
           </h3>
           <p className="mt-1 text-sm text-texto-2 tabular-nums">
-            {volumes.length} volumes disponíveis no acervo
+            {contagemDaSaga(disponiveis.length, volumes.length - disponiveis.length)}
           </p>
         </div>
 
@@ -381,17 +432,23 @@ function FaixaSaga({
               className="pressionavel inline-flex min-h-11 items-center gap-2 rounded-m bg-verde-acao px-4 text-sm font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
             >
               <IconeSacola width={18} height={18} />
-              {faltantes.length === volumes.length
-                ? `Adicionar os ${volumes.length} volumes à sacola`
-                : faltantes.length === 1
-                  ? "Adicionar o volume restante à sacola"
-                  : `Adicionar os ${faltantes.length} restantes à sacola`}
+              {disponiveis.length === 1
+                ? "Adicionar o volume disponível à sacola"
+                : faltantes.length === disponiveis.length
+                  ? `Adicionar os ${disponiveis.length} volumes à sacola`
+                  : faltantes.length === 1
+                    ? "Adicionar o volume restante à sacola"
+                    : `Adicionar os ${faltantes.length} restantes à sacola`}
             </button>
-          ) : (
+          ) : disponiveis.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex min-h-11 items-center gap-1.5 rounded-m bg-verde-suave px-4 text-sm font-semibold text-verde-acao tabular-nums">
                 <IconeCheck width={18} height={18} />
-                Todos os {volumes.length} volumes na sacola
+                {disponiveis.length === volumes.length
+                  ? `Todos os ${volumes.length} volumes na sacola`
+                  : disponiveis.length === 1
+                    ? "O volume disponível está na sacola"
+                    : `Os ${disponiveis.length} disponíveis estão na sacola`}
               </span>
               {onVerSacola && (
                 <button
@@ -403,7 +460,7 @@ function FaixaSaga({
                 </button>
               )}
             </div>
-          )}
+          ) : null}
 
           <Link
             href={`/acervo?saga=${encodeURIComponent(slug)}`}
@@ -439,7 +496,8 @@ function FaixaSaga({
                   <span className="mt-2.5 line-clamp-2 text-[15px] leading-5 font-medium text-texto">{l.titulo}</span>
                   <span className="mt-0.5 truncate text-sm text-texto-2">{l.autor}</span>
                   <span className="mt-1 flex flex-wrap items-center gap-2">
-                    <span className="font-semibold tabular-nums">{precoCurto(l.preco)}</span>
+                    <span className="font-semibold tabular-nums">{formatarPrecoLivro(l.preco)}</span>
+                    {l.reservado && <SeloReservado />}
                     {incluido && (
                       <span className="rounded-pilula bg-verde-suave px-2 py-0.5 text-[11px] font-semibold text-verde-acao">
                         Na sacola
@@ -493,7 +551,7 @@ function TambemPodeGostar({ livros, onEscolher }: { livros: Livro[]; onEscolher:
               </span>
               <span className="mt-2.5 line-clamp-2 text-[15px] leading-5 font-medium text-texto">{l.titulo}</span>
               <span className="mt-0.5 truncate text-sm text-texto-2">{l.autor}</span>
-              <span className="mt-1 font-semibold tabular-nums">{formatarPreco(l.preco)}</span>
+              <span className="mt-1 font-semibold tabular-nums">{formatarPrecoLivro(l.preco)}</span>
             </button>
           </li>
         ))}

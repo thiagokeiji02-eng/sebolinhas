@@ -133,6 +133,14 @@ const FORMAS: Record<string, string> = {
   digital_currency: "Linha de crédito",
 };
 
+/** Nome da forma de pagamento para mostrar ao cliente ("pix" → "Pix", "ticket" → "Boleto"). */
+export function nomeDaForma(forma: string): string {
+  const f = forma.trim();
+  const chave = f.toLowerCase();
+  const nome = FORMAS[chave] ?? Object.values(FORMAS).find((n) => n.toLowerCase() === chave);
+  return nome ?? f.charAt(0).toUpperCase() + f.slice(1);
+}
+
 /** Traduz a situação da order para o que o banco entende. null = ainda não há o que registrar. */
 export function situacaoDaOrder(status: string, detalhe: string): SituacaoPagamento | null {
   if (status === "processed" && (detalhe === "accredited" || detalhe === "processed" || !detalhe)) return "aprovado";

@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { formatarPreco, slugSaga, type Livro } from "@/data/livros";
+import { formatarPrecoLivro, slugSaga, type Livro } from "@/data/livros";
 import { Capa } from "../Capa";
-import { SeloEstado } from "../SeloEstado";
+import { SeloEstado, SeloReservado } from "../SeloEstado";
 import { EASE_MARCA } from "../movimento";
 
 type Props = {
@@ -86,11 +86,15 @@ function LivroNaGrade({
         {mostrarSaga && (
           <span className="mt-1 truncate text-xs font-medium text-verde-acao">{livro.saga}</span>
         )}
-        <span className="mt-2.5 flex flex-wrap items-center gap-2">
+        {/* 6 px entre os selos: "Reservado" e "Bom" cabem lado a lado na coluna mais estreita (150 px). */}
+        <span className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          {livro.reservado && <SeloReservado />}
           <SeloEstado estado={livro.estado} icone />
           {livro.novidade && <span className="sr-only">Chegou agora.</span>}
         </span>
-        <span className="mt-auto pt-2 text-[17px] leading-6 font-semibold tabular-nums">{formatarPreco(livro.preco)}</span>
+        <span className="mt-auto pt-2 text-[17px] leading-6 font-semibold tabular-nums">
+          {formatarPrecoLivro(livro.preco)}
+        </span>
       </span>
     </button>
   );

@@ -46,6 +46,16 @@ export function guardarRascunho(id: string, r: Rascunho) {
   }
 }
 
+/** Apaga todos os rascunhos desta aba (usado ao voltar às conversas de exemplo). */
+export function apagarRascunhos() {
+  rascunhos = {};
+  try {
+    sessionStorage.removeItem(CHAVE_RASCUNHOS);
+  } catch {
+    /* sessionStorage indisponível: a memória já foi limpa */
+  }
+}
+
 /* ---------- Ações feitas nesta aba ---------- */
 
 const acoesLocais = new Set<string>();

@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { motion, useDragControls, useIsPresent } from "motion/react";
 import type { InfoSaga, Livro } from "@/data/livros";
-import { contagens, filtrar, FILTROS_VAZIOS, type Filtros } from "@/lib/filtrosAcervo";
+import { contagens, filtrar, FILTROS_VAZIOS, temFiltro, type Filtros } from "@/lib/filtrosAcervo";
 import { useModal } from "@/lib/useModal";
 import { IconeFechar } from "../Icones";
 import { EASE_MARCA } from "../movimento";
@@ -159,7 +159,7 @@ export function FolhaFiltros({ livros, filtros, sagas = [], onAplicar, onFechar 
           </button>
           {total === 0 && (
             <p id={`${idTitulo}-nenhum`} className="mt-2 text-center text-sm text-texto-2">
-              Nenhum livro com essas escolhas.
+              {temFiltro({ ...rascunho, q: "" }) ? "Nenhum livro com essas escolhas." : "Nenhum livro com essa busca."}
             </p>
           )}
         </div>

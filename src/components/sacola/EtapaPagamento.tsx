@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, LockKeyhole, MapPin } from "lucide-react";
 import { formatarPreco, type Livro } from "@/data/livros";
 import { MINUTOS_RESERVA, PARCELAS_MAXIMAS, RETIRADA } from "@/data/loja";
-import { formatarCep, linkWhatsappSacola } from "@/lib/sacola";
+import { formatarCep, guardarPedidoAberto, lerPedidoAberto, linkWhatsappSacola } from "@/lib/sacola";
+import { digitosWhatsapp, formatarWhatsapp, validarWhatsapp } from "@/lib/whatsapp";
 import { IconeSeta } from "../Icones";
+import { INSTAGRAM } from "../Secoes";
 
 /*
- * Etapa "Pagar agora" da sacola: dados, entrega (frete pelo Melhor Envio ou retirada) e
+ * Etapa "Finalizar pedido" da sacola: dados, entrega (frete pelo Melhor Envio ou retirada) e
  * ida ao Mercado Pago. O preço que vale é o do servidor; aqui é só para a pessoa ver.
  */
 
@@ -28,45 +31,69 @@ type Campo =
 
 const CHAVE_DADOS = "sebolinhas:dados-compra";
 
-const MENSAGEM_FRETE: Record<string, string> = {
-  "cep-inexistente": "Não encontramos esse CEP. Confira os números.",
-  "cep-sem-entrega": "As transportadoras não entregam nesse CEP. Você pode retirar com a gente.",
-  "pacote-grande": "São muitos livros para um pacote só. Fale com a gente pelo WhatsApp.",
-  "livro-indisponivel": "Um dos livros da sacola não está mais disponível.",
-  "muitas-consultas": "Muitas consultas seguidas. Espere um minuto e tente de novo.",
-};
-const ERRO_FRETE_PADRAO =
-  "Não conseguimos calcular o frete para esse CEP agora. Confira o CEP ou escolha retirar com a gente.";
-const ERRO_GERAL =
-  "Não conseguimos abrir o pagamento agora. Seus livros continuam na sacola; tente de novo em instantes ou peça pelo WhatsApp.";
-
-function formatarWhatsapp(texto: string) {
-  const d = texto.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d.length ? `(${d}` : "";
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+/** Máscara do WhatsApp enquanto a pessoa digita. Aceita o +55 (ou 55) do país na frente, como o `digitosWhatsapp`. */
+function mascaraWhatsapp(texto: string): string {
+  const d = texto.replace(/\D/g, "");
+  const mais = texto.trimStart().startsWith("+");
+  if (mais && d.length <= 2) return `+${d}`;
+  // Com 55 na frente: é o país quando veio com "+", quando passa de 11 números ou quando o número
+  // seguinte não é o 9 do celular (o DDD 55 seguido de celular começa com 9).
+  const comPais = d.startsWith("55") && (mais || d.length > 11 || (d.length > 2 && d[2] !== "9"));
+  if (!comPais) return formatarWhatsapp(d);
+  return `+55 ${formatarWhatsapp(d.slice(2, 13))}`;
 }
+
+/** Mensagem de erro. `conversa`: leva junto o link para fazer o pedido pelo WhatsApp, com a lista pronta. */
+type Erro = { texto: string; conversa?: boolean };
+
+const ERRO_FRETE: Record<string, Erro> = {
+  "cep-invalido": { texto: "Confira o CEP: são 8 números." },
+  "cep-inexistente": { texto: "Não encontramos esse CEP. Confira os números." },
+  "cep-sem-entrega": {
+    texto: `Não achamos entrega para esse CEP. Você pode retirar em ${RETIRADA.cidade} ou combinar com a gente.`,
+    conversa: true,
+  },
+  "pacote-grande": { texto: "São muitos livros para um pedido só. Combine este com a gente.", conversa: true },
+  "muitas-consultas": { texto: "Muitas consultas seguidas. Espere alguns minutos e tente de novo." },
+};
+const ERRO_FRETE_PADRAO: Erro = {
+  texto: "Não conseguimos calcular o frete para esse CEP agora. Confira o CEP e tente de novo.",
+  conversa: true,
+};
+
+const ERRO_PAGAMENTO: Record<string, Erro> = {
+  "pagamento-indisponivel": {
+    texto: "O pagamento pelo site não está disponível agora. Seus livros continuam na sacola.",
+    conversa: true,
+  },
+  "livro-sem-preco": { texto: "Um dos livros ainda está sem preço. Combine este pedido com a gente.", conversa: true },
+  "frete-mudou": { texto: "O valor do frete mudou agora há pouco. Confira a opção nova e continue." },
+  "muitos-pedidos": {
+    texto: "Não conseguimos abrir mais um pedido agora. Se você já tem um esperando pagamento, continue por ele ou fale com a gente.",
+    conversa: true,
+  },
+  "muitas-tentativas": { texto: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.", conversa: true },
+};
+const ERRO_GERAL: Erro = {
+  texto: "Não conseguimos abrir o pagamento agora. Seus livros continuam na sacola: tente de novo em instantes.",
+  conversa: true,
+};
 
 const prazoTexto = (o: OpcaoFrete) =>
   o.prazoMin === o.prazoMax ? `${o.prazoMax} dias úteis` : `${o.prazoMin} a ${o.prazoMax} dias úteis`;
 const nomeServico = (o: OpcaoFrete) =>
   o.servico.toLowerCase().includes(o.empresa.toLowerCase()) ? o.servico : `${o.empresa} ${o.servico}`;
 
+const CLASSE_LINK_ERRO =
+  "-ml-1 inline-flex min-h-11 items-center rounded-p px-1 font-semibold underline underline-offset-2";
+
 const CLASSE_CAMPO =
   "h-12 w-full rounded-m border bg-superficie px-3 text-base text-texto placeholder:text-texto-3 focus:border-verde-acao focus:outline-2 focus:outline-offset-1 focus:outline-foco aria-[invalid=true]:border-erro";
 
-export function EtapaPagamento({
-  itens,
-  onVoltar,
-  onRemover,
-}: {
-  itens: Livro[];
-  onVoltar: () => void;
-  onRemover: (id: string) => void;
-}) {
+export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; onVoltar: () => void }) {
   const id = useId();
-  const tituloRef = useRef<HTMLHeadingElement>(null);
+  const router = useRouter();
+  const avisoRef = useRef<HTMLParagraphElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const [nome, setNome] = useState("");
@@ -86,13 +113,15 @@ export function EtapaPagamento({
     estado: "carregando" | "pronto" | "erro";
     opcoes: OpcaoFrete[];
     endereco: EnderecoCep | null;
-    erro?: string;
+    erro?: Erro;
   } | null>(null);
   const [servicoId, setServicoId] = useState<number | null>(null);
 
   const [erros, setErros] = useState<Partial<Record<Campo, string>>>({});
-  const [erroGeral, setErroGeral] = useState<string | null>(null);
-  const [avisoRetirados, setAvisoRetirados] = useState<string | null>(null);
+  const [erroGeral, setErroGeral] = useState<Erro | null>(null);
+  /** Livros que o servidor recusou nesta etapa: saem do pedido na hora. */
+  const [recusados, setRecusados] = useState<string[]>([]);
+  const [avisoRecusados, setAvisoRecusados] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [tentativaFrete, setTentativaFrete] = useState(0);
   const freteConsultadoRef = useRef<string | null>(null);
@@ -111,8 +140,45 @@ export function EtapaPagamento({
     } catch {
       // sem localStorage: segue em branco
     }
-    tituloRef.current?.focus({ preventScroll: true });
   }, []);
+
+  const itens = useMemo(() => daSacola.filter((l) => !recusados.includes(l.id)), [daSacola, recusados]);
+
+  /**
+   * O servidor recusou estes livros: alguém comprou ou reservou há pouco, e a resposta não diz qual dos
+   * dois. Saem do pedido, e a vitrine é lida de novo: o vendido some da sacola, o reservado fica com o selo.
+   */
+  const tirarDoPedido = useCallback(
+    (idsRecusados: string[] = []) => {
+      router.refresh();
+      const saem = itens.filter((l) => idsRecusados.includes(l.id));
+      if (saem.length === 0) {
+        setErroGeral({ texto: "Um dos livros não está mais disponível. Volte para a sacola e confira a lista." });
+        return;
+      }
+      // Livros que já estão num pedido deste aparelho esperando pagamento (feito em outra aba, por exemplo).
+      const pedido = lerPedidoAberto();
+      const jaNoPedido = pedido !== null && saem.every((l) => pedido.livros.includes(l.id));
+      if (jaNoPedido && saem.length === itens.length) {
+        // Todos: a sacola mostra esse pedido, com o caminho para continuar o pagamento.
+        onVoltar();
+        return;
+      }
+      const titulos = new Intl.ListFormat("pt-BR").format(saem.map((l) => `“${l.titulo}”`));
+      setRecusados((atual) => [...atual, ...saem.map((l) => l.id)]);
+      setAvisoRecusados(
+        jaNoPedido
+          ? saem.length === 1
+            ? `${titulos} já está no seu pedido ${pedido.codigo}, esperando pagamento, e ficou fora deste.`
+            : `${titulos} já estão no seu pedido ${pedido.codigo}, esperando pagamento, e ficaram fora deste.`
+          : saem.length === 1
+            ? `${titulos} não está mais disponível e ficou fora do pedido.`
+            : `${titulos} não estão mais disponíveis e ficaram fora do pedido.`,
+      );
+      requestAnimationFrame(() => avisoRef.current?.focus());
+    },
+    [itens, router, onVoltar],
+  );
 
   const ids = useMemo(() => itens.map((l) => l.id), [itens]);
   const subtotal = useMemo(() => itens.reduce((s, l) => s + l.preco, 0), [itens]);
@@ -139,14 +205,17 @@ export function EtapaPagamento({
           opcoes?: OpcaoFrete[];
           endereco?: EnderecoCep | null;
           erro?: string;
+          livros?: string[];
         };
+        // Sem o livro recusado a lista muda, e o frete é calculado de novo.
+        if (corpo.erro === "livro-indisponivel") tirarDoPedido(corpo.livros);
         if (!resp.ok || !Array.isArray(corpo.opcoes) || corpo.opcoes.length === 0) {
           setFrete({
             chave: chaveFrete,
             estado: "erro",
             opcoes: [],
             endereco: null,
-            erro: MENSAGEM_FRETE[corpo.erro ?? ""] ?? ERRO_FRETE_PADRAO,
+            erro: ERRO_FRETE[corpo.erro ?? ""] ?? ERRO_FRETE_PADRAO,
           });
           return;
         }
@@ -171,7 +240,7 @@ export function EtapaPagamento({
       // Cancelada no meio (trocou para retirada, por exemplo): pode consultar de novo depois.
       if (!concluido && freteConsultadoRef.current === chaveFrete) freteConsultadoRef.current = null;
     };
-  }, [entrega, cepLimpo, ids, chaveFrete]);
+  }, [entrega, cepLimpo, ids, chaveFrete, tirarDoPedido]);
 
   const freteAtual = frete?.chave === chaveFrete ? frete : null;
   const opcaoEscolhida = freteAtual?.estado === "pronto" ? freteAtual.opcoes.find((o) => o.id === servicoId) ?? null : null;
@@ -182,17 +251,18 @@ export function EtapaPagamento({
   const pedeLogradouro = freteAtual?.estado === "pronto" && !enderecoDoCep?.logradouro;
   const pedeBairro = freteAtual?.estado === "pronto" && !enderecoDoCep?.bairro;
   const pedeCidade = freteAtual?.estado === "pronto" && !enderecoDoCep;
-  const whatsappRetirada = useMemo(() => linkWhatsappSacola(itens), [itens]);
+  /** Conversa com a gente, com a lista pronta: na retirada e nos erros em que o site não resolve. */
+  const linkConversa = useMemo(() => linkWhatsappSacola(itens, entrega === "envio" ? cep : ""), [itens, entrega, cep]);
 
   function validar(): Partial<Record<Campo, string>> {
     const e: Partial<Record<Campo, string>> = {};
-    if (nome.trim().length < 2) e.nome = "Escreva seu nome.";
-    const w = whatsapp.replace(/\D/g, "");
-    if (w.length !== 10 && w.length !== 11) e.whatsapp = "Escreva o WhatsApp com DDD, por exemplo (67) 99999-1234.";
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim())) e.email = "Escreva um e-mail válido. O Mercado Pago manda o recibo para ele.";
+    if ((nome.match(/\p{L}/gu)?.length ?? 0) < 2) e.nome = "Escreva seu nome.";
+    const celular = validarWhatsapp(whatsapp);
+    if (!celular.ok) e.whatsapp = celular.erro;
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim())) e.email = "Escreva um e-mail válido.";
     if (entrega === "envio") {
       if (cepLimpo.length !== 8) e.cep = "Escreva o CEP com 8 números.";
-      else if (freteAtual?.estado === "erro") e.cep = freteAtual.erro;
+      else if (freteAtual?.estado === "erro") e.cep = freteAtual.erro?.texto;
       else if (!opcaoEscolhida) e.frete = "Espere o cálculo do frete e escolha uma opção.";
       if (!numero.trim()) e.numero = "Escreva o número (ou “s/n”).";
       if (pedeLogradouro && !logradouro.trim()) e.logradouro = "Escreva a rua.";
@@ -226,7 +296,7 @@ export function EtapaPagamento({
     try {
       window.localStorage.setItem(
         CHAVE_DADOS,
-        JSON.stringify({ nome: nome.trim(), whatsapp: whatsapp.replace(/\D/g, ""), email: email.trim() }),
+        JSON.stringify({ nome: nome.trim(), whatsapp: digitosWhatsapp(whatsapp), email: email.trim() }),
       );
     } catch {
       // segue sem guardar
@@ -239,7 +309,7 @@ export function EtapaPagamento({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           livros: ids,
-          cliente: { nome: nome.trim(), whatsapp: whatsapp.replace(/\D/g, ""), email: email.trim() },
+          cliente: { nome: nome.trim(), whatsapp: digitosWhatsapp(whatsapp), email: email.trim() },
           entrega:
             entrega === "retirada"
               ? { tipo: "retirada" }
@@ -258,11 +328,23 @@ export function EtapaPagamento({
       });
       const corpo = (await resp.json().catch(() => ({}))) as {
         checkoutUrl?: string;
+        codigo?: string;
+        pedidoUrl?: string;
+        reservaAte?: string;
         erro?: string;
         campo?: Campo | "entrega";
         livros?: string[];
       };
       if (resp.ok && corpo.checkoutUrl) {
+        // A sacola lembra deste pedido até o prazo da reserva, para a pessoa voltar ao pagamento.
+        if (corpo.codigo && corpo.pedidoUrl) {
+          const pagina = new URL(corpo.pedidoUrl, window.location.href);
+          guardarPedidoAberto(
+            { codigo: corpo.codigo, link: pagina.pathname + pagina.search, livros: ids },
+            corpo.reservaAte,
+            MINUTOS_RESERVA,
+          );
+        }
         window.location.assign(corpo.checkoutUrl);
         return; // continua "enviando" até a página trocar
       }
@@ -276,40 +358,19 @@ export function EtapaPagamento({
 
   function tratarErro(corpo: { erro?: string; campo?: Campo | "entrega"; livros?: string[] }) {
     switch (corpo.erro) {
-      case "livro-indisponivel": {
-        const fora = itens.filter((l) => corpo.livros?.includes(l.id));
-        for (const l of fora) onRemover(l.id);
-        setAvisoRetirados(
-          fora.length === 1
-            ? `Ah, que pena: “${fora[0].titulo}” acabou de ser reservado por outra pessoa. Tiramos ele da sua sacola.`
-            : `Ah, que pena: ${fora.length || "alguns"} livros acabaram de ser reservados por outra pessoa. Tiramos eles da sua sacola.`,
-        );
-        tituloRef.current?.focus();
+      case "livro-indisponivel":
+        tirarDoPedido(corpo.livros);
         return;
-      }
-      case "livro-sem-preco":
-        setErroGeral("Um dos livros ainda não tem preço. Volte para a sacola e peça esse pelo WhatsApp.");
-        return;
-      case "frete-mudou":
-        setTentativaFrete((n) => n + 1);
-        setErroGeral("O valor do frete mudou agora há pouco. Confira a nova opção e toque em pagar de novo.");
-        return;
-      case "cep-inexistente":
-      case "cep-sem-entrega":
-      case "pacote-grande":
-      case "frete-indisponivel": {
-        const e = { cep: MENSAGEM_FRETE[corpo.erro] ?? ERRO_FRETE_PADRAO };
+      case "cep-inexistente": {
+        const e = { cep: ERRO_FRETE["cep-inexistente"].texto };
         setErros(e);
         focarPrimeiroErro(e);
         return;
       }
-      case "muitos-pedidos":
-        setErroGeral(
-          "Já existem pedidos abertos esperando pagamento com este WhatsApp. Termine um deles (o link está no seu e-mail) ou fale com a gente.",
-        );
-        return;
-      case "muitas-tentativas":
-        setErroGeral("Muitas tentativas seguidas. Espere alguns minutos e tente de novo.");
+      case "cep-sem-entrega":
+      case "pacote-grande":
+      case "frete-indisponivel":
+        setErroGeral(ERRO_FRETE[corpo.erro] ?? ERRO_FRETE_PADRAO);
         return;
       case "dados-invalidos": {
         const campo = corpo.campo && corpo.campo !== "entrega" ? corpo.campo : null;
@@ -317,12 +378,17 @@ export function EtapaPagamento({
           const e = { [campo]: "Confira este campo." };
           setErros(e);
           focarPrimeiroErro(e);
-        } else setErroGeral("Confira os dados e tente de novo.");
+        } else setErroGeral({ texto: "Confira os dados e tente de novo." });
         return;
       }
-      default:
-        setErroGeral(ERRO_GERAL);
+      case "frete-mudou":
+        setTentativaFrete((n) => n + 1);
+        break;
+      case "livro-sem-preco":
+        router.refresh(); // a sacola passa a mostrar "A combinar"
+        break;
     }
+    setErroGeral(ERRO_PAGAMENTO[corpo.erro ?? ""] ?? ERRO_GERAL);
   }
 
   const campoProps = (campo: Campo) => ({
@@ -338,11 +404,21 @@ export function EtapaPagamento({
     ) : null;
   const limparErro = (campo: Campo) => setErros((e) => (e[campo] ? { ...e, [campo]: undefined } : e));
 
+  const aviso = avisoRecusados && (
+    <p
+      ref={avisoRef}
+      tabIndex={-1}
+      className="rounded-m bg-aviso-fundo px-3 py-2 text-sm leading-6 text-aviso outline-none"
+    >
+      {avisoRecusados}
+    </p>
+  );
+
   if (itens.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-5 py-12 text-center">
-        {avisoRetirados && <p className="mb-4 rounded-m bg-aviso-fundo px-3 py-2 text-sm text-aviso">{avisoRetirados}</p>}
-        <p className="text-texto-2">Sua sacola ficou vazia.</p>
+        {aviso}
+        <p className="mt-4 text-texto-2">Não sobrou nenhum livro neste pedido.</p>
         <button
           type="button"
           onClick={onVoltar}
@@ -366,19 +442,12 @@ export function EtapaPagamento({
             <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
             Voltar para a sacola
           </button>
-          <h3 ref={tituloRef} tabIndex={-1} className="titulo mt-2 text-[22px] leading-7 text-texto outline-none">
-            Pagar agora
-          </h3>
           <p className="mt-1 text-sm leading-6 text-texto-2">
             {itens.length === 1 ? "1 livro" : `${itens.length} livros`} · {formatarPreco(subtotal)}
           </p>
         </div>
 
-        {avisoRetirados && (
-          <p role="status" className="rounded-m bg-aviso-fundo px-3 py-2 text-sm leading-6 text-aviso">
-            {avisoRetirados}
-          </p>
-        )}
+        {aviso}
 
         <fieldset className="space-y-4">
           <legend className="mb-3 text-base font-semibold text-texto">Seus dados</legend>
@@ -407,7 +476,7 @@ export function EtapaPagamento({
               placeholder="(67) 99999-1234"
               value={whatsapp}
               onChange={(e) => {
-                setWhatsapp(formatarWhatsapp(e.target.value));
+                setWhatsapp(mascaraWhatsapp(e.target.value));
                 limparErro("whatsapp");
               }}
               className={`${CLASSE_CAMPO} tabular-nums ${erros.whatsapp ? "border-erro" : "border-borda-campo"}`}
@@ -441,7 +510,7 @@ export function EtapaPagamento({
             {(
               [
                 ["envio", "Receber em casa", "Frete calculado pelo CEP"],
-                ["retirada", "Retirar com a gente", "Sem frete"],
+                ["retirada", `Retirar em ${RETIRADA.cidade}`, "Sem frete"],
               ] as const
             ).map(([valor, rotulo, sub]) => (
               <label
@@ -484,7 +553,7 @@ export function EtapaPagamento({
                   }}
                   className={`${CLASSE_CAMPO} max-w-44 tabular-nums ${erros.cep ? "border-erro" : "border-borda-campo"}`}
                 />
-                {erroDe("cep")}
+                {freteAtual?.estado !== "erro" && erroDe("cep")}
               </Campo>
 
               {freteAtual?.estado === "carregando" && (
@@ -492,16 +561,19 @@ export function EtapaPagamento({
                   Calculando o frete…
                 </p>
               )}
-              {freteAtual?.estado === "erro" && !erros.cep && (
+              {freteAtual?.estado === "erro" && (
                 <div role="alert" className="rounded-m bg-aviso-fundo px-3 py-2 text-sm leading-6 text-aviso">
-                  <p>{freteAtual.erro}</p>
-                  <button
-                    type="button"
-                    onClick={() => setTentativaFrete((n) => n + 1)}
-                    className="-ml-1 mt-1 inline-flex min-h-11 items-center rounded-p px-1 font-semibold underline underline-offset-2"
-                  >
-                    Calcular de novo
-                  </button>
+                  <p id={`${id}-cep-erro`}>{freteAtual.erro?.texto}</p>
+                  <div className="flex flex-wrap gap-x-4">
+                    <button
+                      type="button"
+                      onClick={() => setTentativaFrete((n) => n + 1)}
+                      className={CLASSE_LINK_ERRO}
+                    >
+                      Calcular de novo
+                    </button>
+                    {freteAtual.erro?.conversa && <LinkConversa href={linkConversa} className={CLASSE_LINK_ERRO} />}
+                  </div>
                 </div>
               )}
 
@@ -659,21 +731,17 @@ export function EtapaPagamento({
                 <span>
                   <strong className="font-semibold text-texto">{RETIRADA.endereco}</strong>
                   <br />
-                  CEP {RETIRADA.cep} · {RETIRADA.horario}
+                  {RETIRADA.cidade} · CEP {RETIRADA.cep}
+                  <br />
+                  {RETIRADA.horario}
                 </span>
               </p>
-              <p className="mt-2">Pague agora e combine o dia da retirada com a gente, ou combine tudo pelo WhatsApp.</p>
-              {whatsappRetirada && (
-                <a
-                  href={whatsappRetirada}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-m border border-borda bg-superficie px-4 font-semibold text-texto hover:bg-superficie-2"
-                >
-                  Combinar pelo WhatsApp
-                  <span className="sr-only"> (abre em nova aba)</span>
-                </a>
-              )}
+              <p className="mt-2">Pague pelo site e combine o dia da retirada com a gente, ou combine tudo antes.</p>
+              <LinkConversa
+                href={linkConversa}
+                verbo="Combinar"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-m border border-borda bg-superficie px-4 font-semibold text-texto hover:bg-superficie-2"
+              />
             </div>
           )}
         </fieldset>
@@ -698,17 +766,18 @@ export function EtapaPagamento({
         <p className="flex items-start gap-2 text-xs leading-5 text-texto-3">
           <LockKeyhole size={14} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0" />
           <span>
-            Você paga no ambiente seguro do Mercado Pago, com Pix, cartão (até {PARCELAS_MAXIMAS}x) ou boleto. Separamos
-            estes livros para você por {MINUTOS_RESERVA} minutos.
+            Você paga no ambiente seguro do Mercado Pago, com Pix, cartão (até {PARCELAS_MAXIMAS}x) ou boleto. Quando o
+            pagamento abre, separamos estes livros para você por {MINUTOS_RESERVA} minutos.
           </span>
         </p>
       </div>
 
       <footer className="shrink-0 space-y-2 border-t border-borda bg-superficie-2 px-5 py-4">
         {erroGeral && (
-          <p role="alert" className="rounded-m bg-erro-fundo px-3 py-2 text-sm leading-5 text-erro">
-            {erroGeral}
-          </p>
+          <div role="alert" className="rounded-m bg-erro-fundo px-3 py-2 text-sm leading-5 text-erro">
+            <p>{erroGeral.texto}</p>
+            {erroGeral.conversa && <LinkConversa href={linkConversa} className={CLASSE_LINK_ERRO} />}
+          </div>
         )}
         <button
           type="submit"
@@ -725,6 +794,24 @@ export function EtapaPagamento({
         </button>
       </footer>
     </form>
+  );
+}
+
+/** Leva o pedido para a conversa com a gente. Sem o número da loja configurado, abre o Instagram. */
+function LinkConversa({
+  href,
+  verbo = "Pedir",
+  className,
+}: {
+  href: string | null;
+  verbo?: "Pedir" | "Combinar";
+  className: string;
+}) {
+  return (
+    <a href={href ?? INSTAGRAM} target="_blank" rel="noopener noreferrer" className={className}>
+      {verbo} pelo {href ? "WhatsApp" : "Instagram"}
+      <span className="sr-only"> (abre em nova aba)</span>
+    </a>
   );
 }
 

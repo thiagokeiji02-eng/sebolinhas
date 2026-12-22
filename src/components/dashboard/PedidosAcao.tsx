@@ -54,7 +54,7 @@ export function PedidosAcao({ ordem = 0 }: { ordem?: number }) {
           <h2 id="titulo-acao" className="cartao__titulo">
             Pedidos que precisam de ação
           </h2>
-          <p className="cartao__sub">Os mais antigos primeiro. A coleta dos Correios passa às 16h.</p>
+          <p className="cartao__sub">Os mais antigos primeiro.</p>
         </div>
         <Link href="/dashboard/pedidos" className="botao botao--discreto botao--p">
           Ver todos

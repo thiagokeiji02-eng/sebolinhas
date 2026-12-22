@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import type { Conversa, Mensagem } from "@/lib/sac/tipos";
 import { ATENDENTE, LIMITE_MENSAGEM } from "@/lib/sac/config";
-import { formatarWhatsapp, validarWhatsapp } from "@/lib/whatsapp";
-
-const preco = (v: number) =>
-  v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+import { formatarPrecoLivro } from "@/data/livros";
+import { formatarWhatsapp, linkWhatsappLoja, validarWhatsapp } from "@/lib/whatsapp";
+import { INSTAGRAM } from "@/components/Secoes";
+import { SeloReservado } from "@/components/SeloEstado";
 
 export function MensagemChat({
   m,
@@ -74,7 +74,10 @@ export function MensagemChat({
                   <span className="sac-livro__titulo">{l.titulo}</span>
                   <span className="sac-livro__autor">{l.autor}</span>
                 </span>
-                {l.preco > 0 && <span className="sac-livro__preco">{preco(l.preco)}</span>}
+                <span className="sac-livro__lado">
+                  <span className="sac-livro__preco">{formatarPrecoLivro(l.preco)}</span>
+                  {l.reservado && <SeloReservado />}
+                </span>
               </Link>
             </li>
           ))}
@@ -85,6 +88,7 @@ export function MensagemChat({
           {m.link.rotulo}
         </Link>
       )}
+      {m.contato !== undefined && <BotaoContato mensagem={m.contato} />}
 
       {ultima && m.chips && m.chips.length > 0 && (
         <ul className="sac-chips" aria-label="Atalhos">
@@ -101,6 +105,17 @@ export function MensagemChat({
       {mostraRecado && <FormRecado aoEnviar={aoDeixarRecado} />}
       {mostraNotas && <Notas aoAvaliar={aoAvaliar} />}
     </>
+  );
+}
+
+/** Leva ao WhatsApp da loja com a mensagem já escrita; sem o número configurado, ao Instagram. */
+function BotaoContato({ mensagem }: { mensagem: string }) {
+  const whatsapp = linkWhatsappLoja(mensagem);
+  return (
+    <a className="sac-acao" href={whatsapp ?? INSTAGRAM} target="_blank" rel="noopener noreferrer">
+      {whatsapp ? "Chamar no WhatsApp" : "Chamar no Instagram"}
+      <span className="sac-sr"> (abre em nova aba)</span>
+    </a>
   );
 }
 

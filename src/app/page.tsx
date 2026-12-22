@@ -7,7 +7,8 @@ async function VitrineComBanco() {
   const livros = await carregarLivrosSiteServidor();
   return (
     <Vitrine livros={livros} abertura={<Abertura />} rodape={<Rodape />}>
-      <Categorias livros={livros} />
+      {/* Sem livros (banco fora do ar ou tudo vendido), as categorias levariam a páginas vazias. */}
+      {livros && livros.length > 0 && <Categorias livros={livros} />}
       <QuemEsta />
       <ComoFunciona />
       <Convite />

@@ -19,7 +19,8 @@ export type DadosFormularioLivro = {
   titulo: string;
   autor: string;
   editora: string;
-  ano: number;
+  /** `null` = ainda não conferido no exemplar (fica vazio no banco e escondido na loja). */
+  ano: number | null;
   categoria: string;
   genero?: string;
   idade: string;
@@ -269,7 +270,7 @@ function montarRegistro(dados: DadosFormularioLivro, existente?: RegistroLivroBa
     titulo: dados.titulo.trim(),
     autor: dados.autor.trim(),
     editora: dados.editora.trim(),
-    ano: Number.isFinite(dados.ano) && dados.ano > 0 ? Math.round(dados.ano) : null,
+    ano: dados.ano && Number.isFinite(dados.ano) && dados.ano > 0 ? Math.round(dados.ano) : null,
     categoria: dados.categoria.trim() || "Romance",
     genero,
     idade: dados.idade || existente?.idade || "adulto",
@@ -278,7 +279,8 @@ function montarRegistro(dados: DadosFormularioLivro, existente?: RegistroLivroBa
     preco: Number(dados.preco) || 0,
     situacao: dados.situacao,
     entrada: dados.entrada || HOJE,
-    capa_url: dados.capa_url?.trim() || existente?.capa_url || null,
+    // Campo enviado e vazio = apagar a foto; campo ausente = manter a que já existe.
+    capa_url: "capa_url" in dados ? dados.capa_url?.trim() || null : (existente?.capa_url ?? null),
     paginas: existente?.paginas?.length
       ? existente.paginas
       : [

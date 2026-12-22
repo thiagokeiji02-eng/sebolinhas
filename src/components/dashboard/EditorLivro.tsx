@@ -4,8 +4,37 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Trash2, X } from "lucide-react";
 import { GENEROS, IDADES } from "@/data/categorias";
 import { HOJE } from "@/data/dashboard";
-import type { RegistroLivroBanco } from "@/lib/acervo/adaptador";
+import { ehCapaPlaceholder, ehFotoPermitida, type RegistroLivroBanco } from "@/lib/acervo/adaptador";
 import { acoesAcervo, type DadosFormularioLivro } from "@/lib/acervo/loja";
+
+/** Ano mais antigo que o cadastro aceita. */
+const ANO_MINIMO = 1800;
+
+/** Maior preço que o cadastro aceita. */
+const PRECO_MAXIMO = 99999.99;
+
+/** "29,90", "29.9" ou "30" → número; vazio → 0 (a loja mostra "A combinar"); qualquer outra coisa → null. */
+function lerPreco(texto: string): number | null {
+  const t = texto.trim();
+  if (!t) return 0;
+  if (!/^\d+([.,]\d{1,2})?$/.test(t)) return null;
+  const valor = Number(t.replace(",", "."));
+  return valor <= PRECO_MAXIMO ? valor : null;
+}
+
+/** Campos conferidos ao salvar (o sufixo do id de cada um). */
+type CampoComErro = "tit" | "aut" | "ano" | "pre";
+
+/** Por que a loja não vai usar este endereço de foto. null se vai usar, ou se ainda está sendo digitado. */
+function avisoDaFoto(url: string): string | null {
+  const u = url.trim();
+  if (!u || "/livros/".startsWith(u)) return null;
+  if (!ehFotoPermitida(u)) {
+    return "A loja só mostra fotos guardadas no próprio site, em /livros/… Com este endereço, fica a capa provisória.";
+  }
+  if (ehCapaPlaceholder(u)) return "Este endereço é de uma capa de exemplo: a loja continua com a capa provisória.";
+  return null;
+}
 
 const CATEGORIAS_BASE = [
   "Romance",
@@ -52,7 +81,11 @@ function EditorLivroConteudo({
 }) {
   const ids = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const corpoRef = useRef<HTMLDivElement>(null);
   const tituloRef = useRef<HTMLInputElement>(null);
+  const autorRef = useRef<HTMLInputElement>(null);
+  const anoRef = useRef<HTMLInputElement>(null);
+  const precoRef = useRef<HTMLInputElement>(null);
   const voltarFocoRef = useRef<HTMLElement | null>(null);
 
   const [titulo, setTitulo] = useState(registro?.titulo ?? "");
@@ -62,20 +95,24 @@ function EditorLivroConteudo({
   const [categoria, setCategoria] = useState(registro?.categoria || "Romance");
   const [idade, setIdade] = useState(registro?.idade || "adulto");
   const [estado, setEstado] = useState(registro?.estado || "Ótimo, sem marcas de uso");
-  const [preco, setPreco] = useState(registro ? String(registro.preco).replace(".", ",") : "");
+  // Preço 0 é "A combinar": o campo abre vazio, como na dica.
+  const [preco, setPreco] = useState(registro && registro.preco > 0 ? String(registro.preco).replace(".", ",") : "");
   const [situacao, setSituacao] = useState<"Disponível" | "Reservado" | "Vendido">(
     registro?.situacao ?? "Disponível",
   );
   const [entrada, setEntrada] = useState(() => registro?.entrada || new Date().toISOString().slice(0, 10));
-  const [temFoto, setTemFoto] = useState(registro ? registro.tem_foto : true);
+  // Livro novo começa sem foto: a caixa só é marcada depois de fotografar.
+  const [temFoto, setTemFoto] = useState(registro ? registro.tem_foto : false);
   const [capaUrl, setCapaUrl] = useState(registro?.capa_url ?? "");
+  const avisoFoto = avisoDaFoto(capaUrl);
   const [reservaAte, setReservaAte] = useState(registro?.reserva_ate ?? "");
   const [reservadoPara, setReservadoPara] = useState(registro?.reservado_para ?? "");
   const [observacoes, setObservacoes] = useState(registro?.observacoes ?? "");
 
   const [salvando, setSalvando] = useState(false);
   const [confirmarExcluir, setConfirmarExcluir] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
+  // Erro de um campo aparece embaixo dele; sem campo (falha ao salvar), no começo do formulário.
+  const [erro, setErro] = useState<{ texto: string; campo?: CampoComErro } | null>(null);
 
   useEffect(() => {
     voltarFocoRef.current = document.activeElement as HTMLElement | null;
@@ -117,22 +154,57 @@ function EditorLivroConteudo({
     new Set(registro?.categoria ? [registro.categoria, ...CATEGORIAS_BASE] : CATEGORIAS_BASE),
   );
 
+  // Mostra o erro e leva até ele: o foco vai para o campo, e o campo para o meio da tela, para não
+  // parecer que o botão não fez nada (no celular, o formulário costuma estar rolado até o fim).
+  const mostrarErro = (texto: string, campo?: CampoComErro) => {
+    setErro({ texto, campo });
+    if (!campo) {
+      corpoRef.current?.scrollTo({ top: 0 });
+      return;
+    }
+    const refs = { tit: tituloRef, aut: autorRef, ano: anoRef, pre: precoRef };
+    const alvo = refs[campo].current;
+    alvo?.focus({ preventScroll: true });
+    alvo?.scrollIntoView({ block: "center" });
+  };
+
+  // Ligações de um campo conferido: o aviso de erro (quando há) e a dica fixa (quando há).
+  const idErro = (campo: CampoComErro) => `${ids}-${campo}-erro`;
+  const ligacoes = (campo: CampoComErro, dica?: string) => {
+    const comErro = erro?.campo === campo;
+    const descritos = [comErro ? idErro(campo) : "", dica ?? ""].filter(Boolean).join(" ");
+    return { "aria-invalid": comErro || undefined, "aria-describedby": descritos || undefined };
+  };
+  const avisoDeErro = (campo: CampoComErro) =>
+    erro?.campo === campo ? (
+      <p id={idErro(campo)} className="ac-editor__erro-campo" role="alert">
+        {erro.texto}
+      </p>
+    ) : null;
+
   const aoEnviar = async (e: FormEvent) => {
     e.preventDefault();
     setErro(null);
 
     if (!titulo.trim()) {
-      setErro("Informe o título do livro.");
-      tituloRef.current?.focus();
+      mostrarErro("Informe o título do livro.", "tit");
       return;
     }
     if (!autor.trim()) {
-      setErro("Informe o nome do autor ou autora.");
+      mostrarErro("Informe o nome do autor ou autora.", "aut");
       return;
     }
-    const precoNum = Number(preco.replace(",", ".").trim());
-    if (!Number.isFinite(precoNum) || precoNum < 0) {
-      setErro("Informe um preço válido (ex.: 29,90).");
+    // Vazio = ano ainda não conferido no exemplar: grava vazio, nunca um ano inventado.
+    const anoDigitado = ano.trim();
+    const anoNum = anoDigitado ? Number(anoDigitado) : null;
+    const anoAtual = new Date().getFullYear();
+    if (anoNum !== null && (!/^\d{4}$/.test(anoDigitado) || anoNum < ANO_MINIMO || anoNum > anoAtual)) {
+      mostrarErro(`Informe um ano entre ${ANO_MINIMO} e ${anoAtual} (ex.: 2008) ou deixe vazio.`, "ano");
+      return;
+    }
+    const precoNum = lerPreco(preco);
+    if (precoNum === null) {
+      mostrarErro("Escreva só o número, com até 2 casas depois da vírgula (ex.: 29,90). O máximo é 99.999,99.", "pre");
       return;
     }
 
@@ -140,7 +212,7 @@ function EditorLivroConteudo({
       titulo: titulo.trim(),
       autor: autor.trim(),
       editora: editora.trim(),
-      ano: Number(ano) || 2000,
+      ano: anoNum,
       categoria,
       idade,
       estado: estado.trim() || "Bom",
@@ -165,7 +237,7 @@ function EditorLivroConteudo({
       }
       aoFechar();
     } catch {
-      setErro("Não consegui salvar este exemplar agora. Confira sua conexão e tente de novo.");
+      mostrarErro("Não consegui salvar este exemplar agora. Confira sua conexão e tente de novo.");
     } finally {
       setSalvando(false);
     }
@@ -184,7 +256,7 @@ function EditorLivroConteudo({
       aoSalvarSucesso(`"${registro.titulo}" foi removido do acervo.`);
       aoFechar();
     } catch {
-      setErro("Não consegui excluir este exemplar agora. Tente de novo.");
+      mostrarErro("Não consegui excluir este exemplar agora. Tente de novo.");
     } finally {
       setSalvando(false);
     }
@@ -214,11 +286,19 @@ function EditorLivroConteudo({
           </button>
         </div>
 
-        <form className="ac-editor__form" onSubmit={aoEnviar} noValidate>
-          <div className="ac-editor__corpo">
-            {erro && (
+        <form
+          className="ac-editor__form"
+          onSubmit={aoEnviar}
+          noValidate
+          // Mexeu no campo com erro: o aviso sai (volta a ser conferido ao salvar).
+          onChange={(e) => {
+            if (erro?.campo && (e.target as HTMLElement).id === `${ids}-${erro.campo}`) setErro(null);
+          }}
+        >
+          <div ref={corpoRef} className="ac-editor__corpo">
+            {erro && !erro.campo && (
               <p className="ac-editor__erro" role="alert">
-                {erro}
+                {erro.texto}
               </p>
             )}
 
@@ -232,19 +312,24 @@ function EditorLivroConteudo({
                 onChange={(e) => setTitulo(e.target.value)}
                 placeholder="Ex.: Capitães da Areia"
                 required
+                {...ligacoes("tit")}
               />
+              {avisoDeErro("tit")}
             </div>
 
             <div className="campo">
               <label htmlFor={`${ids}-aut`}>Autor(a) *</label>
               <input
+                ref={autorRef}
                 id={`${ids}-aut`}
                 type="text"
                 value={autor}
                 onChange={(e) => setAutor(e.target.value)}
                 placeholder="Ex.: Jorge Amado"
                 required
+                {...ligacoes("aut")}
               />
+              {avisoDeErro("aut")}
             </div>
 
             <div className="ac-editor__dupla">
@@ -259,16 +344,18 @@ function EditorLivroConteudo({
                 />
               </div>
               <div className="campo">
-                <label htmlFor={`${ids}-ano`}>Ano</label>
+                <label htmlFor={`${ids}-ano`}>Ano (opcional)</label>
                 <input
+                  ref={anoRef}
                   id={`${ids}-ano`}
-                  type="number"
-                  min={1800}
-                  max={2100}
+                  type="text"
+                  inputMode="numeric"
                   value={ano}
                   onChange={(e) => setAno(e.target.value)}
-                  placeholder="2008"
+                  placeholder="Ex.: 2008"
+                  {...ligacoes("ano")}
                 />
+                {avisoDeErro("ano")}
               </div>
             </div>
 
@@ -317,16 +404,21 @@ function EditorLivroConteudo({
 
             <div className="ac-editor__dupla">
               <div className="campo">
-                <label htmlFor={`${ids}-pre`}>Preço (R$) *</label>
+                <label htmlFor={`${ids}-pre`}>Preço (R$)</label>
                 <input
+                  ref={precoRef}
                   id={`${ids}-pre`}
                   type="text"
                   inputMode="decimal"
                   value={preco}
                   onChange={(e) => setPreco(e.target.value)}
                   placeholder="29,90"
-                  required
+                  {...ligacoes("pre", `${ids}-pre-dica`)}
                 />
+                {avisoDeErro("pre")}
+                <p id={`${ids}-pre-dica`} className="ac-editor__ajuda">
+                  Vazio, o livro aparece na loja como “A combinar”.
+                </p>
               </div>
 
               <div className="campo">
@@ -384,8 +476,14 @@ function EditorLivroConteudo({
                   type="text"
                   value={capaUrl}
                   onChange={(e) => setCapaUrl(e.target.value)}
-                  placeholder="/livros/exemplo-01/capa.webp"
+                  placeholder="Ex.: /livros/L003/capa.webp"
+                  aria-describedby={avisoFoto ? `${ids}-capa-aviso` : undefined}
                 />
+                {avisoFoto && (
+                  <p id={`${ids}-capa-aviso`} className="ac-editor__aviso">
+                    {avisoFoto}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -394,9 +492,13 @@ function EditorLivroConteudo({
                 type="checkbox"
                 checked={temFoto}
                 onChange={(e) => setTemFoto(e.target.checked)}
+                aria-describedby={`${ids}-foto-dica`}
               />
-              <span>Exemplar já fotografado (pode aparecer na vitrine)</span>
+              <span>Exemplar já fotografado</span>
             </label>
+            <p id={`${ids}-foto-dica`} className="ac-editor__dica">
+              Com a caixa marcada e um endereço válido acima, a loja mostra a foto no lugar da capa provisória.
+            </p>
 
             <div className="campo">
               <label htmlFor={`${ids}-obs`}>Observações internas (opcional)</label>

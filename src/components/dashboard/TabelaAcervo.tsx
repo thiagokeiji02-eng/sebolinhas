@@ -245,7 +245,7 @@ export function TabelaAcervo({
                         <SeloEstado estado={l.estado} />
                       </td>
                       <td className="num">
-                        {l.preco > 0 ? emReais(l.preco) : <span className="texto-3">A definir</span>}
+                        {l.preco > 0 ? emReais(l.preco) : <span className="texto-3">A combinar</span>}
                       </td>
                       <td>
                         <ChipSituacao situacao={l.situacao} />

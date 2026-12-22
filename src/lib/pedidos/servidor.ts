@@ -1,13 +1,21 @@
 /*
- * Pedidos no Supabase, SÓ NO SERVIDOR (rotas /api/...). Chama as funções da migration
- * 20261220120000_pedidos_pagamento.sql com a senha do servidor PEDIDOS_SEGREDO, que fica
- * só na Vercel (sem NEXT_PUBLIC_, nunca vai para o navegador).
+ * Pedidos no Supabase, SÓ NO SERVIDOR (rotas /api/...). Chama as funções das migrations
+ * 20261220120000_pedidos_pagamento.sql e 20261221120000_pedidos_prazo_e_limites.sql com a senha do
+ * servidor PEDIDOS_SEGREDO, que fica só na Vercel (sem NEXT_PUBLIC_, nunca vai para o navegador).
  */
 
+import { createHmac } from "node:crypto";
+import { isIPv6 } from "node:net";
 import { createClient } from "@supabase/supabase-js";
 import { obterConfigSupabase, supabaseConfigurado } from "@/lib/supabase/config";
 
-export type DadosCliente = { nome: string; whatsapp: string; email?: string };
+export type DadosCliente = {
+  nome: string;
+  whatsapp: string;
+  email?: string;
+  /** Endereço de internet de quem faz o pedido. Vai para o banco só como resumo (ver resumoDaOrigem). */
+  ip?: string;
+};
 
 export type Endereco = {
   cep: string;
@@ -57,6 +65,32 @@ export function pedidosConfigurados() {
   return supabaseConfigurado() && Boolean(segredo());
 }
 
+/**
+ * A rede de quem pede: IPv4 inteiro; IPv6 só o prefixo /64, que costuma ser a casa ou o celular (o fim
+ * do endereço muda sozinho). IPv4 escrito como IPv6 (::ffff:...) volta a ser IPv4.
+ */
+function redeDoEndereco(ip: string): string {
+  const e = ip.trim().toLowerCase().replace(/^\[(.*)\]$/, "$1").replace(/%.*$/, "");
+  if (!isIPv6(e)) return e;
+  const grupos = (s: string) =>
+    (s ? s.split(":") : []).flatMap((g) => {
+      if (!g.includes(".")) return [parseInt(g, 16)];
+      const [a, b, c, d] = g.split(".").map(Number);
+      return [a * 256 + b, c * 256 + d];
+    });
+  const [esq, dir] = e.split("::");
+  const ini = grupos(esq);
+  const fim = dir === undefined ? [] : grupos(dir);
+  const todos = [...ini, ...Array<number>(Math.max(0, 8 - ini.length - fim.length)).fill(0), ...fim];
+  if (todos.slice(0, 5).every((g) => g === 0) && todos[5] === 0xffff) {
+    return [todos[6] >> 8, todos[6] & 255, todos[7] >> 8, todos[7] & 255].join(".");
+  }
+  return `${todos.slice(0, 4).map((g) => g.toString(16)).join(":")}::/64`;
+}
+
+/** Resumo da rede de quem pede, com a senha do servidor como chave: serve só para contar pedidos. */
+const resumoDaOrigem = (ip: string) => createHmac("sha256", segredo()).update(redeDoEndereco(ip)).digest("hex");
+
 const listaDe = (mensagem: string) =>
   (mensagem.split(":")[1] ?? "")
     .split(",")
@@ -82,7 +116,12 @@ export async function criarPedido(livros: string[], cliente: DadosCliente, entre
   const { data, error } = await banco.rpc("pedidos_criar", {
     p_segredo: segredo(),
     p_livros: livros,
-    p_cliente: { nome: cliente.nome, whatsapp: cliente.whatsapp, email: cliente.email ?? null },
+    p_cliente: {
+      nome: cliente.nome,
+      whatsapp: cliente.whatsapp,
+      email: cliente.email ?? null,
+      ...(cliente.ip ? { origem: resumoDaOrigem(cliente.ip) } : {}),
+    },
     p_entrega: pEntrega,
   });
 
@@ -173,6 +212,8 @@ export type PedidoPublico = {
   reservaAte: string;
   /** A reserva ainda não venceu (conta do banco, sem depender do relógio do servidor). */
   reservaValendo: boolean;
+  /** Pago, mas algum livro já tinha sido vendido (ou o valor não bateu). Banco antigo: sempre false. */
+  conflito: boolean;
   mpStatus: string | null;
   formaPagamento: string | null;
   rastreio: string | null;
@@ -205,6 +246,7 @@ export async function consultarPedido(token: string): Promise<PedidoPublico | nu
     total: Number(r.total),
     reservaAte: String(r.reserva_ate),
     reservaValendo: r.reserva_valendo === true,
+    conflito: r.conflito === true,
     mpStatus: (r.mp_status as string | null) ?? null,
     formaPagamento: (r.forma_pagamento as string | null) ?? null,
     rastreio: (r.rastreio as string | null) ?? null,
@@ -213,6 +255,22 @@ export async function consultarPedido(token: string): Promise<PedidoPublico | nu
     checkoutUrl: (r.mp_checkout_url as string | null) ?? null,
     itens: itens.map((i) => ({ livroId: String(i.livro_id), titulo: i.titulo, autor: i.autor, preco: Number(i.preco) })),
   };
+}
+
+/**
+ * Devolve à vitrine os livros de pedidos online que venceram sem pagamento. O banco só mexe no que já
+ * venceu e nunca nas reservas feitas à mão pela equipe. Sem o pg_cron ligado, é esta chamada (feita
+ * pela vitrine e pelo checkout) que solta os livros.
+ */
+export async function liberarReservasVencidas(): Promise<number> {
+  const banco = clienteBanco();
+  if (!banco) return 0;
+  const { data, error } = await banco.rpc("pedidos_liberar_vencidos");
+  if (error) {
+    console.error("[pedidos] falha ao liberar reservas vencidas:", error.code, error.message?.slice(0, 120));
+    return 0;
+  }
+  return Number(data) || 0;
 }
 
 /** Devolve os livros na hora quando o Mercado Pago nem chegou a abrir o pagamento. */

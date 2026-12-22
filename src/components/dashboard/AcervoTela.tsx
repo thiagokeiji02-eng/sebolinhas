@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Download, Plus, RefreshCw, Tags } from "lucide-react";
+import { bancoParaLivroSite } from "@/lib/acervo/adaptador";
 import { useAcervo } from "@/lib/acervo/loja";
 import { CabecalhoPagina } from "./CabecalhoPagina";
 import { EditorLivro } from "./EditorLivro";
@@ -21,6 +22,16 @@ export function AcervoTela() {
   const [massaAberta, setMassaAberta] = useState(false);
   const [idsFiltrados, setIdsFiltrados] = useState<string[]>([]);
   const fecharMassa = useCallback(() => setMassaAberta(false), []);
+  // Função estável: o editor refaz o foco quando ela muda, e uma nova a cada renderização jogava o
+  // cursor para o Título no meio da digitação (depois de um aviso ou de uma atualização em tempo real).
+  const fecharEditor = useCallback(() => setEditorAberto(false), []);
+
+  // "Com foto" é o que a loja mostra como foto (a mesma regra dela): a caixa marcada sozinha, sem um
+  // endereço que a loja use, ainda deixa a capa provisória, e o livro conta em "Sem foto".
+  const livros = useMemo(() => {
+    const comFoto = new Set(registros.filter((r) => bancoParaLivroSite(r).capaReal).map((r) => r.id));
+    return livrosPainel.map((l) => ({ ...l, foto: comFoto.has(l.id) }));
+  }, [registros, livrosPainel]);
 
   useEffect(() => {
     if (!aviso) return;
@@ -75,7 +86,7 @@ export function AcervoTela() {
     <>
       <CabecalhoPagina
         titulo="Acervo"
-        descricao="Cadastre, edite e fotografe os exemplares. Livro sem foto não aparece na vitrine."
+        descricao="Cadastre, edite e fotografe os exemplares. Sem foto, a loja usa a capa provisória."
         acoes={
           <>
             <button type="button" className="botao botao--discreto" onClick={exportarCsv} disabled={registros.length === 0}>
@@ -117,7 +128,7 @@ export function AcervoTela() {
       )}
 
       <TabelaAcervo
-        livros={livrosPainel}
+        livros={livros}
         aoEditar={abrirEdicao}
         carregando={carregando}
         aoMudarFiltrados={setIdsFiltrados}
@@ -134,7 +145,7 @@ export function AcervoTela() {
       <EditorLivro
         aberto={editorAberto}
         registro={registroAtual}
-        aoFechar={() => setEditorAberto(false)}
+        aoFechar={fecharEditor}
         aoSalvarSucesso={(msg) => setAviso(msg)}
       />
     </>

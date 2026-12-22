@@ -7,31 +7,38 @@ export type PerfilEquipe = {
   papel: string;
 };
 
+/** Resposta da conferência de acesso. Só "liberado" é gente da equipe, com linha em `perfis`. */
+export type SessaoServidor =
+  | { acesso: "liberado"; perfil: PerfilEquipe }
+  | { acesso: "sem-perfil"; email: string }
+  | { acesso: "sem-sessao" }
+  | { acesso: "erro" }
+  | { acesso: "sem-configuracao" };
+
 /** Lê usuário e perfil atual em Server Components/Actions (sem cache público). */
-export async function obterSessaoServidor(): Promise<PerfilEquipe | null> {
+export async function obterSessaoServidor(): Promise<SessaoServidor> {
   const supabase = await criarClienteServidor();
-  if (!supabase) return null;
+  if (!supabase) return { acesso: "sem-configuracao" };
 
-  const { data: claimsData } = await supabase.auth.getClaims();
-  const uid = claimsData?.claims?.sub;
-  if (!uid) return null;
+  const { data, error: erroLogin } = await supabase.auth.getClaims();
+  const uid = data?.claims?.sub;
+  if (!uid) {
+    // Servidor de login sem resposta (rede ou 5xx) não é o mesmo que estar sem sessão.
+    const status = erroLogin?.status ?? 0;
+    return { acesso: erroLogin && (status === 0 || status >= 500) ? "erro" : "sem-sessao" };
+  }
 
-  const emailClaim = typeof claimsData?.claims?.email === "string" ? claimsData.claims.email : "";
-
-  const { data: perfil } = await supabase
+  // O limite de tempo vale para a leitura com as novas tentativas que o cliente faz sozinho.
+  const { data: perfil, error } = await supabase
     .from("perfis")
     .select("id, nome, email, papel")
     .eq("id", uid)
+    .abortSignal(AbortSignal.timeout(5000))
     .maybeSingle();
 
-  if (perfil) {
-    return perfil as PerfilEquipe;
+  if (error) return { acesso: "erro" };
+  if (!perfil) {
+    return { acesso: "sem-perfil", email: typeof data.claims.email === "string" ? data.claims.email : "" };
   }
-
-  return {
-    id: uid,
-    nome: emailClaim ? emailClaim.split("@")[0] : "Equipe",
-    email: emailClaim,
-    papel: "equipe",
-  };
+  return { acesso: "liberado", perfil: perfil as PerfilEquipe };
 }

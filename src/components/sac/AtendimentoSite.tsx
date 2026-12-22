@@ -15,8 +15,8 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/
 import { MessageCircle, SendHorizontal, X } from "lucide-react";
 import { Simbolo } from "@/components/Logo";
 import { EASE_MARCA } from "../movimento";
-import { CHAVE_MINHA, canalAtendimento } from "@/lib/sac/canal";
-import { LIMITE_MENSAGEM, estaNoHorario } from "@/lib/sac/config";
+import { CHAVE_MINHA, apagarVersaoAntiga, canalSite } from "@/lib/sac/canal";
+import { EQUIPE_NO_CHAT, LIMITE_MENSAGEM, estaNoHorario } from "@/lib/sac/config";
 import { R } from "@/lib/sac/intencoes";
 import {
   avaliar,
@@ -26,9 +26,11 @@ import {
   novaConversa,
   registrarLivroVisto,
   responderComRobo,
+  semResposta,
 } from "@/lib/sac/acoes";
-import { useConversas, useDigitando } from "@/lib/sac/usar";
+import { useConversasDoSite, useDigitando } from "@/lib/sac/usar";
 import { carregarCatalogoSac } from "@/lib/sac/catalogo";
+import { reenviarProcuramSePendentes } from "@/lib/procuramSe";
 import { ouvirTrava, rolagemTravada, travarRolagem } from "@/lib/travaRolagem";
 import type { Mensagem } from "@/lib/sac/tipos";
 import { MensagemChat } from "./MensagemChat";
@@ -42,7 +44,7 @@ const CHAVE_VISTOS_VISITA = "sebolinhas:sac:vistos-visita";
 const CHAVE_VISTOS_ANTIGA = "sebolinhas:sac:vistos";
 /** A partir daqui o campo mostra quantos caracteres faltam. */
 const AVISO_LIMITE = LIMITE_MENSAGEM - 150;
-const CHAVE_LIDAS = "sebolinhas:sac:lidas";
+const CHAVE_LIDAS = "sebolinhas:sac:lidas:v2";
 /** id do título na ficha do livro (src/components/LivroAberto.tsx, aria-labelledby). */
 const ID_TITULO_FICHA = "titulo-livro";
 
@@ -98,22 +100,27 @@ function Chat({ caminho }: { caminho: string }) {
   /** O próprio chat travou a rolagem (celular): não conta como "modal aberto". */
   const minhaTrava = useRef(false);
 
-  const conversas = useConversas();
+  const conversas = useConversasDoSite();
   const conversa = minhaId ? conversas.find((c) => c.id === minhaId) : undefined;
   const equipeDigitando = useDigitando(conversa?.id, "equipe");
   const visiveis = conversa ? conversa.mensagens.filter((m) => m.autor !== "nota") : [];
 
-  // Livros reais para o robô buscar (fica na lista de exemplo se o Supabase não responder).
+  // Livros reais para o robô buscar, e pedidos de aviso que ficaram neste navegador sem conexão.
   // Espera a página ficar ociosa para não disputar a rede com a vitrine.
   useEffect(() => {
     const ocioso = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500));
-    const id = ocioso(() => void carregarCatalogoSac());
+    const id = ocioso(() => {
+      void carregarCatalogoSac();
+      void reenviarProcuramSePendentes();
+    });
     return () => (window.cancelIdleCallback ?? window.clearTimeout)(id);
   }, []);
 
   // Primeira carga: conversa guardada, primeira visita, horário de teste.
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- leitura única do localStorage, depois da hidratação */
+    // Conversas da versão anterior (com fila e promessas de resposta) não voltam.
+    apagarVersaoAntiga();
     setMinhaId(ler(CHAVE_MINHA));
     try {
       localStorage.removeItem(CHAVE_VISTOS_ANTIGA);
@@ -156,7 +163,7 @@ function Chat({ caminho }: { caminho: string }) {
     (titulo: string) => {
       if (jaVistos.current.has(titulo)) return;
       jaVistos.current.add(titulo);
-      if (minhaId && canalAtendimento.obter(minhaId)) {
+      if (minhaId && canalSite.obter(minhaId)) {
         registrarLivroVisto(minhaId, titulo);
         return;
       }
@@ -224,7 +231,7 @@ function Chat({ caminho }: { caminho: string }) {
 
   const abrir = () => {
     let id = minhaId;
-    if (!id || !canalAtendimento.obter(id)) {
+    if (!id || !canalSite.obter(id)) {
       const vistos: string[] = JSON.parse(ler(CHAVE_VISTOS_VISITA, true) ?? "[]");
       const nova = novaConversa(caminho, vistos);
       try {
@@ -384,17 +391,33 @@ function Chat({ caminho }: { caminho: string }) {
 
   /* ---------- Enviar ---------- */
 
+  // Uma resposta por vez: a próxima espera a anterior, que pode estar esperando o acervo abrir ou o
+  // pedido de aviso chegar à loja. O "digitando" fica até a última terminar.
+  const vez = useRef<Promise<unknown>>(Promise.resolve());
+  const respondendo = useRef(0);
+  const responderNaVez = useCallback((id: string, entrada: Pendente, soSeSemResposta = false) => {
+    respondendo.current += 1;
+    setRoboDigitando(true);
+    vez.current = vez.current
+      .then(() => responderComRobo(id, entrada, { soSeSemResposta }))
+      .catch(() => {})
+      .finally(() => {
+        respondendo.current -= 1;
+        if (respondendo.current === 0 && pendentes.current.length === 0) setRoboDigitando(false);
+      });
+  }, []);
+
   const enviar = (textoEnviado: string, comando?: string) => {
     const limpo = textoEnviado.trim();
     if (!limpo || !minhaId) return;
     const entrada = enviarDoCliente(minhaId, { texto: limpo, comando }, caminho);
     pendentes.current.push(entrada);
-    const atual = canalAtendimento.obter(minhaId);
+    const atual = canalSite.obter(minhaId);
     const comEquipe = atual?.estado === "esperando" || atual?.estado === "atendendo";
     if (comEquipe && pendentes.current.length === 1) {
       // Com a equipe: sem "digitando" do robô; ele só lê (prioridade, pedidos) e às vezes confirma.
       pendentes.current = [];
-      responderComRobo(minhaId, entrada);
+      void responderComRobo(minhaId, entrada);
       return;
     }
     // Várias mensagens seguidas: o robô espera a pessoa terminar e responde uma vez só.
@@ -405,16 +428,26 @@ function Chat({ caminho }: { caminho: string }) {
         const lote = pendentes.current;
         pendentes.current = [];
         const ultima = lote[lote.length - 1];
-        responderComRobo(minhaId, {
+        responderNaVez(minhaId, {
           texto: lote.map((p) => p.texto).join("\n"),
           comando: ultima?.comando,
           avisos: lote.flatMap((p) => p.avisos),
         });
-        setRoboDigitando(false);
       },
       Math.min(650 + limpo.length * 6, 1300),
     );
   };
+
+  // A página recarregou antes da resposta: ao abrir o chat, o robô responde o que ficou sem retorno.
+  useEffect(() => {
+    if (!aberto || !minhaId) return;
+    const t = window.setTimeout(() => {
+      if (respondendo.current > 0 || pendentes.current.length > 0) return;
+      const sobra = semResposta(minhaId);
+      if (sobra) responderNaVez(minhaId, { texto: sobra, avisos: [] }, true);
+    }, 2500);
+    return () => window.clearTimeout(t);
+  }, [aberto, minhaId, responderNaVez]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -436,7 +469,7 @@ function Chat({ caminho }: { caminho: string }) {
     const agora = Date.now();
     if (minhaId && agora - ultimoSinal.current > 1500) {
       ultimoSinal.current = agora;
-      canalAtendimento.avisarDigitando(minhaId, "cliente");
+      canalSite.avisarDigitando(minhaId, "cliente");
     }
   };
 
@@ -445,9 +478,11 @@ function Chat({ caminho }: { caminho: string }) {
   const atendente = conversa?.estado === "atendendo" ? conversa.atendente : undefined;
   const estadoTexto = atendente
     ? `Você está falando com ${atendente}`
-    : noHorario
-      ? "A gente responde em poucos minutos"
-      : "Fora do horário: deixe um recado";
+    : !EQUIPE_NO_CHAT
+      ? "Atendimento automático"
+      : noHorario
+        ? "A equipe responde por aqui"
+        : "Fora do horário: deixe um recado";
 
   const digitando = roboDigitando || equipeDigitando;
   const mostraBotao = !aberto && !oculto;
@@ -472,6 +507,9 @@ function Chat({ caminho }: { caminho: string }) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1, transition: { duration: 0.2, ease: EASE_MARCA } }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.12, ease: EASE_MARCA } }}
+              // O motion põe tabindex="0" quando há whileTap; fixo aqui para o servidor e o navegador
+              // montarem o botão igual mesmo com movimento reduzido (que tira o whileTap só no navegador).
+              tabIndex={0}
               whileTap={reduzir ? undefined : { scale: 0.96 }}
             >
               <MessageCircle size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -522,7 +560,7 @@ function Chat({ caminho }: { caminho: string }) {
                   <h2 id="sac-titulo" className="sac-topo__titulo">
                     Atendimento sebolinhas
                   </h2>
-                  <p className="sac-topo__estado" data-fora={!noHorario && !atendente ? "" : undefined}>
+                  <p className="sac-topo__estado" data-fora={EQUIPE_NO_CHAT && !noHorario && !atendente ? "" : undefined}>
                     {estadoTexto}
                   </p>
                 </div>
@@ -535,7 +573,7 @@ function Chat({ caminho }: { caminho: string }) {
                 <div className="sac-privacidade">
                   {R.privacidade}{" "}
                   <button type="button" onClick={() => setVerPrivacidade((v) => !v)} aria-expanded={verPrivacidade}>
-                    Ver política de privacidade
+                    Saiba mais
                   </button>
                   {verPrivacidade && <p>{R.privacidadeDetalhe}</p>}
                 </div>

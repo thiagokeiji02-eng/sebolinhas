@@ -176,6 +176,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
 
   // Tela vazia com busca: o termo existe fora destes filtros? Ou há uma aproximação?
   const termo = filtros.q.trim();
+  const temOutroFiltro = temFiltro({ ...filtros, q: "" });
   const vazio = resultado.length === 0;
   const semOsFiltros = useMemo(
     () => (vazio && termo ? filtrar(livros, { ...FILTROS_VAZIOS, q: termo }).length : 0),
@@ -237,11 +238,17 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const botaoFolha = useRef<HTMLButtonElement>(null);
   const [avisar, setAvisar] = useState<boolean | null>(null);
   const [avisarNoFim, setAvisarNoFim] = useState(false);
-  // O "me avise" já vem aberto quando a busca não acha nada nem fora dos filtros.
-  const mostrarFormVazio = avisar ?? (termo !== "" && semOsFiltros === 0);
+  // O "me avise" já vem aberto quando a busca não acha nada nem fora dos filtros. Se o
+  // livro está no acervo, só fora destes filtros, ele não aparece: a saída é tirar os filtros.
+  const foraDosFiltros = termo !== "" && semOsFiltros > 0;
+  const mostrarFormVazio = !foraDosFiltros && (avisar ?? termo !== "");
 
   const aberto = ficha?.livro ?? null;
-  const procurados = procuradosAgora();
+  // Só os atalhos que trazem livro do acervo de agora: nenhum leva a uma lista vazia.
+  const procurados = useMemo(
+    () => procuradosAgora().filter((p) => filtrar(livros, filtrosDoProcurado(p, "recentes")).length > 0),
+    [livros],
+  );
 
   const abrirPelaBusca = (livro: Livro) => {
     const naGrade = raiz.current?.querySelector<HTMLElement>(`[data-grade-livro="${livro.id}"]`);
@@ -253,7 +260,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
       <div className="mx-auto w-full max-w-[1400px] px-4 pt-8 md:px-8 md:pt-12 lg:px-12">
         <h1 className="titulo text-[32px] leading-10 md:text-[40px] md:leading-[48px]">Acervo completo</h1>
         <p className="mt-2 max-w-[640px] text-lg leading-7 text-texto-2 tabular-nums">
-          {livros.length} livros usados, cada um com o estado do exemplar descrito. Use a busca ou os filtros para
+          {livros.length} livros usados, cada um com o estado do exemplar informado. Use a busca ou os filtros para
           achar o seu.
         </p>
 
@@ -455,10 +462,12 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             ) : (
               <div className="flex flex-col items-center py-10 text-center md:py-14">
                 <Simbolo className="h-16 w-auto" />
-                <p role="status" className="mt-4 text-lg">
-                  {termo && semOsFiltros > 0
-                    ? `“${semAspas(termo)}” está no acervo, mas não com esses filtros.`
-                    : "Nenhum livro com esses filtros por enquanto."}
+                <p role="status" className="mt-4 max-w-full text-lg [overflow-wrap:anywhere]">
+                  {!termo
+                    ? "Nenhum livro com esses filtros por enquanto."
+                    : semOsFiltros > 0
+                      ? `“${semAspas(termo)}” está no acervo, mas não com esses filtros.`
+                      : `Nenhum livro encontrado para “${semAspas(termo)}”.`}
                 </p>
                 {aproximacao && (
                   <p className="mt-2 text-lg">
@@ -498,9 +507,9 @@ export function Acervo({ livros }: { livros: Livro[] }) {
                     onClick={() => aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem }), { tipo: "contagem" })}
                     className="pressionavel inline-flex h-12 items-center rounded-m border-[1.5px] border-verde-acao bg-superficie px-5 font-semibold text-verde-acao hover:bg-verde-suave"
                   >
-                    Limpar filtros
+                    {!termo ? "Limpar filtros" : temOutroFiltro ? "Limpar tudo" : "Limpar busca"}
                   </button>
-                  {!mostrarFormVazio && (
+                  {!mostrarFormVazio && !foraDosFiltros && (
                     <button
                       type="button"
                       onClick={() => setAvisar(true)}

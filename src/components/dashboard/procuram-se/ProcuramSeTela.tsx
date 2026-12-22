@@ -40,10 +40,15 @@ function quando(iso: string, agora: number) {
   return `há ${dias} dias, ${diaMes}`;
 }
 
-function linkWhatsapp(pedido: PedidoProcura, chegou: Livro | undefined) {
-  const texto = chegou
-    ? `Oi! Aqui é da sebolinhas. Você pediu *${pedido.livro}* no nosso site e ele chegou! Quer que a gente separe para você?`
-    : `Oi! Aqui é da sebolinhas. Você pediu *${pedido.livro}* no nosso site. Ainda estamos procurando e avisamos assim que ele chegar.`;
+/** O livro pedido que está no acervo. Reservado para outra pessoa ainda não "chegou" para quem pediu. */
+type Achado = { livro: Livro; reservado: boolean };
+
+function linkWhatsapp(pedido: PedidoProcura, achado: Achado | undefined) {
+  const texto = !achado
+    ? `Oi! Aqui é do sebolinhas. Você pediu *${pedido.livro}* no nosso site. Ainda estamos procurando e avisamos assim que ele chegar.`
+    : achado.reservado
+      ? `Oi! Aqui é do sebolinhas. Você pediu *${pedido.livro}* no nosso site. Temos um, mas ele está reservado agora. Se ficar livre, avisamos você.`
+      : `Oi! Aqui é do sebolinhas. Você pediu *${pedido.livro}* no nosso site e ele chegou! Quer que a gente separe para você?`;
   return `https://wa.me/55${pedido.whatsapp}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -74,12 +79,14 @@ export function ProcuramSeTela() {
   }, [aviso]);
 
   // "Temos no acervo?": mesma busca tolerante do site, só para pedidos ainda não avisados.
+  // Um exemplar livre vence um reservado; só reservado aparece como "Reservado agora" até ficar livre.
   const chegados = useMemo(() => {
-    const mapa = new Map<string, Livro>();
+    const mapa = new Map<string, Achado>();
     for (const p of pedidos) {
       if (p.situacao !== "novo" || normalizar(p.livro).length < 3) continue;
-      const achado = livrosSite.find((l) => livroCombina(l, p.livro));
-      if (achado) mapa.set(p.id, achado);
+      const achados = livrosSite.filter((l) => livroCombina(l, p.livro));
+      const livre = achados.find((l) => !l.reservado);
+      if (achados.length > 0) mapa.set(p.id, { livro: livre ?? achados[0], reservado: !livre });
     }
     return mapa;
   }, [pedidos, livrosSite]);
@@ -211,7 +218,8 @@ export function ProcuramSeTela() {
               <ul className="ps-lista">
                 <AnimatePresence initial={false}>
                   {lista.map((p) => {
-                    const chegou = chegados.get(p.id);
+                    const achado = chegados.get(p.id);
+                    const chegou = achado && !achado.reservado ? achado.livro : undefined;
                     const avisado = p.situacao === "avisado";
                     return (
                       <motion.li
@@ -237,6 +245,15 @@ export function ProcuramSeTela() {
                                 Chegou: {chegou.id}
                                 <span className="sr-only"> ({chegou.titulo}), abre o site em nova aba</span>
                               </a>
+                            )}
+                            {achado?.reservado && (
+                              <span
+                                className="chip chip--aviso"
+                                title={`${achado.livro.titulo} (${achado.livro.id}) está reservado para outra pessoa. Se ficar livre, aparece "Chegou".`}
+                              >
+                                Reservado agora: {achado.livro.id}
+                                <span className="sr-only"> ({achado.livro.titulo}), reservado para outra pessoa</span>
+                              </span>
                             )}
                             {avisado && <span className="chip chip--sucesso">Avisado</span>}
                           </span>
@@ -270,7 +287,7 @@ export function ProcuramSeTela() {
                             <>
                               <a
                                 className="botao botao--principal botao--p ps-acao"
-                                href={linkWhatsapp(p, chegou)}
+                                href={linkWhatsapp(p, achado)}
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label={`Chamar no WhatsApp quem pediu ${p.livro}`}

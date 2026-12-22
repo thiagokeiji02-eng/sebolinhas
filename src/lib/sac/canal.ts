@@ -1,13 +1,13 @@
-// Canal do atendimento: como as conversas vão e voltam entre o chat do site e o dashboard.
+// Canal do atendimento: onde as conversas ficam e como as abas se avisam quando algo muda.
 //
-// PROTÓTIPO: tudo fica no localStorage deste navegador e as abas se avisam pelo
-// BroadcastChannel. Por isso o site e o dashboard só conversam no mesmo computador.
+// HOJE: tudo fica no localStorage deste navegador e as abas se avisam pelo BroadcastChannel. A conversa
+// do visitante não chega à equipe (veja EQUIPE_NO_CHAT, em config.ts), e a tela Atendimento do
+// dashboard tem um canal só dela, com as conversas de exemplo.
 //
-// PRODUÇÃO: escreva outra implementação de CanalAtendimento (Supabase, API própria…)
-// e troque a linha `export const canalAtendimento = …` no fim do arquivo. Nada mais
-// no widget nem no dashboard precisa mudar. Veja docs/sac.md.
+// PRODUÇÃO: escreva outra implementação de CanalAtendimento (Supabase, API própria…), use-a em
+// `canalSite`, no fim do arquivo, e ligue EQUIPE_NO_CHAT. Veja docs/sac.md.
 
-import { conversasDeExemplo } from "./exemplos";
+import { EQUIPE_NO_CHAT } from "./config";
 import type { Conversa } from "./tipos";
 
 export type EventoCanal =
@@ -28,10 +28,8 @@ export interface CanalAtendimento {
   avisarDigitando(id: string, quem: "cliente" | "equipe"): void;
 }
 
-const CHAVE = "sebolinhas:sac:conversas:v1";
-const NOME_CANAL = "sebolinhas-sac";
-
-function criarCanalLocal(): CanalAtendimento {
+/** chave: onde as conversas ficam no localStorage. nome: o canal por onde as abas se avisam. */
+function criarCanalLocal(chave: string, nome: string): CanalAtendimento {
   const ouvintes = new Set<(e: EventoCanal) => void>();
   let canal: BroadcastChannel | null = null;
   let cache: Conversa[] | null = null;
@@ -41,13 +39,7 @@ function criarCanalLocal(): CanalAtendimento {
   const ler = (): Conversa[] => {
     if (typeof window === "undefined") return [];
     try {
-      const bruto = localStorage.getItem(CHAVE);
-      if (bruto === null) {
-        const iniciais = conversasDeExemplo();
-        localStorage.setItem(CHAVE, JSON.stringify(iniciais));
-        return iniciais;
-      }
-      const lido = JSON.parse(bruto);
+      const lido = JSON.parse(localStorage.getItem(chave) ?? "[]");
       return Array.isArray(lido) ? (lido as Conversa[]) : [];
     } catch {
       return [];
@@ -59,7 +51,7 @@ function criarCanalLocal(): CanalAtendimento {
   const gravar = (lista: Conversa[], id: string) => {
     cache = lista;
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(lista));
+      localStorage.setItem(chave, JSON.stringify(lista));
     } catch {
       // Sem espaço ou modo privado: segue só na memória desta aba.
     }
@@ -71,7 +63,7 @@ function criarCanalLocal(): CanalAtendimento {
   const ligar = () => {
     if (typeof window === "undefined" || canal || ouvintes.size === 0) return;
     if ("BroadcastChannel" in window) {
-      canal = new BroadcastChannel(NOME_CANAL);
+      canal = new BroadcastChannel(nome);
       canal.onmessage = (m: MessageEvent<EventoCanal>) => {
         if (m.data.tipo === "mudou") cache = null; // outra aba gravou: relê
         emitir(m.data);
@@ -82,7 +74,7 @@ function criarCanalLocal(): CanalAtendimento {
 
   // Reserva para navegadores sem BroadcastChannel: o evento "storage" chega nas outras abas.
   const aoGuardar = (e: StorageEvent) => {
-    if (e.key !== CHAVE) return;
+    if (e.key !== chave) return;
     cache = null;
     emitir({ tipo: "mudou", id: "*" });
   };
@@ -123,13 +115,35 @@ function criarCanalLocal(): CanalAtendimento {
   };
 }
 
-export const canalAtendimento: CanalAtendimento = criarCanalLocal();
+/** As conversas do chat do site. */
+export const canalSite: CanalAtendimento = criarCanalLocal("sebolinhas:sac:conversas:v2", "sebolinhas-sac");
 
-/** Só no protótipo: apaga tudo e volta às conversas de exemplo (as outras abas recarregam os dados). */
+const CHAVE_EXEMPLOS = "sebolinhas:sac:exemplos:v1";
+
+/**
+ * As conversas da tela Atendimento do dashboard: as do site, quando a equipe responde no chat; até lá,
+ * só as de exemplo, guardadas à parte para nunca aparecerem no chat de quem visita a loja.
+ */
+export const canalAtendimento: CanalAtendimento = EQUIPE_NO_CHAT
+  ? canalSite
+  : criarCanalLocal(CHAVE_EXEMPLOS, "sebolinhas-sac-exemplos");
+
+/** Só na demonstração: apaga as conversas de exemplo, e a tela Atendimento cria outras ao recarregar. */
 export function recomecarPrototipo() {
-  localStorage.removeItem(CHAVE);
-  localStorage.removeItem(CHAVE_MINHA);
+  localStorage.removeItem(CHAVE_EXEMPLOS);
 }
 
 /** Onde o site guarda o id da conversa desta pessoa. */
-export const CHAVE_MINHA = "sebolinhas:sac:minha";
+export const CHAVE_MINHA = "sebolinhas:sac:minha:v2";
+
+/** O que o protótipo guardava: conversas na fila, promessas de resposta e os exemplos do dashboard. */
+const CHAVES_ANTIGAS = ["sebolinhas:sac:conversas:v1", "sebolinhas:sac:minha", "sebolinhas:sac:lidas"];
+
+/** Apaga as conversas da versão anterior deste navegador, para as promessas de lá não reaparecerem. */
+export function apagarVersaoAntiga() {
+  try {
+    CHAVES_ANTIGAS.forEach((chave) => localStorage.removeItem(chave));
+  } catch {
+    // Sem acesso ao localStorage: não há o que apagar.
+  }
+}

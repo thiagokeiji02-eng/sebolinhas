@@ -31,7 +31,8 @@ export type Livro = {
   entrada: string; // AAAA-MM-DD
   foto: boolean;
   editora: string;
-  ano: number;
+  /** Ano da edição; `null` = ainda não conferido no exemplar. */
+  ano: number | null;
   /** Até quando vale a reserva, quando o livro está reservado. */
   reservaAte?: string;
   reservadoPara?: string;

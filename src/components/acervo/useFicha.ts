@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { livros as todosOsLivros, type Livro } from "@/data/livros";
+import type { Livro } from "@/data/livros";
 
 type Ficha = {
   livro: Livro;
@@ -67,9 +67,9 @@ function veioDoPush() {
  *
  * Ao fechar (pelo botão, Esc ou voltar do navegador) o foco volta ao botão de origem.
  *
- * @param lista livros em que procurar o id do endereço (padrão: o acervo inteiro).
+ * @param lista livros em que procurar o id do endereço (o acervo carregado do banco).
  */
-export function useFicha(lista: Livro[] = todosOsLivros) {
+export function useFicha(lista: Livro[]) {
   const idDaUrl = useSyncExternalStore(assinar, livroDaUrl, livroNoServidor);
 
   // O que o endereço não guarda: de onde a capa voou e a chave desta abertura.

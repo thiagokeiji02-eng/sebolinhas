@@ -20,7 +20,9 @@ const Folha = forwardRef<HTMLDivElement, { children: ReactNode; dura?: boolean }
 ) {
   return (
     <div ref={ref} data-density={dura ? "hard" : "soft"} className="overflow-hidden">
-      <div className="relative h-full w-full">{children}</div>
+      {/* min-h-px: antes de o livro medir as folhas elas têm altura 0, e a capa que já
+          veio do cache "carregava" com altura 0 (aviso do next/image no console). */}
+      <div className="relative h-full min-h-px w-full">{children}</div>
     </div>
   );
 });
@@ -70,6 +72,9 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
     window.addEventListener("keydown", teclas);
     return () => window.removeEventListener("keydown", teclas);
   }, []);
+
+  // Enquanto o exemplar não tem fotos, um aviso junto da contagem acompanha a folha aberta.
+  const temFoto = noInicio ? livro.capaReal : livro.paginasReais;
 
   // Com a capa fechada (ou só a contracapa), o livro ocupa metade do espaço;
   // desliza para ficar centralizado.
@@ -132,7 +137,7 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
             <div className="absolute inset-0 bg-superficie-2">
               <Image
                 src={livro.capa}
-                alt={`Capa de ${livro.titulo}`}
+                alt={`${livro.capaReal ? "Capa" : "Capa ilustrativa"} de ${livro.titulo}`}
                 fill
                 sizes="420px"
                 unoptimized={livro.capa.startsWith("/api/capa")}
@@ -144,7 +149,13 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
           {livro.paginas.map((src, i) => (
             <Folha key={i}>
               <div className="absolute inset-0 bg-superficie">
-                <Image src={src} alt={`Página ${i + 1}`} fill sizes="420px" className="object-cover" />
+                <Image
+                  src={src}
+                  alt={`${livro.paginasReais ? "Página" : "Página de exemplo"} ${i + 1}`}
+                  fill
+                  sizes="420px"
+                  className="object-cover"
+                />
                 {/* Fitinha marcadora em cobre na última página da prévia: é aqui que ela para. */}
                 {i === livro.paginas.length - 1 && (
                   <span
@@ -160,7 +171,9 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
           <Folha dura>
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-tinta p-8 text-center">
               <p className="titulo text-2xl text-gelo">A prévia termina aqui.</p>
-              <p className="max-w-[16rem] text-gelo">O resto do livro vai com você para casa.</p>
+              <p className="max-w-[16rem] text-gelo">
+                {livro.reservado ? "Este exemplar está reservado." : "O livro inteiro vai com você para casa."}
+              </p>
             </div>
           </Folha>
         </HTMLFlipBook>
@@ -180,12 +193,16 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
             <IconeSeta direcao="esquerda" />
             <span className="sr-only sm:not-sr-only">Anterior</span>
           </button>
-          <p
-            className="min-w-0 flex-1 text-center text-sm font-medium text-texto-2 tabular-nums sm:min-w-[11rem] sm:flex-none"
-            aria-live="polite"
-          >
-            {rotulo(pagina, retrato)}
-          </p>
+          <div className="min-w-0 flex-1 text-center sm:min-w-[11rem] sm:flex-none">
+            <p className="text-sm font-medium text-texto-2 tabular-nums" aria-live="polite">
+              {rotulo(pagina, retrato)}
+            </p>
+            {!temFoto && (
+              <p className="text-[13px] leading-[18px] text-texto-3">
+                {noInicio ? "Capa ilustrativa" : "Páginas de exemplo"}
+              </p>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => !noFim && proxima()}
@@ -204,7 +221,14 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
           >
             Ver detalhes
           </button>
-          <BotaoSacola naSacola={naSacola} onAdicionar={onAdicionar} onRemover={onRemover} onVerSacola={onVerSacola} />
+          <BotaoSacola
+            naSacola={naSacola}
+            reservado={livro.reservado}
+            compacto
+            onAdicionar={onAdicionar}
+            onRemover={onRemover}
+            onVerSacola={onVerSacola}
+          />
         </div>
       </div>
     </motion.div>

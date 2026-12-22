@@ -21,8 +21,17 @@ Regras do projeto ficam **só aqui**. O bloco acima, entre `BEGIN/END:nextjs-age
 - **Dashboard de gestão** (`/dashboard/**`): visão geral, acervo, pedidos, clientes, relatórios,
   conteúdo das redes sociais (estilo Notion) e caixa de atendimento do SAC.
 
-Estado atual: **protótipo sem backend.** Os dados vêm de arquivos em `src/data/` e o que o usuário
-edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.md`.
+Estado atual: **site no ar, com backend parcial.** A loja é pública; só o `/dashboard` exige login.
+- **No Supabase (banco e login):** livros, postagens do Conteúdo, "Procuram-se", pedidos feitos no site
+  e perfis da equipe.
+- **No servidor do app (`src/app/api/`):** frete (Melhor Envio) e pagamento (Mercado Pago), este ainda
+  em testes.
+- **Ainda sem dados reais:** as telas Visão geral e Pedidos usam exemplos de `src/data/`; Clientes e
+  Relatórios estão vazias; as conversas do SAC ficam no `localStorage` e só sincronizam no mesmo
+  navegador.
+- **Publicação:** Vercel, a cada push na `marca-sebolinhas`.
+
+O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o STATUS vence.
 
 ## Stack
 | Item | Versão |

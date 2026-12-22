@@ -1,16 +1,18 @@
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 import { cotarFrete } from "@/lib/frete/melhorEnvio";
-import { LIVROS_POR_PACOTE, cepValido } from "@/lib/frete/pacote";
+import { cepValido } from "@/lib/frete/pacote";
 import { buscarCep } from "@/lib/frete/viaCep";
-import { MINUTOS_RESERVA } from "@/data/loja";
+import { LIVROS_POR_PEDIDO, MINUTOS_RESERVA, PAGAMENTO_ONLINE } from "@/data/loja";
 import { criarOrder, mercadoPagoConfigurado, type ItemOrder } from "@/lib/pagamento/mercadoPago";
 import {
   cancelarSemPagamento,
   criarPedido,
+  liberarReservasVencidas,
   pedidosConfigurados,
   vincularPagamento,
   type DadosEntrega,
 } from "@/lib/pedidos/servidor";
+import { validarWhatsapp } from "@/lib/whatsapp";
 
 /*
  * POST /api/pagamento/criar
@@ -25,6 +27,7 @@ import {
  *
  * Preço dos livros e do frete vêm do banco e do Melhor Envio, nunca do navegador.
  * Os livros ficam reservados por 30 min no banco antes de abrir o Mercado Pago.
+ * Com o pagamento pelo site desligado (PAGAMENTO_ONLINE), responde sempre 503 pagamento-indisponivel.
  */
 
 const JANELA_MS = 10 * 60_000;
@@ -45,15 +48,13 @@ const erro = (status: number, codigo: string, extra: Record<string, unknown> = {
 
 const texto = (v: unknown, max: number) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max + 1) : "");
 
-function lerWhatsapp(v: unknown) {
-  let d = typeof v === "string" ? v.replace(/\D/g, "") : "";
-  if ((d.length === 12 || d.length === 13) && d.startsWith("55")) d = d.slice(2);
-  return d.length === 10 || d.length === 11 ? d : null;
-}
+/** Nome de verdade tem pelo menos duas letras, com ou sem acento ("Li", "Jô"). */
+const temLetras = (nome: string) => (nome.match(/\p{L}/gu)?.length ?? 0) >= 2;
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
 
 export async function POST(request: Request) {
+  if (!PAGAMENTO_ONLINE) return erro(503, "pagamento-indisponivel");
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (passouDoLimite(ip)) return erro(429, "muitas-tentativas");
   if (!pedidosConfigurados() || !mercadoPagoConfigurado()) {
@@ -74,26 +75,35 @@ export async function POST(request: Request) {
     return erro(400, "sacola-invalida");
   }
   const ids = [...new Set(livros as string[])];
-  if (ids.length > LIVROS_POR_PACOTE) return erro(422, "pacote-grande");
+  if (ids.length > LIVROS_POR_PEDIDO) return erro(422, "pacote-grande");
 
   // ---- Cliente ----
   const c = (corpo.cliente ?? {}) as Record<string, unknown>;
   const nome = texto(c.nome, 120);
-  if (nome.length < 2 || nome.length > 120) return erro(400, "dados-invalidos", { campo: "nome" });
-  const whatsapp = lerWhatsapp(c.whatsapp);
-  if (!whatsapp) return erro(400, "dados-invalidos", { campo: "whatsapp" });
+  if (!temLetras(nome) || nome.length > 120) return erro(400, "dados-invalidos", { campo: "nome" });
+  const whatsapp = validarWhatsapp(typeof c.whatsapp === "string" ? c.whatsapp : "");
+  if (!whatsapp.ok) return erro(400, "dados-invalidos", { campo: "whatsapp" });
   const email = texto(c.email, 160).toLowerCase();
   if (!EMAIL.test(email) || email.length > 160) return erro(400, "dados-invalidos", { campo: "email" });
 
-  // ---- Livros no banco (preço e título de agora) ----
+  // ---- Livros no banco (preço, título e situação de agora) ----
   const supabase = await criarClienteServidor();
   if (!supabase) return erro(503, "pagamento-indisponivel");
-  const { data, error } = await supabase.from("livros_vitrine").select("id, titulo, preco").in("id", ids);
+  const lerLivros = () => supabase.from("livros_vitrine").select("id, titulo, preco, situacao").in("id", ids);
+  let { data, error } = await lerLivros();
+  // A reserva pode já ter vencido: solta as vencidas e lê de novo antes de recusar o livro.
+  if (data?.some((l) => l.situacao === "Reservado")) {
+    await liberarReservasVencidas();
+    ({ data, error } = await lerLivros());
+  }
   if (error || !Array.isArray(data)) {
     console.error("[pagamento] falha ao ler livros_vitrine:", error?.code, error?.message);
     return erro(503, "pagamento-indisponivel");
   }
-  const porId = new Map((data as { id: string; titulo: string; preco: number }[]).map((l) => [l.id, l]));
+  const livres = (data as { id: string; titulo: string; preco: number; situacao: string }[]).filter(
+    (l) => l.situacao === "Disponível",
+  );
+  const porId = new Map(livres.map((l) => [l.id, l]));
   const faltando = ids.filter((id) => !porId.has(id));
   if (faltando.length) return erro(409, "livro-indisponivel", { livros: faltando });
   const semPreco = ids.filter((id) => !(Number(porId.get(id)!.preco) > 0));
@@ -147,7 +157,12 @@ export async function POST(request: Request) {
   }
 
   // ---- Pedido e reserva (uma operação no banco) ----
-  const r = await criarPedido(ids, { nome, whatsapp, email }, entrega);
+  // Só vale o endereço que a própria Vercel informa, e só rodando na Vercel. Sem ele, vale só o limite
+  // por WhatsApp.
+  const ipVercel = process.env.VERCEL
+    ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || undefined
+    : undefined;
+  const r = await criarPedido(ids, { nome, whatsapp: whatsapp.digitos, email, ip: ipVercel }, entrega);
   if (!r.ok) {
     if (r.motivo === "livro-indisponivel") return erro(409, "livro-indisponivel", { livros: r.livros });
     if (r.motivo === "livro-sem-preco") return erro(409, "livro-sem-preco", { livros: r.livros });

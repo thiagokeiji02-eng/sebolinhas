@@ -3,9 +3,10 @@
 import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { adicionarProcuraSe, reenviarProcuramSePendentes } from "@/lib/procuramSe";
-import { formatarWhatsapp, validarWhatsapp } from "@/lib/whatsapp";
+import { formatarWhatsapp, linkWhatsappLoja, validarWhatsapp } from "@/lib/whatsapp";
 import { IconeCheck } from "../Icones";
 import { EASE_MARCA } from "../movimento";
+import { INSTAGRAM } from "../Secoes";
 
 type Props = {
   /** Texto buscado, para já vir no campo do livro. */
@@ -23,6 +24,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
   const id = useId();
   const [livro, setLivro] = useState(sugestao);
   const [whatsapp, setWhatsapp] = useState("");
+  // `geral` termina em "ou": o link para falar com a loja completa a frase.
   const [erros, setErros] = useState<{ livro?: string; whatsapp?: string; geral?: string }>({});
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -52,16 +54,18 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
     setEnviando(false);
     if (resultado === "limite") {
       setErros({
-        geral: "Já recebemos muitos pedidos em pouco tempo. Se você já pediu, pode deixar que estamos procurando; senão, tente de novo mais tarde ou fale com a gente pelo chat.",
+        geral: "Já recebemos muitos pedidos em pouco tempo. Se você já pediu, pode deixar que estamos procurando; senão, tente de novo mais tarde ou",
       });
       return;
     }
     if (resultado === "erro") {
-      setErros({ geral: "Não consegui guardar o pedido agora. Tente de novo ou fale com a gente pelo chat." });
+      setErros({ geral: "Não conseguimos guardar o pedido agora. Tente de novo ou" });
       return;
     }
     setEnviado(true);
   };
+
+  const whatsappLoja = linkWhatsappLoja(`Oi, sebolinhas! Estou procurando um livro: ${livro.trim()}`);
 
   return (
     <div className="rounded-g border border-borda bg-superficie p-5 text-left shadow-1 md:p-6">
@@ -81,8 +85,8 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
             <div className="min-w-0 flex-1">
               <p className="titulo text-[20px] leading-7">Pedido anotado!</p>
               <p className="mt-1 text-texto-2 [overflow-wrap:anywhere]">
-                Vou procurar <strong className="font-semibold text-texto">{livro.trim()}</strong>. Assim que ele chegar, te
-                chamo no WhatsApp <span className="tabular-nums">{formatarWhatsapp(whatsapp)}</span>.
+                Vamos procurar <strong className="font-semibold text-texto">{livro.trim()}</strong>. Assim que ele chegar,
+                chamamos você no WhatsApp <span className="tabular-nums">{formatarWhatsapp(whatsapp)}</span>.
               </p>
             </div>
           </motion.div>
@@ -98,7 +102,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
           >
             <p className="titulo text-[22px] leading-[30px]">Não achou? A gente procura para você</p>
             <p className="mt-1 text-texto-2">
-              Deixe o nome do livro e seu WhatsApp. Quando ele chegar, eu te aviso. Sem compromisso de compra.
+              Deixe o nome do livro e seu WhatsApp. Quando ele chegar, a gente te avisa. Sem compromisso de compra.
             </p>
 
             <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -148,7 +152,16 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
 
             {erros.geral && (
               <p role="alert" className="mt-3 text-sm text-erro">
-                {erros.geral}
+                {erros.geral}{" "}
+                <a
+                  href={whatsappLoja ?? INSTAGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                >
+                  {whatsappLoja ? "fale com a gente pelo WhatsApp" : "fale com a gente pelo Instagram"}
+                </a>
+                .
               </p>
             )}
 

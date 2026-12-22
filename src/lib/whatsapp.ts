@@ -1,7 +1,22 @@
 /*
- * Validação de número de WhatsApp brasileiro (celular), usada pelo "me avise
- * quando chegar" do acervo e pelo recado do SAC. Fonte única: não duplique.
+ * WhatsApp, nos dois sentidos. Fonte única: não duplique.
+ *   - número do cliente: validação de celular brasileiro ("me avise quando chegar" e checkout);
+ *   - número da loja: link para falar com a gente, com a mensagem já escrita.
  */
+
+/** Número da loja (NEXT_PUBLIC_WHATSAPP_LOJA) só em dígitos e com o 55 do Brasil. "" se não houver. */
+export function numeroWhatsappLoja(): string {
+  // Zeros do começo (como em "067…", o jeito de discar DDD) não entram no link.
+  const d = (process.env.NEXT_PUBLIC_WHATSAPP_LOJA ?? "").replace(/\D/g, "").replace(/^0+/, "");
+  if (d.length === 10 || d.length === 11) return `55${d}`;
+  return d.length >= 12 ? d : "";
+}
+
+/** Link do WhatsApp da loja com a mensagem já escrita. `null` se o número não estiver configurado. */
+export function linkWhatsappLoja(mensagem: string): string | null {
+  const numero = numeroWhatsappLoja();
+  return numero ? `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}` : null;
+}
 
 /** DDDs em uso no Brasil (Anatel). */
 const DDDS = new Set([

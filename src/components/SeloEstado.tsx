@@ -72,6 +72,17 @@ export function SeloEstado({
   );
 }
 
+/** Selo "Reservado": separado para outra pessoa, fora da venda por enquanto. Tom de aviso do guia (5,3:1). */
+export function SeloReservado({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex h-6 items-center rounded-p bg-aviso-fundo px-2 text-[13px] leading-[18px] font-medium text-aviso ${className}`}
+    >
+      Reservado
+    </span>
+  );
+}
+
 /**
  * Selo "Chegou agora" para os exemplares recém-chegados ao acervo. Acento cobre:
  * fundo cobre-suave com texto cobre-texto (5,31:1) e um ponto cobre só gráfico.

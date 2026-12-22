@@ -1,5 +1,23 @@
-// Configuração do atendimento: troque aqui o horário, o nome da equipe e o fuso.
+// Configuração do atendimento: quem responde no chat, o horário, o nome da equipe e o fuso.
 // (Decidido em 15/12/2026: horário fictício até a dona definir o real.)
+
+import { numeroWhatsappLoja } from "@/lib/whatsapp";
+
+/**
+ * A equipe responde dentro do chat?
+ *
+ * Desligada (hoje): a conversa fica só no navegador de quem escreve, então quem responde é o
+ * atendimento automático, e o que precisa de gente segue pelo WhatsApp da loja. A tela Atendimento do
+ * dashboard mostra só conversas de exemplo.
+ *
+ * Ligada: voltam a fila "Aguardando vocês", o recado fora do horário, a nota no fim da conversa e os
+ * avisos do dashboard. Antes de ligar: canal.ts precisa guardar as conversas num servidor que a equipe
+ * leia, o HORARIO abaixo precisa ser o de verdade e os textos de privacidade (intencoes.ts), revistos.
+ */
+export const EQUIPE_NO_CHAT: boolean = false;
+
+/** Por onde a pessoa fala com a loja: o WhatsApp ou, sem o número configurado, o Instagram. */
+export const CONTATO = numeroWhatsappLoja() ? "WhatsApp" : "Instagram";
 
 /** Dia da semana (0 = domingo … 6 = sábado) → [abre, fecha] em horas cheias. Dia sem entrada = fechado. */
 export const HORARIO: Record<number, [number, number]> = {

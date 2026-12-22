@@ -29,6 +29,10 @@
   margin-bottom: 24px;
 }
 
+.entrar-topo:last-child {
+  margin-bottom: 0;
+}
+
 .entrar-logo {
   display: inline-flex;
   align-items: center;
@@ -189,7 +193,8 @@
   outline-offset: 2px;
 }
 
-.entrar-botao:disabled {
+.entrar-botao:disabled,
+.entrar-botao[aria-disabled="true"] {
   opacity: 0.7;
   cursor: progress;
 }

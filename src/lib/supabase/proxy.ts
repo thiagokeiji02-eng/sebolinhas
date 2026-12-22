@@ -6,8 +6,14 @@ import { obterConfigSupabase, sanitizarDestino, supabaseConfigurado } from "./co
 // Só o dashboard exige login. Os livros públicos vêm da vista livros_vitrine (sem dados internos).
 const ROTAS_PROTEGIDAS = ["/dashboard"];
 
+/** Compara o começo do caminho já decodificado. O que não dá para decodificar conta como protegido. */
 function ehRotaProtegida(pathname: string): boolean {
-  return ROTAS_PROTEGIDAS.some((prefixo) => pathname === prefixo || pathname.startsWith(`${prefixo}/`));
+  try {
+    const caminho = decodeURIComponent(pathname);
+    return ROTAS_PROTEGIDAS.some((prefixo) => caminho.startsWith(prefixo));
+  } catch {
+    return true;
+  }
 }
 
 function copiarCookies(origem: NextResponse, destino: NextResponse) {
@@ -18,6 +24,13 @@ function copiarCookies(origem: NextResponse, destino: NextResponse) {
 
 export async function atualizarSessao(request: NextRequest) {
   if (!supabaseConfigurado()) {
+    // Em desenvolvimento, o site roda sem .env.local. Em produção, o painel não abre sem o banco.
+    if (process.env.NODE_ENV === "production" && ehRotaProtegida(request.nextUrl.pathname)) {
+      return new NextResponse("O painel não está configurado.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
     return NextResponse.next({ request });
   }
 

@@ -386,8 +386,14 @@
   font-size: 13px;
   line-height: 18px;
 }
-.sac-livro__preco {
+.sac-livro__lado {
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+  align-items: flex-end;
+  gap: 4px;
+}
+.sac-livro__preco {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -476,6 +482,12 @@
 }
 .sac-acao:active {
   transform: scale(0.97);
+}
+/* O botão de contato é um link: mesmo desenho do botão. */
+a.sac-acao {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .sac-acao:hover {

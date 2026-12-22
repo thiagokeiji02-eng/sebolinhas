@@ -14,7 +14,8 @@ export type Livro = {
   titulo: string;
   autor: string;
   editora: string;
-  ano: number;
+  /** Ano da edição. `null` = ainda não conferido no exemplar: a loja esconde, nunca inventa. */
+  ano: number | null;
   /** Estado de conservação, do jeito que se descreve no balcão do sebo. */
   estado: string;
   /** O mesmo estado, resumido para filtros e selos. */
@@ -23,12 +24,18 @@ export type Livro = {
   idade: Idade;
   /** Data em que o livro entrou no acervo (ISO, AAAA-MM-DD). */
   chegouEm: string;
-  /** Preço em reais. */
+  /** Preço em reais. 0 = ainda sem preço: mostre com formatarPrecoLivro(), nunca "R$ 0,00". */
   preco: number;
-  /** Foto de frente da capa. */
+  /** Reservado para outra pessoa: aparece com o selo "Reservado" e não dá para pôr na sacola. */
+  reservado: boolean;
+  /** Capa de frente: a foto do exemplar ou, sem foto, uma capa provisória. */
   capa: string;
+  /** A capa é foto deste exemplar? `false` = provisória (a loja avisa que é ilustrativa). */
+  capaReal: boolean;
   /** As quatro primeiras páginas, na ordem. */
   paginas: [string, string, string, string];
+  /** As quatro páginas são deste exemplar? `false` = há páginas de exemplo, iguais em todos os livros. */
+  paginasReais: boolean;
   /** Largura ÷ altura da capa. */
   proporcao: number;
   /** Altura em relação ao livro mais alto da estante (0 a 1). */
@@ -75,7 +82,10 @@ const PAGINAS_EXEMPLO: Livro["paginas"] = [
   "/livros/paginas-exemplo/direita.webp",
 ];
 
-type Cadastro = Omit<Livro, "capa" | "paginas" | "proporcao" | "novidade" | "conservacao" | "altura"> & {
+type Cadastro = Omit<
+  Livro,
+  "capa" | "capaReal" | "paginas" | "paginasReais" | "proporcao" | "novidade" | "conservacao" | "altura" | "reservado"
+> & {
   altura?: number;
 };
 
@@ -135,8 +145,11 @@ export const livros: Livro[] = CADASTRO.map((c, i) => {
   return {
     ...c,
     conservacao: conservacaoDe(c.estado),
+    reservado: false,
     capa: `/livros/exemplo-${n}/capa.webp`,
+    capaReal: false,
     paginas: PAGINAS_EXEMPLO,
+    paginasReais: false,
     proporcao: 472 / 684,
     altura: c.altura ?? ALTURAS[i % ALTURAS.length],
     novidade: ehNovidade(c.chegouEm),
@@ -145,6 +158,11 @@ export const livros: Livro[] = CADASTRO.map((c, i) => {
 
 export function formatarPreco(valor: number) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+/** Preço de um livro na loja. Exemplar ainda sem preço vira "A combinar", nunca "R$ 0,00". */
+export function formatarPrecoLivro(preco: number) {
+  return preco > 0 ? formatarPreco(preco) : "A combinar";
 }
 
 /**
@@ -204,7 +222,7 @@ function compararIdLivro(a: Livro, b: Livro) {
   return a.id.localeCompare(b.id, "pt-BR", { numeric: true });
 }
 
-/** Sagas e coleções com pelo menos 2 volumes disponíveis na lista. */
+/** Sagas e coleções com pelo menos 2 volumes na lista (os reservados contam: também aparecem na grade). */
 export function sagasDisponiveis(lista: Livro[] = livros): InfoSaga[] {
   const mapa = new Map<string, InfoSaga>();
   for (const l of lista) {
@@ -220,7 +238,7 @@ export function sagasDisponiveis(lista: Livro[] = livros): InfoSaga[] {
     .sort((a, b) => b.quantidade - a.quantidade || a.nome.localeCompare(b.nome, "pt-BR"));
 }
 
-/** Todos os volumes disponíveis da mesma saga (incluindo o livro atual), se houver 2+. */
+/** Todos os volumes da mesma saga na lista (incluindo o livro atual e os reservados), se houver 2+. */
 export function livrosDaSaga(livro: Livro, lista: Livro[] = livros): Livro[] {
   if (!livro.saga) return [];
   const alvo = slugSaga(livro.saga);
@@ -231,7 +249,7 @@ export function livrosDaSaga(livro: Livro, lista: Livro[] = livros): Livro[] {
 
 /**
  * "Você também pode gostar": até 4 livros da MESMA faixa de idade, sem repetir autor
- * (nem o autor do livro aberto) e sem repetir volumes da mesma saga.
+ * (nem o autor do livro aberto), sem repetir volumes da mesma saga e sem reservados.
  */
 export function parecidos(livro: Livro, lista: Livro[] = livros, quantidade = 4) {
   const escolhidos: Livro[] = [];
@@ -242,7 +260,9 @@ export function parecidos(livro: Livro, lista: Livro[] = livros, quantidade = 4)
     (l) => l.idade === livro.idade,
   ];
   const candidatos = [...lista]
-    .filter((l) => l.idade === livro.idade && (!slugProprio || !l.saga || slugSaga(l.saga) !== slugProprio))
+    .filter(
+      (l) => !l.reservado && l.idade === livro.idade && (!slugProprio || !l.saga || slugSaga(l.saga) !== slugProprio),
+    )
     .sort(porChegada);
   for (const criterio of etapas) {
     for (const l of candidatos) {

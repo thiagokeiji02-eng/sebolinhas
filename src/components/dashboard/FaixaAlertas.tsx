@@ -51,7 +51,7 @@ function montarAlertas(): Alerta[] {
       Icone: CameraOff,
       numero: semFoto.length,
       titulo: "livros sem foto",
-      detalhe: "Ficam fora da vitrine até ganhar foto",
+      detalhe: "Aparecem na loja com uma capa provisória",
       href: "/dashboard/acervo",
     },
     {

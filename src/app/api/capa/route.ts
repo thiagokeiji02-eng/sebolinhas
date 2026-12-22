@@ -9,7 +9,7 @@ type PaletaCapa = {
   detalhe: string;
 };
 
-// Paletas derivadas estritamente dos tokens oficiais do guia de marca da sebolinhas.
+// Paletas derivadas estritamente dos tokens oficiais do guia de marca do sebolinhas.
 const PALETAS: PaletaCapa[] = [
   {
     fundo: "#EEF1EE",

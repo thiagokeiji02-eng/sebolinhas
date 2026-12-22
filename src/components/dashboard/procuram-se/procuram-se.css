@@ -271,12 +271,14 @@
     .ps-cabeca {
       display: none;
     }
+    /* minmax(0, …): a coluna não cresce para caber os botões; quem se ajeita é o conteúdo. */
     .ps-lista {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
     }
     .ps-item {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
       padding: 14px;
       border: 1px solid var(--borda);
@@ -292,7 +294,7 @@
     }
     .ps-item__acoes {
       display: grid;
-      grid-template-columns: 1fr 1fr 44px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
       margin-top: 8px;
     }
     .botao.ps-acao {
@@ -319,6 +321,22 @@
       overflow-x: auto;
       max-width: 100%;
       scrollbar-width: none;
+    }
+  }
+
+  /* ---------- Celular estreito (até 359 px): nada passa da tela ---------- */
+  @media (max-width: 359px) {
+    /* As três abas não cabem numa linha: a última desce, em vez de ficar cortada. */
+    .ps-abas .abas {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+    /* "WhatsApp" ocupa a linha toda; "Avisado" e o menu ficam embaixo. */
+    .ps-item__acoes {
+      grid-template-columns: minmax(0, 1fr) 44px;
+      > .ps-acao:first-child {
+        grid-column: 1 / -1;
+      }
     }
   }
 }

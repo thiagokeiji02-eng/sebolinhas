@@ -31,6 +31,125 @@ const REDES_CURTO = {
   facebook: "Facebook",
 };
 
+// conteudo/ vai para o GitHub, que é público: só saem estas colunas, e dentro delas só o formato
+// esperado, venham os dados do Supabase ou de --entrada. Coluna ou campo novo no banco fica de
+// fora até entrar na lista.
+const ETAPAS = ["ideia", "roteiro", "captacao", "edicao", "revisao", "agendado", "publicado"];
+const CAMPOS_BLOCO = { id: "string", tipo: "string", texto: "string", feito: "boolean", url: "string" };
+const CAMPOS_ITEM_CHECKLIST = { id: "string", texto: "string", feito: "boolean" };
+
+/** Texto, número, sim/não ou vazio. Objeto e lista ficam de fora. */
+const simples = (valor) =>
+  valor === null || ["string", "number", "boolean"].includes(typeof valor) ? valor : undefined;
+
+/** Lista só com textos. */
+const soTextos = (valor) => {
+  if (Array.isArray(valor)) return valor.filter((v) => typeof v === "string");
+  return valor === null ? null : undefined;
+};
+
+/** Lista de objetos com só os campos dados, cada um no tipo esperado. */
+const soCampos = (campos) => (valor) => {
+  if (!Array.isArray(valor)) return valor === null ? null : undefined;
+  return valor
+    .filter((item) => item && typeof item === "object" && !Array.isArray(item))
+    .map((item) =>
+      Object.fromEntries(Object.entries(item).filter(([campo, v]) => Object.hasOwn(campos, campo) && typeof v === campos[campo])),
+    );
+};
+
+/** Prazo por etapa: só as etapas conhecidas, com data AAAA-MM-DD. */
+const soPrazos = (valor) => {
+  if (!valor || typeof valor !== "object" || Array.isArray(valor)) return valor === null ? null : undefined;
+  return Object.fromEntries(
+    Object.entries(valor).filter(
+      ([etapa, data]) => ETAPAS.includes(etapa) && typeof data === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data),
+    ),
+  );
+};
+
+const COLUNAS_LIVRO = {
+  id: simples, titulo: simples, autor: simples, editora: simples, ano: simples, categoria: simples,
+  genero: simples, idade: simples, estado: simples, conservacao: simples, preco: simples,
+  situacao: simples, entrada: simples, capa_url: simples, paginas: soTextos, tem_foto: simples,
+  altura: simples, atualizado_em: simples,
+};
+const COLUNAS_POSTAGEM = {
+  id: simples, titulo: simples, redes: soTextos, formato: simples, publicacao: simples,
+  prazos: soPrazos, etapa: simples, status: simples, livros: soTextos, legenda: simples,
+  hashtags: soTextos, blocos: soCampos(CAMPOS_BLOCO), checklist: soCampos(CAMPOS_ITEM_CHECKLIST),
+  atualizado_em: simples,
+};
+
+const soColunas = (linha, colunas) =>
+  Object.fromEntries(
+    Object.entries(colunas)
+      .filter(([coluna]) => coluna in linha)
+      .map(([coluna, filtro]) => [coluna, filtro(linha[coluna])])
+      .filter(([, valor]) => valor !== undefined),
+  );
+
+/** "Saga: X" ou "Coleção X" do começo das observações, como a loja faz (src/lib/acervo/adaptador.ts). */
+function extrairSaga(observacoes) {
+  const primeiraParte = String(observacoes ?? "").split(/[·\r\n]/)[0].trim();
+  if (/^saga\s*:/i.test(primeiraParte)) return primeiraParte.replace(/^saga\s*:\s*/i, "") || null;
+  return /^cole[çc][ãa]o\s/i.test(primeiraParte) ? primeiraParte : null;
+}
+
+/** Das observações, que são internas, saem só a saga e se falta conferir algo no exemplar. */
+function filtrarLivro(livro) {
+  return {
+    ...soColunas(livro, COLUNAS_LIVRO),
+    saga: extrairSaga(livro.observacoes),
+    conferir: String(livro.observacoes ?? "").toLowerCase().includes("conferir"),
+  };
+}
+
+/** Responsável escolhido na postagem: só sai se parece nome de gente (sem número, ponto ou @). */
+function nomePublico(nome) {
+  return typeof nome === "string" && /^[\p{L}\s'’-]+$/u.test(nome) ? nome.trim() : null;
+}
+
+/** Quem editou por último fica de fora: o painel pode gravar ali o começo do e-mail. */
+function filtrarPostagem(postagem) {
+  return {
+    ...soColunas(postagem, COLUNAS_POSTAGEM),
+    responsavel: nomePublico(postagem.responsavel),
+  };
+}
+
+// Antes de gravar, nenhum texto que vai sair pode parecer dado pessoal ou link com chave.
+const PADROES_PESSOAIS = {
+  "e-mail": /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/u,
+  telefone: /(?:\+?55[\s-]?)?\(?\b\d{2}\)?[\s-]?9?[\s-]?\d{4}[\s-]?\d{4}\b/,
+  CPF: /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/,
+  "token=": /token=/i,
+};
+
+/** Lista onde (item e campo) há texto suspeito, sem repetir o texto. */
+function procurarDadosPessoais(itens, rotulo) {
+  const achados = [];
+  itens.forEach((item, posicao) => {
+    const campos = [];
+    const varrer = (valor, caminho) => {
+      if (typeof valor === "string") {
+        const tipos = Object.keys(PADROES_PESSOAIS).filter((nome) => PADROES_PESSOAIS[nome].test(valor));
+        if (tipos.length > 0) campos.push(`${caminho} (${tipos.join(" ou ")})`);
+      } else if (Array.isArray(valor)) {
+        valor.forEach((v, i) => varrer(v, `${caminho}[${i}]`));
+      } else if (valor && typeof valor === "object") {
+        for (const [chave, v] of Object.entries(valor)) varrer(v, caminho ? `${caminho}.${chave}` : chave);
+      }
+    };
+    varrer(item, "");
+    const idLimpo =
+      typeof item.id === "string" && /^[\w-]{1,80}$/.test(item.id) && !campos.some((c) => c.startsWith("id "));
+    const quem = idLimpo ? `${rotulo} ${item.id}` : `${rotulo} nº ${posicao + 1}`;
+    for (const campo of campos) achados.push(`${quem}, campo ${campo}`);
+  });
+  return achados;
+}
+
 function carregarEnvLocal() {
   const envPath = path.join(RAIZ, ".env.local");
   if (!fs.existsSync(envPath)) return;
@@ -142,7 +261,7 @@ function resolverLivrosPostagem(idsLivros, mapaLivros) {
         situacao: "Desconhecido",
         preco: 0,
         estado: "—",
-        observacoes: null,
+        saga: null,
       };
     }
     return {
@@ -152,7 +271,7 @@ function resolverLivrosPostagem(idsLivros, mapaLivros) {
       situacao: livro.situacao,
       preco: Number(livro.preco ?? 0),
       estado: livro.estado,
-      observacoes: livro.observacoes ?? null,
+      saga: livro.saga,
     };
   });
 }
@@ -175,10 +294,7 @@ function formatarLivrosColuna(livrosResolvidos) {
 }
 
 function formatarUltimaEdicaoPainel(postagem) {
-  if (!postagem.atualizado_em && !postagem.atualizado_por_nome) return "—";
-  const quando = postagem.atualizado_em ? formatarDataBrCurta(postagem.atualizado_em) : "";
-  const quem = postagem.atualizado_por_nome ? `por ${postagem.atualizado_por_nome}` : "";
-  return [quando, quem].filter(Boolean).join(" ") || "—";
+  return postagem.atualizado_em ? formatarDataBrCurta(postagem.atualizado_em) : "—";
 }
 
 function substituirEntreMarcadores(conteudoOriginal, blocoNovo) {
@@ -318,7 +434,8 @@ function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoE
     entrada: l.entrada,
     tem_foto: Boolean(l.tem_foto),
     capa_url: l.capa_url,
-    observacoes: l.observacoes ?? null,
+    saga: l.saga,
+    conferir: l.conferir,
     linkSite: `/?livro=${l.id}`,
     linkAcervo: `/acervo?livro=${l.id}`,
     postagensVinculadas: postagensPorLivro.get(l.id) ?? [],
@@ -332,7 +449,7 @@ function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoE
     (l) =>
       String(l.autor).toLowerCase().includes("confirmar") ||
       String(l.titulo).toLowerCase().includes("confirmar") ||
-      String(l.observacoes ?? "").toLowerCase().includes("conferir"),
+      l.conferir,
   );
 
   const resumo = {
@@ -384,12 +501,13 @@ function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoE
     "## 2. Disponíveis com conferência física pendente (título ou autor)",
     "",
     tabelaMarkdown(
-      ["ID", "Título", "Autor", "Observação", "Postagens vinculadas"],
+      ["ID", "Título", "Autor", "Saga", "Observação", "Postagens vinculadas"],
       comPendencia.map((l) => [
         `\`${l.id}\``,
         l.titulo,
         l.autor,
-        l.observacoes ?? "—",
+        l.saga ?? "—",
+        l.conferir ? "Conferir no painel" : "—",
         formatarVinculos(l),
       ]),
     ),
@@ -421,10 +539,27 @@ export async function aplicarSincronizacao({ postagens, livros, origem = "supaba
   const sincronizadoEmIso = agora.toISOString();
   const sincronizadoEmBr = formatarAgoraBr(agora);
 
-  const postagensOrdenadas = [...postagens].sort((a, b) =>
+  const postagensFiltradas = postagens.map(filtrarPostagem);
+  const livrosFiltrados = livros.map(filtrarLivro);
+
+  const achados = [
+    ...procurarDadosPessoais(postagensFiltradas, "postagem"),
+    ...procurarDadosPessoais(livrosFiltrados, "livro"),
+  ];
+  if (achados.length > 0) {
+    throw new Error(
+      [
+        "Nada foi gravado: estes textos parecem dado pessoal ou link com chave de acesso.",
+        ...achados.map((achado) => `  - ${achado}`),
+        "Tire esses dados no painel (ou no arquivo de entrada) e rode de novo.",
+      ].join("\n"),
+    );
+  }
+
+  const postagensOrdenadas = postagensFiltradas.sort((a, b) =>
     String(a.publicacao ?? "").localeCompare(String(b.publicacao ?? "")),
   );
-  const livrosOrdenados = [...livros].sort((a, b) =>
+  const livrosOrdenados = livrosFiltrados.sort((a, b) =>
     String(a.id ?? "").localeCompare(String(b.id ?? "")),
   );
 
@@ -566,8 +701,15 @@ async function criarClienteSupabase() {
 
 async function buscarDadosSupabase(supabase) {
   const [resPostagens, resLivros] = await Promise.all([
-    supabase.from("postagens").select("*").order("publicacao", { ascending: true }),
-    supabase.from("livros").select("*").order("id", { ascending: true }),
+    supabase
+      .from("postagens")
+      .select([...Object.keys(COLUNAS_POSTAGEM), "responsavel"].join(", "))
+      .order("publicacao", { ascending: true }),
+    // As observações são lidas só para separar a saga (veja filtrarLivro).
+    supabase
+      .from("livros")
+      .select([...Object.keys(COLUNAS_LIVRO), "observacoes"].join(", "))
+      .order("id", { ascending: true }),
   ]);
 
   if (resPostagens.error) {
