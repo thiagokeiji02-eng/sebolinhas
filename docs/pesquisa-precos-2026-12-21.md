@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 57 de 126 livros com preço (atualizado em 21/12/2026, 21:45:33). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 57 de 126 livros com preço (atualizado em 21/12/2026, 21:47:49). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -43,12 +43,12 @@ O Thiago informou que os 5 livros do Mochileiro do acervo (`L061` a `L065`) são
 |---|---|---|
 | Enjoei, coleções e boxes dos 5 volumes (21/12, 25 anúncios) | usado | de R$ 45 a R$ 200; típico **R$ 90** (metade entre R$ 69 e R$ 130) |
 | Enjoei | novo | R$ 57 (1 anúncio, coleção de 5 livros) |
-| Amazon, volumes 2 a 5 avulsos (print do Thiago, 21/12), edição Arqueiro de capa preta | novo | R$ 48,48 + R$ 28,02 + R$ 25,03 + R$ 48,43 = **R$ 149,96**; preço de capa R$ 59,90 cada (os 5: R$ 299,50) |
+| Amazon, os 5 volumes avulsos (prints do Thiago, 21/12), edição Arqueiro de capa preta | novo | R$ 38,15 + R$ 48,48 + R$ 28,02 + R$ 25,03 + R$ 48,43 = **R$ 188,11**; preço de capa R$ 59,90 cada (os 5: R$ 299,50) |
 | Magazine Luiza (Buscapé) | novo | volume 1 avulso de R$ 51,21 a R$ 65,65; volume 5 a R$ 49,92. O box não apareceu. |
 | Magazine Luiza (Buscapé) | novo | *O Guia Definitivo do Mochileiro das Galáxias* (os 5 num volume só) a R$ 112,36: outro produto, só como referência |
 
-- **Falta:** o preço do volume 1 na Amazon e confirmar se a coleção embalada é essa edição da Arqueiro (capa preta). Com o volume 1 a uns R$ 50, os 5 novos saem por cerca de **R$ 200** na Amazon hoje (R$ 299,50 pelo preço de capa).
-- **Sugestão (para o Thiago decidir):** **R$ 149** pela coleção embalada: bem acima do típico dos usados (R$ 90) e uns 25% abaixo dos 5 novos na Amazon (cerca de R$ 200) e metade do preço de capa. Para vender rápido, R$ 129.
+- **Falta só:** confirmar se a coleção embalada é essa edição da Arqueiro (capa preta).
+- **Sugestão (para o Thiago decidir):** **R$ 149** pela coleção embalada: bem acima do típico dos usados (R$ 90) e uns 20% abaixo dos 5 novos na Amazon (R$ 188,11) e metade do preço de capa (R$ 299,50). Para vender rápido, R$ 129.
 
 ## Kit Os Instrumentos Mortais (6 volumes, post de 03/01)
 
@@ -146,7 +146,7 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L058` | 28 | Jogos Vorazes | Suzanne Collins | R$ 25,00 a R$ 34,00 | R$ 28,00 | 4 | — | — | — | R$ 20,00 |  |
 | `L059` | 29 | Em Chamas | Suzanne Collins | R$ 23,00 a R$ 50,00 | R$ 33,00 | 3 | — | R$ 89,53 (Magazine Luiza (via Buscapé)) | 37% | R$ 25,00 |  |
 | `L060` | 30 | A Esperança | Suzanne Collins | R$ 11,00 a R$ 40,00 | R$ 26,00 | 22 | — | R$ 73,27 (Magazine Luiza (via Buscapé)) | 35% | R$ 20,00 |  |
-| `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | R$ 12,00 a R$ 63,00 | R$ 24,50 | 24 | — | — | — | R$ 20,00 | Coleção inteira do Mochileiro, embalada (L061 a L065): precificar como coleção, veja a seção "Coleção O Guia do Mochileiro das Galáxias". |
+| `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | R$ 12,00 a R$ 63,00 | R$ 24,50 | 24 | — | R$ 38,15 (Amazon; preço de capa R$ 59,90) | 64% | R$ 20,00 | Coleção inteira do Mochileiro, embalada (L061 a L065): precificar como coleção, veja a seção "Coleção O Guia do Mochileiro das Galáxias". |
 | `L062` | 24 | O Restaurante no Fim do Universo | Douglas Adams | R$ 9,00 a R$ 60,00 | R$ 17,00 | 25 | — | R$ 48,48 (Amazon; preço de capa R$ 59,90) | 35% | R$ 10,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
 | `L063` | 25 | A Vida, o Universo e Tudo Mais | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 19,00 | 17 | — | R$ 28,02 (Amazon; preço de capa R$ 59,90) | 68% | R$ 15,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
 | `L064` | 26 | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | R$ 9,00 a R$ 49,00 | R$ 16,00 | 22 | — | R$ 25,03 (Amazon; preço de capa R$ 59,90) | 64% | R$ 10,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
