@@ -2,8 +2,8 @@
 
 Visão concisa. Para regras e convenções, veja `AGENTS.md`; para o andamento, `docs/STATUS.md`.
 
-> **21/12/2026:** este arquivo já descreve o código do pacote 1 da auditoria, que ainda espera o ok do Thiago
-> para ser publicado. Até lá, o site no ar e o GitHub seguem a versão anterior (veja `docs/STATUS.md`).
+> **22/12/2026:** este arquivo descreve o código do pacote 1 da auditoria, publicado em 22/12 e com o SQL já
+> rodado no Supabase (veja `docs/STATUS.md`).
 
 ## Visão geral
 Um único app **Next.js 16 (App Router, `cacheComponents`)**, publicado na Vercel. As páginas são

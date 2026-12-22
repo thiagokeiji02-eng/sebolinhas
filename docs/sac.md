@@ -4,7 +4,7 @@ Documento técnico do chat da seção 7 de `proposta-acervo-categorias-sac.md`.
 
 ## Estado atual (21/12/2026, pacote 1 da auditoria)
 
-> Código pronto e testado, ainda não publicado: espera o ok do Thiago (veja `docs/STATUS.md`).
+> Publicado em 22/12/2026 (veja `docs/STATUS.md`).
 
 O chat da loja é **só atendimento automático**: a chave `EQUIPE_NO_CHAT` (`src/lib/sac/config.ts`) está
 desligada, porque as conversas ficam no navegador de quem escreve e nunca chegam à equipe.
