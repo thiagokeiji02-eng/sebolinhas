@@ -60,6 +60,125 @@ O Thiago informou que os 5 livros do Mochileiro do acervo (`L061` a `L065`) são
 - **Faixa do kit usado:** R$ 104 a R$ 226; sem o box, de R$ 104 a R$ 150 (meio da faixa: cerca de R$ 130).
 - **Sugestão (para o Thiago decidir):** **R$ 129** para o kit em bom estado: dentro do mercado de usados e cerca de 64% mais barato que os 6 novos na Amazon (R$ 354), o que rende um bom argumento no post ("a série inteira pelo preço de uns 2 livros novos"). Para vender rápido, R$ 109; se os livros estiverem muito conservados, até R$ 149.
 
+## Preço do novo no Mercado Livre — lojas oficiais
+
+Feita por Claude Code (PC Thiago), a pedido do Thiago, em 21/12/2026 (21:25), pelo Claude in Chrome. Cobre os livros que estavam sem preço de loja oficial na tabela abaixo.
+
+- **Fonte:** busca do Mercado Livre com o filtro "Somente lojas oficiais" (selo de loja oficial: editoras como Globo Livros, Record, Arqueiro, Intrínseca e livrarias como a LEITURA). Valem só anúncios cujo título começa pelo nome do livro; kits, boxes, coleções, edições importadas, HQs e usados ficam de fora.
+- **Preço:** o menor preço à vista entre esses anúncios, sem frete, como estava no site na hora da consulta.
+- **Conferido:** "sim" quando o anúncio também cita o autor; "conferir" quando só o título bate (pode ser outro livro com nome parecido ou outra edição).
+- **Amazon:** ainda não consultada. A extensão do Chrome não tem permissão para abrir amazon.com.br.
+- **Sem loja oficial:** os livros com "—" foram buscados de novo só pelo título e não têm anúncio de loja oficial (provavelmente fora de catálogo nas editoras); alguns aparecem só com vendedores comuns, que ficaram de fora por decisão do Thiago.
+- **Fora da busca:** L056, L057, L074, L076 e L087, que estão com título ou autor "a confirmar".
+
+**Resultado:** 84 de 101 livros com preço de loja oficial (73 conferidos pelo autor).
+
+| ID | Livro | Novo no ML (loja oficial) | Loja | Anúncios | Conferido | Anúncio usado |
+|---|---|---|---|---|---|---|
+| `L001` | O Lado Bom da Vida | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L002` | O Caçador de Pipas | R$ 54,30 | Globo Livros | 24 | sim | O caçador de pipas - Hosseini, Khaled - Globo Livros - Capa Mole |
+| `L003` | Um Dia | R$ 68,72 | LEITURA | 22 | sim | Um dia - Nicholls, David - Intrínseca - Capa Mole |
+| `L004` | Melancia | R$ 58,33 | Record | 29 | sim | Melancia (edição de bolso) - Keyes, Marian - Grupo Editorial Record - Capa Mole |
+| `L005` | Férias! | R$ 41,57 | Record | 26 | sim | Férias (edição de bolso) - Keyes, Marian - Grupo Editorial Record - Capa Mole |
+| `L006` | O Casamento | R$ 44,52 | Arqueiro | 9 | sim | O casamento - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L007` | O Melhor de Mim | R$ 46,54 | LEITURA | 32 | sim | O melhor de mim - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L008` | A Cidade do Sol | R$ 35,30 | Cedet | 15 | conferir | A Cidade Do Sol, De Tommaso Campanella. (outro livro) |
+| `L009` | O Milagre | R$ 55,83 | Arqueiro | 2 | sim | O milagre - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L010` | Cidades de Papel | R$ 47,62 | Intrinseca | 11 | sim | Cidades de papel - Green, John - Intrínseca - Capa Mole |
+| `L011` | A Última Música | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L012` | Clube da Luta | R$ 134,98 | Record | 17 | sim | Clube da luta (edição de colecionador) - Palahniuk, Chuck - Grupo Editorial Record - Capa |
+| `L013` | Quem é Você, Alasca? | R$ 53,91 | Intrinseca | 42 | sim | Quem é você, Alasca - Green, John - Intrínseca - Capa Mole |
+| `L015` | A Cabana | R$ 27,92 | Vitrola | 39 | sim | Livro A Cabana - William P. Young Best-seller Mais Vendido. |
+| `L016` | A Hospedeira | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L017` | O Teorema Katherine | R$ 56,44 | LEITURA | 12 | sim | O teorema Katherine - Green, John - Intrínseca - Capa Mole |
+| `L018` | As Crônicas de Nárnia | R$ 166,74 | Plenitude Distribuidora | 11 | sim | As Crônicas de Nárnia - Edição comemorativa de 75 anos - Capa deluxe com jacket - Lewis, C.S |
+| `L019` | A Culpa é das Estrelas | R$ 42,24 | Intrinseca | 41 | sim | A culpa é das estrelas - Green, John - Intrínseca - Capa Mole |
+| `L020` | Will & Will | R$ 39,12 | Record | 9 | conferir | Will e will: um nome, um destino - Levithan, David - Grupo Editorial Record - Capa Mole |
+| `L021` | Um Amor para Recordar | R$ 48,61 | Arqueiro | 1 | sim | Um amor para recordar - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L022` | Uma Carta de Amor | R$ 62,12 | LEITURA | 2 | sim | Uma carta de amor - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L024` | Uma Curva na Estrada | R$ 57,66 | Arqueiro | 23 | sim | Uma curva na estrada - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L025` | À Primeira Vista | R$ 54,72 | LEITURA | 4 | conferir | Livro À Primeira Vista |
+| `L027` | Hamlet | R$ 19,00 | Cia da Paz | 29 | sim | Hamlet - Shakespeare, William - Ciranda Cultural - Capa Mole |
+| `L029` | Lua Nova | R$ 47,01 | Intrinseca | 47 | sim | Lua nova - Meyer, Stephenie - Intrínseca - Capa Mole |
+| `L030` | Eclipse | R$ 62,32 | Intrinseca | 40 | sim | Eclipse - Meyer, Stephenie - Intrínseca - Capa Mole |
+| `L031` | Amanhecer | R$ 63,37 | Intrinseca | 32 | sim | Amanhecer - Meyer, Stephenie - Intrínseca - Capa Mole |
+| `L032` | A Breve Segunda Vida de Bree Tanner | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L034` | Tormenta | R$ 63,05 | LEITURA | 26 | sim | Tormenta (vol. 2 fallen) - Kate, Lauren - Grupo Editorial Record - Capa Mole |
+| `L035` | Paixão | R$ 43,44 | Record | 23 | sim | Paixão (vol. 3 fallen) - Kate, Lauren - Grupo Editorial Record - Capa Mole |
+| `L036` | Êxtase | R$ 42,63 | Record | 8 | sim | Êxtase (vol. 4 fallen) - Kate, Lauren - Grupo Editorial Record - Capa Mole |
+| `L037` | Para Sempre | R$ 19,00 | LEITURA | 24 | conferir | Para Sempre, Para Todo Sempre, De Amanda Borel (outro livro) |
+| `L038` | Lua Azul | R$ 54,44 | Nova Visao | 8 | conferir | Lua Azul (saga Três Luas) - Livro 1 (outro livro) |
+| `L039` | Terra de Sombras | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L040` | Chama Negra | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L041` | Estrela da Noite | R$ 33,03 | LEITURA | 1 | sim | Estrela da noite - Noël, Alyson - Intrínseca - Capa Mole |
+| `L042` | Infinito | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L043` | A Seleção | R$ 46,80 | Mercado Livre | 13 | sim | A Seleção - Cass, Kiera - Seguinte - Capa Mole |
+| `L044` | A Elite | R$ 42,94 | Mercado Livre | 19 | sim | A Elite - Cass, Kiera - Seguinte - Capa Mole |
+| `L045` | A Escolha | R$ 46,80 | Mercado Livre | 16 | sim | A escolha - Cass, Kiera - Seguinte - Capa Mole |
+| `L046` | 16 Luas | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L047` | Academia de Vampiros — volume 1 | R$ 45,35 | LEITURA | 18 | conferir | Livro Academia De Vampiros (livro 1) - Com Capítulos Extras |
+| `L048` | Extraordinário | R$ 44,71 | Intrinseca | 36 | sim | Extraordinário - Palacio, R. J. - Intrínseca - Capa Mole |
+| `L049` | A Menina que Roubava Livros | R$ 50,14 | Intrinseca | 35 | sim | A menina que roubava livros - Zusak, Markus - Intrínseca - Capa Mole |
+| `L050` | Biografia de Amy Winehouse | R$ 33,20 | Clube de Autores | 33 | conferir | Livro Uma Noite Perdida Com Amy Winehouse (outro livro) |
+| `L051` | Morte Súbita | R$ 46,31 | LEITURA | 1 | sim | Livro Morte Súbita - J. K. Rowling -- Novo E Lacrado |
+| `L052` | A Invenção de Hugo Cabret | R$ 94,58 | Mercado Livre | 11 | sim | A Invenção de Hugo Cabret, De Brian Selznick. Editora SM |
+| `L053` | A Casa de Hades | R$ 63,93 | LEITURA | 3 | sim | A casa de Hades - Riordan, Rick - Intrínseca - Capa Mole |
+| `L054` | Precisamos Falar Sobre o Kevin | R$ 53,90 | Intrinseca | 39 | sim | Precisamos falar sobre o Kevin - Shriver, Lionel - Intrínseca (achado na 2ª busca, só pelo título) |
+| `L055` | Antologia poética — Manuel Bandeira | R$ 48,76 | Global Editora | 14 | sim | Livro Antologia Poética - Manuel Bandeira, de Bandeira, Manuel. Editorial Global Editora |
+| `L058` | Jogos Vorazes | R$ 162,98 | LEITURA | 18 | conferir | Jogos vorazes ilustrado - Collins, Suzanne - Rocco - Capa Dura (só a edição ilustrada nas lojas oficiais) |
+| `L066` | One Direction: Uma Biografia | R$ 52,72 | LEITURA | 25 | conferir | One Direction A Biografia (autor a confirmar) |
+| `L067` | Memórias de um Sargento de Milícias | R$ 8,01 | A PAGINA | 40 | sim | Memórias de um Sargento de Milícias, de Almeida, Manuel Antônio (edição econômica) |
+| `L068` | O Cortiço | R$ 18,00 | Penkall | 29 | sim | O Cortiço, De Aluísio Azevedo. Série Literatura Brasileira. Editora Penkal, Capa Mole |
+| `L069` | Vidas Secas | R$ 12,44 | Vitrola | 37 | sim | Livro Vidas Secas, Graciliano Ramos, 2024, Vitrola Editora |
+| `L070` | O Menino Maluquinho | R$ 29,90 | Poltrona Magica | 21 | sim | O Menino Maluquinho - Ziraldo, Editora Melhoramentos |
+| `L071` | Onze Minutos | R$ 65,00 | LEITURA | 9 | sim | Onze minutos - Coelho, Paulo - Companhia das Letras - Capa Mole |
+| `L072` | Dias Gomes — O Pagador de Promessas | R$ 41,48 | LEITURA | 31 | sim | O pagador de promessas - Gomes, Dias - Nova Fronteira - Capa Mole |
+| `L073` | Triste Fim de Policarpo Quaresma | R$ 19,00 | LEITURA | 38 | sim | Triste fim de Policarpo Quaresma - Barreto, Lima - Ediouro - Capa Mole |
+| `L075` | A Rosa do Povo | R$ 69,90 | Livraria Martins Fontes | 26 | sim | A Rosa Do Povo, De Carlos Drummond De Andrade. Editora Record, Capa Mole |
+| `L077` | Graciliano Ramos — São Bernardo | R$ 19,00 | Cia da Paz | 31 | sim | São Bernardo - Ramos, Graciliano - Ciranda Cultural - Capa Mole |
+| `L078` | O Diário de Anne Frank | R$ 19,00 | Cia da Paz | 38 | sim | O Diário de Anne Frank - Frank, Anne - Ciranda Cultural (há versões adaptadas a partir de R$ 9,99) |
+| `L079` | Hannibal | R$ 46,15 | Record | 17 | sim | Hannibal (edição de bolso) - Harris, Thomas - Grupo Editorial Record - Capa Mole |
+| `L080` | O Silêncio dos Inocentes | R$ 56,11 | LEITURA | 21 | sim | O silêncio dos inocentes (edição de bolso) - Harris, Thomas - Grupo Editorial Record |
+| `L082` | Marley & Eu | R$ 37,18 | LEITURA | 1 | sim | Marley & eu - Grogan, John - HarperCollins - Capa Mole |
+| `L083` | Harry Potter e a Pedra Filosofal | R$ 40,35 | LEITURA | 40 | sim | Harry Potter e a Pedra Filosofal - Rowling, J.K. - Rocco - Capa Mole |
+| `L084` | Harry Potter e a Câmara Secreta | R$ 47,62 | LEITURA | 46 | sim | Harry Potter e a Câmara Secreta - Rowling, J.K. - Rocco - Capa Mole |
+| `L085` | Harry Potter e o Prisioneiro de Azkaban | R$ 42,47 | Rocco | 38 | sim | Harry Potter e o Prisioneiro de Azkaban - Rowling, J.K. - Rocco - Capa Mole |
+| `L086` | Harry Potter e o Cálice de Fogo | R$ 60,28 | Rocco | 43 | sim | Harry Potter e o Cálice de Fogo - Rowling, J.K. - Rocco - Capa Mole |
+| `L089` | Noites de Tormenta | R$ 63,05 | LEITURA | 2 | sim | Noites de tormenta - Sparks, Nicholas - Editora Arqueiro - Capa Mole |
+| `L090` | Homem de Sorte | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L091` | Água para Elefantes | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L092` | O País do Carnaval | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L093` | Capitães da Areia | R$ 42,62 | Mercado Livre | 47 | sim | Capitães da areia - Amado, Jorge - Companhia das Letras - Capa Mole |
+| `L094` | Tenda dos Milagres | R$ 63,05 | LEITURA | 30 | sim | Tenda dos milagres - Amado, Jorge - Companhia das Letras - Capa Mole |
+| `L095` | Jubiabá | R$ 78,03 | Mercado Livre | 13 | sim | Jubiabá - Amado, Jorge - Companhia das Letras - Capa Mole |
+| `L096` | Pastores da Noite | R$ 78,20 | Cliquebooks | 2 | conferir | Pastores Da Noite, Os |
+| `L097` | Seara Vermelha | R$ 57,83 | Mercado Livre | 31 | sim | Seara vermelha (edição de bolso) - Amado, Jorge - Companhia de Bolso - Capa Mole |
+| `L098` | Mar Morto | R$ 55,64 | LEITURA | 35 | sim | Mar morto, de Amado, Jorge. Editorial Companhia das Letras, capa mole |
+| `L099` | São Jorge dos Ilhéus | R$ 73,19 | Mercado Livre | 3 | sim | São Jorge dos Ilhéus - Amado, Jorge - Companhia das Letras - Capa Mole |
+| `L100` | Coração de Vidro e O Palácio Japonês | R$ 40,81 | LEITURA | 4 | sim | Livro Coração De Vidro, José Mauro De Vasconcelos, 2019, Melhoramentos (só Coração de Vidro) |
+| `L101` | Um Doce Olhar | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L102` | O Trono de Fogo | R$ 58,55 | Intrinseca | 11 | sim | O trono de fogo - Riordan, Rick - Intrínseca - Capa Mole |
+| `L103` | A Sombra da Serpente | R$ 61,09 | Intrinseca | 25 | sim | A sombra da serpente - Riordan, Rick - Intrínseca - Capa Mole |
+| `L104` | A Maldição do Tigre | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L105` | Shada | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L106` | Contos de Imaginação e Mistério | R$ 62,59 | LEITURA | 2 | sim | Contos de imaginação e mistério - Poe, Edgar Allan - Editora Alta Books - Capa Mole |
+| `L107` | O Harém de Kadafi | R$ 48,88 | Record | 2 | sim | O harém de Kadafi: a história real de uma das jovens presas do ditador da Líbia - Cojean |
+| `L108` | Crescendo | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L109` | Silêncio | R$ 24,02 | LEITURA | 19 | conferir | Livro Silêncio (sem autor no anúncio) |
+| `L110` | Finale | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L111` | Sussurro | — | — | 0 | — | nenhum anúncio de loja oficial |
+| `L112` | O Herói Perdido | R$ 62,84 | LEITURA | 33 | sim | O herói perdido - Riordan, Rick - Intrínseca - Capa Mole |
+| `L113` | O Filho de Netuno | R$ 63,92 | Intrinseca | 40 | sim | O filho de Netuno - Riordan, Rick - Intrínseca - Capa Mole |
+| `L114` | A Marca de Atena | R$ 64,73 | LEITURA | 26 | sim | A marca de Atena - Riordan, Rick - Intrínseca - Capa Mole |
+| `L115` | O Sangue do Olimpo | R$ 63,71 | LEITURA | 37 | sim | O sangue do Olimpo - Riordan, Rick - Intrínseca - Capa Mole |
+| `L122` | O Ladrão de Raios | R$ 50,15 | Intrinseca | 34 | sim | O ladrão de raios: Percy Jackson e os olimpianos (novas capas), de Rick Riordan |
+| `L123` | O Mar de Monstros | R$ 44,52 | Intrinseca | 20 | sim | O mar de monstros - Riordan, Rick - Intrínseca - Capa Mole |
+| `L124` | A Maldição do Titã | R$ 54,71 | LEITURA | 43 | sim | A maldição do titã - Riordan, Rick - Intrínseca - Capa Mole |
+| `L125` | A Batalha do Labirinto | R$ 53,85 | LEITURA | 43 | sim | A batalha do labirinto - Riordan, Rick - Intrínseca - Capa Mole |
+| `L126` | O Último Olimpiano | R$ 46,80 | Intrinseca | 36 | sim | O último olimpiano - Riordan, Rick - Intrínseca - Capa Mole |
+
+<!-- fim da seção Mercado Livre (Claude Code, PC Thiago) -->
+
 ## Ranking de prioridade
 
 Ordem em que os livros são pesquisados: primeiro os das próximas postagens do calendário, depois as sagas e os best-sellers. O número da coluna "Prioridade" segue esta ordem.
