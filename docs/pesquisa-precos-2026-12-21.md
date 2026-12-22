@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 31 de 126 livros com preço (atualizado em 21/12/2026, 21:33:09). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 31 de 126 livros com preço (atualizado em 21/12/2026, 21:33:50). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -179,7 +179,7 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L116` | 32 | Cidade dos Ossos | Cassandra Clare | — | — | — | — | R$ 55,90 (Amazon; preço de capa R$ 79,90) | — | — | Na fila da pesquisa. |
 | `L117` | 33 | Cidade das Cinzas | Cassandra Clare | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L118` | 34 | Cidade de Vidro | Cassandra Clare | — | — | — | — | R$ 53,10 (Amazon; preço de capa R$ 79,90) | — | — | Na fila da pesquisa. |
-| `L119` | 35 | Cidade dos Anjos Caídos | Cassandra Clare | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L119` | 35 | Cidade dos Anjos Caídos | Cassandra Clare | — | — | — | — | R$ 71,12 (Amazon; preço de capa R$ 79,90) | — | — | Na fila da pesquisa. |
 | `L120` | 36 | Cidade das Almas Perdidas | Cassandra Clare | — | — | — | — | R$ 55,30 (Amazon; preço de capa R$ 89,90) | — | — | Na fila da pesquisa. |
 | `L121` | 37 | Cidade do Fogo Celestial | Cassandra Clare | — | — | — | — | R$ 69,43 (Amazon; preço de capa R$ 89,90) | — | — | Na fila da pesquisa. |
 | `L122` | 7 | O Ladrão de Raios | Rick Riordan | R$ 15,00 a R$ 125,00 | R$ 27,00 | 41 | — | — | — | R$ 20,00 |  |
