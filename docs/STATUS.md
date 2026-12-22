@@ -46,7 +46,7 @@
 
 ## Dashboard
 
-- `[~]` **Pesquisa de preços do acervo (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** usado mínimo, típico (mediana) e máximo e o novo mais barato. **Fonte principal agora: Enjoei** (pedido do Thiago para sair da Estante Virtual), um livro a cada 20 a 35 s pelo navegador do app neste PC, na ordem do ranking de prioridade do documento; a tabela é atualizada e enviada a cada 30 minutos. **Estante Virtual:** só `L001` a `L013` (bloqueou com "Access Denied" depois de ~40 buscas; não contornado). **Amazon e Mercado Livre:** bloqueiam consulta automática no navegador do app; o Thiago pediu para usar o Claude in Chrome, que ainda não estava conectado.
+- `[~]` **Pesquisa de preços do acervo (21/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivos: `docs/pesquisa-precos-2026-12-21.md` e `.csv`):** usado mínimo, típico (mediana) e máximo, e o novo **só como preço de referência de loja oficial** (decisão do Thiago: sem o menor preço de vendedores). **Usados:** Enjoei, um livro a cada 20 a 35 s; **novo:** Buscapé (quase sempre Magazine Luiza), um livro a cada 25 a 40 s; as duas coletas rodam no navegador do app neste PC, na ordem do ranking do documento, e a tabela é atualizada e enviada a cada 30 minutos. **Estante Virtual:** só `L001` a `L013` (bloqueou com "Access Denied"; não contornado). **Amazon e Mercado Livre:** dependem do Claude in Chrome, ainda não conectado.
 
 **Pronto (no commit `10852a0`)**
 - Telas Visão geral, Acervo, Pedidos, Clientes, Relatórios e Configurações, com dados de exemplo
