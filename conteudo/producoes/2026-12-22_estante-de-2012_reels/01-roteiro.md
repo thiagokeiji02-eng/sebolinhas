@@ -1,7 +1,7 @@
 # Roteiro: Estante de 2012
 
 - **Postagem:** `p-2026-12-22-nostalgia-2012` · terça, 22/12/2026, 19h · Reels e TikTok
-- **Status:** v1 entregue em 21/12. **v2 em roteiro**: o Thiago pediu que a resposta venha logo depois de cada cronômetro, em vez de um gabarito no fim. Aguardando aprovação antes de gravar a voz e renderizar.
+- **Status:** v2 aprovada no roteiro e entregue em 21/12: 77,8 s, -13,9 LUFS, já no layout fixo 9:16 (Regra 10), render na RTX com NVENC. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v2\` (cópia local em `midia/`, fora do git) e folha em `midia/folha-v2.jpg`. Aguardando a aprovação final do Thiago.
 - **Formato:** 9:16, 1080×1920, 30 fps, cerca de 78 s (cada rodada: pista de 4 a 5 s + 3 s de cronômetro + 2 s de resposta)
 - **Ideia (pedido do Thiago, 21/12):** um **jogo de adivinhação** em seis rodadas. Em cada uma: a pista, o cronômetro de 3 s com tique-taque e, **logo em seguida, a resposta** ("Se você falou Crepúsculo, acertou!"). Depois da sexta, a pergunta "E aí, quantos livros você acertou?" e o fechamento no sebo.
 - **Livros:** `L028` Crepúsculo · `L033` Fallen · `L111` Sussurro · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
