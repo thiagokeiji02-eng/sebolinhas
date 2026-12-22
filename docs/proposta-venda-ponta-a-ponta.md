@@ -1,18 +1,20 @@
 # Proposta: venda de ponta a ponta (pacote 2 da auditoria)
 
 **Status:** esperando a aprovação do Thiago. Nenhum código foi alterado.
-**Escrita em** 22/12/2026, por Claude Code (PC Thiago).
+**Escrita em** 22/12/2026, por Claude Code (PC Thiago). **Versão 2, no mesmo dia:** sem aviso por WhatsApp e com os
+e-mails do cliente pedidos pelo Thiago (seção 2).
 **Cobre:** itens 1, 2, 4 a 7, 12, 18, 22, 27, 30 e 35 de `docs/auditoria-2026-12-20.md` e a Fase 4 de
 `docs/proposta-pagamento-mercado-pago.md`.
 
-**Decisões já tomadas pelo Thiago (22/12):** o boleto sai; o aviso de venda vai por e-mail e por WhatsApp.
+**Decisões já tomadas pelo Thiago (22/12):** o boleto sai; o aviso por WhatsApp fica para depois; o
+cliente recebe e-mail sobre o pagamento (pendente, negado, confirmado), o envio e a saída para entrega.
 
 **Já resolvido no pacote 1:** "Continuar o pagamento", textos da página do pedido em cada situação, prazos de
 reserva, nome e DDD inválidos. Aqui entra só o que falta.
 
 ## 1. O que muda, em resumo
 
-1. A venda paga aparece no painel na hora, com som, e chega por e-mail e WhatsApp.
+1. A venda paga aparece no painel na hora, com som, e chega por e-mail à equipe. O cliente recebe e-mail a cada etapa do pedido.
 2. A tela Pedidos passa a mostrar os pedidos de verdade, e os botões passam a funcionar.
 3. Um livro vendido ou reservado pelo site não volta à venda por engano.
 4. Duas pessoas editando ao mesmo tempo não apagam o trabalho uma da outra.
@@ -22,48 +24,53 @@ reserva, nome e DDD inválidos. Aqui entra só o que falta.
 O pagamento pelo site continua **desligado** até tudo estar testado e o pacote 4 (preços, fotos, textos legais e
 chaves de produção) ficar pronto.
 
-## 2. Aviso de venda
+## 2. Avisos por e-mail
 
-### Quando avisa
+### Para o cliente
 
-| Acontecimento | Painel | E-mail da equipe | WhatsApp da equipe |
-|---|---|---|---|
-| Pedido pago | sim, com som | sim | sim |
-| Problema: livro já vendido, valor diferente, reembolso ou contestação | sim, em destaque | sim | sim |
-| Pedido criado e ainda não pago | só na lista | não | não |
+| E-mail | Quando sai | O que diz |
+|---|---|---|
+| **Pagamento pendente** | O Pix foi gerado e ainda não foi pago, ou o cartão está em análise | Pix: "Falta pagar o pedido SB-1042. Seus livros estão guardados até 15h40", com "Continuar o pagamento". Análise: "O Mercado Pago está conferindo seu pagamento. Você não precisa fazer nada" |
+| **Pagamento negado** | O Mercado Pago recusou | "O pagamento não foi aprovado e nada foi cobrado." Se a reserva ainda vale, até que horas e "Tentar de novo". Se venceu, link para o acervo |
+| **Pagamento confirmado** | O pagamento foi aprovado | Livros, total, forma de pagamento, entrega e link do pedido. Na retirada, endereço e horário |
+| **Pedido enviado** | A equipe toca em "Marcar como enviado" | Transportadora, prazo, código e link de rastreio |
+| **Saiu para entrega** | A equipe toca em "Saiu para entrega" | "Seu pedido está a caminho e deve chegar em breve", com o link de rastreio |
 
-**Texto:** "Venda nova: SB-1042, 2 livros, R$ 58,40, envio por PAC. Abra o painel para ver." O aviso leva o link do
-painel e **não leva** nome, endereço, telefone nem CPF do cliente.
+**Regras**
+- Cada e-mail sai uma vez por pedido. Cartão recusado três vezes seguidas gera um só "Pagamento negado".
+- Nunca chega e-mail atrasado: se o pagamento já foi confirmado, o "pendente" e o "negado" não saem mais.
+- Quem abre o Mercado Pago e desiste sem escolher como pagar não recebe nada.
+- Livro já vendido quando o pagamento chega: em vez de "confirmado", vai "Recebemos seu pagamento, mas um livro já tinha
+  sido vendido. Vamos devolver o valor", com o contato da loja.
+- Ao marcar como enviado sem rastreio, o painel avisa que o cliente não terá como acompanhar. Se o código entrar depois, o
+  painel oferece mandar o e-mail de novo.
+- Os e-mails têm a marca, funcionam no celular e trazem o contato da loja. Não levam CPF nem endereço completo e não têm
+  propaganda.
+- O checkout avisa: "Vamos mandar as novidades do pedido para este e-mail."
 
-### Regras
-- Cada acontecimento avisa uma vez só por canal, mesmo que o Mercado Pago repita a mensagem.
-- Se um canal falhar, a venda é registrada do mesmo jeito, os outros canais avisam e o painel mostra "Aviso por
-  e-mail não saiu", com "Tentar de novo".
-- Cada canal só liga quando estiver configurado. Dá para começar pelo e-mail e ligar o WhatsApp depois.
+**"Saiu para entrega" não tem como ser automático agora.** O Melhor Envio informa quando o pacote foi postado, entregue ou
+não entregue, mas não informa que saiu para entrega. Os avisos automáticos dele também não valem para etiquetas compradas no
+site, que é como vocês compram. Por isso será um botão no painel, para quando vocês virem isso no rastreio. É opcional: o
+e-mail "Pedido enviado" já leva o link para o cliente acompanhar sozinho.
 
-### E-mail
-- **Recomendação para começar:** um Gmail só da loja, com verificação em duas etapas e uma "senha de app" guardada na
-  Vercel. Não tem custo nem exige domínio. O Google limita em torno de 500 e-mails por dia, muito acima do necessário.
+### Para a equipe
+
+| Acontecimento | Painel | E-mail |
+|---|---|---|
+| Pedido pago | sim, com som | sim |
+| Problema: livro já vendido, valor diferente, reembolso ou contestação | sim, em destaque | sim |
+| Pedido criado e ainda não pago | só na lista | não |
+
+**Texto:** "Venda nova: SB-1042, 2 livros, R$ 58,40, envio por PAC. Abra o painel para ver." Leva o link do painel e **não
+leva** nome, endereço, telefone nem CPF do cliente.
+
+### Como é enviado
+- **Um Gmail só da loja,** com verificação em duas etapas e uma "senha de app" guardada na Vercel. Não tem custo nem exige
+  domínio. O Google limita em torno de 500 e-mails por dia, muito acima do necessário.
 - **Quando houver domínio próprio:** trocar para um serviço de envio, como o Resend (grátis até 100 por dia e 3.000 por
-  mês). Sem domínio, o Resend só envia para o e-mail do dono da conta, então não serve para clientes.
-
-### WhatsApp
-- **Como:** pela API oficial da Meta (WhatsApp Cloud API). Programas não oficiais ficam de fora, porque podem levar ao
-  bloqueio do número.
-- **Precisa de um segundo número.** Um número já usado no WhatsApp não pode ser cadastrado direto na API sem apagar a
-  conta dele. O número atual da loja **não muda**: um chip novo só envia os avisos para vocês dois.
-- **Custo:** cobrado por mensagem entregue. As fontes consultadas falam em R$ 0,035 a R$ 0,05 cada no Brasil. Duas
-  pessoas avisadas em 100 vendas dariam até uns R$ 10 por mês, mais o chip. Confirmar o valor na conta da Meta.
-- **Burocracia:** conta de desenvolvedor na Meta, um modelo de mensagem aprovado por ela e, provavelmente, um cartão
-  cadastrado.
-- **Se não quiserem o chip agora,** e-mail e painel já cobrem o aviso, e o WhatsApp entra depois sem refazer nada.
-
-### E-mail para o cliente (sugestão a mais)
-Com o e-mail pronto, dá para mandar também:
-- **"Recebemos seu pagamento":** livros, total, entrega e link do pedido;
-- **"Seu pedido foi postado":** código e link de rastreio.
-
-Isso ajuda a cumprir a confirmação imediata que a auditoria apontou (item 11) e reduz o "cadê meu pedido?".
+  mês). Sem domínio, o Resend só envia para o dono da conta, então não serve para clientes.
+- **Se o e-mail falhar,** o pedido segue normalmente. O detalhe do pedido mostra quais e-mails saíram e quando, e
+  "Tentar de novo" para os que falharam.
 
 ## 3. Tela Pedidos
 
@@ -83,15 +90,15 @@ anotações da equipe.
 | Aguardando pagamento | Conferir pagamento · Falar com o cliente · Cancelar pedido |
 | Pago, com envio | **Marcar como enviado** (rastreio opcional) · Copiar endereço · Falar com o cliente |
 | Pago, para retirar | **Marcar como retirado** · Falar com o cliente |
-| Enviado | **Marcar como entregue** · Copiar rastreio · Corrigir rastreio |
+| Enviado | **Saiu para entrega** · Marcar como entregue · Copiar rastreio · Corrigir rastreio |
 | Com problema | O que houve, o que fazer, link do Mercado Pago · **Marcar como resolvido** |
 
-- **"Falar com o cliente"** abre o WhatsApp com a mensagem já escrita, conforme a situação.
+- **"Falar com o cliente"** só abre a conversa no WhatsApp de vocês, com a mensagem já escrita. Nada é enviado sozinho.
 - **"Imprimir etiqueta" sai** e vira "Copiar endereço" e "Copiar CPF". A etiqueta continua sendo comprada no Melhor
   Envio; comprar pelo painel fica para depois.
 - **Cancelar** pede confirmação: "Cancelar o SB-1042? Os 2 livros voltam para a vitrine." Pedido já pago não tem esse
   botão: primeiro se devolve o dinheiro no Mercado Pago.
-- **Mudança errada** pode ser desfeita por 10 segundos.
+- **Mudança errada** pode ser desfeita por 10 segundos. O e-mail ao cliente só sai depois desse tempo.
 - **Celular:** o detalhe ocupa a tela toda, com o botão principal fixo embaixo.
 
 **Visão geral:** a lista de pedidos a resolver passa a ser real. Os gráficos e totais continuam com a faixa "dados de
@@ -145,12 +152,12 @@ exemplo", porque fazem parte de outro pacote.
 ## 7. Por dentro (técnico)
 
 - **Migration nova** (depois da `20261221120000`): CPF, motivo do cancelamento, valor devolvido, problema e resolução,
-  situação "Devolvido", tabela de avisos enviados (única por pedido, acontecimento e canal), trava dos livros de pedido
+  situação "Devolvido", tabela de avisos enviados (única por pedido, acontecimento e destinatário), horário de saída para entrega, trava dos livros de pedido
   online e funções da equipe para enviar, entregar, cancelar e resolver. Tudo com RLS só para quem está em `perfis`.
 - **Ordem para ativar:** definida na entrega, com o código compatível com o banco antigo, como no pacote 1.
 - **Avisos** saem do servidor depois da resposta ao Mercado Pago, para não atrasar a confirmação.
-- **Variáveis novas (só os nomes):** `EMAIL_LOJA_USUARIO`, `EMAIL_LOJA_SENHA_APP`, `AVISO_EMAILS`, `WHATSAPP_API_TOKEN`,
-  `WHATSAPP_API_NUMERO_ID`, `AVISO_WHATSAPPS`. Nenhuma com `NEXT_PUBLIC_`.
+- **Variáveis novas (só os nomes):** `EMAIL_LOJA_USUARIO`, `EMAIL_LOJA_SENHA_APP`, `AVISO_EMAILS`. Nenhuma com
+  `NEXT_PUBLIC_`.
 - **Dependência nova:** `nodemailer`, para enviar pelo Gmail.
 
 ### Divisão do trabalho (arquivos sem sobreposição)
@@ -167,21 +174,20 @@ exemplo", porque fazem parte de outro pacote.
 1. Banco, trava dos livros e edição sem conflito.
 2. Tela Pedidos real.
 3. Boleto, CPF, valor alterado, reembolso e contestação.
-4. Avisos por e-mail; WhatsApp quando o chip e a conta da Meta estiverem prontos.
+4. E-mails para o cliente e para a equipe.
 5. Bombardeio de testes (Regra 3) no site e no painel, em bancos falsos, em 1440 e 375 px.
 6. Ok do Thiago, publicação e compra de teste.
 
 ## 8. Fora desta proposta
 
-Etiqueta comprada pelo painel, devolução de dinheiro pelo painel, relatórios e gráficos reais, venda de balcão com
+Aviso automático por WhatsApp (fica para depois, por decisão do Thiago), etiqueta comprada pelo painel, devolução de dinheiro pelo painel, relatórios e gráficos reais, venda de balcão com
 valor e canal, textos legais (pacote 4) e nota fiscal.
 
 ## 9. O que o Thiago precisa decidir
 
-1. **WhatsApp:** ter um chip novo só para os avisos, ou começar por e-mail e painel? *Recomendo começar por e-mail e
-   painel e ligar o WhatsApp assim que o chip estiver pronto.*
-2. **E-mail:** criar um Gmail da loja para enviar? *Recomendo que sim.*
-3. **E-mail para o cliente** (pagamento recebido e pedido postado): incluir? *Recomendo que sim.*
+1. **Gmail da loja:** criar um só para enviar os e-mails? *Recomendo que sim.*
+2. **"Saiu para entrega" por botão:** pode ser assim? *Recomendo que sim, sem obrigação de usar em todo pedido.*
+3. **E-mail de pedido cancelado ou devolvido:** incluir também? *Recomendo que sim, para o cliente não ficar sem resposta.*
 4. **CPF apagado após 6 meses:** está bom? *Vale confirmar com o contador se é preciso guardar por mais tempo.*
 
 ## 10. Fontes consultadas (22/12/2026)
@@ -190,13 +196,10 @@ valor e canal, textos legais (pacote 4) e nota fiscal.
   [envio sem domínio](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
 - [Google: senhas de app](https://support.google.com/mail/answer/185833) e
   [limite de envio](https://support.google.com/mail/answer/22839)
-- [Meta: números](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers)
-  e [preços](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing). Valores em reais:
-  [Invent](https://www.useinvent.com/whatsapp-pricing/brazil) e
-  [Message Central](https://www.messagecentral.com/blog/whatsapp-business-api-pricing-brazil), que não são oficiais
 - [Mercado Pago: excluir meios de pagamento](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/additional-settings/exclude-payment-methods)
   e [reembolsos](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-orders/refunds-cancellations)
-- [Melhor Envio: CPF do destinatário](https://docs.melhorenvio.com.br/reference/inserir-fretes-no-carrinho)
+- [Melhor Envio: CPF do destinatário](https://docs.melhorenvio.com.br/reference/inserir-fretes-no-carrinho) e
+  [avisos de rastreio](https://docs.melhorenvio.com.br/docs/webhooks)
 
 **A confirmar no ambiente de teste:** que excluir `ticket` tira o boleto e mantém o Pix, como o Mercado Pago informa uma
 contestação e em que momento aceita encerrar uma cobrança.
