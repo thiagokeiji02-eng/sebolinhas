@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 57 de 126 livros com preço (atualizado em 21/12/2026, 21:39:22). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 57 de 126 livros com preço (atualizado em 21/12/2026, 21:41:30). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -34,6 +34,20 @@ Os livros de Crepúsculo do acervo são o box **A Saga Crepúsculo — Coleção
 - **Faixa do usado:** R$ 300 a R$ 500, a maioria entre R$ 380 e R$ 400.
 - **Sugestão (para o Thiago decidir):** como o box está como novo (nunca lido), algo entre **R$ 420 e R$ 480**, acima dos usados comuns e bem abaixo dos novos lacrados. Se quiser vender rápido, R$ 399.
 - **A confirmar:** quais são os 5 volumes do box (o acervo tem Crepúsculo, Lua Nova, Eclipse, Amanhecer e A Breve Segunda Vida de Bree Tanner) e se eles serão vendidos só juntos.
+
+## Coleção O Guia do Mochileiro das Galáxias (5 volumes, embalada)
+
+O Thiago informou que os 5 livros do Mochileiro do acervo (`L061` a `L065`) são a **coleção inteira, ainda embalada**. Deve ser precificada como coleção nova, não como volumes usados.
+
+| Onde | Condição | Preço |
+|---|---|---|
+| Enjoei, coleções e boxes dos 5 volumes (21/12, 25 anúncios) | usado | de R$ 45 a R$ 200; típico **R$ 90** (metade entre R$ 69 e R$ 130) |
+| Enjoei | novo | R$ 57 (1 anúncio, coleção de 5 livros) |
+| Magazine Luiza (Buscapé) | novo | volume 1 avulso de R$ 51,21 a R$ 65,65; volume 5 a R$ 49,92. O box não apareceu. |
+| Magazine Luiza (Buscapé) | novo | *O Guia Definitivo do Mochileiro das Galáxias* (os 5 num volume só) a R$ 112,36: outro produto, só como referência |
+
+- **Falta:** o preço do box novo em loja oficial (Amazon) e a edição exata (foto da embalagem), porque há várias edições com preços bem diferentes.
+- **Sugestão provisória (para o Thiago decidir):** como está embalada, acima do típico dos usados: **R$ 129 a R$ 149**. A confirmar quando chegar o preço do box novo.
 
 ## Kit Os Instrumentos Mortais (6 volumes, post de 03/01)
 
@@ -131,11 +145,11 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L058` | 28 | Jogos Vorazes | Suzanne Collins | R$ 25,00 a R$ 34,00 | R$ 28,00 | 4 | — | — | — | R$ 20,00 |  |
 | `L059` | 29 | Em Chamas | Suzanne Collins | R$ 23,00 a R$ 50,00 | R$ 33,00 | 3 | — | R$ 89,53 (Magazine Luiza (via Buscapé)) | 37% | R$ 25,00 |  |
 | `L060` | 30 | A Esperança | Suzanne Collins | R$ 11,00 a R$ 40,00 | R$ 26,00 | 22 | — | R$ 73,27 (Magazine Luiza (via Buscapé)) | 35% | R$ 20,00 |  |
-| `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | R$ 12,00 a R$ 63,00 | R$ 24,50 | 24 | — | — | — | R$ 20,00 |  |
-| `L062` | 24 | O Restaurante no Fim do Universo | Douglas Adams | R$ 9,00 a R$ 60,00 | R$ 17,00 | 25 | — | — | — | R$ 10,00 |  |
-| `L063` | 25 | A Vida, o Universo e Tudo Mais | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 19,00 | 17 | — | — | — | R$ 15,00 |  |
-| `L064` | 26 | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | R$ 9,00 a R$ 49,00 | R$ 16,00 | 22 | — | — | — | R$ 10,00 |  |
-| `L065` | 27 | Praticamente Inofensiva | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 15,50 | 16 | — | R$ 49,92 (Magazine Luiza (via Buscapé)) | 31% | R$ 10,00 |  |
+| `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | R$ 12,00 a R$ 63,00 | R$ 24,50 | 24 | — | — | — | R$ 20,00 | Coleção inteira do Mochileiro, embalada (L061 a L065): precificar como coleção, veja a seção "Coleção O Guia do Mochileiro das Galáxias". |
+| `L062` | 24 | O Restaurante no Fim do Universo | Douglas Adams | R$ 9,00 a R$ 60,00 | R$ 17,00 | 25 | — | — | — | R$ 10,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
+| `L063` | 25 | A Vida, o Universo e Tudo Mais | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 19,00 | 17 | — | — | — | R$ 15,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
+| `L064` | 26 | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | R$ 9,00 a R$ 49,00 | R$ 16,00 | 22 | — | — | — | R$ 10,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
+| `L065` | 27 | Praticamente Inofensiva | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 15,50 | 16 | — | R$ 49,92 (Magazine Luiza (via Buscapé)) | 31% | R$ 10,00 | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
 | `L066` | 109 | One Direction: Uma Biografia | A confirmar | — | — | — | — | — | — | — | Há várias biografias da banda; mande a foto. Na fila da pesquisa. |
 | `L067` | 45 | Memórias de um Sargento de Milícias | Manuel Antônio de Almeida | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L068` | 43 | O Cortiço | Aluísio Azevedo | R$ 9,00 a R$ 45,00 | R$ 20,00 | 39 | — | — | — | R$ 15,00 |  |
