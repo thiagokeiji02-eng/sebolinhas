@@ -1,14 +1,14 @@
 # Roteiro: Estante de 2012
 
 - **Postagem:** `p-2026-12-22-nostalgia-2012` · terça, 22/12/2026, 19h · Reels e TikTok
-- **Status:** v2 aprovada no roteiro e entregue em 21/12: 77,8 s, -13,9 LUFS, já no layout fixo 9:16 (Regra 10), render na RTX com NVENC. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v2\` (cópia local em `midia/`, fora do git) e folha em `midia/folha-v2.jpg`. Aguardando a aprovação final do Thiago.
+- **Status:** v3 entregue em 21/12: **Sussurro saiu, a pedido do Thiago** (agora são cinco livros), braço extra corrigido na cena da Academia e resposta com uma capa simples feita em código, com o título dentro. 67,4 s, -13,9 LUFS, layout fixo 9:16, render na RTX com NVENC. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v3\` e folha em `midia/folha-v3.jpg`. Aguardando a aprovação final.
 - **Formato:** 9:16, 1080×1920, 30 fps, cerca de 78 s (cada rodada: pista de 4 a 5 s + 3 s de cronômetro + 2 s de resposta)
 - **Ideia (pedido do Thiago, 21/12):** um **jogo de adivinhação** em seis rodadas. Em cada uma: a pista, o cronômetro de 3 s com tique-taque e, **logo em seguida, a resposta** ("Se você falou Crepúsculo, acertou!"). Depois da sexta, a pergunta "E aí, quantos livros você acertou?" e o fechamento no sebo.
-- **Livros:** `L028` Crepúsculo · `L033` Fallen · `L111` Sussurro · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
+- **Livros:** `L028` Crepúsculo · `L033` Fallen · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
 
 ## Narração
 
-> Se você foi adolescente em 2012, essa estante é sua. Tenta adivinhar os seis!
+> Se você foi adolescente em 2012, essa estante é sua. Tenta adivinhar os cinco!
 >
 > Uma cidade sempre nublada. E uma família que some quando faz sol.
 > *(cronômetro: 3 s de tique-taque)*
@@ -17,10 +17,6 @@
 > Um reformatório cheio de sombras. E um garoto que ela jura já conhecer.
 > *(cronômetro)*
 > Se você falou Fallen, acertou!
->
-> Uma dupla nova na aula de biologia. E ele sabe coisas demais sobre ela.
-> *(cronômetro)*
-> Se você falou Sussurro, acertou!
 >
 > Ela ouve o pensamento de todo mundo. Menos o dele.
 > *(cronômetro)*
@@ -53,7 +49,6 @@
 | 1 | 0–6 s | Se você foi adolescente em 2012… | Quarto à noite: garota lendo na cama, celular de flip, fones com fio e seis livros na prateleira | "2012" acende grande na janela; em "os seis", as lombadas brilham sem título | Lilás |
 | 2 · 1/6 | 6–16 s | Uma cidade sempre nublada… → Se você falou Crepúsculo, acertou! | Floresta de pinheiros com chuva; cinco silhuetas entre as árvores | Em "faz sol", um raio corta a neblina e elas somem. Resposta: lombada cinza-prata "Crepúsculo" | Verde-azulado |
 | 3 · 2/6 | 16–26 s | Um reformatório cheio de sombras… → Fallen | Portão de ferro e prédio antigo; ela de um lado, ele do outro | Em "já conhecer", as sombras dos dois se tocam. Resposta: lombada lilás "Fallen" | Violeta |
-| 4 · 3/6 | 26–36 s | Uma dupla nova na aula… → Sussurro | Bancada de laboratório, dois de costas na contraluz da janela | Em "demais", a sombra dele na parede ganha asas e uma pena cai. Resposta: lombada azul "Sussurro" | Azul frio |
 | 5 · 4/6 | 36–45 s | Ela ouve o pensamento… → Para Sempre | Corredor cheio de silhuetas, com ondas de luz saindo das cabeças | Em "menos o dele", tudo se apaga e só ele fica, com uma tulipa vermelha. Resposta: lombada vermelha "Para Sempre" | Vermelho |
 | 6 · 5/6 | 45–56 s | Uma escola escondida nas montanhas… → Academia de Vampiros | Internato de pedra entre montanhas nevadas; duas garotas no pátio | Em "proteger a melhor amiga", a da frente abre o braço e uma estaca de prata brilha. Resposta: lombada branca "Academia de Vampiros" | Branco-neve e carmim |
 | 7 · 6/6 | 56–66 s | Uma garota que, aos dezesseis… → Dezesseis Luas | Casarão sulista, árvores com musgo e uma lua enorme; ela no centro | Em "luz ou trevas", a lua se divide ao meio. Resposta: lombada dourada "16 Luas" | Dourado e azul |
@@ -74,5 +69,5 @@
 - **Stories:** enquete "Time Edward ou Time Jacob?", já prevista no Dashboard.
 
 ## Antes de publicar
-- [ ] Confirmar no Dashboard que os 6 livros continuam disponíveis (última leitura: 17/12)
+- [ ] Confirmar no Dashboard que os 5 livros continuam disponíveis (última leitura: 17/12)
 - [ ] Checar as pistas com os exemplares, para nenhuma entregar o final
