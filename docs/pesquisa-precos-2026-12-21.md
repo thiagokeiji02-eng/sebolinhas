@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 13 de 126 livros com preço (atualizado em 21/12/2026, 21:08:38). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 31 de 126 livros com preço (atualizado em 21/12/2026, 21:22:20). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -16,18 +16,34 @@ Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar 
 - Os preços **não incluem frete**. Edições diferentes do mesmo título entram juntas; quando a edição muda muito o preço, a observação pede a foto.
 
 ## Resumo
-- Livros com preço: 13 de 126.
-- Média do usado típico (Enjoei): —.
+- Livros com preço: 31 de 126.
+- Média do usado típico (Enjoei): R$ 22,15.
+
+## Box Crepúsculo — Coleção Branca (5 volumes, nunca lido)
+
+Os livros de Crepúsculo do acervo são o box **A Saga Crepúsculo — Coleção Branca** (Intrínseca, 5 volumes), que o Thiago tem e nunca foi lido. Essa edição vale bem mais que os volumes avulsos comuns e deve ser precificada como box.
+
+| Onde | Condição | Preço |
+|---|---|---|
+| Enjoei (21/12) | usado | R$ 300,00 · R$ 335,00 · R$ 380,00 · R$ 500,00 |
+| Shopee (busca do Google, enviada pelo Thiago) | usado | R$ 384,66 |
+| Estante Virtual (busca do Google) | não informado | R$ 399,90 (com redução de preço) |
+| Shopee (busca do Google) | novo | R$ 1.058,00 a R$ 1.103,08 (preço pedido por vendedores) |
+| Mercado Livre (busca do Google) | — | R$ 764,54, mas é a edição em inglês (*The Twilight Saga White Collection*): não serve de comparação |
+
+- **Faixa do usado:** R$ 300 a R$ 500, a maioria entre R$ 380 e R$ 400.
+- **Sugestão (para o Thiago decidir):** como o box está como novo (nunca lido), algo entre **R$ 420 e R$ 480**, acima dos usados comuns e bem abaixo dos novos lacrados. Se quiser vender rápido, R$ 399.
+- **A confirmar:** quais são os 5 volumes do box (o acervo tem Crepúsculo, Lua Nova, Eclipse, Amanhecer e A Breve Segunda Vida de Bree Tanner) e se eles serão vendidos só juntos.
 
 ## Ranking de prioridade
 
 Ordem em que os livros são pesquisados: primeiro os das próximas postagens do calendário, depois as sagas e os best-sellers. O número da coluna "Prioridade" segue esta ordem.
 
-- **1. Estante de 2012 (post de 22/12):** Crepúsculo (`L028`), Fallen (`L033`), Sussurro (`L111`), Para Sempre (`L037`), Academia de Vampiros — volume 1 (`L047`), 16 Luas (`L046`)
-- **2. Percy Jackson (vídeo entregue, falta publicar):** O Ladrão de Raios (`L122`), O Mar de Monstros (`L123`), A Maldição do Titã (`L124`), A Batalha do Labirinto (`L125`), O Último Olimpiano (`L126`)
-- **3. Livro × filme (26/12):** Diário de uma Paixão (`L014`), Um Amor para Recordar (`L021`)
-- **4. Leves para a praia (27/12):** Sushi (`L081`), Tem Alguém Aí? (`L088`), Onze Minutos (`L071`)
-- **5. Ranking Nicholas Sparks (29/12):** Uma Carta de Amor (`L022`), Um Porto Seguro (`L023`), Uma Curva na Estrada (`L024`), À Primeira Vista (`L025`), Noites de Tormenta (`L089`), Homem de Sorte (`L090`)
+- **1. Estante de 2012 (post de 22/12):** Crepúsculo (`L028`) ✓, Fallen (`L033`) ✓, Sussurro (`L111`) ✓, Para Sempre (`L037`) ✓, Academia de Vampiros — volume 1 (`L047`) ✓, 16 Luas (`L046`) ✓
+- **2. Percy Jackson (vídeo entregue, falta publicar):** O Ladrão de Raios (`L122`) ✓, O Mar de Monstros (`L123`) ✓, A Maldição do Titã (`L124`) ✓, A Batalha do Labirinto (`L125`) ✓, O Último Olimpiano (`L126`) ✓
+- **3. Livro × filme (26/12):** Diário de uma Paixão (`L014`) ✓, Um Amor para Recordar (`L021`) ✓
+- **4. Leves para a praia (27/12):** Sushi (`L081`) ✓, Tem Alguém Aí? (`L088`) ✓, Onze Minutos (`L071`) ✓
+- **5. Ranking Nicholas Sparks (29/12):** Uma Carta de Amor (`L022`) ✓, Um Porto Seguro (`L023`) ✓, Uma Curva na Estrada (`L024`), À Primeira Vista (`L025`), Noites de Tormenta (`L089`), Homem de Sorte (`L090`)
 - **6. Mochileiro e Jogos Vorazes (31/12):** O Guia do Mochileiro das Galáxias (`L061`), O Restaurante no Fim do Universo (`L062`), A Vida, o Universo e Tudo Mais (`L063`), Até Mais, e Obrigado pelos Peixes! (`L064`), Praticamente Inofensiva (`L065`), Jogos Vorazes (`L058`), Em Chamas (`L059`), A Esperança (`L060`)
 - **7. O Pequeno Príncipe (02/01):** O Pequeno Príncipe (`L026`)
 - **8. Os Instrumentos Mortais (03/01):** Cidade dos Ossos (`L116`), Cidade das Cinzas (`L117`), Cidade de Vidro (`L118`), Cidade dos Anjos Caídos (`L119`), Cidade das Almas Perdidas (`L120`), Cidade do Fogo Celestial (`L121`)
@@ -58,30 +74,30 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L011` | — | A Última Música | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 36,00 | — | — | R$ 15,00 |  |
 | `L012` | 87 | Clube da Luta | Chuck Palahniuk | — | — | — | R$ 15,00 a R$ 109,00 | — | — | R$ 20,00 | Na Estante Virtual um DVD entrou entre os anúncios; conferir. |
 | `L013` | — | Quem é Você, Alasca? | John Green | — | — | — | R$ 10,00 a R$ 74,00 | — | — | R$ 15,00 |  |
-| `L014` | 12 | Diário de uma Paixão | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L014` | 12 | Diário de uma Paixão | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 16,00 | 39 | — | — | — | R$ 10,00 |  |
 | `L015` | 78 | A Cabana | William P. Young | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L016` | — | A Hospedeira | Stephenie Meyer | — | — | — | — | — | — | — | Será apagado do acervo (pedido do Thiago). |
 | `L017` | 79 | O Teorema Katherine | John Green | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L018` | 107 | As Crônicas de Nárnia | C. S. Lewis | — | — | — | — | — | — | — | Volume único ou box? O preço muda muito; mande a foto. Na fila da pesquisa. |
 | `L019` | 77 | A Culpa é das Estrelas | John Green | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L020` | 80 | Will & Will | John Green e David Levithan | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L021` | 13 | Um Amor para Recordar | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L022` | 17 | Uma Carta de Amor | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L023` | 18 | Um Porto Seguro | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L021` | 13 | Um Amor para Recordar | Nicholas Sparks | R$ 9,00 a R$ 29,00 | R$ 15,00 | 40 | — | — | — | R$ 10,00 |  |
+| `L022` | 17 | Uma Carta de Amor | Nicholas Sparks | R$ 10,00 a R$ 40,00 | R$ 19,50 | 44 | — | — | — | R$ 15,00 |  |
+| `L023` | 18 | Um Porto Seguro | Nicholas Sparks | R$ 9,00 a R$ 55,00 | R$ 16,00 | 40 | — | — | — | R$ 10,00 |  |
 | `L024` | 19 | Uma Curva na Estrada | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L025` | 20 | À Primeira Vista | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L026` | 31 | O Pequeno Príncipe | Antoine de Saint-Exupéry | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L027` | 95 | Hamlet | William Shakespeare | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L028` | 1 | Crepúsculo | Stephenie Meyer | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L029` | 64 | Lua Nova | Stephenie Meyer | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L030` | 65 | Eclipse | Stephenie Meyer | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L031` | 66 | Amanhecer | Stephenie Meyer | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L032` | 67 | A Breve Segunda Vida de Bree Tanner | Stephenie Meyer | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L033` | 2 | Fallen | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L028` | 1 | Crepúsculo | Stephenie Meyer | R$ 16,00 a R$ 33,00 | R$ 22,00 | 18 | — | — | — | R$ 15,00 | É da Coleção Branca (box, nunca lido): precificar como box, veja a seção "Box Crepúsculo". O preço da linha é do volume avulso comum. |
+| `L029` | 64 | Lua Nova | Stephenie Meyer | — | — | — | — | — | — | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". Na fila da pesquisa. |
+| `L030` | 65 | Eclipse | Stephenie Meyer | — | — | — | — | — | — | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". Na fila da pesquisa. |
+| `L031` | 66 | Amanhecer | Stephenie Meyer | — | — | — | — | — | — | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". Na fila da pesquisa. |
+| `L032` | 67 | A Breve Segunda Vida de Bree Tanner | Stephenie Meyer | — | — | — | — | — | — | — | Confirmar se faz parte da Coleção Branca. Na fila da pesquisa. |
+| `L033` | 2 | Fallen | Lauren Kate | R$ 12,00 a R$ 39,00 | R$ 19,00 | 21 | — | — | — | R$ 15,00 |  |
 | `L034` | 39 | Tormenta | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L035` | 40 | Paixão | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L036` | 41 | Êxtase | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L037` | 4 | Para Sempre | Alyson Noël | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L037` | 4 | Para Sempre | Alyson Noël | R$ 9,00 a R$ 45,00 | R$ 18,00 | 35 | — | — | — | R$ 15,00 |  |
 | `L038` | 71 | Lua Azul | Alyson Noël | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L039` | 72 | Terra de Sombras | Alyson Noël | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L040` | 73 | Chama Negra | Alyson Noël | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -90,8 +106,8 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L043` | 68 | A Seleção | Kiera Cass | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L044` | 69 | A Elite | Kiera Cass | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L045` | 70 | A Escolha | Kiera Cass | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L046` | 6 | 16 Luas | Kami Garcia e Margaret Stohl | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L047` | 5 | Academia de Vampiros — volume 1 | Richelle Mead | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L046` | 6 | 16 Luas | Kami Garcia e Margaret Stohl | — | — | 0 | — | — | — | — | O Enjoei não achou anúncios com esse título; pesquisar como "Dezesseis Luas". |
+| `L047` | 5 | Academia de Vampiros — volume 1 | Richelle Mead | R$ 13,00 a R$ 35,00 | R$ 19,00 | 16 | — | — | — | R$ 15,00 |  |
 | `L048` | 54 | Extraordinário | R. J. Palacio | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L049` | 55 | A Menina que Roubava Livros | Markus Zusak | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L050` | 108 | Biografia de Amy Winehouse | A confirmar | — | — | — | — | — | — | — | Autor e edição a confirmar; há várias biografias. Mande a foto. Na fila da pesquisa. |
@@ -115,7 +131,7 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L068` | 43 | O Cortiço | Aluísio Azevedo | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L069` | 42 | Vidas Secas | Graciliano Ramos | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L070` | 96 | O Menino Maluquinho | Ziraldo | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L071` | 16 | Onze Minutos | Paulo Coelho | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L071` | 16 | Onze Minutos | Paulo Coelho | R$ 9,00 a R$ 49,00 | R$ 15,00 | 41 | — | — | — | R$ 10,00 |  |
 | `L072` | 97 | Dias Gomes — O Pagador de Promessas | Dias Gomes | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L073` | 98 | Triste Fim de Policarpo Quaresma | Lima Barreto | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L074` | 106 | Amores de Azavedo | Lira dos Vinte Anos | — | — | — | — | — | — | — | Título no acervo parece errado ("Amores de Azavedo"); pesquisado como Lira dos Vinte Anos. Na fila da pesquisa. |
@@ -125,14 +141,14 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L078` | 82 | O Diário de Anne Frank | Anne Frank | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L079` | 84 | Hannibal | Thomas Harris | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L080` | 83 | O Silêncio dos Inocentes | Thomas Harris | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L081` | 14 | Sushi | Marian Keyes | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L081` | 14 | Sushi | Marian Keyes | R$ 9,00 a R$ 70,00 | R$ 17,00 | 39 | — | — | — | R$ 10,00 |  |
 | `L082` | 85 | Marley & Eu | John Grogan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L083` | 60 | Harry Potter e a Pedra Filosofal | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L084` | 61 | Harry Potter e a Câmara Secreta | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L085` | 62 | Harry Potter e o Prisioneiro de Azkaban | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L086` | 63 | Harry Potter e o Cálice de Fogo | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L087` | 113 | Mitologia | A confirmar | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
-| `L088` | 15 | Tem Alguém Aí? | Marian Keyes | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L088` | 15 | Tem Alguém Aí? | Marian Keyes | R$ 9,00 a R$ 52,00 | R$ 21,00 | 45 | — | — | — | R$ 15,00 |  |
 | `L089` | 21 | Noites de Tormenta | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L090` | 22 | Homem de Sorte | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L091` | 86 | Água para Elefantes | Sara Gruen | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -155,7 +171,7 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L108` | 57 | Crescendo | Becca Fitzpatrick | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L109` | 58 | Silêncio | Becca Fitzpatrick | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L110` | 59 | Finale | Becca Fitzpatrick | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L111` | 3 | Sussurro | Becca Fitzpatrick | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L111` | 3 | Sussurro | Becca Fitzpatrick | R$ 10,00 a R$ 55,00 | R$ 22,00 | 29 | — | — | — | R$ 15,00 |  |
 | `L112` | 47 | O Herói Perdido | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L113` | 48 | O Filho de Netuno | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L114` | 49 | A Marca de Atena | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -166,8 +182,8 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L119` | 35 | Cidade dos Anjos Caídos | Cassandra Clare | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L120` | 36 | Cidade das Almas Perdidas | Cassandra Clare | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L121` | 37 | Cidade do Fogo Celestial | Cassandra Clare | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L122` | 7 | O Ladrão de Raios | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L123` | 8 | O Mar de Monstros | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L124` | 9 | A Maldição do Titã | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L125` | 10 | A Batalha do Labirinto | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L126` | 11 | O Último Olimpiano | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L122` | 7 | O Ladrão de Raios | Rick Riordan | R$ 15,00 a R$ 125,00 | R$ 27,00 | 41 | — | — | — | R$ 20,00 |  |
+| `L123` | 8 | O Mar de Monstros | Rick Riordan | R$ 10,00 a R$ 61,00 | R$ 25,00 | 40 | — | — | — | R$ 20,00 |  |
+| `L124` | 9 | A Maldição do Titã | Rick Riordan | R$ 15,00 a R$ 65,00 | R$ 26,00 | 16 | — | — | — | R$ 20,00 |  |
+| `L125` | 10 | A Batalha do Labirinto | Rick Riordan | R$ 27,00 a R$ 54,00 | R$ 50,00 | 3 | — | — | — | R$ 40,00 |  |
+| `L126` | 11 | O Último Olimpiano | Rick Riordan | R$ 29,00 | R$ 29,00 | 1 | — | — | — | R$ 20,00 |  |
