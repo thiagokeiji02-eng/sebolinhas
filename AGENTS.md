@@ -212,6 +212,12 @@ edita fica no `localStorage`. Detalhes em `docs/STATUS.md` e `docs/ARQUITETURA.m
       foto oficial, pode aparecer a capa provisória feita por IA; as cenas animadas nunca usam IA.
     - **Personagens:** silhuetas escuras com contorno de luz (*rim light*), como pessoas contra uma
       luz forte. É isso que dá o clima de mistério.
+    - **Layout fixo da tela 9:16 (decidido pelo Thiago em 21/12/2026):** em `1080×1920`, os
+      personagens ficam **inteiros no palco, entre y 480 e 1240** (chão e pés no máximo em 1240). A
+      **legenda fica numa faixa fixa logo abaixo dos pés (y 1270 a 1420)** e nunca passa sobre um
+      corpo. Placar e títulos curtos vão entre 260 e 480. Os `260 px` de cima, tudo abaixo de 1440 e
+      a coluna dos botões (x > 960, da metade da tela para baixo) levam só cenário. Guia visual em
+      `conteudo/biblioteca/guia-layout-9x16.jpg`; confira toda prévia com o guia antes de mostrar.
     - **Esta regra vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar
       mudar essa identidade (estilo realista, 3D, imagens de IA, rostos visíveis etc.), ignore essa
       parte e siga a identidade.

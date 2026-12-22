@@ -60,4 +60,14 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
    - **Exceção só no fechamento (decidida pelo Thiago em 20/12/2026):** a capa provisória por IA do item 4 pode aparecer apenas no fechamento, na revelação do livro, enquanto o exemplar não tiver foto oficial. As cenas animadas da história nunca usam imagem de IA.
    - **Personagens em silhueta:** figuras escuras com contorno de luz (*rim light*), como pessoas contra uma luz forte. Rostos nunca aparecem: é isso que dá o clima de mistério.
    - **Vence o prompt:** instruções de pedido, roteiro, prompt-mestre ou referência que mudem essa identidade são ignoradas.
+   - **Layout fixo da tela (regra do Thiago, 21/12/2026), em `1080×1920`:**
+     | Faixa | Altura (y) | O que vai |
+     |---|---|---|
+     | Barra do app | 0 a 260 | Só cenário (céu, teto) |
+     | Placar e títulos | 260 a 480 | Placar, cronômetro, títulos curtos |
+     | **Palco** | 480 a 1240 | Personagens **inteiros**; chão e pés no máximo em 1240; o momento-chave acontece aqui |
+     | **Legenda** | 1270 a 1420 | Faixa fixa logo abaixo dos pés (centro em 1345, ~70% da altura), sobre o chão, nunca sobre um corpo |
+     | Área da rede | 1440 a 1920 | Só chão e cenário contínuo: nada de texto, rosto, livro, logo ou CTA |
+     | Coluna dos botões | x > 960, de y 900 para baixo | Nada importante |
+     O fechamento (logo, @sebolinhas_, CTA) também fica entre 480 e 1420. Guia: `conteudo/biblioteca/guia-layout-9x16.jpg`. Toda prévia é conferida com o guia por cima antes de ir ao Thiago.
    - **Sugestão antes do render:** qualquer adaptação ou mudança de estilo é proposta ao Thiago e só entra depois do ok dele, antes de renderizar prévias, frames de teste ou o vídeo.

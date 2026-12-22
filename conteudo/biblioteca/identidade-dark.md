@@ -33,7 +33,7 @@ Nunca usar laranja saturado, texturas pesadas de madeira ou filtro sépia artifi
 
 - **Títulos, ganchos de abertura e nome do livro:** `Fraunces` (peso `500`, `SOFT 100`, sempre com leitura confortável no celular).
 - **Legendas narradas, preços, etiquetas e CTA:** `DM Sans` (peso `500` ou `700` para contraste).
-- **Margem de segurança (`1080×1920`):** manter textos essenciais e legendas dentro da área central segura (evitar os `250 px` superiores e os `360 px` inferiores ocupados pela interface do Reels/TikTok/Shorts).
+- **Layout fixo (`1080×1920`, regra do Thiago de 21/12/2026):** personagens inteiros no palco entre y `480` e `1240` (pés no máximo em `1240`); legenda numa faixa fixa logo abaixo dos pés, entre `1270` e `1420`, nunca sobre um corpo; placar e títulos entre `260` e `480`; os `260 px` de cima, tudo abaixo de `1440` e a coluna dos botões (x > `960`, da metade para baixo) só com cenário. Tabela completa em `conteudo/PIPELINE.md` (seção 4, item 6) e guia em `conteudo/biblioteca/guia-layout-9x16.jpg`.
 
 ---
 
