@@ -1,6 +1,7 @@
 # Proposta: venda de ponta a ponta (pacote 2 da auditoria)
 
-**Status:** esperando a aprovação do Thiago. Nenhum código foi alterado.
+**Status:** **versão 2 aprovada pelo Thiago em 22/12/2026**, com as recomendações da seção 9. Em execução por Claude Code
+(PC Thiago).
 **Escrita em** 22/12/2026, por Claude Code (PC Thiago). **Versão 2, no mesmo dia:** sem aviso por WhatsApp e com os
 e-mails do cliente pedidos pelo Thiago (seção 2).
 **Cobre:** itens 1, 2, 4 a 7, 12, 18, 22, 27, 30 e 35 de `docs/auditoria-2026-12-20.md` e a Fase 4 de
