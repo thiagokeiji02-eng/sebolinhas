@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 31 de 126 livros com preço (atualizado em 21/12/2026, 21:36:37). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 57 de 126 livros com preço (atualizado em 21/12/2026, 21:39:22). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -16,8 +16,8 @@ Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar 
 - Os preços **não incluem frete**. Edições diferentes do mesmo título entram juntas; quando a edição muda muito o preço, a observação pede a foto.
 
 ## Resumo
-- Livros com preço: 31 de 126.
-- Média do usado típico (Enjoei): R$ 22,15.
+- Livros com preço: 57 de 126.
+- Média do usado típico (Enjoei): R$ 21,34.
 
 ## Box Crepúsculo — Coleção Branca (5 volumes, nunca lido)
 
@@ -53,13 +53,13 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 - **2. Percy Jackson (vídeo entregue, falta publicar):** O Ladrão de Raios (`L122`) ✓, O Mar de Monstros (`L123`) ✓, A Maldição do Titã (`L124`) ✓, A Batalha do Labirinto (`L125`) ✓, O Último Olimpiano (`L126`) ✓
 - **3. Livro × filme (26/12):** Diário de uma Paixão (`L014`) ✓, Um Amor para Recordar (`L021`) ✓
 - **4. Leves para a praia (27/12):** Sushi (`L081`) ✓, Tem Alguém Aí? (`L088`) ✓, Onze Minutos (`L071`) ✓
-- **5. Ranking Nicholas Sparks (29/12):** Uma Carta de Amor (`L022`) ✓, Um Porto Seguro (`L023`) ✓, Uma Curva na Estrada (`L024`), À Primeira Vista (`L025`), Noites de Tormenta (`L089`), Homem de Sorte (`L090`)
-- **6. Mochileiro e Jogos Vorazes (31/12):** O Guia do Mochileiro das Galáxias (`L061`), O Restaurante no Fim do Universo (`L062`), A Vida, o Universo e Tudo Mais (`L063`), Até Mais, e Obrigado pelos Peixes! (`L064`), Praticamente Inofensiva (`L065`), Jogos Vorazes (`L058`), Em Chamas (`L059`), A Esperança (`L060`)
-- **7. O Pequeno Príncipe (02/01):** O Pequeno Príncipe (`L026`)
-- **8. Os Instrumentos Mortais (03/01):** Cidade dos Ossos (`L116`), Cidade das Cinzas (`L117`), Cidade de Vidro (`L118`), Cidade dos Anjos Caídos (`L119`), Cidade das Almas Perdidas (`L120`), Cidade do Fogo Celestial (`L121`)
-- **9. Morte Súbita (05/01):** Morte Súbita (`L051`)
-- **10. Fallen (09/01):** Tormenta (`L034`), Paixão (`L035`), Êxtase (`L036`)
-- **11. Clássicos do vestibular (10/01):** Vidas Secas (`L069`), O Cortiço (`L068`), Graciliano Ramos — São Bernardo (`L077`), Memórias de um Sargento de Milícias (`L067`), Capitães da Areia (`L093`)
+- **5. Ranking Nicholas Sparks (29/12):** Uma Carta de Amor (`L022`) ✓, Um Porto Seguro (`L023`) ✓, Uma Curva na Estrada (`L024`) ✓, À Primeira Vista (`L025`) ✓, Noites de Tormenta (`L089`) ✓, Homem de Sorte (`L090`) ✓
+- **6. Mochileiro e Jogos Vorazes (31/12):** O Guia do Mochileiro das Galáxias (`L061`) ✓, O Restaurante no Fim do Universo (`L062`) ✓, A Vida, o Universo e Tudo Mais (`L063`) ✓, Até Mais, e Obrigado pelos Peixes! (`L064`) ✓, Praticamente Inofensiva (`L065`) ✓, Jogos Vorazes (`L058`) ✓, Em Chamas (`L059`) ✓, A Esperança (`L060`) ✓
+- **7. O Pequeno Príncipe (02/01):** O Pequeno Príncipe (`L026`) ✓
+- **8. Os Instrumentos Mortais (03/01):** Cidade dos Ossos (`L116`) ✓, Cidade das Cinzas (`L117`) ✓, Cidade de Vidro (`L118`) ✓, Cidade dos Anjos Caídos (`L119`) ✓, Cidade das Almas Perdidas (`L120`) ✓, Cidade do Fogo Celestial (`L121`) ✓
+- **9. Morte Súbita (05/01):** Morte Súbita (`L051`) ✓
+- **10. Fallen (09/01):** Tormenta (`L034`) ✓, Paixão (`L035`) ✓, Êxtase (`L036`) ✓
+- **11. Clássicos do vestibular (10/01):** Vidas Secas (`L069`) ✓, O Cortiço (`L068`) ✓, Graciliano Ramos — São Bernardo (`L077`) ✓, Memórias de um Sargento de Milícias (`L067`), Capitães da Areia (`L093`)
 - **12. Heróis do Olimpo e Kane (12/01):** O Herói Perdido (`L112`), O Filho de Netuno (`L113`), A Marca de Atena (`L114`), A Casa de Hades (`L053`), O Sangue do Olimpo (`L115`), O Trono de Fogo (`L102`), A Sombra da Serpente (`L103`)
 - **13. Presentes e Hush, Hush (posts de dezembro):** Extraordinário (`L048`), A Menina que Roubava Livros (`L049`), A Invenção de Hugo Cabret (`L052`), Crescendo (`L108`), Silêncio (`L109`), Finale (`L110`)
 - **14. Sagas que vendem bem:** Harry Potter e a Pedra Filosofal (`L083`), Harry Potter e a Câmara Secreta (`L084`), Harry Potter e o Prisioneiro de Azkaban (`L085`), Harry Potter e o Cálice de Fogo (`L086`), Lua Nova (`L029`), Eclipse (`L030`), Amanhecer (`L031`), A Breve Segunda Vida de Bree Tanner (`L032`), A Seleção (`L043`), A Elite (`L044`), A Escolha (`L045`), Lua Azul (`L038`), Terra de Sombras (`L039`), Chama Negra (`L040`), Estrela da Noite (`L041`), Infinito (`L042`), A Maldição do Tigre (`L104`)
@@ -84,7 +84,7 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L011` | — | A Última Música | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 36,00 | — | — | R$ 15,00 |  |
 | `L012` | 87 | Clube da Luta | Chuck Palahniuk | — | — | — | R$ 15,00 a R$ 109,00 | — | — | R$ 20,00 | Na Estante Virtual um DVD entrou entre os anúncios; conferir. |
 | `L013` | — | Quem é Você, Alasca? | John Green | — | — | — | R$ 10,00 a R$ 74,00 | — | — | R$ 15,00 |  |
-| `L014` | 12 | Diário de uma Paixão | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 16,00 | 39 | — | — | — | R$ 10,00 |  |
+| `L014` | 12 | Diário de uma Paixão | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 16,00 | 39 | — | R$ 62,21 (Magazine Luiza (via Buscapé)) | 26% | R$ 10,00 |  |
 | `L015` | 78 | A Cabana | William P. Young | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L016` | — | A Hospedeira | Stephenie Meyer | — | — | — | — | — | — | — | Será apagado do acervo (pedido do Thiago). |
 | `L017` | 79 | O Teorema Katherine | John Green | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -93,20 +93,20 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L020` | 80 | Will & Will | John Green e David Levithan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L021` | 13 | Um Amor para Recordar | Nicholas Sparks | R$ 9,00 a R$ 29,00 | R$ 15,00 | 40 | — | — | — | R$ 10,00 |  |
 | `L022` | 17 | Uma Carta de Amor | Nicholas Sparks | R$ 10,00 a R$ 40,00 | R$ 19,50 | 44 | — | — | — | R$ 15,00 |  |
-| `L023` | 18 | Um Porto Seguro | Nicholas Sparks | R$ 9,00 a R$ 55,00 | R$ 16,00 | 40 | — | — | — | R$ 10,00 |  |
-| `L024` | 19 | Uma Curva na Estrada | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L025` | 20 | À Primeira Vista | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L026` | 31 | O Pequeno Príncipe | Antoine de Saint-Exupéry | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L023` | 18 | Um Porto Seguro | Nicholas Sparks | R$ 9,00 a R$ 55,00 | R$ 16,00 | 40 | — | R$ 57,92 (Magazine Luiza (via Buscapé)) | 28% | R$ 10,00 |  |
+| `L024` | 19 | Uma Curva na Estrada | Nicholas Sparks | R$ 9,00 a R$ 40,00 | R$ 19,50 | 44 | — | — | — | R$ 15,00 |  |
+| `L025` | 20 | À Primeira Vista | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 19,00 | 44 | — | — | — | R$ 15,00 |  |
+| `L026` | 31 | O Pequeno Príncipe | Antoine de Saint-Exupéry | R$ 9,00 a R$ 44,00 | R$ 18,00 | 38 | — | R$ 11,21 (Magazine Luiza (via Buscapé)) | 161% | R$ 15,00 |  |
 | `L027` | 95 | Hamlet | William Shakespeare | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L028` | 1 | Crepúsculo | Stephenie Meyer | R$ 16,00 a R$ 33,00 | R$ 22,00 | 18 | — | — | — | R$ 15,00 | É da Coleção Branca (box, nunca lido): precificar como box, veja a seção "Box Crepúsculo". O preço da linha é do volume avulso comum. |
+| `L028` | 1 | Crepúsculo | Stephenie Meyer | R$ 16,00 a R$ 33,00 | R$ 22,00 | 18 | — | R$ 49,00 (Magazine Luiza (via Buscapé)) | 45% | R$ 15,00 | É da Coleção Branca (box, nunca lido): precificar como box, veja a seção "Box Crepúsculo". O preço da linha é do volume avulso comum. |
 | `L029` | 64 | Lua Nova | Stephenie Meyer | — | — | — | — | — | — | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". Na fila da pesquisa. |
 | `L030` | 65 | Eclipse | Stephenie Meyer | — | — | — | — | — | — | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". Na fila da pesquisa. |
 | `L031` | 66 | Amanhecer | Stephenie Meyer | — | — | — | — | — | — | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". Na fila da pesquisa. |
 | `L032` | 67 | A Breve Segunda Vida de Bree Tanner | Stephenie Meyer | — | — | — | — | — | — | — | Confirmar se faz parte da Coleção Branca. Na fila da pesquisa. |
-| `L033` | 2 | Fallen | Lauren Kate | R$ 12,00 a R$ 39,00 | R$ 19,00 | 21 | — | — | — | R$ 15,00 |  |
-| `L034` | 39 | Tormenta | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L035` | 40 | Paixão | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L036` | 41 | Êxtase | Lauren Kate | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L033` | 2 | Fallen | Lauren Kate | R$ 12,00 a R$ 39,00 | R$ 19,00 | 21 | — | R$ 69,90 (Magazine Luiza (via Buscapé)) | 27% | R$ 15,00 |  |
+| `L034` | 39 | Tormenta | Lauren Kate | R$ 9,00 a R$ 40,00 | R$ 19,00 | 17 | — | — | — | R$ 15,00 |  |
+| `L035` | 40 | Paixão | Lauren Kate | R$ 14,00 a R$ 30,00 | R$ 16,00 | 9 | — | — | — | R$ 10,00 |  |
+| `L036` | 41 | Êxtase | Lauren Kate | R$ 15,00 a R$ 35,00 | R$ 20,50 | 4 | — | — | — | R$ 15,00 |  |
 | `L037` | 4 | Para Sempre | Alyson Noël | R$ 9,00 a R$ 45,00 | R$ 18,00 | 35 | — | — | — | R$ 15,00 |  |
 | `L038` | 71 | Lua Azul | Alyson Noël | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L039` | 72 | Terra de Sombras | Alyson Noël | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -116,30 +116,30 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L043` | 68 | A Seleção | Kiera Cass | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L044` | 69 | A Elite | Kiera Cass | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L045` | 70 | A Escolha | Kiera Cass | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L046` | 6 | 16 Luas | Kami Garcia e Margaret Stohl | — | — | 0 | — | — | — | — | O Enjoei não achou anúncios com esse título; pesquisar como "Dezesseis Luas". |
+| `L046` | 6 | 16 Luas | Kami Garcia e Margaret Stohl | R$ 10,00 a R$ 70,00 | R$ 20,00 | 42 | — | — | — | R$ 15,00 | O Enjoei não achou anúncios com esse título; pesquisar como "Dezesseis Luas". |
 | `L047` | 5 | Academia de Vampiros — volume 1 | Richelle Mead | R$ 13,00 a R$ 35,00 | R$ 19,00 | 16 | — | — | — | R$ 15,00 |  |
 | `L048` | 54 | Extraordinário | R. J. Palacio | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L049` | 55 | A Menina que Roubava Livros | Markus Zusak | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L050` | 108 | Biografia de Amy Winehouse | A confirmar | — | — | — | — | — | — | — | Autor e edição a confirmar; há várias biografias. Mande a foto. Na fila da pesquisa. |
-| `L051` | 38 | Morte Súbita | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L051` | 38 | Morte Súbita | J. K. Rowling | R$ 9,00 a R$ 35,00 | R$ 17,00 | 37 | — | — | — | R$ 10,00 |  |
 | `L052` | 56 | A Invenção de Hugo Cabret | Brian Selznick | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L053` | 50 | A Casa de Hades | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L054` | 81 | Precisamos Falar Sobre o Kevin | Lionel Shriver | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L055` | 105 | Antologia poética — Manuel Bandeira | Manuel Bandeira | — | — | — | — | — | — | — | Várias edições da antologia; confirme a editora. Na fila da pesquisa. |
 | `L056` | 110 | Livro de Paulo Leminski — título a confirmar | Paulo Leminski | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
 | `L057` | 111 | O Arqueiro — volume 1 | A confirmar | — | — | — | — | — | — | — | Autor e título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
-| `L058` | 28 | Jogos Vorazes | Suzanne Collins | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L059` | 29 | Em Chamas | Suzanne Collins | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L060` | 30 | A Esperança | Suzanne Collins | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L062` | 24 | O Restaurante no Fim do Universo | Douglas Adams | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L063` | 25 | A Vida, o Universo e Tudo Mais | Douglas Adams | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L064` | 26 | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L065` | 27 | Praticamente Inofensiva | Douglas Adams | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L058` | 28 | Jogos Vorazes | Suzanne Collins | R$ 25,00 a R$ 34,00 | R$ 28,00 | 4 | — | — | — | R$ 20,00 |  |
+| `L059` | 29 | Em Chamas | Suzanne Collins | R$ 23,00 a R$ 50,00 | R$ 33,00 | 3 | — | R$ 89,53 (Magazine Luiza (via Buscapé)) | 37% | R$ 25,00 |  |
+| `L060` | 30 | A Esperança | Suzanne Collins | R$ 11,00 a R$ 40,00 | R$ 26,00 | 22 | — | R$ 73,27 (Magazine Luiza (via Buscapé)) | 35% | R$ 20,00 |  |
+| `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | R$ 12,00 a R$ 63,00 | R$ 24,50 | 24 | — | — | — | R$ 20,00 |  |
+| `L062` | 24 | O Restaurante no Fim do Universo | Douglas Adams | R$ 9,00 a R$ 60,00 | R$ 17,00 | 25 | — | — | — | R$ 10,00 |  |
+| `L063` | 25 | A Vida, o Universo e Tudo Mais | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 19,00 | 17 | — | — | — | R$ 15,00 |  |
+| `L064` | 26 | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | R$ 9,00 a R$ 49,00 | R$ 16,00 | 22 | — | — | — | R$ 10,00 |  |
+| `L065` | 27 | Praticamente Inofensiva | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 15,50 | 16 | — | R$ 49,92 (Magazine Luiza (via Buscapé)) | 31% | R$ 10,00 |  |
 | `L066` | 109 | One Direction: Uma Biografia | A confirmar | — | — | — | — | — | — | — | Há várias biografias da banda; mande a foto. Na fila da pesquisa. |
 | `L067` | 45 | Memórias de um Sargento de Milícias | Manuel Antônio de Almeida | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L068` | 43 | O Cortiço | Aluísio Azevedo | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L069` | 42 | Vidas Secas | Graciliano Ramos | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L068` | 43 | O Cortiço | Aluísio Azevedo | R$ 9,00 a R$ 45,00 | R$ 20,00 | 39 | — | — | — | R$ 15,00 |  |
+| `L069` | 42 | Vidas Secas | Graciliano Ramos | R$ 9,00 a R$ 39,00 | R$ 18,50 | 36 | — | — | — | R$ 15,00 |  |
 | `L070` | 96 | O Menino Maluquinho | Ziraldo | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L071` | 16 | Onze Minutos | Paulo Coelho | R$ 9,00 a R$ 49,00 | R$ 15,00 | 41 | — | — | — | R$ 10,00 |  |
 | `L072` | 97 | Dias Gomes — O Pagador de Promessas | Dias Gomes | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -147,20 +147,20 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L074` | 106 | Amores de Azavedo | Lira dos Vinte Anos | — | — | — | — | — | — | — | Título no acervo parece errado ("Amores de Azavedo"); pesquisado como Lira dos Vinte Anos. Na fila da pesquisa. |
 | `L075` | 99 | A Rosa do Povo | Carlos Drummond de Andrade | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L076` | 112 | Sócrates | A confirmar | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
-| `L077` | 44 | Graciliano Ramos — São Bernardo | Graciliano Ramos | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L077` | 44 | Graciliano Ramos — São Bernardo | Graciliano Ramos | R$ 9,00 a R$ 80,00 | R$ 18,50 | 42 | — | — | — | R$ 15,00 |  |
 | `L078` | 82 | O Diário de Anne Frank | Anne Frank | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L079` | 84 | Hannibal | Thomas Harris | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L080` | 83 | O Silêncio dos Inocentes | Thomas Harris | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L081` | 14 | Sushi | Marian Keyes | R$ 9,00 a R$ 70,00 | R$ 17,00 | 39 | — | — | — | R$ 10,00 |  |
+| `L081` | 14 | Sushi | Marian Keyes | R$ 9,00 a R$ 70,00 | R$ 17,00 | 39 | — | R$ 49,90 (Magazine Luiza (via Buscapé)) | 34% | R$ 10,00 |  |
 | `L082` | 85 | Marley & Eu | John Grogan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L083` | 60 | Harry Potter e a Pedra Filosofal | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L084` | 61 | Harry Potter e a Câmara Secreta | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L085` | 62 | Harry Potter e o Prisioneiro de Azkaban | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L086` | 63 | Harry Potter e o Cálice de Fogo | J. K. Rowling | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L087` | 113 | Mitologia | A confirmar | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
-| `L088` | 15 | Tem Alguém Aí? | Marian Keyes | R$ 9,00 a R$ 52,00 | R$ 21,00 | 45 | — | — | — | R$ 15,00 |  |
-| `L089` | 21 | Noites de Tormenta | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L090` | 22 | Homem de Sorte | Nicholas Sparks | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L088` | 15 | Tem Alguém Aí? | Marian Keyes | R$ 9,00 a R$ 52,00 | R$ 21,00 | 45 | — | R$ 22,00 (Magazine Luiza (via Buscapé)) | 95% | R$ 15,00 |  |
+| `L089` | 21 | Noites de Tormenta | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 14,50 | 38 | — | — | — | R$ 10,00 |  |
+| `L090` | 22 | Homem de Sorte | Nicholas Sparks | R$ 9,00 a R$ 45,00 | R$ 18,00 | 44 | — | — | — | R$ 15,00 |  |
 | `L091` | 86 | Água para Elefantes | Sara Gruen | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L092` | 88 | O País do Carnaval | Jorge Amado | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L093` | 46 | Capitães da Areia | Jorge Amado | — | — | — | — | — | — | — | Na fila da pesquisa. |
@@ -186,12 +186,12 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L113` | 48 | O Filho de Netuno | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L114` | 49 | A Marca de Atena | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
 | `L115` | 51 | O Sangue do Olimpo | Rick Riordan | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L116` | 32 | Cidade dos Ossos | Cassandra Clare | — | — | — | — | R$ 55,90 (Amazon; preço de capa R$ 79,90) | — | — | Na fila da pesquisa. |
-| `L117` | 33 | Cidade das Cinzas | Cassandra Clare | — | — | — | — | R$ 49,00 (Amazon) | — | — | Na fila da pesquisa. |
-| `L118` | 34 | Cidade de Vidro | Cassandra Clare | — | — | — | — | R$ 53,10 (Amazon; preço de capa R$ 79,90) | — | — | Na fila da pesquisa. |
-| `L119` | 35 | Cidade dos Anjos Caídos | Cassandra Clare | — | — | — | — | R$ 71,12 (Amazon; preço de capa R$ 79,90) | — | — | Na fila da pesquisa. |
-| `L120` | 36 | Cidade das Almas Perdidas | Cassandra Clare | — | — | — | — | R$ 55,30 (Amazon; preço de capa R$ 89,90) | — | — | Na fila da pesquisa. |
-| `L121` | 37 | Cidade do Fogo Celestial | Cassandra Clare | — | — | — | — | R$ 69,43 (Amazon; preço de capa R$ 89,90) | — | — | Na fila da pesquisa. |
+| `L116` | 32 | Cidade dos Ossos | Cassandra Clare | R$ 9,00 a R$ 45,00 | R$ 21,00 | 37 | — | R$ 55,90 (Amazon; preço de capa R$ 79,90) | 38% | R$ 15,00 |  |
+| `L117` | 33 | Cidade das Cinzas | Cassandra Clare | R$ 10,00 a R$ 42,00 | R$ 20,00 | 36 | — | R$ 49,00 (Amazon) | 41% | R$ 15,00 |  |
+| `L118` | 34 | Cidade de Vidro | Cassandra Clare | R$ 9,00 a R$ 40,00 | R$ 22,00 | 40 | — | R$ 53,10 (Amazon; preço de capa R$ 79,90) | 41% | R$ 15,00 |  |
+| `L119` | 35 | Cidade dos Anjos Caídos | Cassandra Clare | R$ 15,00 a R$ 40,00 | R$ 24,50 | 22 | — | R$ 71,12 (Amazon; preço de capa R$ 79,90) | 34% | R$ 20,00 |  |
+| `L120` | 36 | Cidade das Almas Perdidas | Cassandra Clare | R$ 15,00 a R$ 50,00 | R$ 25,50 | 22 | — | R$ 55,30 (Amazon; preço de capa R$ 89,90) | 46% | R$ 20,00 |  |
+| `L121` | 37 | Cidade do Fogo Celestial | Cassandra Clare | R$ 15,00 a R$ 85,00 | R$ 32,00 | 14 | — | R$ 69,43 (Amazon; preço de capa R$ 89,90) | 46% | R$ 25,00 |  |
 | `L122` | 7 | O Ladrão de Raios | Rick Riordan | R$ 15,00 a R$ 125,00 | R$ 27,00 | 41 | — | — | — | R$ 20,00 |  |
 | `L123` | 8 | O Mar de Monstros | Rick Riordan | R$ 10,00 a R$ 61,00 | R$ 25,00 | 40 | — | — | — | R$ 20,00 |  |
 | `L124` | 9 | A Maldição do Titã | Rick Riordan | R$ 15,00 a R$ 65,00 | R$ 26,00 | 16 | — | — | — | R$ 20,00 |  |
