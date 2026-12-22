@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 31 de 126 livros com preço (atualizado em 21/12/2026, 21:34:37). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 31 de 126 livros com preço (atualizado em 21/12/2026, 21:36:20). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -34,6 +34,16 @@ Os livros de Crepúsculo do acervo são o box **A Saga Crepúsculo — Coleção
 - **Faixa do usado:** R$ 300 a R$ 500, a maioria entre R$ 380 e R$ 400.
 - **Sugestão (para o Thiago decidir):** como o box está como novo (nunca lido), algo entre **R$ 420 e R$ 480**, acima dos usados comuns e bem abaixo dos novos lacrados. Se quiser vender rápido, R$ 399.
 - **A confirmar:** quais são os 5 volumes do box (o acervo tem Crepúsculo, Lua Nova, Eclipse, Amanhecer e A Breve Segunda Vida de Bree Tanner) e se eles serão vendidos só juntos.
+
+## Kit Os Instrumentos Mortais (6 volumes, post de 03/01)
+
+| Onde | Condição | Preço |
+|---|---|---|
+| Amazon, os 6 avulsos (prints do Thiago, 21/12) | novo | **R$ 353,85** no total (R$ 55,90 + R$ 49,00 + R$ 53,10 + R$ 71,12 + R$ 55,30 + R$ 69,43) |
+| Estante Virtual, kit dos 6 (print do Thiago, 21/12) | usado | R$ 104,40 · R$ 109,90 · R$ 150,00 · R$ 226,00 (este, com box) |
+
+- **Faixa do kit usado:** R$ 104 a R$ 226; sem o box, de R$ 104 a R$ 150 (meio da faixa: cerca de R$ 130).
+- **Sugestão (para o Thiago decidir):** **R$ 129** para o kit em bom estado: dentro do mercado de usados e cerca de 64% mais barato que os 6 novos na Amazon (R$ 354), o que rende um bom argumento no post ("a série inteira por menos de 1 livro novo e meio..."). Para vender rápido, R$ 109; se os livros estiverem muito conservados, até R$ 149.
 
 ## Ranking de prioridade
 
