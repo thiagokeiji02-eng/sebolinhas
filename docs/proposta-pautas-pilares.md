@@ -18,8 +18,8 @@ Os pilares da Regra 11 do `AGENTS.md` (detalhes em `conteudo/PIPELINE.md`, seç�
 
 | Data | Pauta | Sensação central | O que muda |
 |---|---|---|---|
-| 22/12 | Estante de 2012 *(PC Thiago)* | Nostalgia, saudade da adolescência | Pequeno ajuste no fechamento |
-| 20/12 → publicar | Percy Jackson, adivinha a saga *(PC Thiago)* | Curiosidade, "eu sabia!" | Só a legenda |
+| 22/12 | Estante de 2012 | Nostalgia, saudade da adolescência | **Sem mudança: sendo publicada pelo Thiago em 22/12** |
+| 20/12 | Percy Jackson, adivinha a saga | Curiosidade, "eu sabia!" | **Sem mudança: já publicado** |
 | 24/12 | ASMR: embalando pedidos de Natal | Aconchego, expectativa de presente | Texto na tela e legenda |
 | 26/12 | Livro × filme: Sparks | Coração apertado, lágrima | Gancho e legenda |
 | 27/12 | Livros leves para a praia | Leveza, riso, descanso | Uma sensação por livro |
@@ -35,12 +35,12 @@ Os pilares da Regra 11 do `AGENTS.md` (detalhes em `conteudo/PIPELINE.md`, seç�
 
 ## Pauta a pauta
 
-### 22/12 · Estante de 2012 *(com o Claude Code, PC Thiago; roteiro aguardando aprovação)*
+### 22/12 · Estante de 2012 *(publicada pelo Thiago em 22/12: sugestões só para referência de pautas parecidas)*
 - **Sensação:** nostalgia: o quarto, o fone com fio, a saga que a pessoa lia escondida de madrugada.
 - **Já cumpre bem o pilar 1.** Sugestão leve para o pilar 2, na última fala: trocar "Você cresceu. Mas eles continuam aqui, no nosso sebo." por **"Você cresceu. Mas aquela sensação de não conseguir parar de ler continua aqui."**
 - **Legenda sugerida:** "Se você foi adolescente em 2012, você lembra da sensação de ler até de madrugada. Acertou quantos antes do final?"
 
-### Percy Jackson: adivinha a saga *(com o Claude Code, PC Thiago; vídeo entregue, falta publicar)*
+### Percy Jackson: adivinha a saga *(já publicado em 20/12: sugestões só para referência de pautas parecidas)*
 - **Sensação:** curiosidade e o prazer de acertar ("eu sabia!").
 - **Legenda sugerida:** "Se você acertou antes do final, você sabe a sensação de ter um semideus como melhor amigo aos 12 anos. Qual foi o seu livro favorito da saga?"
 
@@ -113,4 +113,4 @@ Os pilares da Regra 11 do `AGENTS.md` (detalhes em `conteudo/PIPELINE.md`, seç�
 
 1. Aprovar, ajustar ou recusar cada pauta (pode responder com o dia e "ok", ou com o que mudar).
 2. Depois de aprovado, lançar as legendas e notas novas no Dashboard (ou dar a este PC o acesso ao Supabase pelo `.env.local`).
-3. Para as duas pautas do PC Thiago, passar as sugestões ao Claude Code de lá (prompt pronto no fim da resposta do chat).
+3. ~~Passar as sugestões das duas pautas do PC Thiago~~: não é mais preciso. O Thiago informou em 22/12 que Percy Jackson já foi publicado (20/12) e que a Estante de 2012 está sendo publicada.
