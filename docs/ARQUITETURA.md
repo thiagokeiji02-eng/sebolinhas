@@ -2,8 +2,8 @@
 
 Visão concisa. Para regras e convenções, veja `AGENTS.md`; para o andamento, `docs/STATUS.md`.
 
-> **22/12/2026:** este arquivo descreve o código do pacote 1 da auditoria, publicado em 22/12 e com o SQL já
-> rodado no Supabase (veja `docs/STATUS.md`).
+> **22/12/2026:** este arquivo já descreve o pacote 2 da auditoria (venda de ponta a ponta). Se o `docs/STATUS.md`
+> ainda marcar o pacote 2 como `[~]`, o código e o SQL dele não estão no ar.
 
 ## Visão geral
 Um único app **Next.js 16 (App Router, `cacheComponents`)**, publicado na Vercel. As páginas são
@@ -14,16 +14,16 @@ Navegador ──► Next.js (src/app)
                ├─ Loja:      /   /acervo   /pedido/[codigo]
                ├─ Painel:    /dashboard/** (login; layout próprio, sem o chat da loja)
                ├─ Login:     /entrar   /auth/*
-               └─ API:       /api/frete   /api/pagamento/*   /api/capa
+               └─ API:       /api/frete   /api/pagamento/*   /api/pedidos/*   /api/capa
                        │
-   Supabase (banco, login, tempo real)  +  Melhor Envio (frete)  +  Mercado Pago (pagamento)
+   Supabase (banco, login, tempo real)  +  Melhor Envio (frete)  +  Mercado Pago (pagamento)  +  Gmail da loja (e-mails)
                        │
    localStorage: sacola, chat da loja, fila do "Procuram-se" e rascunhos
 ```
 
 - **No Supabase:** livros, postagens do Conteúdo, "Procuram-se", pedidos feitos no site e perfis da
   equipe. A loja lê os livros pela view pública `livros_vitrine` (tudo, menos os vendidos).
-- **Ainda de exemplo** (módulos em `src/data/`): Visão geral, Pedidos e as conversas da tela Atendimento.
+- **Ainda de exemplo** (módulos em `src/data/`): parte da Visão geral (o cartão de pedidos já é real) e as conversas da tela Atendimento.
   Essas telas mostram a faixa "Dados de exemplo" (`FaixaExemplo.tsx`).
 - **Banco fora do ar:** a loja mostra "Voltamos já" (`VoltamosJa.tsx`) e nunca põe livros de exemplo à
   venda. Os livros de exemplo só aparecem no desenvolvimento sem Supabase configurado. Acervo vazio (`[]`) é
@@ -41,13 +41,15 @@ Navegador ──► Next.js (src/app)
 | `/acervo` | Acervo completo em grade. Filtros e busca na URL (`?genero=`, `?idade=`, `?q=`…); `?livro=<id>` abre a ficha. |
 | `/pedido/[codigo]` | Situação de um pedido pago pelo site. |
 | `/entrar`, `/auth/confirmar`, `/auth/redefinir`, `/auth/sair` | Login da equipe e redefinição de senha. |
-| `/dashboard` | Visão geral (dados de exemplo). |
-| `/dashboard/acervo`, `/procuram-se`, `/conteudo` | Telas com dados reais do Supabase. |
-| `/dashboard/pedidos`, `/atendimento` | Telas com dados de exemplo. |
+| `/dashboard` | Visão geral (dados de exemplo, menos o cartão de pedidos). |
+| `/dashboard/acervo`, `/pedidos`, `/procuram-se`, `/conteudo` | Telas com dados reais do Supabase. |
+| `/dashboard/atendimento` | Tela com dados de exemplo. |
 | `/dashboard/clientes`, `/relatorios`, `/configuracoes` | Ainda vazias. |
 | `/dashboard/conteudo/postagem?id=…` | Página cheia de uma postagem. O id vai na busca porque uma rota `[id]` com `cacheComponents` quebrava o `usePathname` do layout. |
 | `/api/frete` | Cotação de frete (Melhor Envio). |
 | `/api/pagamento/criar`, `/api/pagamento/aviso` | Cria o pedido e abre o pagamento; recebe o aviso do Mercado Pago. |
+| `/api/pedidos/avisos`, `/api/pedidos/cancelar` | Só para a equipe logada: envia os e-mails da fila; cancela o pedido e a cobrança. |
+| `/api/pedidos/conferir` | Chamada diária da Vercel (`vercel.json`, 8h de Brasília), protegida por `CRON_SECRET`: confere pagamentos, solta reservas, manda a fila e apaga CPF antigo. |
 | `/api/capa` | Capa provisória (SVG) para livro sem foto. |
 
 O Google Agenda da tela Conteúdo é chamado direto do navegador (Google Identity Services + API do Calendar).
@@ -78,10 +80,13 @@ O Google Agenda da tela Conteúdo é chamado direto do navegador (Google Identit
   publicado** (o código novo funciona com o banco antigo; o contrário não, com mais de 12 livros). A de 20/12
   não deve ser rodada de novo depois dela.
 - O prazo da reserva conta da criação do pedido e não renova: 30 min para começar a pagar, 60 min com Pix
-  ou forma desconhecida, 3 dias com boleto ou pagamento em análise (decidido pela forma do aviso atual).
+  ou forma desconhecida, 3 dias com pagamento em análise (decidido pela forma do aviso atual). Boleto não é
+  mais oferecido; o prazo antigo dele continua no banco.
   Pagamento recusado volta ao prazo de 30/60 min. Cobrança vencida ou cancelada devolve os livros na hora.
 - Limites: 12 livros por pedido e 3 pedidos em aberto por WhatsApp, sempre; na Vercel, também limites por
   origem do acesso.
+- **Compra repetida:** o navegador manda uma `tentativa` (uuid) com o pedido. A mesma tentativa devolve o mesmo
+  pedido e a mesma cobrança, então uma resposta perdida na internet não cria dois pedidos.
 - `pedidos_consultar` devolve `conflito`: pagamento aprovado com algum livro já vendido. A página do pedido
   mostra "Pagamento recebido" e pede contato para a devolução do dinheiro.
 - Reservas vencidas são soltas por `pedidos_liberar_vencidos()`: pelo pg_cron (se ligado), ao criar um
@@ -89,6 +94,29 @@ O Google Agenda da tela Conteúdo é chamado direto do navegador (Google Identit
 - A tabela privada `privado.pedidos_origem` guarda só um resumo (não o endereço) de onde veio cada pedido,
   para os limites por origem; a linha é apagada na primeira limpeza depois que o pedido fecha e passa de
   24 horas. Fora da Vercel o pedido vai sem origem.
+
+## Pedidos, e-mails e trava dos livros (pacote 2)
+Migration `20261222120000_venda_ponta_a_ponta.sql`. Roda **antes** do código novo; o código antigo funciona com
+ela. Se a de 20/12 ou a de 21/12 for rodada de novo, rode esta logo em seguida.
+- **Mudança de situação só por função do banco.** A equipe usa `equipe_pedido_*` (enviar, saiu, entregar,
+  rastreio, anotar, resolver, desfazer), que conferem `perfis`; não há gravação direta em `pedidos`. Elas
+  recebem o que a pessoa estava vendo e recusam com `valor_mudou` ou `situacao_mudou` se outra pessoa mudou
+  antes. "Desfazer" só vale para a última mudança.
+- **Problemas do pedido** (`problema`): valor diferente, livro já vendido, reembolso parcial, contestação. O
+  painel pede confirmação para "Marcar como resolvido"; se há outro problema, ele assume o lugar.
+- **Fila de e-mails** (`pedidos_avisos`): o aviso nasce na mesma transação da mudança; o servidor pega, envia
+  (`src/lib/avisos/`, nodemailer pelo Gmail da loja) e anota o resultado. "Enviado", "saiu para entrega" e
+  semelhantes esperam 10 s, para dar tempo de desfazer. Falha geral do Gmail adia 10 min sem gastar tentativa;
+  aviso parado vence em 3 dias. A fila anda após cada mudança, ao abrir o painel, quando a loja ou uma compra
+  solta reserva vencida, e na chamada diária.
+- **Trava:** livro de pedido em aberto ou pago não muda de situação, preço nem é excluído fora do pedido
+  (gatilho `livros_travar_de_pedido`, vale também para `service_role`).
+- **CPF:** pedido só no envio (a transportadora exige), escondido no painel e apagado 6 meses depois da entrega,
+  do cancelamento ou da devolução; sem esses, conta do envio, ou do pagamento.
+- **Edição por duas pessoas:** acervo e conteúdo gravam só o que mudou, comparando `atualizado_em`. Se os dois
+  mudaram o mesmo campo, a tela mostra as duas versões.
+- **Livro sem autor** grava "A definir" (`src/lib/autor.ts`); "A confirmar", de antes, aparece igual. Nenhum dos
+  dois entra na busca por autor, na capa ou nos e-mails.
 
 ## Modelo de dados
 | Tipo | Arquivo | Campos principais |
@@ -101,7 +129,7 @@ O Google Agenda da tela Conteúdo é chamado direto do navegador (Google Identit
 | `Conversa`, `Mensagem` | `src/lib/sac/tipos.ts` | conversas do chat da loja |
 
 Tabelas do Supabase: `livros` (com `situacao` Disponível / Reservado / Vendido e `reserva_ate`),
-`livros_vitrine` (view pública), `postagens`, `etapas_conteudo`, `procuram_se`, `pedidos`, `pedido_itens`,
+`livros_vitrine` (view pública), `postagens`, `etapas_conteudo`, `procuram_se`, `pedidos`, `pedido_itens`, `pedidos_avisos`,
 `perfis` e o esquema `privado` (sem acesso pela API).
 
 ## Armazenamento no navegador (`localStorage`)
@@ -112,7 +140,9 @@ Tabelas do Supabase: `livros` (com `situacao` Disponível / Reservado / Vendido 
 | `sebolinhas:pedido-aberto:v1` | código, link da página, prazo e ids dos livros do último pedido pago pelo site ainda esperando pagamento. A sacola mostra "Continuar o pagamento" enquanto o prazo vale e algum livro dele está reservado; a chave sai sozinha quando o pedido é pago, cancelado ou vence. |
 | `sebolinhas:pedido-link:v1` (`sessionStorage`) | hora do último pedido de link de nova senha nesta aba (espera de 1 minuto) |
 | `sebolinhas:procuram-se:*` | fila do "A gente procura para você" e do "avise quando chegar" que ainda não chegou ao Supabase |
-| `sebolinhas:conteudo`, `sebolinhas:conteudo:pendentes` | postagens editadas no painel |
+| `sebolinhas:tentativa:v1` | identificador da compra em andamento e ids dos livros; muda com a sacola |
+| `sebolinhas:conteudo`, `sebolinhas:conteudo:pendentes:v2` | postagens editadas no painel e o que ainda não chegou ao banco (a chave sem versão é migrada) |
+| `sebolinhas:vendas-avisadas:v1`, `sebolinhas:pedidos-conferidos:v1` | vendas que este aparelho já avisou no painel; hora da última conferência de pagamentos |
 | `sebolinhas:sac:conversas:v2`, `:minha:v2`, `:lidas:v2` | conversa do visitante no chat da loja. As chaves v1 e sem versão são apagadas na primeira carga. |
 | `sebolinhas:sac:exemplos:v1` | conversas de exemplo da tela Atendimento (só o painel cria) |
 | `sebolinhas:atd:*:v1` | rascunhos e leitura da tela Atendimento |

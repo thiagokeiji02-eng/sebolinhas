@@ -44,13 +44,13 @@ Usaremos o **Checkout Pro**: a pessoa termina o pagamento numa página segura do
    - **"Pagamento recebido"**, com aviso, quando o pagamento chegou mas um livro já tinha sido vendido: a página pede que a pessoa fale com a gente para receber o dinheiro de volta.
 
 **Livro único:** cada exemplar só existe uma vez, então ninguém pode pagar um livro que outra pessoa acabou de comprar.
-- Quando o pedido é criado, os livros ficam reservados. **Prazos (pacote 1 da auditoria, 21/12):** contam da criação do pedido e não renovam com visitas: **30 min** para começar a pagar; **60 min** com Pix gerado ou forma desconhecida; **3 dias** com boleto ou pagamento em análise. Pagamento recusado volta ao prazo de 30 ou 60 min.
+- Quando o pedido é criado, os livros ficam reservados. **Prazos (pacote 1 da auditoria, 21/12):** contam da criação do pedido e não renovam com visitas: **30 min** para começar a pagar; **60 min** com Pix gerado ou forma desconhecida; **3 dias** com pagamento em análise (boleto saiu no pacote 2, 22/12). Pagamento recusado volta ao prazo de 30 ou 60 min.
 - Se alguém tentar pagar um livro reservado, aparece que ele não está mais disponível e ele fica fora do pedido.
 - Pagamento aprovado: o livro vira **Vendido** e some da vitrine.
 - Prazo vencido, cobrança vencida ou cancelada: o pedido é cancelado e os livros voltam para a vitrine.
 - **Limites (pacote 1):** no máximo 12 livros por pedido (acima disso, o pedido segue pelo WhatsApp) e 3 pedidos em aberto por WhatsApp. Na Vercel também há limites por origem do acesso; o banco guarda só um resumo dela, apagado depois que o pedido fecha.
 - **Chave `PAGAMENTO_ONLINE` (pacote 1):** o pagamento pelo site só aparece com `NEXT_PUBLIC_PAGAMENTO_ONLINE=ligado` na Vercel. Desligado, a sacola leva o pedido para o WhatsApp.
-- **Ordem para ativar (pacote 1):** publicar o código primeiro e depois rodar `supabase/migrations/20261221120000_pedidos_prazo_e_limites.sql` no SQL Editor. A migration de 20/12 não deve ser rodada de novo depois dela. **Decisão pendente do Thiago:** manter ou tirar o boleto (a compensação pode passar dos 3 dias de reserva), antes de ligar a chave.
+- **Ordem para ativar (pacote 1):** publicar o código primeiro e depois rodar `supabase/migrations/20261221120000_pedidos_prazo_e_limites.sql` no SQL Editor. A migration de 20/12 não deve ser rodada de novo depois dela. **Boleto:** retirado por decisão do Thiago em 22/12 (pacote 2).
 
 **Celular (375 px):** a etapa de dados ocupa a gaveta inteira, com campos grandes e o teclado numérico no WhatsApp e no CEP. O botão de pagar fica fixo no rodapé, com 48 px.
 
@@ -105,7 +105,7 @@ Usaremos o **Checkout Pro**: a pessoa termina o pagamento numa página segura do
 ## 5. Textos
 
 - Botão: "Pagar agora" · "Ir para o pagamento (R$ 42,90)"
-- Aviso de segurança: "Você paga no ambiente seguro do Mercado Pago, com Pix, cartão ou boleto."
+- Aviso de segurança: "Você paga no ambiente seguro do Mercado Pago, com Pix ou cartão." (o boleto saiu no pacote 2)
 - Reserva: "Separamos estes livros para você por 30 minutos."
 - Livro reservado por outra pessoa: "Ah, que pena: *Dom Casmurro* acabou de ser reservado por outra pessoa. Tiramos ele da sua sacola."
 - Aprovado: "Pagamento aprovado! Já estamos separando seus livros."
