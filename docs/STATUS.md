@@ -148,7 +148,7 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
-- `[~]` **Conteúdos de conversa na proposta de pautas (22/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivo: `docs/proposta-pautas-pilares.md`):** incluindo "que livro marcou sua vida", "quantos livros por ano você lê" e "qual foi o primeiro livro que você leu".
+- `[x]` **Conteúdos de conversa na proposta de pautas (22/12/2026, por Claude Code (PC Esposa), a pedido do Thiago):** em `docs/proposta-pautas-pilares.md`, aguardando aprovação: 28/12 "Que livro marcou um momento da sua vida?", 01/01 "Quantos livros você leu em 2026? E em 2027?" e 04/01 "Qual foi o primeiro livro que você leu?". Posts de conversa digitais (3 lâminas) com caixinha ou enquete nos stories, além da cadência; as respostas da sebolinhas ficam a definir pelo Thiago.
 
 - `[x]` **Conteúdo só digital, sem gravação (22/12/2026, decisão do Thiago, registrada por Claude Code (PC Esposa)):** o Thiago ainda não está com os livros; por enquanto todo conteúdo é feito pelos agentes (vídeo animado em código pela Regra 10, carrossel e post desenhados em código, stories digitais) e nenhuma pauta depende de gravar ou fotografar. Gravação só quando o Thiago pedir, à parte. Registrado na Regra 11 do `AGENTS.md` e na seção 5 do `PIPELINE.md`. **Proposta refeita (versão 2)** em `docs/proposta-pautas-pilares.md`, aguardando aprovação: 12 pautas de 24/12 a 12/01, todas digitais (ASMR vira carrossel "Que sentimento você quer dar de presente?", tour vira estante animada, livros na mesa viram "kit animado" reaproveitável).
 

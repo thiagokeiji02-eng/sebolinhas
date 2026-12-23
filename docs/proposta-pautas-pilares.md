@@ -30,7 +30,17 @@ Escrita em 22/12/2026 por Claude Code (PC Esposa), a pedido do Thiago. **Versão
 | 10/01 | Caem no vestibular, mas são histórias boas de verdade | Carrossel digital | Prazer em vez de obrigação | Baixo |
 | 12/01 | Sentiu falta do Percy? A história continua | Vídeo animado (kit) | Saudade, aventura | Baixo (reaproveita) |
 
-**Cadência:** a regra de 3 Reels e 1 carrossel por semana se mantém nas semanas de 28/12 e 04/01; a semana do Natal fica mais leve (2 carrosséis e 1 Reel), porque as peças de 24/12 e 27/12 precisam ficar prontas rápido.
+### Novos: conteúdos de conversa (pedido do Thiago em 22/12)
+
+Posts curtos para puxar comentários e histórias dos seguidores, nos dias hoje livres do calendário. Duas segundas-feiras viram a **"segunda da conversa"**.
+
+| Data | Pauta (nova) | Formato | Sensação central | Esforço |
+|---|---|---|---|---|
+| 28/12 (seg) | Que livro marcou um momento da sua vida? | Post de conversa digital + caixinha nos stories | Memória afetiva | Baixo |
+| 01/01 (sex) | Quantos livros você leu em 2026? E em 2027? | Post de conversa digital + enquete nos stories | Orgulho leve, vontade de ler mais | Baixo |
+| 04/01 (seg) | Qual foi o primeiro livro que você leu? | Post de conversa digital + caixinha nos stories | Nostalgia da infância | Baixo |
+
+**Cadência:** a regra de 3 Reels e 1 carrossel por semana se mantém nas semanas de 28/12 e 04/01; a semana do Natal fica mais leve (2 carrosséis e 1 Reel), porque as peças de 24/12 e 27/12 precisam ficar prontas rápido. Os 3 posts de conversa entram **além** da cadência: são leves e servem para engajar.
 
 **Reaproveitamento:** o modelo de **"kit animado"** (as lombadas da série desenhadas em código caindo numa estante 2.5D, com uma cena de silhueta por clima da saga) é feito uma vez em 31/12 e reaproveitado em 03/01 e 12/01. O modelo de **"ranking animado"** de 29/12 também serve para futuros rankings.
 
@@ -123,8 +133,34 @@ Escrita em 22/12/2026 por Claude Code (PC Esposa), a pedido do Thiago. **Versão
 - **Gancho:** "Sentiu falta do Percy? A história continua."
 - **Legenda:** "Terminou Percy Jackson e ficou com saudade? Mais 7 livros de aventura te esperando."
 
+## Conteúdos de conversa, pauta a pauta
+
+**Formato comum ("post de conversa"):** carrossel digital de 3 lâminas desenhado em código, com a identidade da marca: (1) a pergunta, grande, em Fraunces; (2) a resposta da própria sebolinhas, curta e sincera, para quebrar o gelo; (3) o convite "Conta pra gente nos comentários". Nos stories do mesmo dia, uma caixinha ou enquete com a mesma pergunta. **Bônus:** as melhores respostas (com autorização de quem respondeu) viram stories nos dias seguintes, o que gera conteúdo sem custo de produção.
+
+### 28/12 · Que livro marcou um momento da sua vida?
+- **Sensação:** memória afetiva: o livro ligado a uma fase, uma pessoa, uma viagem, uma perda.
+- **Lâmina 1:** "Que livro marcou um momento da sua vida?"
+- **Lâmina 2 (resposta da sebolinhas):** a definir pelo Thiago; sugestão de molde: "O nosso foi ___: a gente leu quando ___ e nunca mais esqueceu."
+- **Legenda:** "Tem livro que vira lembrança. Qual marcou um momento da sua vida? Conta o livro e o momento."
+- **Stories:** caixinha "Que livro marcou um momento da sua vida?".
+
+### 01/01 · Quantos livros você leu em 2026? E quantos quer ler em 2027?
+- **Sensação:** orgulho leve e vontade de ler mais, **sem culpa** (pilar 2: ler é diversão, não meta de produtividade).
+- **Lâmina 1:** "Quantos livros você leu em 2026?"
+- **Lâmina 2:** "Não é competição: um livro que te fez sentir alguma coisa vale mais que 50 lidos correndo."
+- **Lâmina 3:** "E em 2027? Conta sua meta nos comentários."
+- **Legenda:** "Ano novo, estante nova. Quantos livros você leu em 2026 e quantos quer ler em 2027?"
+- **Stories:** enquete com faixas ("0 a 5", "6 a 12", "13 a 30", "mais de 30") e, no dia seguinte, o resultado.
+
+### 04/01 · Qual foi o primeiro livro que você leu?
+- **Sensação:** nostalgia da infância: o primeiro livro que a pessoa leu sozinha, a biblioteca da escola, o livro que alguém deu.
+- **Lâmina 1:** "Qual foi o primeiro livro que você leu?"
+- **Lâmina 2 (resposta da sebolinhas):** a definir pelo Thiago; sugestão de molde: "O nosso foi ___, e foi ali que a gente descobriu que ler era divertido."
+- **Legenda:** "Todo leitor tem um primeiro livro. Qual foi o seu? (Vale gibi, vale livro da escola.)"
+- **Stories:** caixinha "Qual foi o seu primeiro livro?". As respostas podem render um carrossel no Dia do Leitor (07/01) ou depois.
+
 ## O que preciso do Thiago
 
 1. **Aprovar, ajustar ou recusar** cada pauta (pode responder com a data e "ok", ou com o que mudar). As de 24/12 e 27/12 precisam de resposta primeiro, porque estão perto.
-2. **Decisões pendentes:** a ordem do ranking do Sparks (29/12), a frase de O Pequeno Príncipe (02/01) e, se quiser preço nos posts, os preços dos livros de cada pauta (a pesquisa de preços tem sugestões).
+2. **Decisões pendentes:** a ordem do ranking do Sparks (29/12), a frase de O Pequeno Príncipe (02/01), as respostas da sebolinhas nos posts de conversa (28/12 e 04/01: que livro marcou a vida e qual foi o primeiro livro) e, se quiser preço nos posts, os preços dos livros de cada pauta (a pesquisa de preços tem sugestões).
 3. Depois do ok, **atualizar título, formato, legenda e notas no Dashboard** (ou dar a este PC o acesso ao Supabase pelo `.env.local`), para a sincronização não desfazer.
