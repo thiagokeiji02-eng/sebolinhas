@@ -148,7 +148,7 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
-- `[~]` **Vídeo de Natal de 24/12 com a ideia do Thiago (22/12/2026, em andamento por Claude Code (PC Esposa); arquivo: `docs/proposta-pautas-pilares.md`):** criança num mundo cinza ganha um livro de Natal; ao abrir, o mundo ganha cor e criaturas de várias histórias saem do livro.
+- `[x]` **Vídeo de Natal de 24/12 com a ideia do Thiago (22/12/2026, por Claude Code (PC Esposa)):** "Feliz Natal: o presente que coloriu o mundo" na proposta (`docs/proposta-pautas-pilares.md`), aguardando aprovação: criança num mundo cinza ganha um livro de Natal; ao abrir, o mundo ganha cor e criaturas de várias histórias saem das páginas (dragão, pégaso, raposa e pequeno planeta, leão, anjo, estrelas), em 2.5D com silhuetas (Regra 10), roteiro de 25 a 30 s por cenas. Precisa do ok hoje para sair no Natal; prévia vai ao Thiago antes do render.
 
 - `[x]` **Proposta de pautas: novo 24/12 e formato em cada título (22/12/2026, por Claude Code (PC Esposa), a pedido do Thiago):** 24/12 passa a ser "Feliz Natal: a melhor história é a que a gente sente" (vídeo animado de 15 a 20 s: silhueta abrindo um livro embaixo da árvore, com luz saindo das páginas), escolhido pelo Thiago no lugar do ASMR. Cada pauta da proposta tem agora o formato junto do título: 10 vídeos, 4 carrosséis e 1 imagem. Aguardando aprovação.
 

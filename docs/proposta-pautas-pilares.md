@@ -19,7 +19,7 @@ Escrita em 22/12/2026 por Claude Code (PC Esposa), a pedido do Thiago. **Versão
 
 | Data | Pauta (título do Dashboard) | Formato | Sensação central | O que muda para ser digital |
 |---|---|---|---|---|
-| 24/12 | Feliz Natal: a melhor história é a que a gente sente *(novo, no lugar do ASMR)* | **Vídeo** | Encantamento, aconchego | Vídeo de Natal animado em 2.5D |
+| 24/12 | Feliz Natal: o presente que coloriu o mundo *(novo, ideia do Thiago, no lugar do ASMR)* | **Vídeo** | Encantamento, maravilha | Vídeo de Natal animado em 2.5D: o mundo cinza ganha cor quando o livro abre |
 | 26/12 | Livro × filme: Diário de uma Paixão e Um Amor para Recordar | **Vídeo** | Coração apertado, lágrima | Pôster e livro na mão viram cartões "no filme / no livro" animados |
 | 27/12 | Livros leves para ler na praia | **Carrossel** | Leveza, riso, descanso | Capa real vira capa provisória |
 | 28/12 *(novo)* | Que livro marcou um momento da sua vida? | **Carrossel** | Memória afetiva | Post de conversa digital |
@@ -39,15 +39,27 @@ Escrita em 22/12/2026 por Claude Code (PC Esposa), a pedido do Thiago. **Versão
 
 ## Pauta a pauta
 
-### 24/12 · Feliz Natal: a melhor história é a que a gente sente · **vídeo**
-*(novo, no lugar do ASMR de embalar pedidos; escolhido pelo Thiago em 22/12)*
-- **Sensação:** encantamento e aconchego: a noite de Natal com uma história nova nas mãos.
-- **Formato:** vídeo animado curto (15 a 20 s), em 2.5D (Regra 10).
-- **Cenas:** uma silhueta senta embaixo da árvore de Natal, com contorno de luz quente das luzinhas; abre um livro e uma luz dourada sai das páginas, iluminando a sala; as luzes da árvore piscam devagar.
-- **Texto na tela:** "A melhor história é a que a gente sente." No fechamento: "Feliz Natal" e @sebolinhas_.
-- **Pilar 2:** o livro como presente de diversão para a noite de Natal.
-- **Som:** trilha instrumental suave de Natal, livre de direitos, e o som de uma página virando.
-- **Legenda:** "Feliz Natal! Que a sua noite tenha uma história boa para sentir. Qual livro você queria ganhar hoje?"
+### 24/12 · Feliz Natal: o presente que coloriu o mundo · **vídeo**
+*(ideia do Thiago em 22/12, no lugar do ASMR de embalar pedidos)*
+- **A ideia:** uma criança vive num mundo cinza. No Natal, ela ganha um presente: um livro. Quando abre, o mundo começa a ganhar cor, e de dentro do livro saem criaturas mágicas de várias histórias.
+- **Sensação:** encantamento e maravilha: o livro como a porta que traz cor e magia para a vida (pilar 1); ler como a melhor brincadeira do Natal (pilar 2).
+- **Formato:** vídeo animado em 2.5D, de 25 a 30 s, vertical 9:16.
+- **Como fica na identidade da Regra 10:** o começo é todo em tons de cinza, com a criança e o cenário em silhueta. Quando o livro abre, a luz dourada que sai das páginas espalha a cor pelo cenário, e as criaturas surgem como silhuetas com contorno de luz colorido (cada uma com a sua cor). Rostos não aparecem; tudo acontece no palco da tela (de y 480 a 1240), com a legenda logo abaixo. Por ser a primeira peça com cenário colorido, a prévia vai ao Thiago antes do render, como a Regra 10 pede.
+
+**Roteiro por cenas**
+
+| Tempo | O que acontece | Cor | Som |
+|---|---|---|---|
+| 0 a 4 s | Um quarto cinza, neve cinza caindo na janela. A criança, em silhueta, sentada sozinha. Na tela: "Tem dias que o mundo parece cinza." | Só cinza | Vento abafado, quase silêncio |
+| 4 a 8 s | Embaixo da árvore apagada, um único presente brilha. Ela desembrulha: é um livro. | Só o laço tem cor (verde da marca) | Papel rasgando |
+| 8 a 14 s | Ela abre o livro. Uma luz dourada sai das páginas e uma onda de cor se espalha: a parede, a árvore, as luzinhas, a neve da janela. | O mundo ganha cor | A trilha de Natal entra, com sinos |
+| 14 a 24 s | Das páginas saem as criaturas, uma a uma, e voam pelo quarto: um dragão, um pégaso, uma raposa ao lado de um pequeno planeta, um leão de juba de luz, um anjo de asas enormes e um cardume de estrelas. | Cada criatura com a sua cor | A trilha cresce |
+| 24 a 30 s | A criança pula de alegria no meio delas. Na tela: "A melhor história é a que a gente sente." Fechamento: "Feliz Natal" e @sebolinhas_. | Colorido | Página virando no fim |
+
+- **De onde vêm as criaturas:** dos livros do acervo, desenhadas como figuras de mito e conto, sem copiar personagens de filmes nem ilustrações protegidas: dragão (as sagas de fantasia), pégaso (Percy Jackson e a mitologia grega), raposa e pequeno planeta (O Pequeno Príncipe), leão (As Crônicas de Nárnia), anjo de asas (Fallen) e estrelas (O Guia do Mochileiro das Galáxias). O Thiago pode trocar ou acrescentar criaturas.
+- **Legenda:** "Feliz Natal! Que um livro traga cor e magia para a sua noite. Qual história você queria ver ganhando vida?"
+- **Stories:** caixinha "Qual criatura de livro você queria ver saindo das páginas?".
+- **Prazo:** é o vídeo mais trabalhoso da lista e o Natal é depois de amanhã. Para sair a tempo, preciso do ok ainda hoje, e a prévia (frames de teste) vai ao Thiago antes do render.
 
 ### 26/12 · Livro × filme: Diário de uma Paixão e Um Amor para Recordar · **vídeo**
 - **Sensação:** coração apertado; a lágrima que o filme não conseguiu provocar.
