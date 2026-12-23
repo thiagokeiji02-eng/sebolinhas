@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-24_feliz-natal-livro-colorido_reels",
+  "titulo": "Feliz Natal: o presente que coloriu o mundo",
+  "redes": ["ig-reels", "tiktok"],
+  "formato": "Vídeo 9:16 · 30 s · animação 2.5D em código",
+  "dataPublicacao": "2026-12-24T19:00",
+  "postagemDashboardId": "p-2026-12-24-asmr-natal",
+  "substitui": "ASMR e bastidores: embalando pedidos de Natal",
+  "livros": [],
+  "responsaveis": { "roteiro": "Claude Code (PC Esposa)", "video": "Claude Code (PC Esposa)", "animacoes": "Claude Code (PC Esposa)", "voz": "sem narração", "publicacao": "Thiago" },
+  "statusEtapas": { "roteiro": "aprovado pelo Thiago (22/12)", "previa": "pronta; aguardando aprovação", "video": "pendente", "som": "pendente", "publicacao": "pendente" },
+  "notas": ["22/12/2026: ideia do Thiago; cores de Natal vivas pedidas por ele; sem gravação (Regra 11)."]
+}

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>sebolinhas · Feliz Natal: o presente que coloriu o mundo</title>
+<!-- Vídeo de Natal 24/12 (Claude Code, PC Esposa). Animação 2.5D em código (Regra 10 do AGENTS.md):
+     silhuetas com contorno de luz, layout fixo 1080×1920. Um único desenho por instante: draw(t), t em segundos.
+     Abrir com #t=11.5 para ver um instante; acrescente &guia para ver as faixas do layout por cima. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=DM+Sans:opsz,wght@9..40,400..700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  /* força o navegador a baixar as fontes antes do desenho */
+  .pre { position: absolute; left: -9999px; }
+  .f1 { font-family: Fraunces; font-weight: 500; font-variation-settings: "SOFT" 100; }
+  .f2 { font-family: "DM Sans"; font-weight: 600; }
+</style>
+</head>
+<body>
+<span class="pre f1">Aa Feliz Natal</span><span class="pre f2">@sebolinhas_</span>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, DUR = 30;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const off = document.createElement('canvas'); off.width = W; off.height = H; const oc = off.getContext('2d');
+const msk = document.createElement('canvas'); msk.width = W; msk.height = H; const mc = msk.getContext('2d');
+
+// ---------- utilidades ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = k => 1 - Math.pow(1 - clamp(k), 3);
+const easeIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+const COR = { gelo: '#EEF1EE', marca: '#3D8B37', broto: '#7DBA5E', suave: '#DDEBD8', cobre: '#C2783F', ouro: '#FFD98A' };
+
+// lugares fixos (palco 480–1240; nada importante em x > 960 abaixo de y 900)
+const CHAO = 1240;
+const KID = { x: 520, s: 1.45 };                 // criança sentada
+const LIVRO = { x: 640, y: 1098 };               // livro nas mãos da criança
+const ARVORE = { x: 250, y: CHAO };
+const JANELA = { x: 640, y: 520, w: 290, h: 320 };
+
+// ---------- silhueta: contorno de luz só na borda de fora (vários pedaços viram uma figura só) ----------
+// partes: lista de funções que desenham caminhos fechados (podem se sobrepor)
+function silhueta(g, partes, rim, { blur = 22, borda = 3.2, fundo = '#070A12' } = {}) {
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  // 1) brilho e borda (traço grosso), 2) preenchimento escuro por cima: só sobra a borda de fora
+  g.strokeStyle = rim; g.shadowColor = rim; g.shadowBlur = blur; g.lineWidth = borda * 2;
+  partes.forEach(p => { g.beginPath(); p(g); g.stroke(); });
+  g.shadowBlur = 0;
+  g.fillStyle = fundo; partes.forEach(p => { g.beginPath(); p(g); g.fill(); });
+  g.restore();
+}
+// ajudantes de forma
+const elipse = (x, y, rx, ry, rot = 0) => g => g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+const circulo = (x, y, r) => g => g.arc(x, y, r, 0, Math.PI * 2);
+const poli = (...pts) => g => { g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); };
+// "tubo" entre dois pontos (braço, perna, pescoço)
+const tubo = (x1, y1, x2, y2, r1, r2 = r1) => g => {
+  const a = Math.atan2(y2 - y1, x2 - x1), n = a + Math.PI / 2;
+  g.moveTo(x1 + Math.cos(n) * r1, y1 + Math.sin(n) * r1);
+  g.lineTo(x2 + Math.cos(n) * r2, y2 + Math.sin(n) * r2);
+  g.arc(x2, y2, r2, n, n + Math.PI, true);
+  g.lineTo(x1 - Math.cos(n) * r1, y1 - Math.sin(n) * r1);
+  g.arc(x1, y1, r1, n + Math.PI, n, true); g.closePath();
+};
+// asa de penas: leque de elipses a partir de um ombro
+// base: ângulo da primeira pena a partir da vertical (maior = asa mais aberta para o lado)
+const asaPenas = (x, y, lado, tam, abre = 1, base = .25) => {
+  const ps = [];
+  for (let i = 0; i < 7; i++) {
+    const L = tam * (1 - i * .08);
+    const ang = -Math.PI / 2 + lado * (base + i * .2 * abre);
+    ps.push(elipse(x + Math.cos(ang) * L * .5, y + Math.sin(ang) * L * .5, L * .5, tam * .09, ang));
+  }
+  return ps;
+};
+// asa de morcego (dragão)
+const asaMorcego = (x, y, lado, tam) => g => {
+  const s = lado;
+  g.moveTo(x, y);
+  g.quadraticCurveTo(x + s * tam * .3, y - tam * .9, x + s * tam * 1.05, y - tam * .75);
+  g.quadraticCurveTo(x + s * tam * .9, y - tam * .45, x + s * tam * .95, y - tam * .25);
+  g.quadraticCurveTo(x + s * tam * .7, y - tam * .28, x + s * tam * .68, y - tam * .05);
+  g.quadraticCurveTo(x + s * tam * .45, y - tam * .12, x + s * tam * .38, y + tam * .08);
+  g.quadraticCurveTo(x + s * tam * .2, y - tam * .02, x, y + tam * .12); g.closePath();
+};
+
+// ---------- personagens ----------
+function crianca(pose, x, pe, s, pulo = 0) {
+  const P = (dx, dy) => [x + dx * s, pe - pulo + dy * s];
+  if (pose === 'pula') {
+    const [hx, hy] = P(0, -232), [cx, cy] = P(0, -150);
+    return [
+      circulo(hx, hy, 30 * s), elipse(...P(8, -262), 16 * s, 10 * s, -.4),     // cabeça e topete
+      elipse(cx, cy, 34 * s, 62 * s),                                           // tronco
+      tubo(...P(-22, -192), ...P(-62, -292), 10 * s, 8 * s), tubo(...P(22, -192), ...P(62, -292), 10 * s, 8 * s), // braços para cima
+      tubo(...P(-14, -100), ...P(-38, -6), 12 * s, 10 * s), tubo(...P(14, -100), ...P(38, -6), 12 * s, 10 * s),   // pernas abertas
+      elipse(...P(-44, -4), 18 * s, 8 * s), elipse(...P(44, -4), 18 * s, 8 * s),                                    // pés
+    ];
+  }
+  // de perfil, virada para a direita (para o livro)
+  if (pose === 'abraca') {
+    return [
+      circulo(...P(18, -150), 30 * s), elipse(...P(0, -168), 18 * s, 12 * s, -.5),   // cabeça baixa e cabelo
+      elipse(...P(-10, -92), 30 * s, 58 * s, .3),                                     // costas curvadas
+      tubo(...P(0, -24), ...P(52, -104), 21 * s, 16 * s),                             // coxa (joelho para cima)
+      tubo(...P(52, -104), ...P(72, -8), 15 * s, 12 * s), elipse(...P(84, -5), 17 * s, 7 * s), // canela e pé
+      tubo(...P(0, -130), ...P(56, -98), 10 * s, 8 * s),                              // braço abraçando os joelhos
+      elipse(...P(-6, -14), 34 * s, 14 * s),                                          // quadril no chão
+    ];
+  }
+  // 'segura': sentada, pernas para frente, braços segurando o livro
+  return [
+    circulo(...P(-2, -190), 30 * s), elipse(...P(-20, -206), 18 * s, 12 * s, -.4),
+    elipse(...P(-8, -102), 30 * s, 60 * s, .06),
+    tubo(...P(0, -24), ...P(74, -32), 21 * s, 16 * s),                                // coxa
+    tubo(...P(74, -32), ...P(100, -6), 15 * s, 12 * s), elipse(...P(112, -5), 17 * s, 7 * s), // canela e pé
+    tubo(...P(-6, -142), ...P(74, -104), 10 * s, 8 * s),                              // braço até o livro
+    elipse(...P(-6, -14), 34 * s, 14 * s),
+  ];
+}
+
+const CRIATURAS = [
+  { n: 'dragao', cor: '#7CF08F', x: 260, y: 720, s: 1.1, d: 0.0 },
+  { n: 'pegaso', cor: '#CFF0FF', x: 800, y: 700, s: 1.0, d: 1.3 },
+  { n: 'raposa', cor: '#FFF1D0', x: 790, y: 1236, s: 0.95, d: 2.6 },
+  { n: 'leao',   cor: '#FFD24D', x: 150, y: 1236, s: 0.95, d: 3.9 },
+  { n: 'anjo',   cor: '#EEF1EE', x: 470, y: 790, s: 0.8, d: 5.2 },
+  { n: 'estrelas', cor: '#FFE27A', x: 640, y: 880, s: 1.0, d: 6.5 },
+];
+
+// formas centradas em (0, 0); "pé" das que ficam no chão é y = 0
+function formaCriatura(n, t) {
+  const bate = Math.sin(t * 5) * .5 + .5; // bater de asas
+  switch (n) {
+    case 'dragao': return [
+      elipse(0, 0, 90, 34, -.1), tubo(70, -10, 120, -70, 22, 14), elipse(140, -80, 30, 17, -.3), // corpo, pescoço, cabeça
+      poli(150, -92, 172, -118, 158, -88), poli(132, -94, 140, -124, 128, -92),               // chifres
+      tubo(-80, 8, -150, 30, 20, 10), tubo(-150, 30, -215, 10, 10, 4), poli(-215, 10, -240, -6, -232, 22), // cauda
+      tubo(30, 20, 40, 60, 10, 8), tubo(-40, 22, -50, 60, 10, 8),                               // patas
+      asaMorcego(10, -20, -1, 150 + bate * 20), asaMorcego(30, -24, 1, 165 + bate * 20),
+    ];
+    case 'pegaso': return [
+      elipse(0, 0, 92, 40), tubo(70, -14, 112, -86, 24, 16), elipse(130, -98, 34, 18, .5),       // corpo, pescoço, cabeça
+      poli(118, -116, 124, -138, 110, -112),                                                    // orelha
+      tubo(-60, 20, -72, 104, 10, 7), tubo(-30, 24, -20, 106, 10, 7), tubo(50, 22, 80, 96, 10, 7), tubo(72, 18, 112, 78, 10, 7), // patas (galope)
+      tubo(-88, -6, -140, 30, 14, 6), tubo(-140, 30, -170, 64, 6, 3),                          // cauda
+      ...asaPenas(10, -28, -1, 210, .9 + bate * .25),
+    ];
+    case 'raposa': return [
+      elipse(0, -70, 42, 70), circulo(8, -150, 34), poli(-14, -176, -24, -222, 6, -184), poli(20, -180, 38, -224, 34, -172), // corpo, cabeça, orelhas
+      elipse(40, -144, 26, 12, .25),                                                            // focinho
+      g => { g.moveTo(30, -12); g.quadraticCurveTo(170, -10, 150, -140); g.quadraticCurveTo(140, -60, 40, -50); g.closePath(); }, // cauda
+      circulo(60, -300, 34),                                                                    // pequeno planeta (acima da raposa)
+      g => g.ellipse(60, -300, 62, 12, -.35, 0, Math.PI * 2),                                    // anel do planeta
+    ];
+    case 'leao': {
+      const juba = g => { const cx = 92, cy = -130; for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 58 : 74; const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); };
+      return [
+        elipse(0, -78, 108, 46), juba, circulo(98, -126, 40), elipse(130, -112, 22, 16),        // corpo, juba, cabeça, focinho
+        tubo(-70, -50, -74, -4, 15, 12), tubo(-34, -48, -30, -4, 15, 12), tubo(44, -50, 48, -4, 15, 12), tubo(78, -52, 84, -4, 15, 12), // patas
+        tubo(-100, -86, -160, -120, 8, 5), circulo(-166, -124, 13),                               // cauda com tufo
+      ];
+    }
+    case 'anjo': return [
+      circulo(0, -150, 26), poli(-22, -124, 22, -124, 52, 40, -52, 40),                         // cabeça, túnica
+      ...asaPenas(-14, -110, -1, 230, .8 + bate * .2, .75), ...asaPenas(14, -110, 1, 230, .8 + bate * .2, .75),
+    ];
+  }
+  return [];
+}
+
+function estrela(g, x, y, R, r, cor, blur) {
+  g.save(); g.fillStyle = cor; g.shadowColor = cor; g.shadowBlur = blur;
+  g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore();
+}
+
+function criaturas(g, t, fade) {
+  const t0 = 14;
+  CRIATURAS.forEach((c, i) => {
+    const k = ease(prog(t, t0 + c.d, t0 + c.d + 2.4));
+    if (k <= 0) return;
+    const voa = !(c.n === 'raposa' || c.n === 'leao');
+    // saem do livro em arco e chegam ao lugar; as que voam flutuam depois
+    const cx = lerp(LIVRO.x, c.x, k) + Math.sin(k * Math.PI) * (i % 2 ? 140 : -140);
+    const cy = lerp(LIVRO.y - 40, c.y, k) - Math.sin(k * Math.PI) * 220 + (voa ? Math.sin(t * 1.4 + i) * 12 * k : 0);
+    const sc = c.s * lerp(.12, 1, k);
+    g.save(); g.globalAlpha = clamp(k * 2) * fade;
+    if (c.n === 'estrelas') {
+      for (let j = 0; j < 26; j++) {
+        const a = t * .8 + j * .5, rr = 150 + j * 8;
+        estrela(g, cx + Math.cos(a) * rr * sc, cy + Math.sin(a * 1.2) * rr * .32 * sc, 14 * sc, 5.5 * sc, ['#FFE27A', '#FF5A5A', '#6BE38A'][j % 3], 20);
+      }
+    } else {
+      g.translate(cx, cy); const vira = c.x < LIVRO.x ? -1 : 1; g.scale(sc * vira, sc);
+      silhueta(g, formaCriatura(c.n, t + i), c.cor, { blur: 30, borda: 3.4 / sc });
+    }
+    g.restore();
+  });
+}
+
+// ---------- cenário (desenhado colorido; o cinza vem de um filtro na composição) ----------
+function cenario(g, t, luzes) {
+  // parede vermelho-vinho de Natal (escura no alto, viva perto da luz)
+  const bg = g.createLinearGradient(0, 0, 0, CHAO);
+  bg.addColorStop(0, '#2A060C'); bg.addColorStop(.4, '#6E1420'); bg.addColorStop(1, '#9E2232');
+  g.fillStyle = bg; g.fillRect(0, 0, W, CHAO);
+  // papel de parede: listras vermelhas mais claras
+  g.fillStyle = 'rgba(255,120,120,.06)'; for (let x = 0; x < W; x += 64) g.fillRect(x, 0, 26, CHAO);
+  // barrado verde na parte de baixo da parede
+  const BAR = 1080;
+  const bar = g.createLinearGradient(0, BAR, 0, CHAO); bar.addColorStop(0, '#1F6B30'); bar.addColorStop(1, '#0E3A19');
+  g.fillStyle = bar; g.fillRect(0, BAR, W, CHAO - BAR);
+  g.fillStyle = '#E8C25A'; g.fillRect(0, BAR - 6, W, 6);   // friso dourado
+  // calor da sala (cresce com as luzes)
+  const quente = g.createRadialGradient(LIVRO.x - 60, LIVRO.y - 120, 60, LIVRO.x - 60, LIVRO.y - 120, 1000);
+  quente.addColorStop(0, `rgba(255,205,130,${.34 * luzes})`); quente.addColorStop(1, 'rgba(255,205,130,0)');
+  g.fillStyle = quente; g.fillRect(0, 0, W, H);
+  // guirlanda no alto da parede (topo do palco), com laços vermelhos e luzinhas
+  guirlanda(g, t, luzes);
+
+  // janela com neve e lua
+  const J = JANELA;
+  g.save(); g.beginPath(); g.rect(J.x, J.y, J.w, J.h); g.clip();
+  const jg = g.createLinearGradient(0, J.y, 0, J.y + J.h); jg.addColorStop(0, '#1A3466'); jg.addColorStop(1, '#4A6C9F');
+  g.fillStyle = jg; g.fillRect(J.x, J.y, J.w, J.h);
+  g.fillStyle = 'rgba(244,247,255,.95)'; g.shadowColor = '#EAF1FF'; g.shadowBlur = 40;
+  g.beginPath(); g.arc(J.x + J.w * .7, J.y + 80, 36, 0, 7); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = '#10203F';
+  g.beginPath(); g.moveTo(J.x, J.y + J.h); g.lineTo(J.x, J.y + 240); g.lineTo(J.x + 55, J.y + 195); g.lineTo(J.x + 110, J.y + 240); g.lineTo(J.x + 150, J.y + 222);
+  g.lineTo(J.x + 205, J.y + 178); g.lineTo(J.x + 255, J.y + 225); g.lineTo(J.x + J.w, J.y + 205); g.lineTo(J.x + J.w, J.y + J.h); g.fill();
+  g.fillStyle = 'rgba(255,220,150,.8)'; [[J.x + 40, J.y + 260], [J.x + 190, J.y + 240], [J.x + 230, J.y + 280]].forEach(([a, b]) => g.fillRect(a, b, 12, 14));
+  const r = rnd(7);
+  for (let i = 0; i < 80; i++) {
+    const x = J.x + r() * J.w, sp = 22 + r() * 38, ph = r() * 400, y = J.y + ((ph + t * sp) % (J.h + 20)) - 10, sz = 1.3 + r() * 2.6;
+    g.fillStyle = `rgba(255,255,255,${.5 + r() * .5})`; g.beginPath(); g.arc(x + Math.sin(t * .8 + i) * 6, y, sz, 0, 7); g.fill();
+  }
+  g.restore();
+  g.strokeStyle = '#0A101E'; g.lineWidth = 18; g.strokeRect(J.x, J.y, J.w, J.h);
+  g.lineWidth = 9; g.beginPath(); g.moveTo(J.x + J.w / 2, J.y); g.lineTo(J.x + J.w / 2, J.y + J.h); g.moveTo(J.x, J.y + J.h / 2); g.lineTo(J.x + J.w, J.y + J.h / 2); g.stroke();
+  g.strokeStyle = `rgba(255,214,140,${.15 + .5 * luzes})`; g.lineWidth = 2; g.strokeRect(J.x - 10, J.y - 10, J.w + 20, J.h + 20);
+
+  // chão (continua até o fim da tela: a área da rede fica só com chão)
+  const fg = g.createLinearGradient(0, CHAO, 0, H); fg.addColorStop(0, '#4A2A1C'); fg.addColorStop(1, '#140B08');
+  g.fillStyle = fg; g.fillRect(0, CHAO, W, H - CHAO);
+  g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = CHAO + 40; y < H; y += 70) g.fillRect(0, y, W, 3);
+  // tapete vermelho com borda dourada
+  g.fillStyle = '#A51E2B'; g.beginPath(); g.ellipse(LIVRO.x - 40, CHAO + 70, 470, 118, 0, 0, 7); g.fill();
+  g.strokeStyle = '#E8C25A'; g.lineWidth = 6; g.beginPath(); g.ellipse(LIVRO.x - 40, CHAO + 70, 440, 104, 0, 0, 7); g.stroke();
+  const tapete = g.createRadialGradient(LIVRO.x - 40, CHAO + 60, 20, LIVRO.x - 40, CHAO + 60, 460);
+  tapete.addColorStop(0, `rgba(255,214,140,${.08 + .28 * luzes})`); tapete.addColorStop(1, 'rgba(255,214,140,0)');
+  g.fillStyle = tapete; g.beginPath(); g.ellipse(LIVRO.x - 40, CHAO + 60, 470, 120, 0, 0, 7); g.fill();
+  g.strokeStyle = `rgba(255,214,140,${.12 + .3 * luzes})`; g.lineWidth = 2; g.beginPath(); g.moveTo(0, CHAO); g.lineTo(W, CHAO); g.stroke();
+
+  arvore(g, t, luzes);
+}
+
+// guirlanda de pinheiro atravessando o alto da parede (logo abaixo da faixa de títulos)
+function guirlanda(g, t, luzes) {
+  const y0 = 500, n = 4;
+  g.save();
+  for (let s = 0; s < n; s++) {
+    const xa = s * W / n, xb = (s + 1) * W / n, meio = (xa + xb) / 2;
+    // ramos: muitas folhinhas ao longo da curva
+    for (let i = 0; i <= 40; i++) {
+      const k = i / 40, x = lerp(xa, xb, k), y = y0 + Math.sin(k * Math.PI) * 46;
+      g.fillStyle = i % 2 ? '#1E7A34' : '#2E9A44';
+      g.beginPath(); g.ellipse(x, y, 16, 9, (i % 3 - 1) * .6, 0, 7); g.fill();
+    }
+    // laço vermelho no ponto alto
+    g.fillStyle = '#E3263A';
+    g.beginPath(); g.ellipse(xa - 16, y0 - 4, 18, 11, -.5, 0, 7); g.ellipse(xa + 16, y0 - 4, 18, 11, .5, 0, 7); g.fill();
+    g.fillRect(xa - 5, y0 - 2, 10, 34);
+    // luzinhas na guirlanda
+    for (let i = 1; i < 6; i++) {
+      const k = i / 6, x = lerp(xa, xb, k), y = y0 + Math.sin(k * Math.PI) * 46 + 4;
+      const cor = ['#FFE27A', '#FF4B4B', '#6BE38A'][(i + s) % 3], pisca = .5 + .5 * Math.sin(t * 2.6 + i + s * 2);
+      g.fillStyle = cor; g.globalAlpha = .15 + luzes * pisca; g.shadowColor = cor; g.shadowBlur = 16 * luzes;
+      g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.globalAlpha = 1; g.shadowBlur = 0;
+    }
+  }
+  g.restore();
+}
+
+function arvore(g, t, luzes) {
+  const { x, y } = ARVORE;
+  g.fillStyle = '#1E130E'; g.fillRect(x - 20, y - 80, 40, 80);
+  const camadas = [[y - 80, 210], [y - 210, 176], [y - 330, 138], [y - 440, 98]];
+  camadas.forEach(([base, larg]) => {
+    const topo = base - 200;
+    const gg = g.createLinearGradient(0, topo, 0, base); gg.addColorStop(0, '#3DAA4A'); gg.addColorStop(1, '#13602A');
+    g.fillStyle = gg; g.beginPath(); g.moveTo(x, topo);
+    g.quadraticCurveTo(x + larg * .45, base - 70, x + larg, base); g.quadraticCurveTo(x, base + 24, x - larg, base); g.quadraticCurveTo(x - larg * .45, base - 70, x, topo); g.fill();
+    g.strokeStyle = `rgba(150,230,120,${.3 + .5 * luzes})`; g.lineWidth = 2.5; g.stroke();
+  });
+  // bolas vermelhas e douradas
+  const rb = rnd(23);
+  for (let i = 0; i < 16; i++) {
+    const yy = y - 120 - rb() * 500, meia = (1 - (y - 120 - yy) / 620) * 190, xx = x + (rb() * 2 - 1) * meia * .75;
+    const cor = i % 3 === 2 ? '#F2C94C' : '#E3263A';
+    const bol = g.createRadialGradient(xx - 4, yy - 4, 1, xx, yy, 13); bol.addColorStop(0, '#FFFFFF'); bol.addColorStop(.25, cor); bol.addColorStop(1, '#5A0A12');
+    g.fillStyle = bol; g.beginPath(); g.arc(xx, yy, 12, 0, 7); g.fill();
+  }
+  estrela(g, x, y - 660, 34, 14, `rgba(255,217,138,${.35 + .65 * luzes})`, 30 * luzes);
+  // fio de luzinhas em diagonal
+  const r = rnd(11);
+  for (let i = 0; i < 54; i++) {
+    const yy = y - 100 - r() * 540, meia = (1 - (y - 100 - yy) / 620) * 200, xx = x + (r() * 2 - 1) * meia * .82;
+    const pisca = .5 + .5 * Math.sin(t * 2.2 + i * 1.7), cores = ['#FFE27A', '#FF4B4B', '#6BE38A', '#FFE27A', '#FF7FA0'];
+    g.fillStyle = cores[i % 5]; g.globalAlpha = .12 + luzes * pisca; g.shadowColor = cores[i % 5]; g.shadowBlur = 16 * luzes;
+    g.beginPath(); g.arc(xx, yy, 5, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1; g.shadowBlur = 0;
+}
+
+// presente com laço verde
+function presente(g, x, y, abre, brilho, soLaco = false) {
+  g.save();
+  if (!soLaco) {
+    g.shadowColor = `rgba(255,217,138,${.8 * brilho})`; g.shadowBlur = 60 * brilho;
+    g.fillStyle = '#C7232F'; g.fillRect(x - 64, y - 96, 128, 96); g.shadowBlur = 0;      // papel vermelho
+    g.fillStyle = '#A81B27'; g.fillRect(x - 70, y - 120 - abre * 70, 140, 28);
+  }
+  g.fillStyle = COR.marca; g.shadowColor = COR.broto; g.shadowBlur = soLaco ? 20 * brilho : 0;
+  g.fillRect(x - 10, y - 96, 20, 96); g.fillRect(x - 10, y - 120 - abre * 70, 20, 28);
+  g.beginPath(); g.ellipse(x - 24, y - 132 - abre * 70, 24, 13, -.5, 0, 7); g.ellipse(x + 24, y - 132 - abre * 70, 24, 13, .5, 0, 7); g.fill();
+  g.restore();
+}
+
+// luz do livro (raios + halo) — desenhada ANTES da criança
+function luzLivro(g, x, y, luz, t) {
+  if (luz <= 0) return;
+  g.save(); g.translate(x, y); g.globalCompositeOperation = 'lighter';
+  const n = 11;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (i - (n - 1) / 2) * .2 + Math.sin(t * .6 + i) * .02;
+    const len = 300 + 520 * luz;
+    const rg = g.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+    rg.addColorStop(0, `rgba(255,214,140,${.26 * luz})`); rg.addColorStop(1, 'rgba(255,214,140,0)');
+    g.fillStyle = rg; g.beginPath(); g.moveTo(0, 0);
+    g.lineTo(Math.cos(a - .045) * len, Math.sin(a - .045) * len); g.lineTo(Math.cos(a + .045) * len, Math.sin(a + .045) * len); g.fill();
+  }
+  const halo = g.createRadialGradient(0, -20, 5, 0, -20, 280);
+  halo.addColorStop(0, `rgba(255,236,190,${.85 * luz})`); halo.addColorStop(.35, `rgba(255,205,120,${.35 * luz})`); halo.addColorStop(1, 'rgba(255,205,120,0)');
+  g.fillStyle = halo; g.beginPath(); g.arc(0, -20, 280, 0, 7); g.fill();
+  g.restore();
+}
+// o livro em si — desenhado DEPOIS da criança
+function livro(g, x, y, abre, brilho) {
+  g.save(); g.translate(x, y);
+  const ab = easeIO(abre), w = 62;
+  g.lineJoin = 'round';
+  const capa = (lado) => { g.beginPath(); g.moveTo(0, 0); g.lineTo(lado * (w * ab + 8 * (1 - ab)), -16 * ab); g.lineTo(lado * (w * ab + 8 * (1 - ab)), -78); g.lineTo(0, -66); g.closePath(); };
+  g.fillStyle = '#2F6B2B'; g.strokeStyle = `rgba(255,217,138,${.6 + .4 * brilho})`; g.lineWidth = 3; g.shadowColor = '#FFD98A'; g.shadowBlur = 20 * brilho;
+  capa(-1); g.fill(); g.stroke(); capa(1); g.fill(); g.stroke();
+  if (ab > .15) {
+    g.shadowBlur = 30 * brilho; g.fillStyle = `rgba(255,248,230,${ab})`;
+    g.beginPath(); g.moveTo(-3, -6); g.lineTo(-w * ab + 8, -20 * ab); g.lineTo(-w * ab + 8, -70); g.lineTo(-3, -62); g.fill();
+    g.beginPath(); g.moveTo(3, -6); g.lineTo(w * ab - 8, -20 * ab); g.lineTo(w * ab - 8, -70); g.lineTo(3, -62); g.fill();
+  }
+  g.restore();
+}
+
+// ---------- texto ----------
+function titulo(g, txt, y, a, tam = 84) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `500 ${tam}px Fraunces`; g.fillStyle = COR.gelo; g.shadowColor = 'rgba(210,225,255,.6)'; g.shadowBlur = 30;
+  const linhas = txt.split('\n'); linhas.forEach((l, i) => g.fillText(l, W / 2, y + (i - (linhas.length - 1) / 2) * tam * 1.15));
+  g.restore();
+}
+
+// ---------- quadro no instante t ----------
+function draw(t) {
+  const luzes = ease(prog(t, 9, 14));
+  const luz = ease(prog(t, 8.8, 10.6)) * lerp(1, .55, prog(t, 15, 18)) * (t > 23 ? lerp(1, .5, prog(t, 23, 24.5)) : 1);
+  const pose = t < 4.4 ? 'abraca' : (t < 24 ? 'segura' : 'pula');
+  const pulo = pose === 'pula' ? Math.abs(Math.sin((t - 24) * 3.2)) * 70 * ease(prog(t, 24, 24.5)) : 0;
+  const kx = pose === 'pula' ? LIVRO.x - 40 : KID.x;
+
+  oc.clearRect(0, 0, W, H);
+  cenario(oc, t, luzes);
+  if (pose !== 'pula') luzLivro(oc, LIVRO.x, LIVRO.y, luz, t);
+  // criança (contorno frio no mundo cinza; quente depois)
+  const rim = t < 9 ? 'rgba(205,215,235,.65)' : '#FFD98A';
+  silhueta(oc, crianca(pose, kx, CHAO, KID.s, pulo), rim, { blur: t < 9 ? 12 : 26 });
+
+  const px = lerp(800, 660, ease(prog(t, 4.4, 5.6)));
+  const abrePresente = ease(prog(t, 6.2, 7.3));
+  if (t >= 3 && t < 7.6) presente(oc, px, CHAO, abrePresente, .5 + .5 * Math.sin(t * 3));
+  if (t >= 7.3 && t < 24) livro(oc, LIVRO.x, LIVRO.y, prog(t, 8.2, 9.2), luz);
+  if (pose === 'pula') { const ly = CHAO - pulo - 292 * KID.s; luzLivro(oc, kx, ly, .5, t); livro(oc, kx, ly, 1, .6); }
+
+  const fadeCriaturas = 1 - .7 * ease(prog(t, 27.8, 28.6));
+  criaturas(oc, t, fadeCriaturas);
+
+  // composição: cinza fora da onda de cor, colorido dentro
+  const raio = easeIO(prog(t, 9, 14.5)) * 2400;
+  ctx.save(); ctx.filter = 'grayscale(1) brightness(.8) contrast(.92)'; ctx.drawImage(off, 0, 0); ctx.restore();
+  if (raio > 0) {
+    mc.globalCompositeOperation = 'source-over'; mc.clearRect(0, 0, W, H); mc.drawImage(off, 0, 0);
+    mc.globalCompositeOperation = 'destination-in';
+    const mg = mc.createRadialGradient(LIVRO.x, LIVRO.y - 40, Math.max(0, raio - 300), LIVRO.x, LIVRO.y - 40, raio);
+    mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
+    mc.fillStyle = mg; mc.fillRect(0, 0, W, H); mc.globalCompositeOperation = 'source-over';
+    ctx.drawImage(msk, 0, 0);
+  }
+  // no mundo cinza, só o laço do presente tem cor
+  if (t >= 3 && t < 7.6) presente(ctx, px, CHAO, abrePresente, .5 + .5 * Math.sin(t * 3), true);
+
+  // textos: faixa de títulos (260–480); fechamento entre 480 e 1420
+  titulo(ctx, 'Tem dias que o mundo\nparece cinza.', 372, prog(t, .4, 1.2) * (1 - prog(t, 3.7, 4.4)));
+  titulo(ctx, 'A melhor história é\na que a gente sente.', 372, prog(t, 24.4, 25.2) * (1 - prog(t, 27.4, 28)));
+  if (t >= 27.8) {
+    const a = ease(prog(t, 27.8, 28.7));
+    ctx.save(); ctx.fillStyle = `rgba(6,9,18,${.6 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+    titulo(ctx, 'Feliz Natal', 820, a, 150);
+    ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.font = '600 50px "DM Sans"'; ctx.fillStyle = COR.broto;
+    ctx.fillText('@sebolinhas_', W / 2, 990); ctx.font = '600 30px "DM Sans"'; ctx.fillStyle = COR.suave;
+    ctx.fillText('S E B O   O N L I N E', W / 2, 1052); ctx.restore();
+  }
+
+  // vinheta e grão
+  const vg = ctx.createRadialGradient(W / 2, H * .42, H * .3, W / 2, H * .42, H * .82);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  const r = rnd(Math.floor(t * 30) + 1); ctx.fillStyle = 'rgba(255,255,255,.035)';
+  for (let i = 0; i < 1500; i++) ctx.fillRect(r() * W, r() * H, 1.4, 1.4);
+
+  if (location.hash.includes('guia')) guia();
+}
+
+function guia() {
+  [[0, 260, 'rgba(255,80,80,.2)'], [260, 480, 'rgba(80,200,80,.16)'], [480, 1240, 'rgba(80,140,255,.12)'], [1270, 1420, 'rgba(255,220,80,.2)'], [1440, 1920, 'rgba(255,80,80,.2)']]
+    .forEach(([a, b, c]) => { ctx.fillStyle = c; ctx.fillRect(0, a, W, b - a); });
+  ctx.strokeStyle = 'rgba(255,80,80,.9)'; ctx.lineWidth = 3; ctx.strokeRect(960, 900, 118, 1018);
+}
+
+window.draw = draw;
+const m = location.hash.match(/t=([\d.]+)/);
+Promise.all([document.fonts.load('500 84px Fraunces'), document.fonts.load('600 50px "DM Sans"')]).then(() => document.fonts.ready).then(() => {
+  draw(m ? parseFloat(m[1]) : 11.5); document.title = 'pronto';
+});
+</script>
+</body>
+</html>

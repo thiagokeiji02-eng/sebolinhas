@@ -148,7 +148,7 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
-- `[~]` **Vídeo de Natal 24/12 "Feliz Natal: o presente que coloriu o mundo" (22/12/2026, em produção por Claude Code (PC Esposa); roteiro aprovado pelo Thiago; pasta: `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/`):** etapa atual: quadros de prévia para aprovação (sem narração; só texto na tela).
+- `[~]` **Vídeo de Natal 24/12 "Feliz Natal: o presente que coloriu o mundo" (22/12/2026, em produção por Claude Code (PC Esposa); roteiro aprovado pelo Thiago; pasta: `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/`):** **prévia em 6 quadros pronta** (`midia/previa/folha.jpg`), com as cores de Natal vivas pedidas pelo Thiago, **aguardando aprovação do visual**. Código em `cena/natal.html` (canvas, 2.5D, Regra 10). Depois: render (este PC não tem placa NVIDIA: vai pela CPU), som com gravações reais e entrega.
 
 - `[x]` **Vídeo de Natal de 24/12 com a ideia do Thiago (22/12/2026, por Claude Code (PC Esposa)):** "Feliz Natal: o presente que coloriu o mundo" na proposta (`docs/proposta-pautas-pilares.md`), aguardando aprovação: criança num mundo cinza ganha um livro de Natal; ao abrir, o mundo ganha cor e criaturas de várias histórias saem das páginas (dragão, pégaso, raposa e pequeno planeta, leão, anjo, estrelas), em 2.5D com silhuetas (Regra 10), roteiro de 25 a 30 s por cenas. Precisa do ok hoje para sair no Natal; prévia vai ao Thiago antes do render.
 
