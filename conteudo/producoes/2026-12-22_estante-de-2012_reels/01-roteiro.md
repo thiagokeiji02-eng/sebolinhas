@@ -2,14 +2,14 @@
 
 - **Postagem:** `p-2026-12-22-nostalgia-2012` · terça, 22/12/2026, 19h · Reels e TikTok
 - **Status:** v3 entregue em 21/12: **Sussurro saiu, a pedido do Thiago** (agora são cinco livros), braço extra corrigido na cena da Academia e resposta com uma capa simples feita em código, com o título dentro. 67,4 s, -13,9 LUFS, layout fixo 9:16, render na RTX com NVENC. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v3\` e folha em `midia/folha-v3.jpg`. Aguardando a aprovação final.
-- **v4 (22/12), em roteiro:** o fio solto e o livro em "T" da abertura já foram corrigidos no código (quadros conferidos, vídeo ainda não renderizado). Gancho novo aguardando a escolha do Thiago (seção "Gancho novo").
+- **v4 entregue em 22/12:** gancho A (as sombras saem do livro) com letreiro grande no estilo do Percy, margens laterais de cerca de 135 px, e abertura corrigida (fio solto e livro). 66,9 s, -13,9 LUFS, render na RTX. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v4\` e folha em `midia/folha-v4.jpg`. Aguardando aprovação do Thiago.
 - **Formato:** 9:16, 1080×1920, 30 fps, cerca de 78 s (cada rodada: pista de 4 a 5 s + 3 s de cronômetro + 2 s de resposta)
 - **Ideia (pedido do Thiago, 21/12):** um **jogo de adivinhação** em seis rodadas. Em cada uma: a pista, o cronômetro de 3 s com tique-taque e, **logo em seguida, a resposta** ("Se você falou Crepúsculo, acertou!"). Depois da sexta, a pergunta "E aí, quantos livros você acertou?" e o fechamento no sebo.
 - **Livros:** `L028` Crepúsculo · `L033` Fallen · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
 
 ## Narração
 
-> Se você foi adolescente em 2012, essa estante é sua. Tenta adivinhar os cinco!
+> Em 2012, um desses livros tirou o seu sono. Tenta adivinhar os cinco!
 >
 > Uma cidade sempre nublada. E uma família que some quando faz sol.
 > *(cronômetro: 3 s de tique-taque)*
@@ -35,7 +35,7 @@
 >
 > Você cresceu. Mas eles continuam aqui, no nosso sebo!
 
-## Gancho novo (v4): três opções, aguardando escolha
+## Gancho novo (v4): três opções (escolhida: A)
 
 Troca só os primeiros 5 s (trechos 1 e 2). Da primeira pista em diante, nada muda.
 
@@ -49,7 +49,7 @@ Troca só os primeiros 5 s (trechos 1 e 2). Da primeira pista em diante, nada mu
 | 2,0–3,2 s | tirou o seu sono. | As sombras tomam a parede inteira e o relógio da mesinha marca 03:12 | Corte seco para silêncio |
 | 3,2–5,0 s | Tenta adivinhar os cinco! | As sombras voltam de uma vez para a prateleira e acendem as cinco lombadas, uma por batida | Cinco batidas e entra a música |
 
-**Lettering (pedido do Thiago, 22/12):** no gancho, a fala vira letreiro grande em Fraunces, como na abertura do Percy. As palavras já aparecem apagadas na parede e acendem uma a uma com a voz. Tela 1: "EM 2012, / UM DESSES LIVROS / TIROU O SEU / SONO". Tela 2: "TENTA / ADIVINHAR / OS CINCO!". Sem a legenda pequena nesses 5 s; ela volta na primeira pista. Quadros em `midia/previa/gancho-lettering.jpg`, aguardando aprovação.
+**Lettering (pedido do Thiago, 22/12):** no gancho, a fala vira letreiro grande em Fraunces, como na abertura do Percy. As palavras já aparecem apagadas na parede e acendem uma a uma com a voz. Tela 1: "EM 2012, / UM DESSES LIVROS / TIROU O SEU / SONO". Tela 2: "TENTA / ADIVINHAR / OS CINCO!". Sem a legenda pequena nesses 5 s; ela volta na primeira pista. Quadros em `midia/previa/gancho-lettering.jpg` (aprovado em 22/12, com margens laterais maiores).
 
 ### B · Desafio direto
 > Aposto que você não acerta os cinco. Todos são de 2012!
