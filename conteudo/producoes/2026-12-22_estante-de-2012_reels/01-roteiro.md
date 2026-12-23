@@ -49,6 +49,8 @@ Troca só os primeiros 5 s (trechos 1 e 2). Da primeira pista em diante, nada mu
 | 2,0–3,2 s | tirou o seu sono. | As sombras tomam a parede inteira e o relógio da mesinha marca 03:12 | Corte seco para silêncio |
 | 3,2–5,0 s | Tenta adivinhar os cinco! | As sombras voltam de uma vez para a prateleira e acendem as cinco lombadas, uma por batida | Cinco batidas e entra a música |
 
+**Lettering (pedido do Thiago, 22/12):** no gancho, a fala vira letreiro grande em Fraunces, como na abertura do Percy. As palavras já aparecem apagadas na parede e acendem uma a uma com a voz. Tela 1: "EM 2012, / UM DESSES LIVROS / TIROU O SEU / SONO". Tela 2: "TENTA / ADIVINHAR / OS CINCO!". Sem a legenda pequena nesses 5 s; ela volta na primeira pista. Quadros em `midia/previa/gancho-lettering.jpg`, aguardando aprovação.
+
 ### B · Desafio direto
 > Aposto que você não acerta os cinco. Todos são de 2012!
 
