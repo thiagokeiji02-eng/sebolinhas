@@ -148,7 +148,7 @@ Escopo: Frente A1 (Sagas/Kits) e Frente B (Sacola, catálogo do SAC, Procuram-se
 
 ## Conteúdo e redes sociais (pasta `conteudo/`, em 16/12 por Antigravity — sem commit)
 
-- `[~]` **Proposta de pautas, versão 3 (22/12/2026, em andamento por Claude Code (PC Esposa), a pedido do Thiago; arquivo: `docs/proposta-pautas-pilares.md`):** o Thiago prefere a versão 1 (ideias e títulos originais, com os pilares), com o mínimo de ajuste para tudo ser feito digitalmente, mais os 3 posts de conversa.
+- `[x]` **Proposta de pautas, versão 3 (22/12/2026, por Claude Code (PC Esposa), a pedido do Thiago):** `docs/proposta-pautas-pilares.md`, aguardando aprovação. Volta às ideias e títulos originais da versão 1 (com os pilares) e muda só o meio para ser tudo digital: o que era gravado vira animação 2.5D (o ASMR de 24/12 vira silhueta embrulhando o livro; volumes na mesa, tour e encontro às cegas viram animação), o que era foto vira arte digital com capa provisória. Mais os 3 posts de conversa (28/12, 01/01, 04/01). A versão 2 foi descartada.
 
 - `[x]` **Conteúdos de conversa na proposta de pautas (22/12/2026, por Claude Code (PC Esposa), a pedido do Thiago):** em `docs/proposta-pautas-pilares.md`, aguardando aprovação: 28/12 "Que livro marcou um momento da sua vida?", 01/01 "Quantos livros você leu em 2026? E em 2027?" e 04/01 "Qual foi o primeiro livro que você leu?". Posts de conversa digitais (3 lâminas) com caixinha ou enquete nos stories, além da cadência; as respostas da sebolinhas ficam a definir pelo Thiago.
 
