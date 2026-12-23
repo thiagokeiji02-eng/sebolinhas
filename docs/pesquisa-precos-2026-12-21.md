@@ -2,7 +2,7 @@
 
 Feita por Claude Code (PC Esposa), a pedido do Thiago, para ajudar a precificar os 126 livros do acervo (hoje todos aparecem no site a **R$ 2,00**, valor provisório).
 
-> **Pesquisa em andamento:** 98 de 126 livros com preço (atualizado em 22/12/2026, 22:04:03). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
+> **Pesquisa em andamento:** 98 de 126 livros com preço (atualizado em 22/12/2026, 22:09:34). A coleta segue em ritmo cadenciado, na ordem do ranking abaixo, e para sozinha se um site recusar o acesso.
 
 ## Fontes
 - **Enjoei** (fonte principal dos usados): pessoas vendendo o próprio livro. Para cada título, os anúncios do mesmo livro e autor, sem kits, boxes, coleções, DVDs, edições em outra língua e anúncios com mais de um livro da série; preços acima de 5 vezes o típico são descartados.
@@ -206,63 +206,63 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | ID | Prioridade | Livro | Autor | Usado no Enjoei (mín. a máx.) | Usado típico (Enjoei) | Anúncios usados (Enjoei) | Usado na Estante Virtual (mín. a máx.) | Novo (referência de loja oficial) | Típico ÷ novo | Preço sugerido | Preço definido (Thiago) | Observação |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `L001` | — | O Lado Bom da Vida | Matthew Quick | — | — | — | R$ 10,00 a R$ 49,90 | — | — | R$ 15,00 | — |  |
-| `L002` | — | O Caçador de Pipas | Khaled Hosseini | — | — | — | R$ 10,00 a R$ 69,90 | — | — | R$ 15,00 | — |  |
-| `L003` | — | Um Dia | David Nicholls | — | — | — | R$ 10,00 a R$ 77,00 | — | — | R$ 15,00 | — |  |
-| `L004` | — | Melancia | Marian Keyes | — | — | — | R$ 8,00 a R$ 54,00 | — | — | R$ 10,00 | — |  |
-| `L005` | — | Férias! | Marian Keyes | — | — | — | R$ 10,00 a R$ 64,00 | — | — | R$ 15,00 | — |  |
-| `L006` | — | O Casamento | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 44,46 | — | — | R$ 15,00 | — |  |
-| `L007` | — | O Melhor de Mim | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 49,90 | — | — | R$ 15,00 | — |  |
-| `L008` | — | A Cidade do Sol | Khaled Hosseini | — | — | — | R$ 10,00 a R$ 49,90 | — | — | R$ 15,00 | — |  |
-| `L009` | — | O Milagre | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 64,92 | — | — | R$ 15,00 | — |  |
-| `L010` | — | Cidades de Papel | John Green | — | — | — | R$ 10,00 a R$ 58,69 | — | — | R$ 15,00 | — |  |
+| `L002` | — | O Caçador de Pipas | Khaled Hosseini | — | — | — | R$ 10,00 a R$ 69,90 | R$ 54,30 (Globo Livros (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
+| `L003` | — | Um Dia | David Nicholls | — | — | — | R$ 10,00 a R$ 77,00 | R$ 68,72 (LEITURA (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
+| `L004` | — | Melancia | Marian Keyes | — | — | — | R$ 8,00 a R$ 54,00 | R$ 58,33 (Record (Mercado Livre, loja oficial)) | — | R$ 10,00 | — |  |
+| `L005` | — | Férias! | Marian Keyes | — | — | — | R$ 10,00 a R$ 64,00 | R$ 41,57 (Record (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
+| `L006` | — | O Casamento | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 44,46 | R$ 44,52 (Arqueiro (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
+| `L007` | — | O Melhor de Mim | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 49,90 | R$ 46,54 (LEITURA (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
+| `L008` | — | A Cidade do Sol | Khaled Hosseini | — | — | — | R$ 10,00 a R$ 49,90 | R$ 35,30 (Cedet (Mercado Livre, loja oficial, conferir)) | — | R$ 15,00 | — |  |
+| `L009` | — | O Milagre | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 64,92 | R$ 55,83 (Arqueiro (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
+| `L010` | — | Cidades de Papel | John Green | — | — | — | R$ 10,00 a R$ 58,69 | R$ 47,62 (Intrinseca (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
 | `L011` | — | A Última Música | Nicholas Sparks | — | — | — | R$ 10,00 a R$ 36,00 | — | — | R$ 15,00 | — |  |
-| `L012` | 87 | Clube da Luta | Chuck Palahniuk | R$ 14,00 a R$ 200,00 | R$ 64,00 | 24 | R$ 15,00 a R$ 109,00 | — | — | R$ 50,00 | — | No Enjoei o típico saiu alto (R$ 64): parece haver edições especiais nos anúncios; conferir a edição do exemplar. |
-| `L013` | — | Quem é Você, Alasca? | John Green | — | — | — | R$ 10,00 a R$ 74,00 | — | — | R$ 15,00 | — |  |
+| `L012` | 87 | Clube da Luta | Chuck Palahniuk | R$ 14,00 a R$ 200,00 | R$ 64,00 | 24 | R$ 15,00 a R$ 109,00 | R$ 134,98 (Record (Mercado Livre, loja oficial)) | 47% | R$ 50,00 | — | No Enjoei o típico saiu alto (R$ 64): parece haver edições especiais nos anúncios; conferir a edição do exemplar. |
+| `L013` | — | Quem é Você, Alasca? | John Green | — | — | — | R$ 10,00 a R$ 74,00 | R$ 53,91 (Intrinseca (Mercado Livre, loja oficial)) | — | R$ 15,00 | — |  |
 | `L014` | 12 | Diário de uma Paixão | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 16,00 | 39 | — | R$ 62,21 (Magazine Luiza (via Buscapé)) | 26% | R$ 10,00 | — |  |
-| `L015` | 78 | A Cabana | William P. Young | R$ 12,00 a R$ 44,00 | R$ 19,00 | 46 | — | — | — | R$ 15,00 | — |  |
+| `L015` | 78 | A Cabana | William P. Young | R$ 12,00 a R$ 44,00 | R$ 19,00 | 46 | — | R$ 27,92 (Vitrola (Mercado Livre, loja oficial)) | 68% | R$ 15,00 | — |  |
 | `L016` | — | A Hospedeira | Stephenie Meyer | — | — | — | — | — | — | — | — | Será apagado do acervo (pedido do Thiago). |
-| `L017` | 79 | O Teorema Katherine | John Green | R$ 9,00 a R$ 36,00 | R$ 19,00 | 41 | — | — | — | R$ 15,00 | — |  |
-| `L018` | 107 | As Crônicas de Nárnia | C. S. Lewis | — | — | — | — | — | — | — | — | Volume único ou box? O preço muda muito; mande a foto. Na fila da pesquisa. |
-| `L019` | 77 | A Culpa é das Estrelas | John Green | R$ 14,00 a R$ 35,00 | R$ 21,00 | 37 | — | — | — | R$ 15,00 | — |  |
-| `L020` | 80 | Will & Will | John Green e David Levithan | R$ 13,00 a R$ 22,00 | R$ 17,00 | 5 | — | — | — | R$ 10,00 | — |  |
-| `L021` | 13 | Um Amor para Recordar | Nicholas Sparks | R$ 9,00 a R$ 29,00 | R$ 15,00 | 40 | — | — | — | R$ 10,00 | — |  |
-| `L022` | 17 | Uma Carta de Amor | Nicholas Sparks | R$ 10,00 a R$ 40,00 | R$ 19,50 | 44 | — | — | — | R$ 15,00 | — |  |
+| `L017` | 79 | O Teorema Katherine | John Green | R$ 9,00 a R$ 36,00 | R$ 19,00 | 41 | — | R$ 56,44 (LEITURA (Mercado Livre, loja oficial)) | 34% | R$ 15,00 | — |  |
+| `L018` | 107 | As Crônicas de Nárnia | C. S. Lewis | — | — | — | — | R$ 166,74 (Plenitude Distribuidora (Mercado Livre, loja oficial)) | — | — | — | Volume único ou box? O preço muda muito; mande a foto. Na fila da pesquisa. |
+| `L019` | 77 | A Culpa é das Estrelas | John Green | R$ 14,00 a R$ 35,00 | R$ 21,00 | 37 | — | R$ 42,24 (Intrinseca (Mercado Livre, loja oficial)) | 50% | R$ 15,00 | — |  |
+| `L020` | 80 | Will & Will | John Green e David Levithan | R$ 13,00 a R$ 22,00 | R$ 17,00 | 5 | — | R$ 39,12 (Record (Mercado Livre, loja oficial, conferir)) | 43% | R$ 10,00 | — |  |
+| `L021` | 13 | Um Amor para Recordar | Nicholas Sparks | R$ 9,00 a R$ 29,00 | R$ 15,00 | 40 | — | R$ 48,61 (Arqueiro (Mercado Livre, loja oficial)) | 31% | R$ 10,00 | — |  |
+| `L022` | 17 | Uma Carta de Amor | Nicholas Sparks | R$ 10,00 a R$ 40,00 | R$ 19,50 | 44 | — | R$ 62,12 (LEITURA (Mercado Livre, loja oficial)) | 31% | R$ 15,00 | — |  |
 | `L023` | 18 | Um Porto Seguro | Nicholas Sparks | R$ 9,00 a R$ 55,00 | R$ 16,00 | 40 | — | R$ 57,92 (Magazine Luiza (via Buscapé)) | 28% | R$ 10,00 | — |  |
-| `L024` | 19 | Uma Curva na Estrada | Nicholas Sparks | R$ 9,00 a R$ 40,00 | R$ 19,50 | 44 | — | — | — | R$ 15,00 | — |  |
-| `L025` | 20 | À Primeira Vista | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 19,00 | 44 | — | — | — | R$ 15,00 | — |  |
+| `L024` | 19 | Uma Curva na Estrada | Nicholas Sparks | R$ 9,00 a R$ 40,00 | R$ 19,50 | 44 | — | R$ 57,66 (Arqueiro (Mercado Livre, loja oficial)) | 34% | R$ 15,00 | — |  |
+| `L025` | 20 | À Primeira Vista | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 19,00 | 44 | — | R$ 54,72 (LEITURA (Mercado Livre, loja oficial, conferir)) | 35% | R$ 15,00 | — |  |
 | `L026` | 31 | O Pequeno Príncipe | Antoine de Saint-Exupéry | R$ 9,00 a R$ 44,00 | R$ 18,00 | 38 | — | R$ 11,21 (Magazine Luiza, Americanas (via Buscapé)) | 161% | R$ 15,00 | — |  |
-| `L027` | 95 | Hamlet | William Shakespeare | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L027` | 95 | Hamlet | William Shakespeare | — | — | — | — | R$ 19,00 (Cia da Paz (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
 | `L028` | 1 | Crepúsculo | Stephenie Meyer | R$ 16,00 a R$ 33,00 | R$ 22,00 | 18 | — | R$ 49,00 (Magazine Luiza (via Buscapé)) | 45% | R$ 15,00 | — | É da Coleção Branca (box, nunca lido): precificar como box, veja a seção "Box Crepúsculo". O preço da linha é do volume avulso comum. |
-| `L029` | 64 | Lua Nova | Stephenie Meyer | R$ 13,00 a R$ 74,00 | R$ 21,50 | 40 | — | — | — | R$ 15,00 | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". |
-| `L030` | 65 | Eclipse | Stephenie Meyer | R$ 10,00 a R$ 67,00 | R$ 20,00 | 36 | — | — | — | R$ 15,00 | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". |
-| `L031` | 66 | Amanhecer | Stephenie Meyer | R$ 10,00 a R$ 74,00 | R$ 23,00 | 40 | — | — | — | R$ 15,00 | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". |
+| `L029` | 64 | Lua Nova | Stephenie Meyer | R$ 13,00 a R$ 74,00 | R$ 21,50 | 40 | — | R$ 47,01 (Intrinseca (Mercado Livre, loja oficial)) | 46% | R$ 15,00 | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". |
+| `L030` | 65 | Eclipse | Stephenie Meyer | R$ 10,00 a R$ 67,00 | R$ 20,00 | 36 | — | R$ 62,32 (Intrinseca (Mercado Livre, loja oficial)) | 32% | R$ 15,00 | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". |
+| `L031` | 66 | Amanhecer | Stephenie Meyer | R$ 10,00 a R$ 74,00 | R$ 23,00 | 40 | — | R$ 63,37 (Intrinseca (Mercado Livre, loja oficial)) | 36% | R$ 15,00 | — | É da Coleção Branca (box): veja a seção "Box Crepúsculo". |
 | `L032` | 67 | A Breve Segunda Vida de Bree Tanner | Stephenie Meyer | R$ 15,00 a R$ 70,00 | R$ 19,00 | 39 | — | — | — | R$ 15,00 | — | Confirmar se faz parte da Coleção Branca. |
 | `L033` | 2 | Fallen | Lauren Kate | R$ 12,00 a R$ 39,00 | R$ 19,00 | 21 | — | R$ 69,90 (Magazine Luiza (via Buscapé)) | 27% | R$ 15,00 | — |  |
-| `L034` | 39 | Tormenta | Lauren Kate | R$ 9,00 a R$ 40,00 | R$ 19,00 | 17 | — | R$ 69,90 (Magazine Luiza (via Buscapé)) | 27% | R$ 15,00 | — |  |
-| `L035` | 40 | Paixão | Lauren Kate | R$ 14,00 a R$ 30,00 | R$ 16,00 | 9 | — | — | — | R$ 10,00 | — |  |
-| `L036` | 41 | Êxtase | Lauren Kate | R$ 15,00 a R$ 35,00 | R$ 20,50 | 4 | — | — | — | R$ 15,00 | — |  |
-| `L037` | 4 | Para Sempre | Alyson Noël | R$ 9,00 a R$ 45,00 | R$ 18,00 | 35 | — | — | — | R$ 15,00 | — |  |
-| `L038` | 71 | Lua Azul | Alyson Noël | R$ 9,00 a R$ 58,00 | R$ 17,00 | 29 | — | — | — | R$ 10,00 | — |  |
+| `L034` | 39 | Tormenta | Lauren Kate | R$ 9,00 a R$ 40,00 | R$ 19,00 | 17 | — | R$ 63,05 (LEITURA (Mercado Livre, loja oficial)) | 30% | R$ 15,00 | — |  |
+| `L035` | 40 | Paixão | Lauren Kate | R$ 14,00 a R$ 30,00 | R$ 16,00 | 9 | — | R$ 43,44 (Record (Mercado Livre, loja oficial)) | 37% | R$ 10,00 | — |  |
+| `L036` | 41 | Êxtase | Lauren Kate | R$ 15,00 a R$ 35,00 | R$ 20,50 | 4 | — | R$ 42,63 (Record (Mercado Livre, loja oficial)) | 48% | R$ 15,00 | — |  |
+| `L037` | 4 | Para Sempre | Alyson Noël | R$ 9,00 a R$ 45,00 | R$ 18,00 | 35 | — | R$ 19,00 (LEITURA (Mercado Livre, loja oficial, conferir)) | 95% | R$ 15,00 | — |  |
+| `L038` | 71 | Lua Azul | Alyson Noël | R$ 9,00 a R$ 58,00 | R$ 17,00 | 29 | — | R$ 54,44 (Nova Visao (Mercado Livre, loja oficial, conferir)) | 31% | R$ 10,00 | — |  |
 | `L039` | 72 | Terra de Sombras | Alyson Noël | R$ 14,00 a R$ 30,00 | R$ 18,00 | 14 | — | — | — | R$ 15,00 | — |  |
 | `L040` | 73 | Chama Negra | Alyson Noël | R$ 11,00 a R$ 47,00 | R$ 20,50 | 14 | — | — | — | R$ 15,00 | — |  |
-| `L041` | 74 | Estrela da Noite | Alyson Noël | R$ 15,00 a R$ 28,00 | R$ 20,50 | 10 | — | — | — | R$ 15,00 | — |  |
+| `L041` | 74 | Estrela da Noite | Alyson Noël | R$ 15,00 a R$ 28,00 | R$ 20,50 | 10 | — | R$ 33,03 (LEITURA (Mercado Livre, loja oficial)) | 62% | R$ 15,00 | — |  |
 | `L042` | 75 | Infinito | Alyson Noël | R$ 12,00 a R$ 130,00 | R$ 23,00 | 21 | — | — | — | R$ 15,00 | — |  |
-| `L043` | 68 | A Seleção | Kiera Cass | R$ 15,00 a R$ 33,00 | R$ 19,00 | 13 | — | R$ 51,01 (Magazine Luiza (via Buscapé)) | 37% | R$ 15,00 | — |  |
-| `L044` | 69 | A Elite | Kiera Cass | R$ 15,00 a R$ 50,00 | R$ 20,00 | 30 | — | R$ 56,52 (Magazine Luiza (via Buscapé)) | 35% | R$ 15,00 | — |  |
-| `L045` | 70 | A Escolha | Kiera Cass | R$ 15,00 a R$ 34,00 | R$ 19,00 | 32 | — | R$ 56,62 (Magazine Luiza (via Buscapé)) | 34% | R$ 15,00 | — |  |
+| `L043` | 68 | A Seleção | Kiera Cass | R$ 15,00 a R$ 33,00 | R$ 19,00 | 13 | — | R$ 46,80 (Mercado Livre (Mercado Livre, loja oficial)) | 41% | R$ 15,00 | — |  |
+| `L044` | 69 | A Elite | Kiera Cass | R$ 15,00 a R$ 50,00 | R$ 20,00 | 30 | — | R$ 42,94 (Mercado Livre (Mercado Livre, loja oficial)) | 47% | R$ 15,00 | — |  |
+| `L045` | 70 | A Escolha | Kiera Cass | R$ 15,00 a R$ 34,00 | R$ 19,00 | 32 | — | R$ 46,80 (Mercado Livre (Mercado Livre, loja oficial)) | 41% | R$ 15,00 | — |  |
 | `L046` | 6 | 16 Luas | Kami Garcia e Margaret Stohl | R$ 10,00 a R$ 70,00 | R$ 20,00 | 42 | — | — | — | R$ 15,00 | — | O Enjoei não achou anúncios com esse título; pesquisar como "Dezesseis Luas". |
-| `L047` | 5 | Academia de Vampiros — volume 1 | Richelle Mead | R$ 13,00 a R$ 35,00 | R$ 19,00 | 16 | — | — | — | R$ 15,00 | — |  |
-| `L048` | 54 | Extraordinário | R. J. Palacio | R$ 11,00 a R$ 31,00 | R$ 22,00 | 43 | — | R$ 52,92 (Magazine Luiza (via Buscapé)) | 42% | R$ 15,00 | — |  |
-| `L049` | 55 | A Menina que Roubava Livros | Markus Zusak | R$ 14,00 a R$ 50,00 | R$ 21,50 | 46 | — | R$ 44,73 (Magazine Luiza (via Buscapé)) | 48% | R$ 15,00 | — |  |
-| `L050` | 108 | Biografia de Amy Winehouse | A confirmar | — | — | — | — | — | — | — | — | Autor e edição a confirmar; há várias biografias. Mande a foto. Na fila da pesquisa. |
-| `L051` | 38 | Morte Súbita | J. K. Rowling | R$ 9,00 a R$ 35,00 | R$ 17,00 | 37 | — | — | — | R$ 10,00 | — |  |
-| `L052` | 56 | A Invenção de Hugo Cabret | Brian Selznick | R$ 13,00 a R$ 144,00 | R$ 55,00 | 41 | — | R$ 103,96 (Magazine Luiza (via Buscapé)) | 53% | R$ 45,00 | — |  |
-| `L053` | 50 | A Casa de Hades | Rick Riordan | R$ 16,00 a R$ 85,00 | R$ 32,50 | 16 | — | — | — | R$ 25,00 | — |  |
-| `L054` | 81 | Precisamos Falar Sobre o Kevin | Lionel Shriver | R$ 18,00 a R$ 112,00 | R$ 36,00 | 23 | — | — | — | R$ 30,00 | — |  |
-| `L055` | 105 | Antologia poética — Manuel Bandeira | Manuel Bandeira | — | — | — | — | — | — | — | — | Várias edições da antologia; confirme a editora. Na fila da pesquisa. |
+| `L047` | 5 | Academia de Vampiros — volume 1 | Richelle Mead | R$ 13,00 a R$ 35,00 | R$ 19,00 | 16 | — | R$ 45,35 (LEITURA (Mercado Livre, loja oficial, conferir)) | 42% | R$ 15,00 | — |  |
+| `L048` | 54 | Extraordinário | R. J. Palacio | R$ 11,00 a R$ 31,00 | R$ 22,00 | 43 | — | R$ 44,71 (Intrinseca (Mercado Livre, loja oficial)) | 49% | R$ 15,00 | — |  |
+| `L049` | 55 | A Menina que Roubava Livros | Markus Zusak | R$ 14,00 a R$ 50,00 | R$ 21,50 | 46 | — | R$ 50,14 (Intrinseca (Mercado Livre, loja oficial)) | 43% | R$ 15,00 | — |  |
+| `L050` | 108 | Biografia de Amy Winehouse | A confirmar | — | — | — | — | R$ 33,20 (Clube de Autores (Mercado Livre, loja oficial, conferir)) | — | — | — | Autor e edição a confirmar; há várias biografias. Mande a foto. Na fila da pesquisa. |
+| `L051` | 38 | Morte Súbita | J. K. Rowling | R$ 9,00 a R$ 35,00 | R$ 17,00 | 37 | — | R$ 46,31 (LEITURA (Mercado Livre, loja oficial)) | 37% | R$ 10,00 | — |  |
+| `L052` | 56 | A Invenção de Hugo Cabret | Brian Selznick | R$ 13,00 a R$ 144,00 | R$ 55,00 | 41 | — | R$ 94,58 (Mercado Livre (Mercado Livre, loja oficial)) | 58% | R$ 45,00 | — |  |
+| `L053` | 50 | A Casa de Hades | Rick Riordan | R$ 16,00 a R$ 85,00 | R$ 32,50 | 16 | — | R$ 63,93 (LEITURA (Mercado Livre, loja oficial)) | 51% | R$ 25,00 | — |  |
+| `L054` | 81 | Precisamos Falar Sobre o Kevin | Lionel Shriver | R$ 18,00 a R$ 112,00 | R$ 36,00 | 23 | — | R$ 53,90 (Intrinseca (Mercado Livre, loja oficial)) | 67% | R$ 30,00 | — |  |
+| `L055` | 105 | Antologia poética — Manuel Bandeira | Manuel Bandeira | — | — | — | — | R$ 48,76 (Global Editora (Mercado Livre, loja oficial)) | — | — | — | Várias edições da antologia; confirme a editora. Na fila da pesquisa. |
 | `L056` | 110 | Livro de Paulo Leminski — título a confirmar | Paulo Leminski | — | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
 | `L057` | 111 | O Arqueiro — volume 1 | A confirmar | — | — | — | — | — | — | — | — | Autor e título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
-| `L058` | 28 | Jogos Vorazes | Suzanne Collins | R$ 25,00 a R$ 34,00 | R$ 28,00 | 4 | — | — | — | R$ 20,00 | — |  |
+| `L058` | 28 | Jogos Vorazes | Suzanne Collins | R$ 25,00 a R$ 34,00 | R$ 28,00 | 4 | — | R$ 162,98 (LEITURA (Mercado Livre, loja oficial, conferir)) | 17% | R$ 20,00 | — |  |
 | `L059` | 29 | Em Chamas | Suzanne Collins | R$ 23,00 a R$ 50,00 | R$ 33,00 | 3 | — | R$ 89,53 (Magazine Luiza (via Buscapé)) | 37% | R$ 25,00 | — |  |
 | `L060` | 30 | A Esperança | Suzanne Collins | R$ 11,00 a R$ 40,00 | R$ 26,00 | 22 | — | R$ 73,27 (Magazine Luiza (via Buscapé)) | 35% | R$ 20,00 | — |  |
 | `L061` | 23 | O Guia do Mochileiro das Galáxias | Douglas Adams | R$ 12,00 a R$ 63,00 | R$ 24,50 | 24 | — | R$ 38,15 (Amazon; preço de capa R$ 59,90) | 64% | R$ 20,00 | **R$ 35,00** | Coleção inteira do Mochileiro, embalada (L061 a L065): precificar como coleção, veja a seção "Coleção O Guia do Mochileiro das Galáxias". |
@@ -270,64 +270,64 @@ Ordem em que os livros são pesquisados: primeiro os das próximas postagens do 
 | `L063` | 25 | A Vida, o Universo e Tudo Mais | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 19,00 | 17 | — | R$ 28,02 (Amazon; preço de capa R$ 59,90) | 68% | R$ 15,00 | **R$ 35,00** | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
 | `L064` | 26 | Até Mais, e Obrigado pelos Peixes! | Douglas Adams | R$ 9,00 a R$ 49,00 | R$ 16,00 | 22 | — | R$ 25,03 (Amazon; preço de capa R$ 59,90) | 64% | R$ 10,00 | **R$ 35,00** | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
 | `L065` | 27 | Praticamente Inofensiva | Douglas Adams | R$ 12,00 a R$ 49,00 | R$ 15,50 | 16 | — | R$ 48,43 (Amazon; preço de capa R$ 59,90) | 32% | R$ 10,00 | **R$ 35,00** | Faz parte da coleção embalada do Mochileiro: veja a seção própria. |
-| `L066` | 109 | One Direction: Uma Biografia | A confirmar | — | — | — | — | — | — | — | — | Há várias biografias da banda; mande a foto. Na fila da pesquisa. |
-| `L067` | 45 | Memórias de um Sargento de Milícias | Manuel Antônio de Almeida | R$ 9,00 a R$ 36,00 | R$ 16,00 | 43 | — | R$ 14,17 (Magazine Luiza (via Buscapé)) | 113% | R$ 10,00 | — |  |
-| `L068` | 43 | O Cortiço | Aluísio Azevedo | R$ 9,00 a R$ 45,00 | R$ 20,00 | 39 | — | R$ 22,16 (Magazine Luiza (via Buscapé)) | 90% | R$ 15,00 | — |  |
-| `L069` | 42 | Vidas Secas | Graciliano Ramos | R$ 9,00 a R$ 39,00 | R$ 18,50 | 36 | — | R$ 16,92 (Magazine Luiza, Americanas (via Buscapé)) | 109% | R$ 15,00 | — |  |
-| `L070` | 96 | O Menino Maluquinho | Ziraldo | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L071` | 16 | Onze Minutos | Paulo Coelho | R$ 9,00 a R$ 49,00 | R$ 15,00 | 41 | — | — | — | R$ 10,00 | — |  |
-| `L072` | 97 | Dias Gomes — O Pagador de Promessas | Dias Gomes | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L073` | 98 | Triste Fim de Policarpo Quaresma | Lima Barreto | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L066` | 109 | One Direction: Uma Biografia | A confirmar | — | — | — | — | R$ 52,72 (LEITURA (Mercado Livre, loja oficial, conferir)) | — | — | — | Há várias biografias da banda; mande a foto. Na fila da pesquisa. |
+| `L067` | 45 | Memórias de um Sargento de Milícias | Manuel Antônio de Almeida | R$ 9,00 a R$ 36,00 | R$ 16,00 | 43 | — | R$ 8,01 (A PAGINA (Mercado Livre, loja oficial)) | 200% | R$ 10,00 | — |  |
+| `L068` | 43 | O Cortiço | Aluísio Azevedo | R$ 9,00 a R$ 45,00 | R$ 20,00 | 39 | — | R$ 18,00 (Penkall (Mercado Livre, loja oficial)) | 111% | R$ 15,00 | — |  |
+| `L069` | 42 | Vidas Secas | Graciliano Ramos | R$ 9,00 a R$ 39,00 | R$ 18,50 | 36 | — | R$ 12,44 (Vitrola (Mercado Livre, loja oficial)) | 149% | R$ 15,00 | — |  |
+| `L070` | 96 | O Menino Maluquinho | Ziraldo | — | — | — | — | R$ 29,90 (Poltrona Magica (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L071` | 16 | Onze Minutos | Paulo Coelho | R$ 9,00 a R$ 49,00 | R$ 15,00 | 41 | — | R$ 65,00 (LEITURA (Mercado Livre, loja oficial)) | 23% | R$ 10,00 | — |  |
+| `L072` | 97 | Dias Gomes — O Pagador de Promessas | Dias Gomes | — | — | — | — | R$ 41,48 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L073` | 98 | Triste Fim de Policarpo Quaresma | Lima Barreto | — | — | — | — | R$ 19,00 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
 | `L074` | 106 | Amores de Azavedo | Lira dos Vinte Anos | — | — | — | — | — | — | — | — | Título no acervo parece errado ("Amores de Azavedo"); pesquisado como Lira dos Vinte Anos. Na fila da pesquisa. |
-| `L075` | 99 | A Rosa do Povo | Carlos Drummond de Andrade | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L075` | 99 | A Rosa do Povo | Carlos Drummond de Andrade | — | — | — | — | R$ 69,90 (Livraria Martins Fontes (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
 | `L076` | 112 | Sócrates | A confirmar | — | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
-| `L077` | 44 | Graciliano Ramos — São Bernardo | Graciliano Ramos | R$ 9,00 a R$ 80,00 | R$ 18,50 | 42 | — | R$ 18,43 (Magazine Luiza (via Buscapé)) | 100% | R$ 15,00 | — |  |
-| `L078` | 82 | O Diário de Anne Frank | Anne Frank | R$ 9,00 a R$ 70,00 | R$ 21,50 | 42 | — | — | — | R$ 15,00 | — |  |
-| `L079` | 84 | Hannibal | Thomas Harris | R$ 10,00 a R$ 41,00 | R$ 20,00 | 8 | — | — | — | R$ 15,00 | — |  |
-| `L080` | 83 | O Silêncio dos Inocentes | Thomas Harris | R$ 13,00 a R$ 89,00 | R$ 19,50 | 12 | — | — | — | R$ 15,00 | — |  |
+| `L077` | 44 | Graciliano Ramos — São Bernardo | Graciliano Ramos | R$ 9,00 a R$ 80,00 | R$ 18,50 | 42 | — | R$ 19,00 (Cia da Paz (Mercado Livre, loja oficial)) | 97% | R$ 15,00 | — |  |
+| `L078` | 82 | O Diário de Anne Frank | Anne Frank | R$ 9,00 a R$ 70,00 | R$ 21,50 | 42 | — | R$ 19,00 (Cia da Paz (Mercado Livre, loja oficial)) | 113% | R$ 15,00 | — |  |
+| `L079` | 84 | Hannibal | Thomas Harris | R$ 10,00 a R$ 41,00 | R$ 20,00 | 8 | — | R$ 46,15 (Record (Mercado Livre, loja oficial)) | 43% | R$ 15,00 | — |  |
+| `L080` | 83 | O Silêncio dos Inocentes | Thomas Harris | R$ 13,00 a R$ 89,00 | R$ 19,50 | 12 | — | R$ 56,11 (LEITURA (Mercado Livre, loja oficial)) | 35% | R$ 15,00 | — |  |
 | `L081` | 14 | Sushi | Marian Keyes | R$ 9,00 a R$ 70,00 | R$ 17,00 | 39 | — | R$ 49,90 (Magazine Luiza (via Buscapé)) | 34% | R$ 10,00 | — |  |
-| `L082` | 85 | Marley & Eu | John Grogan | — | — | 0 | — | — | — | — | — | A busca no Enjoei não reconheceu o título ("Marley & Eu"); pesquisar de novo como "Marley e Eu". |
-| `L083` | 60 | Harry Potter e a Pedra Filosofal | J. K. Rowling | R$ 15,00 a R$ 129,00 | R$ 28,00 | 42 | — | — | — | R$ 20,00 | — | O preço de loja do Buscapé (R$ 236) foi descartado: parece ser a edição ilustrada. |
-| `L084` | 61 | Harry Potter e a Câmara Secreta | J. K. Rowling | R$ 20,00 a R$ 69,00 | R$ 32,00 | 39 | — | — | — | R$ 25,00 | — | O preço de loja do Buscapé (R$ 244) foi descartado: parece ser a edição ilustrada. |
-| `L085` | 62 | Harry Potter e o Prisioneiro de Azkaban | J. K. Rowling | R$ 14,00 a R$ 122,00 | R$ 32,00 | 45 | — | R$ 56,97 (Magazine Luiza, Americanas (via Buscapé)) | 56% | R$ 25,00 | — |  |
-| `L086` | 63 | Harry Potter e o Cálice de Fogo | J. K. Rowling | R$ 19,00 a R$ 100,00 | R$ 35,00 | 45 | — | R$ 88,91 (Magazine Luiza (via Buscapé)) | 39% | R$ 25,00 | — |  |
+| `L082` | 85 | Marley & Eu | John Grogan | — | — | 0 | — | R$ 37,18 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | A busca no Enjoei não reconheceu o título ("Marley & Eu"); pesquisar de novo como "Marley e Eu". |
+| `L083` | 60 | Harry Potter e a Pedra Filosofal | J. K. Rowling | R$ 15,00 a R$ 129,00 | R$ 28,00 | 42 | — | R$ 40,35 (LEITURA (Mercado Livre, loja oficial)) | 69% | R$ 20,00 | — | O preço de loja do Buscapé (R$ 236) foi descartado: parece ser a edição ilustrada. |
+| `L084` | 61 | Harry Potter e a Câmara Secreta | J. K. Rowling | R$ 20,00 a R$ 69,00 | R$ 32,00 | 39 | — | R$ 47,62 (LEITURA (Mercado Livre, loja oficial)) | 67% | R$ 25,00 | — | O preço de loja do Buscapé (R$ 244) foi descartado: parece ser a edição ilustrada. |
+| `L085` | 62 | Harry Potter e o Prisioneiro de Azkaban | J. K. Rowling | R$ 14,00 a R$ 122,00 | R$ 32,00 | 45 | — | R$ 42,47 (Rocco (Mercado Livre, loja oficial)) | 75% | R$ 25,00 | — |  |
+| `L086` | 63 | Harry Potter e o Cálice de Fogo | J. K. Rowling | R$ 19,00 a R$ 100,00 | R$ 35,00 | 45 | — | R$ 60,28 (Rocco (Mercado Livre, loja oficial)) | 58% | R$ 25,00 | — |  |
 | `L087` | 113 | Mitologia | A confirmar | — | — | — | — | — | — | — | — | Título a confirmar: não pesquisado. Mande a foto. Na fila da pesquisa. |
 | `L088` | 15 | Tem Alguém Aí? | Marian Keyes | R$ 9,00 a R$ 52,00 | R$ 21,00 | 45 | — | R$ 22,00 (Magazine Luiza (via Buscapé)) | 95% | R$ 15,00 | — |  |
-| `L089` | 21 | Noites de Tormenta | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 14,50 | 38 | — | — | — | R$ 10,00 | — |  |
+| `L089` | 21 | Noites de Tormenta | Nicholas Sparks | R$ 9,00 a R$ 35,00 | R$ 14,50 | 38 | — | R$ 63,05 (LEITURA (Mercado Livre, loja oficial)) | 23% | R$ 10,00 | — |  |
 | `L090` | 22 | Homem de Sorte | Nicholas Sparks | R$ 9,00 a R$ 45,00 | R$ 18,00 | 44 | — | — | — | R$ 15,00 | — |  |
 | `L091` | 86 | Água para Elefantes | Sara Gruen | R$ 10,00 a R$ 37,00 | R$ 18,00 | 46 | — | — | — | R$ 15,00 | — |  |
 | `L092` | 88 | O País do Carnaval | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L093` | 46 | Capitães da Areia | Jorge Amado | R$ 15,00 a R$ 85,00 | R$ 30,00 | 35 | — | R$ 53,79 (Magazine Luiza (via Buscapé)) | 56% | R$ 25,00 | — |  |
-| `L094` | 89 | Tenda dos Milagres | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L095` | 90 | Jubiabá | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L096` | 91 | Pastores da Noite | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L097` | 92 | Seara Vermelha | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L098` | 93 | Mar Morto | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L099` | 94 | São Jorge dos Ilhéus | Jorge Amado | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L100` | 101 | Coração de Vidro e O Palácio Japonês | José Mauro de Vasconcelos | — | — | — | — | — | — | — | — | Pesquisado só "Coração de Vidro"; confirme se é a edição com O Palácio Japonês. Na fila da pesquisa. |
+| `L093` | 46 | Capitães da Areia | Jorge Amado | R$ 15,00 a R$ 85,00 | R$ 30,00 | 35 | — | R$ 42,62 (Mercado Livre (Mercado Livre, loja oficial)) | 70% | R$ 25,00 | — |  |
+| `L094` | 89 | Tenda dos Milagres | Jorge Amado | — | — | — | — | R$ 63,05 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L095` | 90 | Jubiabá | Jorge Amado | — | — | — | — | R$ 78,03 (Mercado Livre (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L096` | 91 | Pastores da Noite | Jorge Amado | — | — | — | — | R$ 78,20 (Cliquebooks (Mercado Livre, loja oficial, conferir)) | — | — | — | Na fila da pesquisa. |
+| `L097` | 92 | Seara Vermelha | Jorge Amado | — | — | — | — | R$ 57,83 (Mercado Livre (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L098` | 93 | Mar Morto | Jorge Amado | — | — | — | — | R$ 55,64 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L099` | 94 | São Jorge dos Ilhéus | Jorge Amado | — | — | — | — | R$ 73,19 (Mercado Livre (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L100` | 101 | Coração de Vidro e O Palácio Japonês | José Mauro de Vasconcelos | — | — | — | — | R$ 40,81 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | Pesquisado só "Coração de Vidro"; confirme se é a edição com O Palácio Japonês. Na fila da pesquisa. |
 | `L101` | 102 | Um Doce Olhar | José Mauro de Vasconcelos | — | — | — | — | — | — | — | — | Pesquisado como "Doce Olhar". Na fila da pesquisa. |
-| `L102` | 52 | O Trono de Fogo | Rick Riordan | R$ 14,00 a R$ 60,00 | R$ 28,00 | 21 | — | R$ 77,76 (Magazine Luiza (via Buscapé)) | 36% | R$ 20,00 | — |  |
-| `L103` | 53 | A Sombra da Serpente | Rick Riordan | R$ 20,00 a R$ 50,00 | R$ 35,00 | 7 | — | R$ 77,76 (Magazine Luiza (via Buscapé)) | 45% | R$ 25,00 | — |  |
+| `L102` | 52 | O Trono de Fogo | Rick Riordan | R$ 14,00 a R$ 60,00 | R$ 28,00 | 21 | — | R$ 58,55 (Intrinseca (Mercado Livre, loja oficial)) | 48% | R$ 20,00 | — |  |
+| `L103` | 53 | A Sombra da Serpente | Rick Riordan | R$ 20,00 a R$ 50,00 | R$ 35,00 | 7 | — | R$ 61,09 (Intrinseca (Mercado Livre, loja oficial)) | 57% | R$ 25,00 | — |  |
 | `L104` | 76 | A Maldição do Tigre | Colleen Houck | R$ 10,00 a R$ 65,00 | R$ 21,50 | 34 | — | — | — | R$ 15,00 | — | Confirme qual volume da saga. |
 | `L105` | 103 | Shada | Gareth Roberts | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L106` | 100 | Contos de Imaginação e Mistério | Edgar Allan Poe | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
-| `L107` | 104 | O Harém de Kadafi | Annick Cojean | — | — | — | — | — | — | — | — | Na fila da pesquisa. |
+| `L106` | 100 | Contos de Imaginação e Mistério | Edgar Allan Poe | — | — | — | — | R$ 62,59 (LEITURA (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
+| `L107` | 104 | O Harém de Kadafi | Annick Cojean | — | — | — | — | R$ 48,88 (Record (Mercado Livre, loja oficial)) | — | — | — | Na fila da pesquisa. |
 | `L108` | 57 | Crescendo | Becca Fitzpatrick | R$ 13,00 a R$ 40,00 | R$ 24,00 | 16 | — | — | — | R$ 20,00 | — |  |
-| `L109` | 58 | Silêncio | Becca Fitzpatrick | R$ 11,00 a R$ 45,00 | R$ 26,00 | 18 | — | — | — | R$ 20,00 | — |  |
+| `L109` | 58 | Silêncio | Becca Fitzpatrick | R$ 11,00 a R$ 45,00 | R$ 26,00 | 18 | — | R$ 24,02 (LEITURA (Mercado Livre, loja oficial, conferir)) | 108% | R$ 20,00 | — |  |
 | `L110` | 59 | Finale | Becca Fitzpatrick | — | — | — | — | — | — | — | — | Só 1 anúncio no Enjoei (R$ 300), fora da curva: sem referência confiável de usado. Na fila da pesquisa. |
 | `L111` | 3 | Sussurro | Becca Fitzpatrick | R$ 10,00 a R$ 55,00 | R$ 22,00 | 29 | — | — | — | R$ 15,00 | — |  |
-| `L112` | 47 | O Herói Perdido | Rick Riordan | R$ 15,00 a R$ 85,00 | R$ 25,00 | 43 | — | R$ 69,11 (Magazine Luiza (via Buscapé)) | 36% | R$ 20,00 | — |  |
-| `L113` | 48 | O Filho de Netuno | Rick Riordan | R$ 17,00 a R$ 60,00 | R$ 30,00 | 30 | — | R$ 71,11 (Magazine Luiza (via Buscapé)) | 42% | R$ 25,00 | — |  |
-| `L114` | 49 | A Marca de Atena | Rick Riordan | R$ 18,00 a R$ 85,00 | R$ 30,00 | 26 | — | R$ 69,11 (Magazine Luiza (via Buscapé)) | 43% | R$ 25,00 | — |  |
-| `L115` | 51 | O Sangue do Olimpo | Rick Riordan | R$ 21,00 a R$ 85,00 | R$ 30,50 | 8 | — | R$ 69,11 (Magazine Luiza (via Buscapé)) | 44% | R$ 25,00 | — |  |
+| `L112` | 47 | O Herói Perdido | Rick Riordan | R$ 15,00 a R$ 85,00 | R$ 25,00 | 43 | — | R$ 62,84 (LEITURA (Mercado Livre, loja oficial)) | 40% | R$ 20,00 | — |  |
+| `L113` | 48 | O Filho de Netuno | Rick Riordan | R$ 17,00 a R$ 60,00 | R$ 30,00 | 30 | — | R$ 63,92 (Intrinseca (Mercado Livre, loja oficial)) | 47% | R$ 25,00 | — |  |
+| `L114` | 49 | A Marca de Atena | Rick Riordan | R$ 18,00 a R$ 85,00 | R$ 30,00 | 26 | — | R$ 64,73 (LEITURA (Mercado Livre, loja oficial)) | 46% | R$ 25,00 | — |  |
+| `L115` | 51 | O Sangue do Olimpo | Rick Riordan | R$ 21,00 a R$ 85,00 | R$ 30,50 | 8 | — | R$ 63,71 (LEITURA (Mercado Livre, loja oficial)) | 48% | R$ 25,00 | — |  |
 | `L116` | 32 | Cidade dos Ossos | Cassandra Clare | R$ 9,00 a R$ 45,00 | R$ 21,00 | 37 | — | R$ 55,90 (Amazon; preço de capa R$ 79,90) | 38% | R$ 15,00 | — |  |
 | `L117` | 33 | Cidade das Cinzas | Cassandra Clare | R$ 10,00 a R$ 42,00 | R$ 20,00 | 36 | — | R$ 49,00 (Amazon) | 41% | R$ 15,00 | — |  |
 | `L118` | 34 | Cidade de Vidro | Cassandra Clare | R$ 9,00 a R$ 40,00 | R$ 22,00 | 40 | — | R$ 53,10 (Amazon; preço de capa R$ 79,90) | 41% | R$ 15,00 | — |  |
 | `L119` | 35 | Cidade dos Anjos Caídos | Cassandra Clare | R$ 15,00 a R$ 40,00 | R$ 24,50 | 22 | — | R$ 71,12 (Amazon; preço de capa R$ 79,90) | 34% | R$ 20,00 | — |  |
 | `L120` | 36 | Cidade das Almas Perdidas | Cassandra Clare | R$ 15,00 a R$ 50,00 | R$ 25,50 | 22 | — | R$ 55,30 (Amazon; preço de capa R$ 89,90) | 46% | R$ 20,00 | — |  |
 | `L121` | 37 | Cidade do Fogo Celestial | Cassandra Clare | R$ 15,00 a R$ 85,00 | R$ 32,00 | 14 | — | R$ 69,43 (Amazon; preço de capa R$ 89,90) | 46% | R$ 25,00 | — |  |
-| `L122` | 7 | O Ladrão de Raios | Rick Riordan | R$ 15,00 a R$ 125,00 | R$ 27,00 | 41 | — | — | — | R$ 20,00 | — |  |
-| `L123` | 8 | O Mar de Monstros | Rick Riordan | R$ 10,00 a R$ 61,00 | R$ 25,00 | 40 | — | — | — | R$ 20,00 | — |  |
-| `L124` | 9 | A Maldição do Titã | Rick Riordan | R$ 15,00 a R$ 65,00 | R$ 26,00 | 16 | — | — | — | R$ 20,00 | — |  |
-| `L125` | 10 | A Batalha do Labirinto | Rick Riordan | R$ 27,00 a R$ 54,00 | R$ 50,00 | 3 | — | — | — | R$ 40,00 | — |  |
-| `L126` | 11 | O Último Olimpiano | Rick Riordan | R$ 29,00 | R$ 29,00 | 1 | — | — | — | R$ 20,00 | — |  |
+| `L122` | 7 | O Ladrão de Raios | Rick Riordan | R$ 15,00 a R$ 125,00 | R$ 27,00 | 41 | — | R$ 50,15 (Intrinseca (Mercado Livre, loja oficial)) | 54% | R$ 20,00 | — |  |
+| `L123` | 8 | O Mar de Monstros | Rick Riordan | R$ 10,00 a R$ 61,00 | R$ 25,00 | 40 | — | R$ 44,52 (Intrinseca (Mercado Livre, loja oficial)) | 56% | R$ 20,00 | — |  |
+| `L124` | 9 | A Maldição do Titã | Rick Riordan | R$ 15,00 a R$ 65,00 | R$ 26,00 | 16 | — | R$ 54,71 (LEITURA (Mercado Livre, loja oficial)) | 48% | R$ 20,00 | — |  |
+| `L125` | 10 | A Batalha do Labirinto | Rick Riordan | R$ 27,00 a R$ 54,00 | R$ 50,00 | 3 | — | R$ 53,85 (LEITURA (Mercado Livre, loja oficial)) | 93% | R$ 40,00 | — |  |
+| `L126` | 11 | O Último Olimpiano | Rick Riordan | R$ 29,00 | R$ 29,00 | 1 | — | R$ 46,80 (Intrinseca (Mercado Livre, loja oficial)) | 62% | R$ 20,00 | — |  |
