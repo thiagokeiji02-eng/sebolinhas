@@ -2,8 +2,8 @@
 
 Visão concisa. Para regras e convenções, veja `AGENTS.md`; para o andamento, `docs/STATUS.md`.
 
-> **22/12/2026:** este arquivo já descreve o pacote 2 da auditoria (venda de ponta a ponta). Se o `docs/STATUS.md`
-> ainda marcar o pacote 2 como `[~]`, o código e o SQL dele não estão no ar.
+> **22/12/2026:** este arquivo descreve o código do pacote 2 da auditoria (venda de ponta a ponta), publicado em
+> 22/12 e com o SQL já rodado no Supabase (veja `docs/STATUS.md`).
 
 ## Visão geral
 Um único app **Next.js 16 (App Router, `cacheComponents`)**, publicado na Vercel. As páginas são
