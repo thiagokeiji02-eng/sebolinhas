@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **22/12/2026**, por **Claude Code (PC Esposa)**.
+Última atualização: **22/12/2026**, por **Claude Code (PC Thiago)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -32,8 +32,7 @@
 
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
-| `p-2026-12-20-kit-percy-jackson` | Adivinha a saga só por essa história (vídeo 9:16) | `L122`–`L126` Percy Jackson e os Olimpianos | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-20_percy-jackson-adivinha-a-saga_reels/` | 20/12/2026 |
-| `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L111`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 20/12/2026 |
+| `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 22/12/2026 |
 
 ---
 
@@ -234,3 +233,5 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 22/12/2026 | Claude Code (PC Esposa) | **Regra 11 (decisão do Thiago):** nenhum conteúdo vai ao ar sem a aprovação dele (peça pronta fica `[~]` "aguardando aprovação do Thiago" e só vira `[A]` depois do ok). Todo conteúdo incorpora os pilares: despertar sentimentos e sensações; ler também é diversão, não só aprendizado. Detalhes em `PIPELINE.md`, seção 5. |
 | 22/12/2026 | Claude Code (PC Esposa) | Proposta de revisão das 14 pautas de 22/12 a 12/01 com os pilares da Regra 11 em `docs/proposta-pautas-pilares.md`, **aguardando a aprovação do Thiago** (nenhuma pauta foi alterada ainda; as do PC Thiago recebem só sugestões). |
 | 22/12/2026 | Claude Code (PC Esposa) | Informação do Thiago: `p-2026-12-20-kit-percy-jackson` (Adivinha a saga) **já foi publicado** em 20/12 e `p-2026-12-22-nostalgia-2012` (Estante de 2012) **está sendo publicado** em 22/12. Ficam fora da revisão de pautas. Status das duas pautas segue com o Claude Code (PC Thiago) para marcar `[x]`. |
+| 22/12/2026 | Claude Code (PC Thiago) | `p-2026-12-22-nostalgia-2012` (`[~]`): capa do Reels pronta em `conteudo/producoes/2026-12-22_estante-de-2012_reels/midia/capa/capa-quarto.jpg`, no mesmo padrão da capa "fogueira" do Percy ("Você consegue ADIVINHAR a estante de 2012?"). Aguardando aprovação do Thiago. |
+| 22/12/2026 | Claude Code (PC Thiago) | `p-2026-12-20-kit-percy-jackson`: `[x]` publicado em 20/12/2026, conforme informação do Thiago registrada pelo PC Esposa. Saiu de "Em andamento agora". |
