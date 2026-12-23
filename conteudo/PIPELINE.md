@@ -71,3 +71,21 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
      | Coluna dos botões | x > 960, de y 900 para baixo | Nada importante |
      O fechamento (logo, @sebolinhas_, CTA) também fica entre 480 e 1420. Guia: `conteudo/biblioteca/guia-layout-9x16.jpg`. Toda prévia é conferida com o guia por cima antes de ir ao Thiago.
    - **Sugestão antes do render:** qualquer adaptação ou mudança de estilo é proposta ao Thiago e só entra depois do ok dele, antes de renderizar prévias, frames de teste ou o vídeo.
+
+---
+
+## 5. Linha editorial e aprovação (regra do Thiago, 22/12/2026; Regra 11 do `AGENTS.md`)
+
+**Aprovação antes de publicar:** todo conteúdo planejado (vídeo, carrossel, post, legenda, stories ou texto do site) só é publicado depois que o Thiago aprovar. Enquanto espera, a peça fica `[~]` em `conteudo/LISTA-CONTEUDO.md` com a nota "aguardando aprovação do Thiago" e só passa a `[A]` (agendado) depois do ok; nenhum agente publica ou agenda sem ele.
+
+**Pilares que todo conteúdo incorpora:**
+
+1. **A intenção do livro para o leitor: despertar sentimentos e sensações.** Mostrar o que o livro faz a pessoa sentir (o arrepio, a saudade, a risada, o frio na barriga, o coração apertado), e não só resumir a história. Perguntas que ajudam: o que o leitor vai sentir na primeira página? Qual cena ele não esquece?
+2. **Por que a leitura é importante, não só para aprender, mas como diversão.** Ler também é entretenimento, como uma série ou um filme. O tom convida a ler por prazer: nada de cara de obrigação, de lição ou de "leitura obrigatória".
+
+**Como aplicar em cada peça (checklist antes de mandar para aprovação):**
+- O gancho ou a legenda citam uma sensação que o livro provoca?
+- A peça trata a leitura como diversão (e não como dever)?
+- Está na lista como `[~]` "aguardando aprovação do Thiago" (e não `[A]`, que é agendado)?
+
+*Novos pilares sugeridos pelo Thiago entram aqui e na Regra 11 do `AGENTS.md`.*

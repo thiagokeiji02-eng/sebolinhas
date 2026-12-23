@@ -232,6 +232,19 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
       parte e siga a identidade.
     - **Mudança só com aprovação:** se parecer necessário adaptar ou alterar o estilo, apresente a
       sugestão ao Thiago e espere o ok **antes** de renderizar prévias, frames de teste ou o vídeo.
+11. **Linha editorial e aprovação de todo conteúdo (decidida pelo Thiago em 22/12/2026).** Vale para
+    todo conteúdo da sebolinhas (vídeos, carrosséis, posts, legendas, stories e textos do site), em
+    qualquer agente e computador. Detalhes em `conteudo/PIPELINE.md` (seção 5).
+    - **Nada vai ao ar sem aprovação:** todo conteúdo planejado precisa ser aprovado pelo Thiago
+      antes de ser publicado no site ou nas redes. Em `conteudo/LISTA-CONTEUDO.md`, a peça pronta
+      fica `[~]` com a nota "aguardando aprovação do Thiago" e só passa a `[A]` (agendado) depois
+      do ok dele.
+    - **Pilares que todo conteúdo incorpora:**
+      1. **A intenção do livro para o leitor:** despertar sentimentos e sensações. O conteúdo mostra
+         o que o livro faz a pessoa sentir (medo, saudade, riso, frio na barriga), não só a história.
+      2. **Por que ler importa:** a leitura não é só para aprender; é também diversão. O tom convida
+         a ler por prazer, sem cara de obrigação ou de aula.
+    - O Thiago pode acrescentar novos pilares; eles entram nesta lista e na seção 5 do `PIPELINE.md`.
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de
