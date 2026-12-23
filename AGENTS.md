@@ -245,6 +245,10 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
       2. **Por que ler importa:** a leitura não é só para aprender; é também diversão. O tom convida
          a ler por prazer, sem cara de obrigação ou de aula.
     - O Thiago pode acrescentar novos pilares; eles entram nesta lista e na seção 5 do `PIPELINE.md`.
+    - **Por enquanto, nada gravado (decisão do Thiago em 22/12/2026):** o Thiago ainda não está com
+      os livros, então todo conteúdo é produzido digitalmente pelos agentes (vídeo animado em código
+      pela Regra 10, carrossel e post desenhados em código, stories digitais). Nenhuma pauta pode
+      depender de filmar ou fotografar os exemplares. Conteúdo gravado só quando o Thiago pedir, à parte.
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de

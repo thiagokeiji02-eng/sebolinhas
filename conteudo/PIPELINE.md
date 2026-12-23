@@ -89,3 +89,9 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 - Está na lista como `[~]` "aguardando aprovação do Thiago" (e não `[A]`, que é agendado)?
 
 *Novos pilares sugeridos pelo Thiago entram aqui e na Regra 11 do `AGENTS.md`.*
+
+**Por enquanto, só conteúdo digital (decisão do Thiago em 22/12/2026):** o Thiago ainda não está com os livros. Nenhuma pauta depende de gravar vídeo ou fotografar exemplar; tudo é feito pelos agentes:
+- **Vídeo (Reels/TikTok):** animação 2.5D em código (Regra 10), com lombadas e capas desenhadas em código; a capa provisória por IA só no fechamento.
+- **Carrossel e post de citação:** desenhados em código (HTML/SVG exportado em PNG) com a identidade da marca; capas provisórias por IA permitidas pelo item 4 enquanto não houver foto oficial.
+- **Stories:** enquetes e caixinhas digitais.
+- **Conteúdo gravado** (ASMR, bastidores, tour real, livro na mão) só quando o Thiago pedir, à parte.
