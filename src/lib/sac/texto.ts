@@ -55,7 +55,7 @@ function distancia(a: string, b: string): number {
 /** Palavras reais que ficam a um erro de um gatilho e não devem disparar nada. */
 const PARECIDAS_DEMAIS = new Set([
   "frente", "certo", "perto", "carta", "porta", "conta", "toca", "troco", "pessoal", "suporta", "operadora",
-  "tocar", "vende", "vendem", "segura", "aguardar", "professor", "promessas", "casamento", "algum",
+  "tocar", "vende", "vendem", "abre", "abri", "abriu", "segura", "aguardar", "professor", "promessas", "casamento", "algum",
 ]);
 
 /**

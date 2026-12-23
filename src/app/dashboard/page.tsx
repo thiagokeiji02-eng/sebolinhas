@@ -19,10 +19,11 @@ export default function VisaoGeral() {
     <>
       {/* A faixa vem antes do cabeçalho: no celular, os botões dele ficariam acima do aviso. */}
       <FaixaExemplo>
-        Os números e as listas desta tela são inventados, só para mostrar como ela vai ficar. Os dados de
-        verdade estão em{" "}
+        Só a lista &quot;Pedidos para resolver&quot; é de verdade. Os outros números, alertas e listas desta tela são
+        inventados, para mostrar como ela vai ficar. Os dados de verdade estão em{" "}
         <span className="faixa-exemplo__links">
-          <Link href="/dashboard/acervo">Acervo</Link>, <Link href="/dashboard/conteudo">Conteúdo</Link> e{" "}
+          <Link href="/dashboard/pedidos">Pedidos</Link>, <Link href="/dashboard/acervo">Acervo</Link>,{" "}
+          <Link href="/dashboard/conteudo">Conteúdo</Link> e{" "}
           <Link href="/dashboard/procuram-se">Procuram-se</Link>.
         </span>
       </FaixaExemplo>

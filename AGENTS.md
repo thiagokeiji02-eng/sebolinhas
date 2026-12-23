@@ -26,7 +26,7 @@ Estado atual: **site no ar, com backend parcial.** A loja é pública; só o `/d
   e perfis da equipe.
 - **No servidor do app (`src/app/api/`):** frete (Melhor Envio) e pagamento (Mercado Pago), este ainda
   em testes.
-- **Ainda sem dados reais:** as telas Visão geral e Pedidos usam exemplos de `src/data/`; Clientes e
+- **Ainda sem dados reais:** a Visão geral usa exemplos de `src/data/` (menos o cartão de pedidos); Clientes e
   Relatórios estão vazias; as conversas do SAC ficam no `localStorage` e só sincronizam no mesmo
   navegador.
 - **Publicação:** Vercel, a cada push na `marca-sebolinhas`.
@@ -271,3 +271,7 @@ Copie `.env.example` para `.env.local`. Nunca versione valores reais.
 | Nome | Uso |
 |---|---|
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Opcional. ID do cliente OAuth do Google para sincronizar a tela Conteúdo com o Google Agenda. |
+| `EMAIL_LOJA_USUARIO`, `EMAIL_LOJA_SENHA_APP` | Gmail da loja e a senha de app que mandam os e-mails dos pedidos. Sem elas, os e-mails ficam na fila. |
+| `AVISO_EMAILS` | Quem da equipe recebe "Venda nova" e os alertas, separados por vírgula. |
+| `SITE_URL` | Endereço público usado nos links dos e-mails. |
+| `CRON_SECRET` | Protege a conferência diária dos pagamentos (`vercel.json`). |

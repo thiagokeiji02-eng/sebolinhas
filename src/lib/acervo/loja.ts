@@ -5,14 +5,17 @@ import { HOJE, type Livro as LivroPainel } from "@/data/dashboard";
 import { type Livro as LivroSite } from "@/data/livros";
 import { obterClienteNavegador } from "@/lib/supabase/cliente";
 import { supabaseConfigurado } from "@/lib/supabase/config";
+import { autorConhecido } from "@/lib/autor";
 import {
   bancoParaLivroPainel,
   bancoParaLivroSite,
   categoriaParaGenero,
   conservacaoDeEstado,
+  pedidoDoLivro,
   registrosExemploBanco,
   type RegistroLivroBanco,
 } from "./adaptador";
+import { comLimite, comStatus, foiRecusado } from "./limite";
 
 export type DadosFormularioLivro = {
   id?: string;
@@ -35,6 +38,94 @@ export type DadosFormularioLivro = {
   observacoes?: string | null;
 };
 
+/** Campos do formulário que a edição pode mudar (gênero e conservação acompanham categoria e estado). */
+export type CampoLivro = Exclude<keyof DadosFormularioLivro, "id" | "genero">;
+export type MudancasLivro = Partial<Pick<RegistroLivroBanco, CampoLivro>>;
+
+/** Outra pessoa mudou os mesmos campos desde que o livro foi aberto. Nada foi gravado. */
+export class ConflitoLivro extends Error {
+  constructor(
+    readonly atual: RegistroLivroBanco,
+    readonly campos: CampoLivro[],
+  ) {
+    super("O livro mudou durante a edição.");
+  }
+}
+
+/** O livro está num pedido do site: preço, situação e exclusão ficam travados. */
+export class LivroDePedido extends Error {
+  constructor(readonly codigo: string) {
+    super(`Livro do pedido ${codigo}.`);
+  }
+}
+
+/** O livro foi excluído por outra pessoa durante a edição. */
+export class LivroExcluido extends Error {
+  constructor() {
+    super("O livro foi excluído.");
+  }
+}
+
+/** Todos os campos do formulário. */
+export const CAMPOS_LIVRO: CampoLivro[] = [
+  "titulo",
+  "autor",
+  "editora",
+  "ano",
+  "categoria",
+  "idade",
+  "estado",
+  "preco",
+  "situacao",
+  "entrada",
+  "tem_foto",
+  "capa_url",
+  "reserva_ate",
+  "reservado_para",
+  "observacoes",
+];
+
+const CAMPOS_TRAVADOS: CampoLivro[] = ["preco", "situacao", "reserva_ate", "reservado_para"];
+
+function traduzirErro(erro: { message?: string }, status: number): unknown {
+  const codigo = /livro_de_pedido:(SB-\d+)/.exec(erro.message ?? "")?.[1];
+  return codigo ? new LivroDePedido(codigo) : comStatus(erro, status);
+}
+
+/** O mesmo valor num campo do livro. Autor vazio, "A definir" e o antigo "A confirmar" são a mesma coisa. */
+function mesmoValor(c: CampoLivro, a: MudancasLivro, b: MudancasLivro): boolean {
+  return c === "autor" ? autorConhecido(a.autor) === autorConhecido(b.autor) : a[c] === b[c];
+}
+
+/** Junta o que a pessoa mudou com o que está no banco agora e devolve só o que falta gravar. */
+function conciliar(
+  base: RegistroLivroBanco,
+  atual: RegistroLivroBanco,
+  mudancas: MudancasLivro,
+): Partial<RegistroLivroBanco> {
+  const campos = (Object.keys(mudancas) as CampoLivro[]).filter((c) => !mesmoValor(c, mudancas, atual));
+  const codigo = pedidoDoLivro(atual.reservado_para);
+  if (codigo && campos.some((c) => CAMPOS_TRAVADOS.includes(c))) throw new LivroDePedido(codigo);
+
+  const conflitos = campos.filter((c) => !mesmoValor(c, atual, base));
+  // Mudou os dados de uma reserva que não existe mais: a divergência é a situação.
+  const mexeuNaReserva = campos.includes("reserva_ate") || campos.includes("reservado_para");
+  if (mexeuNaReserva && !("situacao" in mudancas) && atual.situacao !== "Reservado") {
+    throw new ConflitoLivro(atual, ["situacao", ...conflitos.filter((c) => !c.startsWith("reserva"))]);
+  }
+  if (conflitos.length > 0) throw new ConflitoLivro(atual, conflitos);
+
+  const patch: Partial<RegistroLivroBanco> = {};
+  for (const c of campos) Object.assign(patch, { [c]: mudancas[c] });
+  if (patch.categoria) patch.genero = categoriaParaGenero(patch.categoria);
+  if (patch.estado) patch.conservacao = conservacaoDeEstado(patch.estado);
+  if (patch.situacao && patch.situacao !== "Reservado") {
+    patch.reserva_ate = null;
+    patch.reservado_para = null;
+  }
+  return patch;
+}
+
 type EstadoAcervo = {
   registros: RegistroLivroBanco[];
   carregando: boolean;
@@ -53,10 +144,21 @@ let estado: EstadoAcervo = {
 let carregadoLocal = false;
 let iniciouRemoto = false;
 let carregandoAgora = false;
+let jaConectou = false;
 const ouvintes = new Set<() => void>();
 
 function avisar() {
   ouvintes.forEach((f) => f());
+}
+
+/** Sem internet, falha na hora em vez de deixar o botão em "Salvando..." durante as novas tentativas. */
+function exigirConexao() {
+  if (!navigator.onLine) throw new Error("Sem conexão.");
+}
+
+function trocarRegistro(novo: RegistroLivroBanco) {
+  estado = { ...estado, registros: estado.registros.map((r) => (r.id === novo.id ? novo : r)) };
+  avisar();
 }
 
 function salvarLocal() {
@@ -122,13 +224,13 @@ export async function recarregarAcervo(): Promise<void> {
   }
 
   try {
-    const { data, error } = await supabase
+    const { data, error, status } = await supabase
       .from("livros")
       .select("*")
       .order("entrada", { ascending: false })
       .order("titulo", { ascending: true });
 
-    if (error) throw error;
+    if (error) throw comStatus(error, status);
     const lista = (data ?? []).map((r: Record<string, unknown>) => normalizarRowBanco(r));
     estado = {
       registros: lista,
@@ -141,7 +243,9 @@ export async function recarregarAcervo(): Promise<void> {
     const erroTexto =
       msg.includes("503") || msg.includes("timeout")
         ? "O banco de dados está acordando. Aguarde alguns segundos e tente de novo."
-        : "Não consegui carregar o acervo agora. Confira sua conexão.";
+        : foiRecusado(err)
+          ? "O banco não liberou o acervo. Sua sessão pode ter terminado: recarregue a página e entre de novo se ela pedir."
+          : "Não consegui carregar o acervo agora. Confira sua conexão.";
     estado = { ...estado, carregando: false, erro: erroTexto };
     avisar();
   } finally {
@@ -186,7 +290,12 @@ function iniciarRealtimeAcervo() {
         avisar();
       },
     )
-    .subscribe();
+    .subscribe((situacao: string) => {
+      if (situacao !== "SUBSCRIBED") return;
+      // Voltou depois de cair: o que mudou nesse meio-tempo não chega sozinho.
+      if (jaConectou) void recarregarAcervo();
+      jaConectou = true;
+    });
 }
 
 function assinar(f: () => void) {
@@ -262,8 +371,9 @@ function gerarIdLivro(titulo: string): string {
   return `${slug || "livro"}-${sufixo}`;
 }
 
-function montarRegistro(dados: DadosFormularioLivro, existente?: RegistroLivroBanco): RegistroLivroBanco {
-  const id = dados.id || existente?.id || gerarIdLivro(dados.titulo);
+/** O livro novo como vai para o banco. Com `dados.id`, repete o código de uma tentativa anterior. */
+export function montarRegistro(dados: DadosFormularioLivro): RegistroLivroBanco {
+  const id = dados.id || gerarIdLivro(dados.titulo);
   const genero = categoriaParaGenero(dados.categoria, dados.genero);
   return {
     id,
@@ -273,24 +383,21 @@ function montarRegistro(dados: DadosFormularioLivro, existente?: RegistroLivroBa
     ano: dados.ano && Number.isFinite(dados.ano) && dados.ano > 0 ? Math.round(dados.ano) : null,
     categoria: dados.categoria.trim() || "Romance",
     genero,
-    idade: dados.idade || existente?.idade || "adulto",
+    idade: dados.idade || "adulto",
     estado: dados.estado.trim() || "Bom",
     conservacao: conservacaoDeEstado(dados.estado),
     preco: Number(dados.preco) || 0,
     situacao: dados.situacao,
     entrada: dados.entrada || HOJE,
-    // Campo enviado e vazio = apagar a foto; campo ausente = manter a que já existe.
-    capa_url: "capa_url" in dados ? dados.capa_url?.trim() || null : (existente?.capa_url ?? null),
-    paginas: existente?.paginas?.length
-      ? existente.paginas
-      : [
-          "/livros/paginas-exemplo/esquerda.webp",
-          "/livros/paginas-exemplo/direita.webp",
-          "/livros/paginas-exemplo/esquerda.webp",
-          "/livros/paginas-exemplo/direita.webp",
-        ],
+    capa_url: dados.capa_url?.trim() || null,
+    paginas: [
+      "/livros/paginas-exemplo/esquerda.webp",
+      "/livros/paginas-exemplo/direita.webp",
+      "/livros/paginas-exemplo/esquerda.webp",
+      "/livros/paginas-exemplo/direita.webp",
+    ],
     tem_foto: dados.tem_foto,
-    altura: existente?.altura ?? 0.92,
+    altura: 0.92,
     reserva_ate: dados.situacao === "Reservado" ? dados.reserva_ate || null : null,
     reservado_para: dados.situacao === "Reservado" ? dados.reservado_para?.trim() || null : null,
     observacoes: dados.observacoes?.trim() || null,
@@ -298,8 +405,11 @@ function montarRegistro(dados: DadosFormularioLivro, existente?: RegistroLivroBa
 }
 
 export const acoesAcervo = {
-  async criar(dados: DadosFormularioLivro): Promise<RegistroLivroBanco> {
-    const registro = montarRegistro(dados);
+  /**
+   * Grava um livro novo. `tentativas` são os envios anteriores do mesmo formulário (com o mesmo código) que
+   * ficaram sem resposta: se um deles chegou ao banco, completa aquele livro em vez de criar outro.
+   */
+  async criar(registro: RegistroLivroBanco, tentativas: RegistroLivroBanco[] = []): Promise<RegistroLivroBanco> {
     if (!supabaseConfigurado()) {
       estado = { ...estado, registros: [registro, ...estado.registros] };
       salvarLocal();
@@ -309,14 +419,34 @@ export const acoesAcervo = {
 
     const supabase = obterClienteNavegador();
     if (!supabase) throw new Error("Supabase indisponível.");
-    const { data: userData } = await supabase.auth.getUser();
-    const { data, error } = await supabase
-      .from("livros")
-      .insert({ ...registro, atualizado_por: userData?.user?.id ?? null })
-      .select("*")
-      .single();
+    exigirConexao();
+    const { data, error, status } = await comLimite(async (sinal) => {
+      const { data: userData } = await supabase.auth.getUser();
+      return supabase
+        .from("livros")
+        .insert({ ...registro, atualizado_por: userData?.user?.id ?? null })
+        .select("*")
+        .abortSignal(sinal)
+        .single();
+    });
 
-    if (error) throw error;
+    if (error?.code === "23505" && tentativas.length > 0) {
+      const lido = await comLimite(async (sinal) =>
+        supabase.from("livros").select("*").eq("id", registro.id).abortSignal(sinal).maybeSingle().retry(false),
+      );
+      if (lido.error) throw comStatus(lido.error, lido.status);
+      if (!lido.data) throw new LivroExcluido();
+      const atual = normalizarRowBanco(lido.data as Record<string, unknown>);
+      // O que está no banco e não veio de nenhum envio daqui foi outra pessoa que escreveu: vira conflito.
+      const base = { ...atual };
+      for (const c of CAMPOS_LIVRO) {
+        if (!tentativas.some((t) => mesmoValor(c, t, atual))) Object.assign(base, { [c]: registro[c] });
+      }
+      const mudancas = Object.fromEntries(CAMPOS_LIVRO.map((c) => [c, registro[c]])) as MudancasLivro;
+      if (!estado.registros.some((r) => r.id === atual.id)) estado = { ...estado, registros: [atual, ...estado.registros] };
+      return acoesAcervo.atualizar(registro.id, base, mudancas);
+    }
+    if (error) throw comStatus(error, status);
     const salvo = normalizarRowBanco(data as Record<string, unknown>);
     estado = {
       ...estado,
@@ -326,90 +456,131 @@ export const acoesAcervo = {
     return salvo;
   },
 
-  async atualizar(id: string, dados: DadosFormularioLivro): Promise<RegistroLivroBanco> {
-    const existente = estado.registros.find((r) => r.id === id);
-    const registro = montarRegistro({ ...dados, id }, existente);
+  /**
+   * Grava só o que a pessoa mudou em relação ao livro que ela abriu (`base`). O que outra pessoa mudou
+   * nesse meio-tempo fica como está; se foi o mesmo campo, nada é gravado e sai um ConflitoLivro.
+   */
+  async atualizar(id: string, base: RegistroLivroBanco, mudancas: MudancasLivro): Promise<RegistroLivroBanco> {
     if (!supabaseConfigurado()) {
-      estado = {
-        ...estado,
-        registros: estado.registros.map((r) => (r.id === id ? registro : r)),
-      };
+      const atual = estado.registros.find((r) => r.id === id);
+      if (!atual) throw new LivroExcluido();
+      const salvo = { ...atual, ...conciliar(base, atual, mudancas) };
+      trocarRegistro(salvo);
       salvarLocal();
-      avisar();
-      return registro;
+      return salvo;
     }
 
     const supabase = obterClienteNavegador();
     if (!supabase) throw new Error("Supabase indisponível.");
-    const { data: userData } = await supabase.auth.getUser();
-    const { data, error } = await supabase
-      .from("livros")
-      .update({ ...registro, atualizado_por: userData?.user?.id ?? null })
-      .eq("id", id)
-      .select("*")
-      .single();
+    exigirConexao();
+    return comLimite(async (sinal) => {
+      const { data: userData } = await supabase.auth.getUser();
+      // Se o livro mudar entre a leitura e a gravação, nada é gravado: lê e confere de novo.
+      for (let tentativa = 0; tentativa < 5; tentativa += 1) {
+        const lido = await supabase.from("livros").select("*").eq("id", id).abortSignal(sinal).maybeSingle().retry(false);
+        if (lido.error) throw comStatus(lido.error, lido.status);
+        if (!lido.data) throw new LivroExcluido();
+        const atual = normalizarRowBanco(lido.data as Record<string, unknown>);
+        trocarRegistro(atual);
+        const patch = conciliar(base, atual, mudancas);
+        if (Object.keys(patch).length === 0) return atual;
 
-    if (error) throw error;
-    const salvo = normalizarRowBanco(data as Record<string, unknown>);
-    estado = {
-      ...estado,
-      registros: estado.registros.map((r) => (r.id === id ? salvo : r)),
-    };
-    avisar();
-    return salvo;
+        let gravacao = supabase
+          .from("livros")
+          .update({ ...patch, atualizado_por: userData?.user?.id ?? null })
+          .eq("id", id);
+        if (atual.atualizado_em) gravacao = gravacao.eq("atualizado_em", atual.atualizado_em);
+        const { data, error, status } = await gravacao.select("*").abortSignal(sinal);
+        if (error) {
+          // Entrou num pedido neste instante: a nova leitura diz qual e mostra a trava na tela.
+          const traduzido = traduzirErro(error, status);
+          if (tentativa < 4 && traduzido instanceof LivroDePedido) continue;
+          throw traduzido;
+        }
+        if (data?.length) {
+          const salvo = normalizarRowBanco(data[0] as Record<string, unknown>);
+          trocarRegistro(salvo);
+          return salvo;
+        }
+      }
+      throw new Error("O livro mudou várias vezes seguidas.");
+    });
   },
 
   /**
    * Troca o preço de vários livros de uma vez. Livros vendidos nunca mudam (o preço deles é
-   * histórico de venda). Devolve quantos livros foram alterados de fato.
+   * histórico de venda), nem os presos a um pedido do site. Devolve quantos mudaram e quantos presos
+   * ficaram de fora.
    */
-  async alterarPrecoEmMassa(ids: string[], preco: number): Promise<number> {
+  async alterarPrecoEmMassa(ids: string[], preco: number): Promise<{ alterados: number; presos: number }> {
     const valor = Math.round(preco * 100) / 100;
     if (!Number.isFinite(valor) || valor < 0 || valor > 100000) throw new Error("Preço inválido.");
-    const alvo = new Set(
-      estado.registros.filter((r) => ids.includes(r.id) && r.situacao !== "Vendido").map((r) => r.id),
-    );
-    if (alvo.size === 0) return 0;
+    const aVenda = estado.registros.filter((r) => ids.includes(r.id) && r.situacao !== "Vendido");
+    if (aVenda.length === 0) return { alterados: 0, presos: 0 };
 
     if (!supabaseConfigurado()) {
+      const livres = new Set(aVenda.filter((r) => !pedidoDoLivro(r.reservado_para)).map((r) => r.id));
       estado = {
         ...estado,
-        registros: estado.registros.map((r) => (alvo.has(r.id) ? { ...r, preco: valor } : r)),
+        registros: estado.registros.map((r) => (livres.has(r.id) ? { ...r, preco: valor } : r)),
       };
       salvarLocal();
       avisar();
-      return alvo.size;
+      return { alterados: livres.size, presos: aVenda.length - livres.size };
     }
 
     const supabase = obterClienteNavegador();
     if (!supabase) throw new Error("Supabase indisponível.");
+    exigirConexao();
     const { data: userData } = await supabase.auth.getUser();
-    const lista = Array.from(alvo);
+    const lista = aVenda.map((r) => r.id);
+    let presos = 0;
     const alterados = new Map<string, RegistroLivroBanco>();
-    // Em lotes, para a URL do filtro não ficar grande demais.
-    for (let i = 0; i < lista.length; i += 100) {
-      const lote = lista.slice(i, i + 100);
-      const { data, error } = await supabase
-        .from("livros")
-        .update({ preco: valor, atualizado_por: userData?.user?.id ?? null })
-        .in("id", lote)
-        .neq("situacao", "Vendido")
-        .select("*");
-      if (error) throw error;
-      for (const row of data ?? []) {
-        const salvo = normalizarRowBanco(row as Record<string, unknown>);
-        alterados.set(salvo.id, salvo);
+    await comLimite(async (sinal) => {
+      // Em lotes, para a URL do filtro não ficar grande demais.
+      for (let i = 0; i < lista.length; i += 100) {
+        const lote = lista.slice(i, i + 100);
+        // Um livro pode entrar num pedido enquanto a pessoa confirma: confere antes, e de novo se o banco recusar.
+        for (let tentativa = 1; ; tentativa += 1) {
+          const lidos = await supabase.from("livros").select("id, reservado_para").in("id", lote).neq("situacao", "Vendido").abortSignal(sinal);
+          if (lidos.error) throw comStatus(lidos.error, lidos.status);
+          const linhas = (lidos.data ?? []) as { id: string; reservado_para: string | null }[];
+          const livres = linhas.filter((r) => !pedidoDoLivro(r.reservado_para)).map((r) => r.id);
+          const { data, error, status } = livres.length
+            ? await supabase
+                .from("livros")
+                .update({ preco: valor, atualizado_por: userData?.user?.id ?? null })
+                .in("id", livres)
+                .neq("situacao", "Vendido")
+                .select("*")
+                .abortSignal(sinal)
+            : { data: [], error: null, status: 200 };
+          if (error) {
+            if (tentativa < 4 && traduzirErro(error, status) instanceof LivroDePedido) continue;
+            throw comStatus(error, status);
+          }
+          for (const row of data ?? []) {
+            const salvo = normalizarRowBanco(row as Record<string, unknown>);
+            alterados.set(salvo.id, salvo);
+          }
+          presos += linhas.length - livres.length;
+          break;
+        }
       }
-    }
+    });
     estado = {
       ...estado,
       registros: estado.registros.map((r) => alterados.get(r.id) ?? r),
     };
     avisar();
-    return alterados.size;
+    return { alterados: alterados.size, presos };
   },
 
-  async excluir(id: string): Promise<void> {
+  /**
+   * Exclui o livro como a pessoa o viu (`visto`). Se ele mudou depois, nada é excluído e sai um ConflitoLivro
+   * com o que está no banco agora.
+   */
+  async excluir(id: string, visto: RegistroLivroBanco): Promise<void> {
     if (!supabaseConfigurado()) {
       estado = { ...estado, registros: estado.registros.filter((r) => r.id !== id) };
       salvarLocal();
@@ -419,8 +590,28 @@ export const acoesAcervo = {
 
     const supabase = obterClienteNavegador();
     if (!supabase) throw new Error("Supabase indisponível.");
-    const { error } = await supabase.from("livros").delete().eq("id", id);
-    if (error) throw error;
+    exigirConexao();
+    await comLimite(async (sinal) => {
+      let versao = visto.atualizado_em;
+      for (let tentativa = 0; tentativa < 5; tentativa += 1) {
+        let exclusao = supabase.from("livros").delete().eq("id", id);
+        if (versao) exclusao = exclusao.eq("atualizado_em", versao);
+        const { data, error, status } = await exclusao.select("id").abortSignal(sinal);
+        if (error) throw traduzirErro(error, status);
+        if (data?.length) return;
+        const lido = await supabase.from("livros").select("*").eq("id", id).abortSignal(sinal).maybeSingle().retry(false);
+        if (lido.error) throw comStatus(lido.error, lido.status);
+        if (!lido.data) return;
+        const atual = normalizarRowBanco(lido.data as Record<string, unknown>);
+        trocarRegistro(atual);
+        const codigo = pedidoDoLivro(atual.reservado_para);
+        if (codigo) throw new LivroDePedido(codigo);
+        const mudaram = CAMPOS_LIVRO.filter((c) => !mesmoValor(c, visto, atual));
+        if (mudaram.length > 0) throw new ConflitoLivro(atual, mudaram);
+        versao = atual.atualizado_em;
+      }
+      throw new Error("O livro mudou várias vezes seguidas.");
+    });
     estado = { ...estado, registros: estado.registros.filter((r) => r.id !== id) };
     avisar();
   },

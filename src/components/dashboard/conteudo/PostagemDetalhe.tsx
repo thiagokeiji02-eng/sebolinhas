@@ -35,7 +35,9 @@ import {
 import { livroPorId, livros as livrosExemplo } from "@/data/dashboard";
 import { useAcervo } from "@/lib/acervo/loja";
 import { MOLA } from "../movimento";
+import { CampoData } from "./CampoData";
 import { Checklist } from "./Checklist";
+import { Conflitos } from "./Conflitos";
 import { diaLongo, relativo } from "./datas";
 import { EditorBlocos, ajustarAltura } from "./EditorBlocos";
 import { CLIENT_ID, baixarIcs, google, linkGoogleAgenda, useGoogle } from "./google";
@@ -105,6 +107,8 @@ export function PostagemDetalhe({
         onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
       />
 
+      <Conflitos id={p.id} />
+
       <div className="ct-detalhe__selos">
         {atrasada && vencido && <ChipAtraso desde={vencido} hoje={hoje} />}
         {p.status !== "em-dia" && <ChipStatus status={p.status} />}
@@ -157,13 +161,13 @@ export function PostagemDetalhe({
       {/* Propriedades essenciais para o dia a dia */}
       <dl className="ct-props">
         <Prop icone={<Clock size={16} strokeWidth={1.75} />} rotulo="Publicação" id={`${ids}-pub`} campo>
-          <input
-            type="datetime-local"
+          <CampoData
+            tipo="datetime-local"
             className="ct-prop-campo"
-            value={p.publicacao}
+            valor={p.publicacao}
             aria-labelledby={`${ids}-pub`}
             aria-describedby={`${ids}-pub-rel`}
-            onChange={(e) => e.target.value && mudar({ publicacao: e.target.value })}
+            aoMudar={(publicacao) => mudar({ publicacao })}
           />
           <span className="ct-props__dica" id={`${ids}-pub-rel`}>
             {diaLongo(diaDe(p.publicacao))} · {relativo(diaDe(p.publicacao), hoje)}
@@ -273,21 +277,7 @@ export function PostagemDetalhe({
         />
         <div className="ct-hashtags">
           <Hash size={16} strokeWidth={1.75} aria-hidden="true" />
-          <input
-            className="ct-prop-campo"
-            aria-label="Hashtags, separadas por espaço"
-            placeholder="hashtags separadas por espaço"
-            defaultValue={p.hashtags.map((h) => `#${h}`).join(" ")}
-            key={p.hashtags.join(" ")}
-            onBlur={(e) =>
-              mudar({
-                hashtags: e.target.value
-                  .split(/[\s,]+/)
-                  .map((h) => h.replace(/^#+/, "").trim())
-                  .filter(Boolean),
-              })
-            }
-          />
+          <CampoHashtags hashtags={p.hashtags} aoMudar={(hashtags) => mudar({ hashtags })} />
         </div>
       </section>
 
@@ -382,12 +372,13 @@ export function PostagemDetalhe({
                             <Icone size={14} strokeWidth={1.75} aria-hidden="true" />
                             {e.nome}
                           </label>
-                          <input
+                          <CampoData
                             id={`${ids}-prazo-${e.id}`}
-                            type="date"
+                            tipo="date"
                             className="ct-prop-campo"
-                            value={valor}
-                            onChange={(ev) => mudar({ prazos: { ...p.prazos, [e.id]: ev.target.value || undefined } })}
+                            valor={valor}
+                            podeLimpar
+                            aoMudar={(data) => mudar({ prazos: { ...p.prazos, [e.id]: data || undefined } })}
                           />
                           <span className="ct-prazos__estado">
                             {passou ? (
@@ -416,6 +407,32 @@ export function PostagemDetalhe({
         </div>
       </div>
     </article>
+  );
+}
+
+const lerHashtags = (texto: string) =>
+  texto
+    .split(/[\s,]+/)
+    .map((h) => h.replace(/^#+/, "").trim())
+    .filter(Boolean);
+
+/** Grava enquanto se digita, sem mexer nos espaços e "#" soltos do meio do caminho. */
+function CampoHashtags({ hashtags, aoMudar }: { hashtags: string[]; aoMudar: (h: string[]) => void }) {
+  const [rascunho, setRascunho] = useState<string | null>(null);
+  // Se as hashtags já não são as deste rascunho, vieram de outra pessoa: mostra as atuais.
+  const valendo = rascunho !== null && lerHashtags(rascunho).join(" ") === hashtags.join(" ");
+  return (
+    <input
+      className="ct-prop-campo"
+      aria-label="Hashtags, separadas por espaço"
+      placeholder="hashtags separadas por espaço"
+      value={valendo ? rascunho : hashtags.map((h) => `#${h}`).join(" ")}
+      onChange={(e) => {
+        setRascunho(e.target.value);
+        aoMudar(lerHashtags(e.target.value));
+      }}
+      onBlur={() => setRascunho(null)}
+    />
   );
 }
 

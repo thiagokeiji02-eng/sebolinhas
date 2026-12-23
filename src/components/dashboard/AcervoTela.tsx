@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Download, Plus, RefreshCw, Tags } from "lucide-react";
-import { bancoParaLivroSite } from "@/lib/acervo/adaptador";
+import { autorNaTela, bancoParaLivroSite } from "@/lib/acervo/adaptador";
 import { useAcervo } from "@/lib/acervo/loja";
 import { CabecalhoPagina } from "./CabecalhoPagina";
 import { EditorLivro } from "./EditorLivro";
@@ -55,7 +55,7 @@ export function AcervoTela() {
       [
         r.id,
         r.titulo,
-        r.autor,
+        autorNaTela(r.autor),
         r.editora,
         r.ano ?? "",
         r.categoria,
@@ -144,6 +144,7 @@ export function AcervoTela() {
 
       <EditorLivro
         aberto={editorAberto}
+        id={editandoId}
         registro={registroAtual}
         aoFechar={fecharEditor}
         aoSalvarSucesso={(msg) => setAviso(msg)}

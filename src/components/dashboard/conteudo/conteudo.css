@@ -1711,6 +1711,7 @@
   }
   .ct-props__valor {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     min-height: 36px;
     align-content: center;

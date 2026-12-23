@@ -178,7 +178,45 @@ export function guardarPedidoAberto(dados: Omit<PedidoAberto, "prazo">, reservaA
   window.dispatchEvent(new Event(EVENTO_PEDIDO));
 }
 
+/*
+ * Número desta tentativa de compra ("sebolinhas:tentativa:v1"), guardado com os ids dos livros. Se a
+ * resposta do servidor se perder, tentar de novo com o mesmo número devolve o mesmo pedido, em vez de
+ * criar outro. Muda quando a sacola muda ou quando o pedido termina.
+ */
+const CHAVE_TENTATIVA = "sebolinhas:tentativa:v1";
+let tentativaAtual: { id: string; livros: string } | null = null;
+
+export function tentativaDaSacola(ids: string[]): string | undefined {
+  const livros = [...ids].sort().join(",");
+  try {
+    const v = JSON.parse(window.localStorage.getItem(CHAVE_TENTATIVA) ?? "null") as Partial<{ id: string; livros: string }> | null;
+    if (typeof v?.id === "string" && typeof v.livros === "string") tentativaAtual = { id: v.id, livros: v.livros };
+  } catch {
+    // Sem localStorage: vale a desta página.
+  }
+  if (tentativaAtual?.livros === livros) return tentativaAtual.id;
+  // Navegador antigo ou endereço sem https: segue sem o número.
+  if (typeof crypto === "undefined" || !crypto.randomUUID) return undefined;
+  tentativaAtual = { id: crypto.randomUUID(), livros };
+  try {
+    window.localStorage.setItem(CHAVE_TENTATIVA, JSON.stringify(tentativaAtual));
+  } catch {
+    // idem
+  }
+  return tentativaAtual.id;
+}
+
+function esquecerTentativa() {
+  tentativaAtual = null;
+  try {
+    window.localStorage.removeItem(CHAVE_TENTATIVA);
+  } catch {
+    // idem
+  }
+}
+
 export function esquecerPedidoAberto() {
+  esquecerTentativa();
   try {
     if (window.localStorage.getItem(CHAVE_PEDIDO) === null) return;
     window.localStorage.removeItem(CHAVE_PEDIDO);

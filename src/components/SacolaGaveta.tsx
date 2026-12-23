@@ -164,10 +164,14 @@ export function ProvedorSacola({
     return () => window.clearTimeout(vence);
   }, [pedidoAberto, catalogoLido, router]);
 
-  // A sacola só fala do pedido enquanto algum livro dele aparece reservado no catálogo.
+  // A sacola só fala do pedido de antes enquanto algum livro dele aparece reservado no catálogo.
   const pedidoNaSacola = useMemo(
     () =>
-      pedidoAberto && catalogo.some((l) => l.reservado && pedidoAberto.livros.includes(l.id)) ? pedidoAberto : null,
+      // Recém-criado nesta página: vale já, antes de a vitrine ser lida de novo.
+      pedidoAberto &&
+      (foiGravadoAqui(pedidoAberto.codigo) || catalogo.some((l) => l.reservado && pedidoAberto.livros.includes(l.id)))
+        ? pedidoAberto
+        : null,
     [pedidoAberto, catalogo],
   );
 
@@ -322,6 +326,8 @@ function SacolaGaveta({
 
   const [cep, setCep] = useState("");
   const [etapa, setEtapa] = useState<"sacola" | "pagamento">("sacola");
+  /** O pedido está sendo criado: a gaveta não fecha até a resposta chegar. */
+  const [ocupada, setOcupada] = useState(false);
   const [confirmarLimpar, setConfirmarLimpar] = useState(false);
   const [avisoCopia, setAvisoCopia] = useState<null | "copiada" | "sem-numero" | "erro">(null);
   // Removidos nos últimos 5 s (em ordem). "Desfazer" devolve todos, cada um na posição de antes.
@@ -351,12 +357,12 @@ function SacolaGaveta({
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onFechar(true);
+        if (!ocupada) onFechar(true);
       }
     };
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
-  }, [presente, onFechar]);
+  }, [presente, onFechar, ocupada]);
 
   const porId = useMemo(() => new Map(catalogo.map((l) => [l.id, l])), [catalogo]);
   const itens = useMemo(
@@ -368,8 +374,12 @@ function SacolaGaveta({
   const foraDeVenda = ids.length > 0 && acervoVazio;
 
   // O livro reservado continua na lista, mas fora do pedido: total, mensagem e pagamento só veem estes.
-  const disponiveis = useMemo(() => itens.filter((l) => !l.reservado), [itens]);
-  const doPedido = (l: Livro) => Boolean(pedido && l.reservado && pedido.livros.includes(l.id));
+  // Durante o pagamento, o pedido que acabou de ser criado não tira os livros da etapa.
+  const doPedido = useCallback((l: Livro) => Boolean(pedido?.livros.includes(l.id)), [pedido]);
+  const disponiveis = useMemo(
+    () => itens.filter((l) => !l.reservado && (etapa === "pagamento" || !doPedido(l))),
+    [itens, etapa, doPedido],
+  );
   const todosNoPedido = disponiveis.length === 0 && itens.length > 0 && itens.every(doPedido);
   // Sem livro para pedir e com um pedido esperando pagamento: o caminho é continuar esse pedido.
   const focarPedido = Boolean(pedido) && disponiveis.length === 0;
@@ -492,7 +502,7 @@ function SacolaGaveta({
     >
       <motion.div
         aria-hidden
-        onClick={() => onFechar(true)}
+        onClick={() => !ocupada && onFechar(true)}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -528,9 +538,10 @@ function SacolaGaveta({
           <button
             ref={botaoFecharRef}
             type="button"
-            onClick={() => onFechar(true)}
+            onClick={() => !ocupada && onFechar(true)}
             aria-label="Fechar sacola"
-            className="pressionavel inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2"
+            aria-disabled={ocupada}
+            className="pressionavel aria-disabled:opacity-50 inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-m px-3 font-medium text-texto hover:bg-superficie-2"
           >
             <IconeFechar />
             <span className="sr-only sm:not-sr-only">Fechar</span>
@@ -612,7 +623,7 @@ function SacolaGaveta({
         )}
 
         {emPagamento && (
-          <EtapaPagamento itens={disponiveis} onVoltar={() => irParaEtapa("sacola")} />
+          <EtapaPagamento itens={disponiveis} onVoltar={() => irParaEtapa("sacola")} onOcupada={setOcupada} />
         )}
 
         {/* Lista de exemplares ou estado vazio */}
@@ -717,7 +728,7 @@ function SacolaGaveta({
                       <p className="mt-1 text-xs text-texto-3 tabular-nums">
                         {livro.id} · {categoria}
                       </p>
-                      {livro.reservado ? (
+                      {livro.reservado || doPedido(livro) ? (
                         <>
                           <SeloReservado className="mt-1.5" />
                           <p className="mt-1.5 text-xs leading-[18px] text-texto-2">
@@ -789,7 +800,7 @@ function SacolaGaveta({
                 {pagavel ? (
                   <>
                     <p className="text-xs leading-5 text-texto-3">
-                      Frete ou retirada na próxima etapa. Pix, cartão em até {PARCELAS_MAXIMAS}x ou boleto pelo Mercado
+                      Frete ou retirada na próxima etapa. Pix, cartão em até {PARCELAS_MAXIMAS}x ou saldo do Mercado
                       Pago.
                     </p>
                     <button type="button" onClick={() => irParaEtapa("pagamento")} className={BOTAO_PRINCIPAL}>

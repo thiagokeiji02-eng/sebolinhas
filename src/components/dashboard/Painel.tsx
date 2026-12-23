@@ -25,13 +25,15 @@ import {
 } from "lucide-react";
 import { LogoProvisorio } from "./LogoProvisorio";
 import { ContadorAtendimento } from "./atendimento/ContadorAtendimento";
+import { AvisosPedidos } from "./pedidos/AvisosPedidos";
+import { ContadorPedidos } from "./pedidos/ContadorPedidos";
 import { ContadorProcuramSe } from "./procuram-se/ContadorProcuramSe";
 import { MOLA, sessao } from "./movimento";
 import { EQUIPE_NO_CHAT } from "@/lib/sac/config";
 import { obterClienteNavegador } from "@/lib/supabase/cliente";
 
-// O menu e o sino aparecem em todas as telas: só mostram número de verdade (hoje, o do Procuram-se).
-// O do Atendimento volta com EQUIPE_NO_CHAT; os de Pedidos e do sino, quando lerem dados reais.
+// O menu e o sino aparecem em todas as telas: só mostram número de verdade (hoje, os de Pedidos e do
+// Procuram-se). O do Atendimento volta com EQUIPE_NO_CHAT; o do sino, quando ler dados reais.
 const itens = [
   { href: "/dashboard", rotulo: "Visão geral", Icone: LayoutDashboard },
   { href: "/dashboard/acervo", rotulo: "Acervo", Icone: LibraryBig },
@@ -345,6 +347,7 @@ export function Painel({ children }: { children: ReactNode }) {
                         <span className="menu__rotulo">{rotulo}</span>
                         {href === "/dashboard/atendimento" && EQUIPE_NO_CHAT && <ContadorAtendimento />}
                         {href === "/dashboard/procuram-se" && <ContadorProcuramSe />}
+                        {href === "/dashboard/pedidos" && <ContadorPedidos />}
                       </Link>
                     </li>
                   );
@@ -465,6 +468,8 @@ export function Painel({ children }: { children: ReactNode }) {
             {children}
           </main>
         </div>
+
+        <AvisosPedidos />
       </div>
     </MotionConfig>
   );

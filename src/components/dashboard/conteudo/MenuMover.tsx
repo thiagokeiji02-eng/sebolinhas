@@ -3,6 +3,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import { Check, Ellipsis, Maximize2, PanelRightOpen, Trash2 } from "lucide-react";
 import { diaDe, horaDe, type Etapa, type Postagem } from "@/data/conteudo";
+import { CampoData } from "./CampoData";
 import { Flutuante } from "./Flutuante";
 import { ICONE_ETAPA } from "./Marcas";
 import { acoes } from "./loja";
@@ -100,21 +101,19 @@ export function MenuMover({
             Mover para o dia
           </label>
           <div className="ct-menu__data">
-            <input
+            <CampoData
               id={idData}
-              type="date"
+              tipo="date"
               className="ct-entrada"
-              value={diaDe(postagem.publicacao)}
-              onChange={(e) => e.target.value && acoes.moverData(postagem.id, e.target.value)}
+              valor={diaDe(postagem.publicacao)}
+              aoMudar={(dia) => acoes.moverData(postagem.id, dia)}
             />
-            <input
-              type="time"
+            <CampoData
+              tipo="time"
               aria-label="Horário da publicação"
               className="ct-entrada"
-              value={horaDe(postagem.publicacao)}
-              onChange={(e) =>
-                e.target.value && acoes.atualizar(postagem.id, { publicacao: `${diaDe(postagem.publicacao)}T${e.target.value}` })
-              }
+              valor={horaDe(postagem.publicacao)}
+              aoMudar={(hora) => acoes.atualizar(postagem.id, { publicacao: `${diaDe(postagem.publicacao)}T${hora}` })}
             />
           </div>
           {aoExcluir && (

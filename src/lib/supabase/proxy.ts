@@ -6,14 +6,22 @@ import { obterConfigSupabase, sanitizarDestino, supabaseConfigurado } from "./co
 // Só o dashboard exige login. Os livros públicos vêm da vista livros_vitrine (sem dados internos).
 const ROTAS_PROTEGIDAS = ["/dashboard"];
 
-/** Compara o começo do caminho já decodificado. O que não dá para decodificar conta como protegido. */
-function ehRotaProtegida(pathname: string): boolean {
+/**
+ * Decodifica o caminho. Com um "%" quebrado em algum pedaço (link cortado, por exemplo), decodifica só as
+ * letras comuns, para o começo do caminho continuar podendo ser comparado.
+ */
+function decodificarCaminho(pathname: string): string {
   try {
-    const caminho = decodeURIComponent(pathname);
-    return ROTAS_PROTEGIDAS.some((prefixo) => caminho.startsWith(prefixo));
+    return decodeURIComponent(pathname);
   } catch {
-    return true;
+    return pathname.replace(/%([0-7][0-9a-f])/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
   }
+}
+
+/** Compara o começo do caminho já decodificado, sem ligar para barras repetidas nem maiúsculas. */
+function ehRotaProtegida(pathname: string): boolean {
+  const caminho = decodificarCaminho(pathname).replace(/[\\/]+/g, "/").toLowerCase();
+  return ROTAS_PROTEGIDAS.some((prefixo) => caminho.startsWith(prefixo));
 }
 
 function copiarCookies(origem: NextResponse, destino: NextResponse) {

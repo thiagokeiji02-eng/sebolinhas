@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { autorConhecido } from "@/lib/autor";
 
 type PaletaCapa = {
   fundo: string;
@@ -124,7 +125,7 @@ export function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
   const id = (sp.get("id") ?? "").trim().slice(0, 24);
   const tituloRaw = (sp.get("titulo") ?? "Livro do acervo").trim().slice(0, 140);
-  const autorRaw = (sp.get("autor") ?? "").trim().slice(0, 90);
+  const autor = autorConhecido(sp.get("autor"))?.slice(0, 90);
   const categoriaRaw = (sp.get("categoria") ?? "").trim().slice(0, 48);
 
   const paleta = PALETAS[hashTexto(`${id}|${tituloRaw}`) % PALETAS.length];
@@ -134,7 +135,7 @@ export function GET(request: NextRequest) {
   const alturaLinha = comprimento > 38 ? 34 : comprimento > 24 ? 38 : 44;
   const maxChars = comprimento > 38 ? 19 : comprimento > 24 ? 17 : 14;
   const linhasTitulo = quebrarLinhas(tituloRaw, maxChars, 4);
-  const linhasAutor = autorRaw && autorRaw.toLowerCase() !== "a confirmar" ? quebrarLinhas(autorRaw, 26, 2) : [];
+  const linhasAutor = autor ? quebrarLinhas(autor, 26, 2) : [];
 
   const yInicioTitulo = 216;
   const yAutor = yInicioTitulo + linhasTitulo.length * alturaLinha + 26;

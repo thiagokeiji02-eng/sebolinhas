@@ -921,6 +921,13 @@
   .faixa-exemplo__links {
     white-space: nowrap;
   }
+  /* Em telas bem estreitas eles quebram, com linhas altas o bastante para o dedo. */
+  @media (max-width: 359px) {
+    .faixa-exemplo__links {
+      white-space: normal;
+      line-height: 44px;
+    }
+  }
 
   /* ---------- Faixa de alertas ---------- */
   .alertas {

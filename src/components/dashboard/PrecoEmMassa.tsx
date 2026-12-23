@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
-import type { RegistroLivroBanco } from "@/lib/acervo/adaptador";
+import { pedidoDoLivro, type RegistroLivroBanco } from "@/lib/acervo/adaptador";
 import { acoesAcervo } from "@/lib/acervo/loja";
 import { emReais } from "./formato";
 
@@ -10,7 +10,7 @@ type Alcance = "avenda" | "semPreco" | "filtrados";
 
 /**
  * Painel lateral para trocar o preço de vários livros de uma vez.
- * Livros vendidos ficam de fora sempre: o preço deles é o da venda.
+ * Livros vendidos ficam de fora sempre: o preço deles é o da venda. Os presos a um pedido do site também.
  */
 export function PrecoEmMassa({
   aberto,
@@ -65,14 +65,22 @@ function PrecoEmMassaConteudo({
     semPreco: aVenda.filter((r) => !(r.preco > 0)),
     filtrados: aVenda.filter((r) => filtrados.has(r.id)),
   };
-  const alvo = grupos[alcance];
+  const livres = (id: Alcance) => grupos[id].filter((r) => !pedidoDoLivro(r.reservado_para));
+  const alvo = livres(alcance);
+  const presos = grupos[alcance].length - alvo.length;
+
+  // Durante a troca, espera a resposta: fechar aqui esconderia uma falha.
+  const tentarFechar = () => {
+    if (!salvando) aoFechar();
+  };
+  const aoEsc = useEffectEvent(tentarFechar);
 
   useEffect(() => {
     voltarFocoRef.current = document.activeElement as HTMLElement | null;
     const frame = requestAnimationFrame(() => precoRef.current?.focus());
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        aoFechar();
+        aoEsc();
         return;
       }
       if (e.key !== "Tab" || !dialogRef.current) return;
@@ -99,7 +107,7 @@ function PrecoEmMassaConteudo({
       const voltar = voltarFocoRef.current;
       if (voltar && document.contains(voltar)) voltar.focus({ preventScroll: true });
     };
-  }, [aoFechar]);
+  }, []);
 
   const lerPreco = () => {
     const texto = preco.replace(/\s|R\$/gi, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
@@ -129,13 +137,19 @@ function PrecoEmMassaConteudo({
     }
     setSalvando(true);
     try {
-      const n = await acoesAcervo.alterarPrecoEmMassa(
-        alvo.map((r) => r.id),
+      // Os presos vão junto só para a contagem: quem decide é a conferência feita na hora de gravar.
+      const { alterados: n, presos: pulados } = await acoesAcervo.alterarPrecoEmMassa(
+        grupos[alcance].map((r) => r.id),
         valor,
       );
-      aoConcluir(
-        n === 1 ? `Preço de 1 livro trocado para ${emReais(valor)}.` : `Preço de ${n} livros trocado para ${emReais(valor)}.`,
-      );
+      const troca = `Preço de ${n} ${n === 1 ? "livro" : "livros"} trocado para ${emReais(valor)}.`;
+      const deFora =
+        pulados === 0
+          ? ""
+          : pulados === 1
+            ? " 1 livro preso a um pedido ficou de fora."
+            : ` ${pulados} livros presos a pedidos ficaram de fora.`;
+      aoConcluir(troca + deFora);
       aoFechar();
     } catch {
       setErro("Não consegui trocar os preços agora. Confira sua conexão e tente de novo.");
@@ -154,13 +168,13 @@ function PrecoEmMassaConteudo({
 
   return (
     <div className="ac-editor-camada" role="presentation">
-      <div className="ac-editor-veu" onClick={aoFechar} aria-hidden="true" />
+      <div className="ac-editor-veu" onClick={tentarFechar} aria-hidden="true" />
       <div ref={dialogRef} className="ac-editor" role="dialog" aria-modal="true" aria-labelledby={`${ids}-titulo`}>
         <div className="ac-editor__topo">
           <h2 id={`${ids}-titulo`} className="ac-editor__titulo">
             Alterar preços em massa
           </h2>
-          <button type="button" className="botao-icone" onClick={aoFechar} aria-label="Fechar">
+          <button type="button" className="botao-icone" onClick={tentarFechar} disabled={salvando} aria-label="Fechar">
             <X size={20} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
@@ -205,7 +219,7 @@ function PrecoEmMassaConteudo({
                     }}
                   />
                   <span>
-                    {o.rotulo} <span className="texto-3 tabular">({grupos[o.id].length})</span>
+                    {o.rotulo} <span className="texto-3 tabular">({livres(o.id).length})</span>
                   </span>
                 </label>
               ))}
@@ -213,6 +227,8 @@ function PrecoEmMassaConteudo({
 
             <p className="texto-2 ac-massa__nota">
               Livros vendidos nunca mudam de preço. Pedidos já feitos guardam o preço da hora da compra.
+              {presos === 1 && " 1 livro preso a um pedido do site fica de fora."}
+              {presos > 1 && ` ${presos} livros presos a pedidos do site ficam de fora.`}
             </p>
 
             {confirmando && valorLido !== null && (

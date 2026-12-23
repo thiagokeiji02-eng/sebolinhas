@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus, X } from "lucide-react";
 import type { ItemChecklist } from "@/data/conteudo";
@@ -11,12 +11,29 @@ import { novoId } from "./loja";
 /** Checklist de produção (bruto, roteiro, render...). Marcar desenha o visto e risca o texto. */
 export function Checklist({ itens, aoMudar }: { itens: ItemChecklist[]; aoMudar: (i: ItemChecklist[]) => void }) {
   const [novo, setNovo] = useState("");
-  const [editando, setEditando] = useState<string | null>(null);
+  // O texto vai sendo gravado enquanto se digita; `original` volta com Esc ou se o campo ficar vazio.
+  const [editando, setEditando] = useState<{ id: string; original: string; texto: string; gravado: string } | null>(null);
   const idNovo = useId();
   const campoNovo = useRef<HTMLInputElement>(null);
   const feitos = itens.filter((i) => i.feito).length;
 
   const trocar = (id: string, patch: Partial<ItemChecklist>) => aoMudar(itens.map((i) => (i.id === id ? { ...i, ...patch } : i)));
+
+  const voltarOriginal = (item: ItemChecklist) => {
+    if (editando && item.texto === editando.gravado && item.texto !== editando.original) {
+      trocar(item.id, { texto: editando.original });
+    }
+  };
+
+  const adicionar = () => {
+    const t = novo.trim();
+    if (!t) return;
+    aoMudar([...itens, { id: novoId("c"), texto: t, feito: false }]);
+    setNovo("");
+  };
+  // Fechou o painel sem o Enter: o item escrito entra na lista.
+  const aoDesmontar = useEffectEvent(adicionar);
+  useEffect(() => () => aoDesmontar(), []);
 
   return (
     <div className="ct-checklist">
@@ -47,27 +64,33 @@ export function Checklist({ itens, aoMudar }: { itens: ItemChecklist[]; aoMudar:
               transition={MOLA}
             >
               <Caixa marcada={item.feito} aoMudar={(v) => trocar(item.id, { feito: v })} rotulo={item.texto} />
-              {editando === item.id ? (
+              {editando?.id === item.id ? (
                 <input
                   className="ct-checklist__campo"
-                  defaultValue={item.texto}
+                  value={item.texto === editando.gravado ? editando.texto : item.texto}
                   aria-label="Texto do item"
                   autoFocus
+                  onChange={(e) => {
+                    const texto = e.target.value;
+                    const limpo = texto.trim();
+                    setEditando({ ...editando, texto, gravado: limpo || item.texto });
+                    if (limpo && limpo !== item.texto) trocar(item.id, { texto: limpo });
+                  }}
                   onBlur={(e) => {
-                    const t = e.target.value.trim();
-                    if (t) trocar(item.id, { texto: t });
+                    if (!e.target.value.trim()) voltarOriginal(item);
                     setEditando(null);
                   }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") e.currentTarget.blur();
                     if (e.key === "Escape") {
                       e.stopPropagation();
+                      voltarOriginal(item);
                       setEditando(null);
                     }
                   }}
                 />
               ) : (
-                <button type="button" className="ct-checklist__texto" onClick={() => setEditando(item.id)} title="Clique para editar">
+                <button type="button" className="ct-checklist__texto" onClick={() => setEditando({ id: item.id, original: item.texto, texto: item.texto, gravado: item.texto })} title="Clique para editar">
                   <span className="ct-checklist__rotulo">
                     {item.texto}
                     <motion.span
@@ -97,10 +120,7 @@ export function Checklist({ itens, aoMudar }: { itens: ItemChecklist[]; aoMudar:
         className="ct-checklist__novo"
         onSubmit={(e) => {
           e.preventDefault();
-          const t = novo.trim();
-          if (!t) return;
-          aoMudar([...itens, { id: novoId("c"), texto: t, feito: false }]);
-          setNovo("");
+          adicionar();
           campoNovo.current?.focus();
         }}
       >
@@ -114,6 +134,7 @@ export function Checklist({ itens, aoMudar }: { itens: ItemChecklist[]; aoMudar:
           value={novo}
           placeholder="Novo item (Enter para adicionar)"
           onChange={(e) => setNovo(e.target.value)}
+          onBlur={adicionar}
         />
       </form>
     </div>

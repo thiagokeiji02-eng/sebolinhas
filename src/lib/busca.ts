@@ -1,5 +1,6 @@
 import { GENEROS, IDADES, type Genero, type Idade } from "@/data/categorias";
 import type { Livro } from "@/data/livros";
+import { autorConhecido } from "@/lib/autor";
 
 /*
  * Busca do acervo (campo do topo do /acervo e do cabeçalho). Tolera:
@@ -101,7 +102,7 @@ function textoDoLivro(livro: Livro) {
   let c = cache.get(livro);
   if (!c) {
     const texto = normalizar(
-      `${livro.titulo} ${livro.autor} ${livro.editora} ${livro.saga ?? ""} ${NOME_GENERO.get(livro.genero) ?? ""} ${NOME_IDADE.get(livro.idade) ?? ""}`,
+      `${livro.titulo} ${autorConhecido(livro.autor) ?? ""} ${livro.editora} ${livro.saga ?? ""} ${NOME_GENERO.get(livro.genero) ?? ""} ${NOME_IDADE.get(livro.idade) ?? ""}`,
     );
     c = { texto, palavras: texto.split(" ") };
     cache.set(livro, c);
@@ -131,7 +132,7 @@ function relevancia(livro: Livro, termo: string) {
   const titulo = normalizar(livro.titulo);
   if (titulo.startsWith(t)) return 0;
   if (titulo.includes(t)) return 1;
-  if (normalizar(livro.autor).includes(t)) return 2;
+  if (normalizar(autorConhecido(livro.autor) ?? "").includes(t)) return 2;
   if (textoDoLivro(livro).texto.includes(t)) return 3;
   return 4;
 }
@@ -174,7 +175,8 @@ export function sugerir(lista: Livro[], termo: string): Sugestoes {
   const autores: string[] = [];
   for (const l of lista) {
     if (autores.length >= 2) break;
-    if (!autores.includes(l.autor) && nomeCombina(l.autor, t)) autores.push(l.autor);
+    const autor = autorConhecido(l.autor);
+    if (autor && !autores.includes(autor) && nomeCombina(autor, t)) autores.push(autor);
   }
 
   const categorias: CategoriaSugerida[] = [
@@ -230,7 +232,8 @@ export function quisDizer(lista: Livro[], termo: string): string | null {
   const nomes = new Set<string>();
   for (const l of lista) {
     nomes.add(l.titulo);
-    nomes.add(l.autor);
+    const autor = autorConhecido(l.autor);
+    if (autor) nomes.add(autor);
     if (l.saga) nomes.add(l.saga);
   }
   GENEROS.forEach((g) => nomes.add(g.nome));

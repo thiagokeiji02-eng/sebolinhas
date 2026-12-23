@@ -30,6 +30,7 @@ import { Abas } from "../Abas";
 import { CabecalhoPagina } from "../CabecalhoPagina";
 import { CURVA, MOLA_RAPIDA } from "../movimento";
 import { CartaoQuadro, ChipCalendario, ContextoTela, type DadosArraste, type Tela, type Visao } from "./Cartoes";
+import { Conflitos } from "./Conflitos";
 import { diaLongo, somarDias, useHoje, useMidia } from "./datas";
 import { Flutuante, raizPainel } from "./Flutuante";
 import { GoogleConexao } from "./GoogleConexao";
@@ -221,11 +222,13 @@ export function ConteudoTela() {
             }
           />
 
-          {(sync.status === "offline" || sync.status === "pausado") && sync.erro && (
+          {sync.erro && (
             <p className="ct-erro ct-erro--faixa" role="alert">
               {sync.erro}
             </p>
           )}
+
+          <Conflitos />
 
           {CLIENT_ID && !g.conectado && g.erro && (
             <p className="ct-erro ct-erro--faixa" role="alert">

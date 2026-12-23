@@ -4,6 +4,7 @@
 
 import { GENEROS, IDADES, linkAcervo, type Idade } from "@/data/categorias";
 import type { Livro } from "@/data/livros";
+import { autorConhecido } from "@/lib/autor";
 import { livroCombina, normalizar as normalizarBusca, quisDizer, semAspas } from "@/lib/busca";
 import { escreverFiltros, FILTROS_VAZIOS } from "@/lib/filtrosAcervo";
 import { livrosDoCatalogo } from "./catalogo";
@@ -50,8 +51,8 @@ const VAZIAS = new Set(
     "bom boa legal meu minha meus minhas ele ela dele dela tambem mais menos ainda agora hoje aqui ola oi bem estar " +
     "sim nao sao isso esse essa este esta vende vendem vender venda comprar compro busca buscando avisa avise avisar " +
     "avisem quando chegar chegarem chega tiver tiverem aparecer qual quais como onde quanto quanta tudo muito " +
-    // "A confirmar" é o que aparece no lugar do autor em alguns livros: não pode casar com "vou confirmar".
-    "preciso ajuda ajudar confirmar disponivel saga colecao serie volume titulo autor autora chamado chamada"
+    // "A confirmar" e "a definir" marcam dado que falta no cadastro: não podem casar com "vou confirmar".
+    "preciso ajuda ajudar confirmar definir disponivel saga colecao serie volume titulo autor autora chamado chamada"
   ).split(" "),
 );
 
@@ -269,7 +270,7 @@ export function buscarLivros(texto: string, insistir: boolean): AchadosLivro | n
   // volumes). Palavra só parecida não conta aqui: "Fernando" não traz "São Bernardo". Numa frase solta,
   // só com duas palavras ou mais em comum.
   const quantas = (l: Livro) => {
-    const doLivro = new Set(palavras(normalizarBusca(`${l.titulo} ${l.autor} ${l.saga ?? ""}`)));
+    const doLivro = new Set(palavras(normalizarBusca(`${l.titulo} ${autorConhecido(l.autor) ?? ""} ${l.saga ?? ""}`)));
     return termos.filter((t) => doLivro.has(t)).length;
   };
   const mais = Math.max(0, ...acervo.map(quantas));

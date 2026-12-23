@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CloudOff, Loader2, RefreshCw } from "lucide-react";
+import { Check, CloudOff, GitCompare, Loader2, RefreshCw } from "lucide-react";
 import { recarregarConteudo, tentarReenviarConteudo, useStatusSincronizacao } from "./loja";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 
@@ -9,7 +9,7 @@ export function IndicadorSincronizacao({ compacto = false }: { compacto?: boolea
 
   if (!supabaseConfigurado()) return null;
 
-  const emAlerta = status === "offline" || status === "pausado";
+  const emAlerta = status === "offline" || status === "pausado" || status === "recusado";
 
   return (
     <div className={`ct-sync ${compacto ? "ct-sync--compacto" : ""}`} data-estado={status} aria-live="polite">
@@ -34,10 +34,17 @@ export function IndicadorSincronizacao({ compacto = false }: { compacto?: boolea
         </span>
       )}
 
+      {status === "conflito" && (
+        <span className="ct-sync__selo ct-sync__selo--alerta">
+          <GitCompare size={14} strokeWidth={1.75} aria-hidden="true" />
+          <span>Escolha a versão</span>
+        </span>
+      )}
+
       {emAlerta && (
         <span className="ct-sync__selo ct-sync__selo--alerta">
           <CloudOff size={14} strokeWidth={1.75} aria-hidden="true" />
-          <span>{status === "pausado" ? "Banco acordando" : "Sem conexão"}</span>
+          <span>{status === "pausado" ? "Banco acordando" : status === "recusado" ? "Não gravou" : "Sem conexão"}</span>
           <button
             type="button"
             className="ct-sync__tentar"

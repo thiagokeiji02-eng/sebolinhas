@@ -1,421 +1,482 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  Check,
-  Circle,
-  Copy,
-  MessageCircle,
-  Printer,
-  Search,
-  StickyNote,
-  Truck,
-  X,
-} from "lucide-react";
-import { livroPorId, pedidos, type Pedido, type SituacaoPedido } from "@/data/dashboard";
+import { LogIn, Search, TriangleAlert, WifiOff } from "lucide-react";
+import type { SituacaoPedido } from "@/data/dashboard";
+import { LIMITE_PEDIDOS, usePedidos, type PedidoPainel } from "@/lib/pedidos/painel";
+import { travarRolagem } from "@/lib/travaRolagem";
 import { Abas, idAba } from "./Abas";
-import { CapaMini } from "./CapaMini";
-import { ChipSituacao, SeloEstado } from "./Selos";
-import { diaMes, emReais, relativo, subtotal, totalPedido } from "./formato";
-import { CURVA, SAIDA, linhaTabela } from "./movimento";
-import { Periodo, dentroDoPeriodo, type PeriodoId } from "./Periodo";
+import { EstadoVazio } from "./CabecalhoPagina";
+import { ChipSituacao } from "./Selos";
+import { emReais } from "./formato";
+import { CURVA, MOLA_RAPIDA, SAIDA, linhaTabela } from "./movimento";
+import { EntrarDeNovo } from "./pedidos/AvisosPedidos";
+import { DetalhePedido } from "./pedidos/DetalhePedido";
+import { fecharAvisos } from "./pedidos/avisos";
+import { PERIODOS, destino, diaMes, hora, noPeriodo, nomeDaSituacao, type PeriodoPedidos } from "./pedidos/textos";
+import "./pedidos/pedidos.css";
 
-type Aba = "todos" | SituacaoPedido;
-const ABAS: Aba[] = ["todos", "Aguardando pagamento", "Pago", "Enviado", "Entregue", "Cancelado"];
+type Aba = "atencao" | "todos" | SituacaoPedido;
+const SITUACOES: SituacaoPedido[] = ["Aguardando pagamento", "Pago", "Enviado", "Entregue", "Cancelado", "Devolvido"];
+/** Linhas mostradas de cada vez: com centenas de pedidos, desenhar tudo travaria o celular. */
+const POR_VEZ = 50;
 
 const normalizar = (s: string) =>
   s
     .toLocaleLowerCase("pt-BR")
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
+
+const daAba = (p: PedidoPainel, aba: Aba) =>
+  aba === "todos" || (aba === "atencao" ? p.problema !== null : p.situacao === aba);
 
 export function PedidosTela() {
-  const [aba, setAba] = useState<Aba>("todos");
+  const { pedidos, carregando, carregado, erro, bancoAntigo, semSessao, recarregar } = usePedidos();
+  const caminho = usePathname();
+  const codigo = useSearchParams().get("pedido")?.trim().toUpperCase() || null;
+
+  const [abaPedida, setAba] = useState<Aba>("todos");
   const [busca, setBusca] = useState("");
-  const [periodo, setPeriodo] = useState<PeriodoId>("tudo");
-  const [selecionado, setSelecionado] = useState<number | null>(1057);
-  const [gaveta, setGaveta] = useState(false);
-  const [ehGaveta, setEhGaveta] = useState(false);
+  const [periodo, setPeriodo] = useState<PeriodoPedidos>("tudo");
+  const [quantos, setQuantos] = useState(POR_VEZ);
+  const [tentando, setTentando] = useState(false);
+  /** Detalhe ao lado da lista (telas largas) ou por cima dela. `null` até medir a tela. */
+  const [modo, setModo] = useState<"lado" | "gaveta" | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const listaSectionRef = useRef<HTMLElement>(null);
-  const detalheAsideRef = useRef<HTMLElement>(null);
   const ultimoFocoRef = useRef<HTMLElement | null>(null);
+  const empurrouRef = useRef(false);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const atualizar = () => {
-      const estreito = el.clientWidth < 1000;
-      setEhGaveta(estreito);
-      if (!estreito) setGaveta(false);
-    };
-    const obs = new ResizeObserver(atualizar);
+    const obs = new ResizeObserver(() => setModo(el.clientWidth < 1000 ? "gaveta" : "lado"));
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
-  const fechar = useCallback(() => {
-    const emDesktop = (containerRef.current?.clientWidth ?? 0) >= 1000;
-    setGaveta(false);
-    if (emDesktop) {
-      setSelecionado(null);
-    } else {
-      requestAnimationFrame(() => ultimoFocoRef.current?.focus());
-    }
+  useEffect(() => {
+    if (!codigo) empurrouRef.current = false;
+    // Já está vendo o pedido: o aviso com "Ver pedido" não serve mais.
+    else fecharAvisos((a) => a.pedido === codigo);
+  }, [codigo]);
+
+  // Ao lado da lista, o detalhe começa mais embaixo e só depois gruda no alto: a altura acompanha a
+  // posição dele, para os botões de baixo nunca ficarem fora da tela.
+  const ladoRef = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    const medir = () => el.style.setProperty("--pd-topo", `${Math.max(88, el.getBoundingClientRect().top)}px`);
+    medir();
+    window.addEventListener("scroll", medir, { passive: true });
+    window.addEventListener("resize", medir);
+    const obs = new ResizeObserver(medir);
+    obs.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", medir);
+      window.removeEventListener("resize", medir);
+      obs.disconnect();
+    };
   }, []);
 
-  useEffect(() => {
-    const listaEl = listaSectionRef.current;
-    const modalAtivo = ehGaveta && gaveta;
-    if (listaEl) listaEl.inert = modalAtivo;
-    if (!modalAtivo) return;
-
-    const frame = requestAnimationFrame(() => {
-      const alvo = detalheAsideRef.current?.querySelector<HTMLElement>(
-        'button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])',
-      );
-      alvo?.focus();
-    });
-
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        fechar();
-        return;
-      }
-      if (e.key !== "Tab" || !detalheAsideRef.current) return;
-      const focaveis = Array.from(
-        detalheAsideRef.current.querySelectorAll<HTMLElement>(
-          'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
-        ),
-      );
-      if (focaveis.length === 0) return;
-      const primeiro = focaveis[0];
-      const ultimo = focaveis[focaveis.length - 1];
-      if (e.shiftKey && document.activeElement === primeiro) {
-        e.preventDefault();
-        ultimo.focus();
-      } else if (!e.shiftKey && document.activeElement === ultimo) {
-        e.preventDefault();
-        primeiro.focus();
-      }
-    };
-    window.addEventListener("keydown", aoTeclar);
-    return () => {
-      cancelAnimationFrame(frame);
-      if (listaEl) listaEl.inert = false;
-      window.removeEventListener("keydown", aoTeclar);
-    };
-  }, [ehGaveta, gaveta, fechar]);
-
-  const ordenados = [...pedidos].sort((a, b) => b.numero - a.numero);
-  const base = ordenados.filter((p) => {
-    const termo = normalizar(busca.trim().replace("#", ""));
-    if (
-      termo &&
-      !normalizar(`${p.numero} ${p.cliente} ${p.cidade} ${p.itens.map((i) => livroPorId(i).titulo).join(" ")}`).includes(termo)
-    )
-      return false;
-    return dentroDoPeriodo(p.data, periodo);
-  });
-  const lista = aba === "todos" ? base : base.filter((p) => p.situacao === aba);
-  const pedido = pedidos.find((p) => p.numero === selecionado) ?? null;
-
-  const abrir = (n: number) => {
+  // O pedido aberto fica no endereço: dá para mandar o link, e o "voltar" do celular fecha o detalhe.
+  const abrir = (c: string) => {
+    if (c === codigo) return;
     ultimoFocoRef.current = document.activeElement as HTMLElement | null;
-    setSelecionado(n);
-    setGaveta(true);
+    const url = `${caminho}?pedido=${encodeURIComponent(c)}`;
+    if (modo === "gaveta" && !codigo) {
+      empurrouRef.current = true;
+      window.history.pushState(null, "", url);
+    } else {
+      window.history.replaceState(null, "", url);
+    }
   };
 
-  const modalAtivo = ehGaveta && gaveta && pedido !== null;
-  const mostrarSelecionado = !ehGaveta || gaveta;
+  const devolverFoco = useCallback(() => ultimoFocoRef.current?.focus(), []);
 
-  return (
-    <div
-      ref={containerRef}
-      className="pedidos"
-      data-detalhe={pedido ? "sim" : "nao"}
-      data-gaveta={gaveta ? "aberta" : "fechada"}
-    >
-      <section
-        ref={listaSectionRef}
-        className="cartao cartao--tabela entra"
-        style={{ "--i": 1 } as CSSProperties}
-        aria-label="Lista de pedidos"
-        inert={modalAtivo || undefined}
-      >
-        <div className="filtros">
-          <div className="campo campo--busca">
-            <label htmlFor="busca-pedidos">Buscar</label>
-            <span className="campo__caixa">
-              <Search size={18} strokeWidth={1.75} aria-hidden="true" />
-              <input
-                id="busca-pedidos"
-                type="search"
-                placeholder="Número, cliente ou livro"
-                value={busca}
-                onChange={(e) => setBusca(e.target.value)}
-              />
-            </span>
+  const fechar = useCallback(() => {
+    if (empurrouRef.current) {
+      empurrouRef.current = false;
+      window.history.back();
+    } else {
+      window.history.replaceState(null, "", caminho);
+    }
+    requestAnimationFrame(devolverFoco);
+  }, [caminho, devolverFoco]);
+
+  const textos = useMemo(
+    () =>
+      new Map(
+        pedidos.map((p) => [
+          p.id,
+          normalizar(`${p.codigo} ${p.nome} ${destino(p)} ${p.itens.map((i) => `${i.livroId} ${i.titulo} ${i.autor}`).join(" ")}`),
+        ]),
+      ),
+    [pedidos],
+  );
+  const termos = normalizar(busca.replace("#", " ")).split(/\s+/).filter(Boolean);
+  const base = pedidos.filter(
+    (p) => termos.every((t) => textos.get(p.id)?.includes(t)) && noPeriodo(p.criadoEm, periodo),
+  );
+  const temProblema = pedidos.some((p) => p.problema);
+  // A aba "Precisa de atenção" some quando o último problema é resolvido.
+  const aba: Aba = abaPedida === "atencao" && !temProblema ? "todos" : abaPedida;
+  const lista = base.filter((p) => daAba(p, aba));
+  const visiveis = lista.slice(0, quantos);
+  const aberto = codigo ? (pedidos.find((p) => p.codigo === codigo) ?? null) : null;
+
+  const tentarDeNovo = async () => {
+    setTentando(true);
+    await recarregar();
+    setTentando(false);
+  };
+
+  const botaoTentar = (
+    <button type="button" className="botao botao--secundario" onClick={tentarDeNovo} disabled={tentando}>
+      {tentando ? "Tentando..." : "Tentar de novo"}
+    </button>
+  );
+
+  const abas: { id: Aba; rotulo: string }[] = [
+    ...(temProblema ? [{ id: "atencao" as const, rotulo: "Precisa de atenção" }] : []),
+    { id: "todos", rotulo: "Todos" },
+    ...SITUACOES.map((s) => ({ id: s, rotulo: s })),
+  ];
+
+  let conteudo;
+  if (!carregado && semSessao) {
+    conteudo = null;
+  } else if (!carregado && carregando) {
+    conteudo = (
+      <p className="cartao pd-carregando" role="status">
+        Carregando os pedidos...
+      </p>
+    );
+  } else if (!carregado && erro) {
+    conteudo = <EstadoVazio frase="Não conseguimos carregar os pedidos." acao={botaoTentar} />;
+  } else if (pedidos.length === 0) {
+    conteudo = bancoAntigo ? null : (
+      <EstadoVazio frase="Nenhum pedido ainda." detalhe="Quando alguém comprar pelo site, ele aparece aqui." />
+    );
+  } else {
+    conteudo = (
+      <div className="pedidos" data-detalhe={aberto && modo === "lado" ? "sim" : "nao"}>
+        <section
+          className="cartao cartao--tabela entra"
+          style={{ "--i": 1 } as CSSProperties}
+          aria-label="Lista de pedidos"
+        >
+          <div className="filtros">
+            <div className="campo campo--busca">
+              <label htmlFor="busca-pedidos">Buscar</label>
+              <span className="campo__caixa">
+                <Search size={18} strokeWidth={1.75} aria-hidden="true" />
+                <input
+                  id="busca-pedidos"
+                  type="search"
+                  placeholder="Código, cliente ou livro"
+                  value={busca}
+                  onChange={(e) => {
+                    setBusca(e.target.value);
+                    setQuantos(POR_VEZ);
+                  }}
+                />
+              </span>
+            </div>
+            <fieldset className="periodo">
+              <legend>Período</legend>
+              <div className="periodo__pilulas">
+                {PERIODOS.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    className="pilula"
+                    aria-pressed={periodo === o.id}
+                    onClick={() => {
+                      setPeriodo(o.id);
+                      setQuantos(POR_VEZ);
+                    }}
+                  >
+                    {o.rotulo}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
           </div>
-          <Periodo rotulo="Período" valor={periodo} aoTrocar={setPeriodo} />
-        </div>
 
-        <div className="tabela-topo">
-          <Abas
-            grupo="pedidos"
-            idBase="aba-pedidos"
-            rotulo="Situação do pedido"
-            controla="painel-pedidos"
-            ativa={aba}
-            aoTrocar={setAba}
-            abas={ABAS.map((a) => ({
-              id: a,
-              rotulo: a === "todos" ? "Todos" : a,
-              contador: a === "todos" ? base.length : base.filter((p) => p.situacao === a).length,
-            }))}
-          />
-        </div>
+          <div className="tabela-topo pd-abas">
+            <Abas
+              grupo="pedidos"
+              idBase="aba-pedidos"
+              rotulo="Situação do pedido"
+              controla="painel-pedidos"
+              ativa={aba}
+              aoTrocar={(a) => {
+                setAba(a);
+                setQuantos(POR_VEZ);
+              }}
+              abas={abas.map((a) => ({ ...a, contador: base.filter((p) => daAba(p, a.id)).length }))}
+            />
+          </div>
 
-        <div id="painel-pedidos" role="tabpanel" aria-labelledby={idAba("aba-pedidos", aba)} className="tabela-rolagem">
-          {lista.length === 0 ? (
-            <p className="vazio-curto">Nenhum pedido nesse filtro.</p>
-          ) : (
-            <table className="tabela tabela--clicavel">
-              <caption className="sr-only">Pedidos, do mais recente para o mais antigo</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Pedido</th>
-                  <th scope="col" className="col-opcional">
-                    Data
-                  </th>
-                  <th scope="col">Cliente</th>
-                  <th scope="col" className="num col-opcional">
-                    Itens
-                  </th>
-                  <th scope="col" className="num">
-                    Total
-                  </th>
-                  <th scope="col">Situação</th>
-                </tr>
-              </thead>
-              <tbody>
-                <AnimatePresence initial={false}>
-                  {lista.map((p, i) => {
-                    const estaSelecionado = mostrarSelecionado && p.numero === selecionado;
-                    return (
-                    <motion.tr
-                      key={p.numero}
-                      {...linhaTabela(i)}
-                      data-selecionado={estaSelecionado ? "sim" : undefined}
-                      onClick={() => abrir(p.numero)}
-                    >
-                      <td>
-                        <button
-                          type="button"
-                          className="link-pedido"
-                          aria-pressed={estaSelecionado}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            abrir(p.numero);
-                          }}
-                          aria-label={`Ver pedido ${p.numero} de ${p.cliente}`}
-                        >
-                          #{p.numero}
-                        </button>
-                      </td>
-                      <td className="col-opcional">
-                        <span className="celula-dupla">
-                          <span className="tabular">{diaMes(p.data)}</span>
-                          <span className="texto-3">{p.hora}</span>
-                        </span>
-                      </td>
-                      <td>
-                        <span className="celula-dupla">
-                          <span>{p.cliente}</span>
-                          <span className="texto-2">
-                            <span className="so-estreito-inline tabular">{diaMes(p.data)} · </span>
-                            {p.cidade}
+          <p className="sr-only" role="status">
+            {busca.trim() !== "" || periodo !== "tudo" || aba !== "todos"
+              ? `${lista.length} ${lista.length === 1 ? "pedido encontrado" : "pedidos encontrados"}`
+              : ""}
+          </p>
+          <div
+            id="painel-pedidos"
+            role="tabpanel"
+            aria-labelledby={idAba("aba-pedidos", aba)}
+            className="tabela-rolagem"
+          >
+            {lista.length === 0 ? (
+              <p className="vazio-curto">Nenhum pedido nesse filtro.</p>
+            ) : (
+              // Os papéis (role) repetem os da tabela: no celular o CSS troca as linhas por blocos, e sem
+              // eles o leitor de tela deixaria de anunciar a tabela.
+              <table className="tabela tabela--clicavel pd-tabela" role="table">
+                <caption className="sr-only">Pedidos, do mais novo para o mais antigo</caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Pedido</th>
+                    <th scope="col" role="columnheader">Cliente</th>
+                    <th scope="col" role="columnheader">Livros</th>
+                    <th scope="col" role="columnheader" className="num">Total</th>
+                    <th scope="col" role="columnheader">Situação</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <AnimatePresence initial={false}>
+                    {visiveis.map((p, i) => (
+                      <motion.tr
+                        key={p.id}
+                        role="row"
+                        {...linhaTabela(i)}
+                        data-selecionado={p.codigo === aberto?.codigo ? "sim" : undefined}
+                        onClick={() => abrir(p.codigo)}
+                      >
+                        <td role="cell" className="pd-celula-pedido">
+                          <span className="celula-dupla">
+                            <button
+                              type="button"
+                              className="link-pedido"
+                              aria-pressed={p.codigo === aberto?.codigo}
+                              aria-label={`Ver pedido ${p.codigo} de ${p.nome}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                // O Safari não dá foco ao botão no toque: sem isto, o foco não teria para onde voltar.
+                                e.currentTarget.focus();
+                                abrir(p.codigo);
+                              }}
+                            >
+                              {p.codigo}
+                            </button>
+                            <span className="texto-3 tabular">
+                              {diaMes(p.criadoEm)}, {hora(p.criadoEm)}
+                            </span>
                           </span>
-                        </span>
-                      </td>
-                      <td className="num col-opcional">{p.itens.length}</td>
-                      <td className="num">{emReais(totalPedido(p))}</td>
-                      <td>
-                        <ChipSituacao situacao={p.situacao} />
-                      </td>
-                    </motion.tr>
-                    );
-                  })}
-                </AnimatePresence>
-              </tbody>
-            </table>
+                        </td>
+                        <td role="cell" className="pd-celula-cliente">
+                          <span className="celula-dupla">
+                            <span>{p.nome}</span>
+                            <span className="texto-2">{destino(p)}</span>
+                          </span>
+                        </td>
+                        <td role="cell" className="pd-celula-livros">
+                          <span className="pd-codigos" title={p.itens.map((x) => `${x.livroId} ${x.titulo}`).join("\n")}>
+                            {p.itens.slice(0, 3).map((x) => (
+                              <span key={x.livroId} className="pd-codigo">
+                                {x.livroId}
+                              </span>
+                            ))}
+                            {p.itens.length > 3 && <span className="texto-2">e mais {p.itens.length - 3}</span>}
+                          </span>
+                        </td>
+                        <td role="cell" className="num pd-celula-total">{emReais(p.total)}</td>
+                        <td role="cell" className="pd-celula-situacao">
+                          <span className="pd-situacao">
+                            <ChipSituacao situacao={p.situacao} rotulo={nomeDaSituacao(p)} />
+                            {p.problema && (
+                              <span className="chip chip--erro">
+                                <TriangleAlert size={16} strokeWidth={1.75} aria-hidden="true" />
+                                Atenção
+                              </span>
+                            )}
+                          </span>
+                        </td>
+                      </motion.tr>
+                    ))}
+                  </AnimatePresence>
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          {lista.length > visiveis.length && (
+            <div className="pd-mais">
+              <button type="button" className="botao botao--secundario" onClick={() => setQuantos((q) => q + POR_VEZ)}>
+                Mostrar mais
+              </button>
+              <span className="texto-2">
+                {visiveis.length} de {lista.length}
+              </span>
+            </div>
           )}
-        </div>
-      </section>
+          {pedidos.length >= LIMITE_PEDIDOS && lista.length <= visiveis.length && (
+            <p className="pd-mais texto-2">A tela mostra os {LIMITE_PEDIDOS} pedidos mais novos.</p>
+          )}
+        </section>
 
-      <div className="pedidos__veu" aria-hidden="true" onClick={fechar} />
-
-      <aside
-        ref={detalheAsideRef}
-        className="pedidos__detalhe"
-        role={modalAtivo ? "dialog" : undefined}
-        aria-modal={modalAtivo || undefined}
-        aria-hidden={ehGaveta && !gaveta ? true : undefined}
-        aria-label={pedido ? `Detalhe do pedido #${pedido.numero}` : "Detalhe do pedido"}
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          {pedido && (
+        {modo === "lado" && aberto && (
+          <aside ref={ladoRef} className="pedidos__detalhe" aria-label={`Pedido ${aberto.codigo}`}>
             <motion.div
-              key={pedido.numero}
-              className="cartao detalhe"
+              key={aberto.id}
+              className="cartao pd-detalhe"
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, transition: SAIDA }}
               transition={{ duration: 0.22, ease: CURVA }}
             >
-              <Detalhe pedido={pedido} fechar={fechar} />
+              <DetalhePedido pedido={aberto} bancoAntigo={bancoAntigo} porCima={false} fechar={fechar} />
             </motion.div>
-          )}
-        </AnimatePresence>
-      </aside>
+          </aside>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div ref={containerRef}>
+      {bancoAntigo && (
+        <div className="pd-faixa" role="status">
+          <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
+          <span>
+            O banco ainda não foi atualizado. Dá para ver os pedidos, mas não mudar nada. Falta rodar no Supabase o SQL{" "}
+            <strong>20261222120000_venda_ponta_a_ponta.sql</strong>.
+          </span>
+        </div>
+      )}
+      {semSessao && (
+        <div className="pd-faixa" role="status">
+          <LogIn size={20} strokeWidth={1.75} aria-hidden="true" />
+          <span>
+            Sua sessão terminou.{" "}
+            {carregado ? "Você está vendo a última lista que chegou." : "Entre de novo para ver os pedidos."}
+          </span>
+          <EntrarDeNovo className="botao botao--secundario" />
+        </div>
+      )}
+      {erro && carregado && !semSessao && (
+        <div className="pd-faixa" role="status">
+          <WifiOff size={20} strokeWidth={1.75} aria-hidden="true" />
+          <span>Não conseguimos atualizar os pedidos. Você está vendo a última lista que chegou.</span>
+          {botaoTentar}
+        </div>
+      )}
+      {codigo && carregado && !aberto && (
+        <div className="pd-faixa" role="status">
+          <Search size={20} strokeWidth={1.75} aria-hidden="true" />
+          <span>Não encontramos o pedido {codigo.slice(0, 20)} nesta lista.</span>
+          <button type="button" className="botao botao--secundario" onClick={fechar}>
+            Fechar
+          </button>
+        </div>
+      )}
+      {conteudo}
+      {modo === "gaveta" && (
+        <Gaveta aberto={aberto} bancoAntigo={bancoAntigo} fechar={fechar} aoFechar={devolverFoco} />
+      )}
     </div>
   );
 }
 
-function Detalhe({ pedido: p, fechar }: { pedido: Pedido; fechar: () => void }) {
-  const etapas = [
-    { rotulo: "Pedido feito", data: p.data },
-    { rotulo: "Pagamento confirmado", data: p.pagoEm },
-    { rotulo: "Enviado", data: p.enviadoEm },
-    { rotulo: "Entregue", data: p.entregueEm },
-  ];
-  const cancelado = p.situacao === "Cancelado";
+const FOCAVEIS =
+  'button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
-  return (
-    <>
-      <header className="detalhe__cabeca">
-        <div>
-          <h2 className="detalhe__titulo">Pedido #{p.numero}</h2>
-          <p className="texto-2">
-            {diaMes(p.data)} às {p.hora} · {relativo(p.data)}
-          </p>
-        </div>
-        <button type="button" className="botao-icone" onClick={fechar} aria-label="Fechar detalhe do pedido">
-          <X size={20} strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      </header>
+/** Detalhe por cima da lista: painel lateral no tablet, tela inteira no celular. */
+function Gaveta({
+  aberto,
+  bancoAntigo,
+  fechar,
+  aoFechar,
+}: {
+  aberto: PedidoPainel | null;
+  bancoAntigo: boolean;
+  fechar: () => void;
+  aoFechar: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const estaAberto = aberto !== null;
 
-      <div className="detalhe__situacao">
-        <ChipSituacao situacao={p.situacao} />
-        <span className="texto-2">{p.pagamento}</span>
-      </div>
+  useEffect(() => {
+    if (!estaAberto) return;
+    const soltar = travarRolagem();
+    // O resto do painel fica fora do alcance, menos os avisos, onde está o "Desfazer".
+    const fundo = document.querySelectorAll<HTMLElement>(".painel > .coluna, .painel > .menu");
+    const estavam = Array.from(fundo, (el) => el.inert);
+    fundo.forEach((el) => (el.inert = true));
+    const quadro = requestAnimationFrame(() => ref.current?.focus());
 
-      {p.nota && (
-        <p className="nota">
-          <StickyNote size={16} strokeWidth={1.75} aria-hidden="true" />
-          <span>{p.nota}</span>
-        </p>
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return fechar();
+      if (e.key !== "Tab" || !ref.current) return;
+      const focaveis = [ref.current, document.querySelector(".pd-avisos")]
+        .flatMap((el) => Array.from(el?.querySelectorAll<HTMLElement>(FOCAVEIS) ?? []))
+        .filter((el) => el.getClientRects().length > 0);
+      if (focaveis.length === 0) return;
+      const atual = focaveis.indexOf(document.activeElement as HTMLElement);
+      const alvo = e.shiftKey
+        ? atual <= 0
+          ? focaveis.length - 1
+          : atual - 1
+        : (atual + 1) % focaveis.length;
+      e.preventDefault();
+      focaveis[alvo].focus();
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("keydown", aoTeclar);
+      fundo.forEach((el, i) => (el.inert = estavam[i]));
+      soltar();
+      // Vale também para o "voltar" do navegador, que fecha sem passar pelos botões.
+      requestAnimationFrame(aoFechar);
+    };
+  }, [estaAberto, fechar, aoFechar]);
+
+  const raiz = document.querySelector(".painel");
+  if (!raiz) return null;
+  return createPortal(
+    <AnimatePresence>
+      {aberto && (
+        <motion.div key="gaveta" className="pd-gaveta" exit={{ opacity: 1 }}>
+          <motion.div
+            className="pd-gaveta__veu"
+            onClick={fechar}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: SAIDA }}
+            transition={{ duration: 0.2, ease: CURVA }}
+          />
+          <motion.div
+            ref={ref}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Pedido ${aberto.codigo}`}
+            tabIndex={-1}
+            className="pd-gaveta__caixa pd-detalhe"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={MOLA_RAPIDA}
+          >
+            <DetalhePedido key={aberto.id} pedido={aberto} bancoAntigo={bancoAntigo} porCima fechar={fechar} />
+          </motion.div>
+        </motion.div>
       )}
-
-      <section className="detalhe__bloco" aria-label="Cliente">
-        <h3 className="detalhe__subtitulo">Cliente</h3>
-        <p>{p.cliente}</p>
-        <p className="texto-2">{p.email}</p>
-        <p className="texto-2">
-          {p.cidade} · {p.envio}
-        </p>
-      </section>
-
-      <section className="detalhe__bloco" aria-label="Itens">
-        <h3 className="detalhe__subtitulo">
-          {p.itens.length} {p.itens.length === 1 ? "exemplar" : "exemplares"}
-        </h3>
-        <ul className="detalhe__itens">
-          {p.itens.map((id) => {
-            const l = livroPorId(id);
-            return (
-              <li key={id}>
-                <CapaMini livro={l} tamanho="m" />
-                <span className="celula-dupla">
-                  <span>{l.titulo}</span>
-                  <span className="texto-2">{l.autor}</span>
-                  <SeloEstado estado={l.estado} />
-                </span>
-                <span className="num">{emReais(l.preco)}</span>
-              </li>
-            );
-          })}
-        </ul>
-        <dl className="detalhe__contas">
-          <div>
-            <dt>Subtotal</dt>
-            <dd>{emReais(subtotal(p))}</dd>
-          </div>
-          <div>
-            <dt>Frete ({p.envio})</dt>
-            <dd>{emReais(p.frete)}</dd>
-          </div>
-          <div className="detalhe__total">
-            <dt>Total</dt>
-            <dd>{emReais(totalPedido(p))}</dd>
-          </div>
-        </dl>
-      </section>
-
-      {!cancelado && (
-        <section className="detalhe__bloco" aria-label="Andamento">
-          <h3 className="detalhe__subtitulo">Andamento</h3>
-          <ol className="andamento">
-            {etapas.map((e) => (
-              <li key={e.rotulo} className={e.data ? "andamento__feito" : undefined}>
-                <span className="andamento__marca" aria-hidden="true">
-                  {e.data ? <Check size={12} strokeWidth={2.5} /> : <Circle size={8} strokeWidth={2} />}
-                </span>
-                <span>{e.rotulo}</span>
-                <span className="texto-3 tabular">{e.data ? diaMes(e.data) : "pendente"}</span>
-              </li>
-            ))}
-          </ol>
-          {p.rastreio && (
-            <p className="rastreio texto-2">
-              Rastreio <span className="tabular">{p.rastreio}</span>
-            </p>
-          )}
-        </section>
-      )}
-
-      <div className="detalhe__acoes">
-        {p.situacao === "Pago" && (
-          <>
-            <button type="button" className="botao botao--principal">
-              <Truck size={20} strokeWidth={1.75} aria-hidden="true" />
-              Marcar como enviado
-            </button>
-            <button type="button" className="botao botao--secundario">
-              <Printer size={20} strokeWidth={1.75} aria-hidden="true" />
-              Imprimir etiqueta
-            </button>
-          </>
-        )}
-        {p.situacao === "Aguardando pagamento" && (
-          <button type="button" className="botao botao--secundario">
-            <MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />
-            Lembrar do Pix
-          </button>
-        )}
-        {p.situacao === "Enviado" && (
-          <button type="button" className="botao botao--secundario">
-            <Copy size={20} strokeWidth={1.75} aria-hidden="true" />
-            Copiar rastreio
-          </button>
-        )}
-        <button type="button" className="botao botao--discreto">
-          <MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />
-          Falar com o cliente
-        </button>
-      </div>
-    </>
+    </AnimatePresence>,
+    raiz,
   );
 }

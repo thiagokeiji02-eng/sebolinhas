@@ -18,7 +18,8 @@ export type SituacaoPedido =
   | "Pago"
   | "Enviado"
   | "Entregue"
-  | "Cancelado";
+  | "Cancelado"
+  | "Devolvido";
 
 export type Livro = {
   id: string;
@@ -85,7 +86,7 @@ export type Pedido = {
   itens: string[]; // ids de livros
   envio: "PAC" | "SEDEX" | "Retirada";
   frete: number;
-  pagamento: "Pix" | "Cartão de crédito" | "Boleto";
+  pagamento: "Pix" | "Cartão de crédito";
   situacao: SituacaoPedido;
   pagoEm?: string;
   enviadoEm?: string;
@@ -106,7 +107,7 @@ export const pedidos: Pedido[] = [
   { numero: 1050, data: "2026-12-08", hora: "19:12", cliente: "Otávio Reis", email: "otavio.reis@exemplo.com", cidade: "Florianópolis, SC", itens: ["b29"], envio: "PAC", frete: 21.4, pagamento: "Pix", situacao: "Entregue", pagoEm: "2026-12-08", enviadoEm: "2026-12-09", entregueEm: "2026-12-14", rastreio: "QB 480 116 932 BR" },
   { numero: 1049, data: "2026-12-07", hora: "11:05", cliente: "Clara Menezes", email: "clara.menezes@exemplo.com", cidade: "São Paulo, SP", itens: ["b01", "b15"], envio: "PAC", frete: 15.9, pagamento: "Cartão de crédito", situacao: "Entregue", pagoEm: "2026-12-07", enviadoEm: "2026-12-08", entregueEm: "2026-12-11", rastreio: "QB 479 905 448 BR" },
   { numero: 1048, data: "2026-12-05", hora: "16:44", cliente: "Pedro Antunes", email: "pedro.antunes@exemplo.com", cidade: "Rio de Janeiro, RJ", itens: ["b04"], envio: "SEDEX", frete: 27.3, pagamento: "Pix", situacao: "Entregue", pagoEm: "2026-12-05", enviadoEm: "2026-12-07", entregueEm: "2026-12-10", rastreio: "QB 478 330 101 BR" },
-  { numero: 1047, data: "2026-12-04", hora: "20:09", cliente: "Sofia Barreto", email: "sofia.barreto@exemplo.com", cidade: "Campinas, SP", itens: ["b10"], envio: "PAC", frete: 18.9, pagamento: "Boleto", situacao: "Cancelado", nota: "Boleto venceu sem pagamento. O livro voltou para o acervo." },
+  { numero: 1047, data: "2026-12-04", hora: "20:09", cliente: "Sofia Barreto", email: "sofia.barreto@exemplo.com", cidade: "Campinas, SP", itens: ["b10"], envio: "PAC", frete: 18.9, pagamento: "Pix", situacao: "Cancelado", nota: "O Pix venceu sem pagamento. O livro voltou para o acervo." },
   { numero: 1046, data: "2026-12-02", hora: "09:37", cliente: "Gustavo Lemos", email: "gustavo.lemos@exemplo.com", cidade: "Belo Horizonte, MG", itens: ["b11"], envio: "PAC", frete: 23.1, pagamento: "Pix", situacao: "Entregue", pagoEm: "2026-12-02", enviadoEm: "2026-12-03", entregueEm: "2026-12-08", rastreio: "QB 476 551 029 BR" },
 ];
 

@@ -112,6 +112,12 @@ export const ATALHOS: { rotulo: string; valor: string }[] = [
 /** Problemas de pagamento que só gente resolve (7.3). */
 export const PROBLEMA_PAGAMENTO = ["dobro", "duplicad*", "duas vezes", "estorn*", "reembols*", "meu dinheiro", "dinheiro de volta", "nao confirm*", "nao caiu", "nao foi confirmado", "recusad*", "nao consigo pagar", "cobrado errado", "cobranca indevida", "descontad*"];
 
+/** Já pagou, ou contestou a compra: a dúvida é sobre o pedido dela, e não sobre como pagar. */
+export const JA_PAGOU = ["paguei", "falta pagar", "contestei", "contestacao", "contestado"];
+
+/** Procura o link ou a página do pedido. */
+export const LINK_DO_PEDIDO = ["link", "pagina do pedido", "pagina do meu pedido", "abrir o pedido", "abrir meu pedido"];
+
 /** A pessoa diz que não recebeu o pedido (7.4, regra 6). */
 /** Perguntas de estado com resposta própria: "o livro é usado?" e "a capa é essa mesmo?". */
 export const PERGUNTA_USADO = ["usado", "usados", "usada", "usadas", "novo ou usado", "novos ou usados", "sao novos"];
@@ -143,9 +149,10 @@ export const R = {
   privacidadeDetalhe:
     "Ela não vai para a loja e some se você limpar os dados do site. O que a gente recebe é só o pedido de aviso, se você fizer um: o nome do livro e o seu WhatsApp. Aqui no chat, nunca pedimos senha, número de cartão ou CPF.",
 
-  pedido: (codigo: string | null, naoRecebeu: boolean) =>
+  pedido: (codigo: string | null, naoRecebeu: boolean, link = false) =>
     [
       naoRecebeu && "Sinto muito pela espera.",
+      link && PAGAMENTO_ONLINE && "O link do seu pedido também vai nos e-mails que mandamos sobre ele.",
       `Eu ainda não consigo ver pedidos por aqui. No ${CONTATO} a gente confere para você.`,
       codigo && (VAI_ESCRITA ? `O ${codigo} já vai na mensagem.` : `Mande o ${codigo} por lá.`),
     ]
@@ -190,8 +197,9 @@ export const R = {
   acervoFora: `Não consegui abrir o acervo agora. Tente de novo daqui a pouco ou pergunte para a gente no ${CONTATO}.`,
 
   pagamento: PAGAMENTO_ONLINE
-    ? `Dá para pagar com Pix, boleto ou cartão em até ${PARCELAS_MAXIMAS}x (os juros são de quem compra), pelo Mercado Pago. Os livros ficam separados por ${MINUTOS_RESERVA} minutos enquanto você paga.`
+    ? `Dá para pagar com Pix, cartão em até ${PARCELAS_MAXIMAS}x (os juros são de quem compra) ou saldo do Mercado Pago. Os livros ficam separados por ${MINUTOS_RESERVA} minutos enquanto você paga.`
     : `Hoje a compra é fechada pelo ${CONTATO}. Ponha os livros na sacola e mande a lista para a gente: por lá, confirmamos se estão disponíveis, o frete e o pagamento.`,
+  semBoleto: "Não aceitamos boleto.",
   problemaPagamento: `Sinto muito pelo transtorno. Cobrança e dinheiro de volta, quem resolve é a gente, no ${CONTATO}.`,
 
   vender: `Que bom que você pensou na gente! Hoje os livros do sebolinhas saem do nosso acervo pessoal, e não compramos livros pelo site. Se quiser conversar sobre os seus, chame no ${CONTATO}.`,

@@ -1,11 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, LockKeyhole, MapPin } from "lucide-react";
 import { formatarPreco, type Livro } from "@/data/livros";
 import { MINUTOS_RESERVA, PARCELAS_MAXIMAS, RETIRADA } from "@/data/loja";
-import { formatarCep, guardarPedidoAberto, lerPedidoAberto, linkWhatsappSacola } from "@/lib/sacola";
+import { cpfValido, digitosCpf, mascaraCpf } from "@/lib/cpf";
+import { emailValido } from "@/lib/email";
+import { formatarCep, guardarPedidoAberto, lerPedidoAberto, linkWhatsappSacola, tentativaDaSacola } from "@/lib/sacola";
 import { digitosWhatsapp, formatarWhatsapp, validarWhatsapp } from "@/lib/whatsapp";
 import { IconeSeta } from "../Icones";
 import { INSTAGRAM } from "../Secoes";
@@ -27,7 +29,8 @@ type Campo =
   | "complemento"
   | "logradouro"
   | "bairro"
-  | "cidade";
+  | "cidade"
+  | "cpf";
 
 const CHAVE_DADOS = "sebolinhas:dados-compra";
 
@@ -45,6 +48,46 @@ function mascaraWhatsapp(texto: string): string {
 
 /** Mensagem de erro. `conversa`: leva junto o link para fazer o pedido pelo WhatsApp, com a lista pronta. */
 type Erro = { texto: string; conversa?: boolean };
+
+/** O servidor recalculou e o total é outro: a pessoa confere os valores antes de seguir. */
+type MudancaValor = { frases: string[]; total: number };
+
+/** O servidor devolveu um pedido que já existia: a pessoa vê qual é antes de ir para o pagamento. */
+type PedidoRepetido = { codigo: string; total: number; checkoutUrl: string; pedidoUrl: string | null };
+
+type RespostaCriar = {
+  /** Esta tentativa já tinha criado o pedido. */
+  repetido?: boolean;
+  /** null quando o pedido repetido já não espera pagamento. */
+  checkoutUrl?: string | null;
+  codigo?: string;
+  pedidoUrl?: string;
+  reservaAte?: string;
+  erro?: string;
+  campo?: Campo | "entrega";
+  livros?: string[];
+  total?: number;
+  /** Só no erro "valor-mudou": os valores de agora. */
+  frete?: number;
+  precos?: { id: string; preco: number }[];
+};
+
+const ERRO_CPF = "Confira o CPF: algum número não bate.";
+const CAMPOS: Campo[] = ["nome", "whatsapp", "email", "cep", "frete", "logradouro", "numero", "complemento", "bairro", "cidade", "cpf"];
+/** Quanto esperar a resposta do servidor, e quanto esperar o Mercado Pago abrir antes de destravar a tela. */
+const ESPERA_RESPOSTA_MS = 30_000;
+const ESPERA_ABRIR_MS = 12_000;
+
+/**
+ * O que a pessoa já preencheu, para fechar e abrir a sacola sem perder. Fica só na memória da página, e
+ * some ao recarregar: o CPF e o endereço não são guardados no aparelho.
+ */
+type Rascunho = Partial<
+  Record<"nome" | "whatsapp" | "email" | "cep" | "numero" | "complemento" | "logradouro" | "bairro" | "cidade" | "uf" | "cpf", string>
+> & { entrega?: "envio" | "retirada"; servicoId?: number | null };
+let rascunho: Rascunho = {};
+
+const emCentavos = (valor: number) => Math.round(valor * 100);
 
 const ERRO_FRETE: Record<string, Erro> = {
   "cep-invalido": { texto: "Confira o CEP: são 8 números." },
@@ -74,6 +117,9 @@ const ERRO_PAGAMENTO: Record<string, Erro> = {
   },
   "muitas-tentativas": { texto: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.", conversa: true },
 };
+const ERRO_DEMOROU: Erro = {
+  texto: "A resposta está demorando. Confira sua conexão e tente de novo: se o pedido já foi criado, você continua por ele.",
+};
 const ERRO_GERAL: Erro = {
   texto: "Não conseguimos abrir o pagamento agora. Seus livros continuam na sacola: tente de novo em instantes.",
   conversa: true,
@@ -90,23 +136,47 @@ const CLASSE_LINK_ERRO =
 const CLASSE_CAMPO =
   "h-12 w-full rounded-m border bg-superficie px-3 text-base text-texto placeholder:text-texto-3 focus:border-verde-acao focus:outline-2 focus:outline-offset-1 focus:outline-foco aria-[invalid=true]:border-erro";
 
-export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; onVoltar: () => void }) {
+/** Máscara do CPF sem tirar o cursor do lugar, para dar para corrigir um número no meio. */
+function lerCampoCpf(e: ChangeEvent<HTMLInputElement>): string {
+  const campo = e.currentTarget;
+  const antes = digitosCpf(campo.value.slice(0, campo.selectionStart ?? campo.value.length)).length;
+  const novo = mascaraCpf(campo.value);
+  if (campo.value === novo) return novo;
+  campo.value = novo;
+  let posicao = 0;
+  for (let vistos = 0; posicao < novo.length && vistos < antes; posicao++) if (/\d/.test(novo[posicao])) vistos++;
+  campo.setSelectionRange(posicao, posicao);
+  return novo;
+}
+
+export function EtapaPagamento({
+  itens: daSacola,
+  onVoltar,
+  onOcupada,
+}: {
+  itens: Livro[];
+  onVoltar: () => void;
+  /** Avisa a gaveta que o pedido está sendo criado, para ela não fechar no meio. */
+  onOcupada: (ocupada: boolean) => void;
+}) {
   const id = useId();
   const router = useRouter();
   const avisoRef = useRef<HTMLParagraphElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const botaoRef = useRef<HTMLButtonElement>(null);
 
-  const [nome, setNome] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
-  const [email, setEmail] = useState("");
-  const [entrega, setEntrega] = useState<"envio" | "retirada">("envio");
-  const [cep, setCep] = useState("");
-  const [numero, setNumero] = useState("");
-  const [complemento, setComplemento] = useState("");
-  const [logradouro, setLogradouro] = useState("");
-  const [bairro, setBairro] = useState("");
-  const [cidade, setCidade] = useState("");
-  const [uf, setUf] = useState("");
+  const [nome, setNome] = useState(rascunho.nome ?? "");
+  const [whatsapp, setWhatsapp] = useState(rascunho.whatsapp ?? "");
+  const [email, setEmail] = useState(rascunho.email ?? "");
+  const [entrega, setEntrega] = useState<"envio" | "retirada">(rascunho.entrega ?? "envio");
+  const [cep, setCep] = useState(rascunho.cep ?? "");
+  const [numero, setNumero] = useState(rascunho.numero ?? "");
+  const [complemento, setComplemento] = useState(rascunho.complemento ?? "");
+  const [logradouro, setLogradouro] = useState(rascunho.logradouro ?? "");
+  const [bairro, setBairro] = useState(rascunho.bairro ?? "");
+  const [cidade, setCidade] = useState(rascunho.cidade ?? "");
+  const [uf, setUf] = useState(rascunho.uf ?? "");
+  const [cpf, setCpf] = useState(rascunho.cpf ?? "");
 
   const [frete, setFrete] = useState<{
     chave: string;
@@ -115,7 +185,7 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
     endereco: EnderecoCep | null;
     erro?: Erro;
   } | null>(null);
-  const [servicoId, setServicoId] = useState<number | null>(null);
+  const [servicoId, setServicoId] = useState<number | null>(rascunho.servicoId ?? null);
 
   const [erros, setErros] = useState<Partial<Record<Campo, string>>>({});
   const [erroGeral, setErroGeral] = useState<Erro | null>(null);
@@ -123,6 +193,14 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
   const [recusados, setRecusados] = useState<string[]>([]);
   const [avisoRecusados, setAvisoRecusados] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const [mudanca, setMudanca] = useState<MudancaValor | null>(null);
+  const [repetido, setRepetido] = useState<PedidoRepetido | null>(null);
+  /** O primeiro envio de cada tentativa nesta página: diz se um pedido repetido foi feito com estes mesmos dados. */
+  const primeiroEnvioRef = useRef<{ tentativa: string; corpo: string } | null>(null);
+  /** Destrava a tela se o Mercado Pago não abrir. null fora dessa espera. */
+  const esperaAbrirRef = useRef<number | null>(null);
+  /** Preços que o servidor informou nesta etapa e valem mais que os da sacola. */
+  const [precosNovos, setPrecosNovos] = useState<Record<string, number>>({});
   const [tentativaFrete, setTentativaFrete] = useState(0);
   const freteConsultadoRef = useRef<string | null>(null);
 
@@ -133,16 +211,56 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
         | { nome?: string; whatsapp?: string; email?: string }
         | null;
       /* eslint-disable react-hooks/set-state-in-effect -- preenche com o que ficou guardado no aparelho */
-      if (salvo?.nome) setNome(salvo.nome);
-      if (salvo?.whatsapp) setWhatsapp(formatarWhatsapp(salvo.whatsapp));
-      if (salvo?.email) setEmail(salvo.email);
+      if (salvo?.nome) setNome((v) => v || salvo.nome!);
+      if (salvo?.whatsapp) setWhatsapp((v) => v || formatarWhatsapp(salvo.whatsapp!));
+      if (salvo?.email) setEmail((v) => v || salvo.email!);
       /* eslint-enable react-hooks/set-state-in-effect */
     } catch {
       // sem localStorage: segue em branco
     }
   }, []);
 
-  const itens = useMemo(() => daSacola.filter((l) => !recusados.includes(l.id)), [daSacola, recusados]);
+  useEffect(() => {
+    rascunho = { nome, whatsapp, email, entrega, cep, numero, complemento, logradouro, bairro, cidade, uf, cpf, servicoId };
+  }, [nome, whatsapp, email, entrega, cep, numero, complemento, logradouro, bairro, cidade, uf, cpf, servicoId]);
+
+  useEffect(() => {
+    onOcupada(enviando);
+    return () => onOcupada(false);
+  }, [enviando, onOcupada]);
+
+  /** O pedido existe, mas o Mercado Pago não abriu (ou a pessoa voltou dele): a sacola mostra como continuar. */
+  const voltarParaPedido = useCallback(() => {
+    if (esperaAbrirRef.current === null) return;
+    window.clearTimeout(esperaAbrirRef.current);
+    esperaAbrirRef.current = null;
+    setEnviando(false);
+    router.refresh();
+    onVoltar();
+  }, [router, onVoltar]);
+
+  useEffect(() => {
+    // Voltou do Mercado Pago pelo botão do navegador, com a página guardada na memória dele.
+    const aoMostrar = (e: PageTransitionEvent) => {
+      if (e.persisted) voltarParaPedido();
+    };
+    window.addEventListener("pageshow", aoMostrar);
+    return () => window.removeEventListener("pageshow", aoMostrar);
+  }, [voltarParaPedido]);
+  useEffect(
+    () => () => {
+      if (esperaAbrirRef.current !== null) window.clearTimeout(esperaAbrirRef.current);
+    },
+    [],
+  );
+
+  const itens = useMemo(
+    () =>
+      daSacola
+        .filter((l) => !recusados.includes(l.id))
+        .map((l) => (precosNovos[l.id] === undefined ? l : { ...l, preco: precosNovos[l.id] })),
+    [daSacola, recusados, precosNovos],
+  );
 
   /**
    * O servidor recusou estes livros: alguém comprou ou reservou há pouco, e a resposta não diz qual dos
@@ -259,22 +377,27 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
     if ((nome.match(/\p{L}/gu)?.length ?? 0) < 2) e.nome = "Escreva seu nome.";
     const celular = validarWhatsapp(whatsapp);
     if (!celular.ok) e.whatsapp = celular.erro;
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim())) e.email = "Escreva um e-mail válido.";
+    if (!emailValido(email.trim().toLowerCase())) e.email = "Escreva um e-mail válido.";
     if (entrega === "envio") {
       if (cepLimpo.length !== 8) e.cep = "Escreva o CEP com 8 números.";
       else if (freteAtual?.estado === "erro") e.cep = freteAtual.erro?.texto;
       else if (!opcaoEscolhida) e.frete = "Espere o cálculo do frete e escolha uma opção.";
+      // O resto do endereço só aparece com o frete calculado.
+      if (freteAtual?.estado !== "pronto") return e;
       if (!numero.trim()) e.numero = "Escreva o número (ou “s/n”).";
       if (pedeLogradouro && !logradouro.trim()) e.logradouro = "Escreva a rua.";
       if (pedeBairro && !bairro.trim()) e.bairro = "Escreva o bairro.";
       if (pedeCidade && (!cidade.trim() || !/^[A-Za-z]{2}$/.test(uf.trim()))) e.cidade = "Escreva a cidade e a sigla do estado.";
+      const digitos = digitosCpf(cpf);
+      if (!digitos) e.cpf = "Escreva o CPF.";
+      else if (digitos.length < 11) e.cpf = "Escreva o CPF com 11 números.";
+      else if (!cpfValido(digitos)) e.cpf = ERRO_CPF;
     }
     return e;
   }
 
   function focarPrimeiroErro(e: Partial<Record<Campo, string>>) {
-    const ordem: Campo[] = ["nome", "whatsapp", "email", "cep", "frete", "logradouro", "numero", "complemento", "bairro", "cidade"];
-    const primeiro = ordem.find((c) => e[c]);
+    const primeiro = CAMPOS.find((c) => e[c]);
     if (!primeiro) return;
     requestAnimationFrame(() => {
       const alvo = formRef.current?.querySelector<HTMLElement>(`[data-campo="${primeiro}"]`);
@@ -283,7 +406,7 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
     });
   }
 
-  async function aoEnviar(ev: FormEvent) {
+  function aoEnviar(ev: FormEvent) {
     ev.preventDefault();
     if (enviando) return;
     setErroGeral(null);
@@ -301,40 +424,57 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
     } catch {
       // segue sem guardar
     }
+    if (total !== null) void abrirPagamento(total);
+  }
 
+  /** `totalVisto`: o total que a pessoa viu na tela. Se não for mais esse, o servidor avisa e nada é reservado. */
+  async function abrirPagamento(totalVisto: number) {
+    if (enviando) return;
+    setErroGeral(null);
+    // O foco sai do campo antes de o formulário travar (no celular, isso também fecha o teclado).
+    botaoRef.current?.focus({ preventScroll: true });
     setEnviando(true);
     try {
+      const tentativa = tentativaDaSacola(ids);
+      const envio = JSON.stringify({
+        livros: ids,
+        tentativa,
+        cliente: {
+          nome: nome.trim(),
+          whatsapp: digitosWhatsapp(whatsapp),
+          email: email.trim(),
+          ...(entrega === "envio" ? { cpf: digitosCpf(cpf) } : {}),
+        },
+        totalVisto: emCentavos(totalVisto) / 100,
+        entrega:
+          entrega === "retirada"
+            ? { tipo: "retirada" }
+            : {
+                tipo: "envio",
+                cep: cepLimpo,
+                servicoId,
+                numero: numero.trim(),
+                complemento: complemento.trim(),
+                logradouro: logradouro.trim(),
+                bairro: bairro.trim(),
+                cidade: cidade.trim(),
+                uf: uf.trim(),
+              },
+      });
+      const primeiroEnvio = tentativa !== undefined && primeiroEnvioRef.current?.tentativa !== tentativa;
+      if (primeiroEnvio) primeiroEnvioRef.current = { tentativa, corpo: envio };
       const resp = await fetch("/api/pagamento/criar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          livros: ids,
-          cliente: { nome: nome.trim(), whatsapp: digitosWhatsapp(whatsapp), email: email.trim() },
-          entrega:
-            entrega === "retirada"
-              ? { tipo: "retirada" }
-              : {
-                  tipo: "envio",
-                  cep: cepLimpo,
-                  servicoId,
-                  numero: numero.trim(),
-                  complemento: complemento.trim(),
-                  logradouro: logradouro.trim(),
-                  bairro: bairro.trim(),
-                  cidade: cidade.trim(),
-                  uf: uf.trim(),
-                },
-        }),
+        body: envio,
+        signal: AbortSignal.timeout(ESPERA_RESPOSTA_MS),
       });
-      const corpo = (await resp.json().catch(() => ({}))) as {
-        checkoutUrl?: string;
-        codigo?: string;
-        pedidoUrl?: string;
-        reservaAte?: string;
-        erro?: string;
-        campo?: Campo | "entrega";
-        livros?: string[];
-      };
+      const corpo = (await resp.json().catch(() => ({}))) as RespostaCriar;
+      if (resp.ok && corpo.repetido && !corpo.checkoutUrl && corpo.pedidoUrl) {
+        // O pedido desta tentativa já andou (foi pago, por exemplo): a página dele conta o que houve.
+        irPara(corpo.pedidoUrl);
+        return;
+      }
       if (resp.ok && corpo.checkoutUrl) {
         // A sacola lembra deste pedido até o prazo da reserva, para a pessoa voltar ao pagamento.
         if (corpo.codigo && corpo.pedidoUrl) {
@@ -345,18 +485,75 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
             MINUTOS_RESERVA,
           );
         }
-        window.location.assign(corpo.checkoutUrl);
-        return; // continua "enviando" até a página trocar
+        const mesmosDados = !primeiroEnvio && primeiroEnvioRef.current?.corpo === envio;
+        const mesmoTotal = corpo.total === undefined || emCentavos(corpo.total) === emCentavos(totalVisto);
+        if (corpo.repetido && !(mesmosDados && mesmoTotal)) {
+          setEnviando(false);
+          setMudanca(null);
+          setRepetido({
+            codigo: corpo.codigo ?? "",
+            total: corpo.total ?? totalVisto,
+            checkoutUrl: corpo.checkoutUrl,
+            pedidoUrl: corpo.pedidoUrl ?? null,
+          });
+          return;
+        }
+        irPara(corpo.checkoutUrl);
+        return;
       }
       setEnviando(false);
+      if (corpo.erro === "valor-mudou" && mostrarMudanca(corpo, totalVisto)) return;
+      fecharMudanca();
       tratarErro(corpo);
-    } catch {
+    } catch (falha) {
       setEnviando(false);
-      setErroGeral(ERRO_GERAL);
+      fecharMudanca();
+      setErroGeral((falha as { name?: string })?.name === "TimeoutError" ? ERRO_DEMOROU : ERRO_GERAL);
     }
   }
 
-  function tratarErro(corpo: { erro?: string; campo?: Campo | "entrega"; livros?: string[] }) {
+  /** Troca de página. A tela continua travada até lá, mas não para sempre. */
+  function irPara(endereco: string) {
+    setEnviando(true);
+    esperaAbrirRef.current = window.setTimeout(voltarParaPedido, ESPERA_ABRIR_MS);
+    window.location.assign(endereco);
+  }
+
+  /** Volta para o formulário com o foco no botão de pagar (quem trata um erro de campo muda o foco depois). */
+  function fecharMudanca() {
+    if (!mudanca) return;
+    setMudanca(null);
+    requestAnimationFrame(() => botaoRef.current?.focus());
+  }
+
+  /** Mostra o que mudou e passa a usar os valores novos. `false` se a resposta não trouxe o total. */
+  function mostrarMudanca(corpo: RespostaCriar, totalVisto: number): boolean {
+    const novoTotal = corpo.total;
+    if (typeof novoTotal !== "number" || !Number.isFinite(novoTotal)) return false;
+    const frases: string[] = [];
+    const precos: Record<string, number> = {};
+    for (const { id: livroId, preco } of corpo.precos ?? []) {
+      const livro = itens.find((l) => l.id === livroId);
+      if (!livro || emCentavos(livro.preco) === emCentavos(preco)) continue;
+      precos[livroId] = preco;
+      frases.push(`“${livro.titulo}” mudou de ${formatarPreco(livro.preco)} para ${formatarPreco(preco)}.`);
+    }
+    const novoFrete = corpo.frete;
+    if (entrega === "envio" && opcaoEscolhida && typeof novoFrete === "number" && emCentavos(novoFrete) !== emCentavos(opcaoEscolhida.preco)) {
+      frases.push(`O frete mudou de ${formatarPreco(opcaoEscolhida.preco)} para ${formatarPreco(novoFrete)}.`);
+      const servico = opcaoEscolhida.id;
+      setFrete((f) => f && { ...f, opcoes: f.opcoes.map((o) => (o.id === servico ? { ...o, preco: novoFrete } : o)) });
+    }
+    if (frases.length === 0) frases.push(`O total mudou de ${formatarPreco(totalVisto)} para ${formatarPreco(novoTotal)}.`);
+    if (Object.keys(precos).length > 0) {
+      setPrecosNovos((atuais) => ({ ...atuais, ...precos }));
+      router.refresh(); // a vitrine e a sacola passam a mostrar o preço novo
+    }
+    setMudanca({ frases, total: novoTotal });
+    return true;
+  }
+
+  function tratarErro(corpo: RespostaCriar) {
     switch (corpo.erro) {
       case "livro-indisponivel":
         tirarDoPedido(corpo.livros);
@@ -373,9 +570,9 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
         setErroGeral(ERRO_FRETE[corpo.erro] ?? ERRO_FRETE_PADRAO);
         return;
       case "dados-invalidos": {
-        const campo = corpo.campo && corpo.campo !== "entrega" ? corpo.campo : null;
+        const campo = CAMPOS.find((c) => c === corpo.campo);
         if (campo) {
-          const e = { [campo]: "Confira este campo." };
+          const e = { [campo]: campo === "cpf" ? ERRO_CPF : "Confira este campo." };
           setErros(e);
           focarPrimeiroErro(e);
         } else setErroGeral({ texto: "Confira os dados e tente de novo." });
@@ -391,10 +588,11 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
     setErroGeral(ERRO_PAGAMENTO[corpo.erro ?? ""] ?? ERRO_GERAL);
   }
 
-  const campoProps = (campo: Campo) => ({
+  const campoProps = (campo: Campo, comDica = false) => ({
     "data-campo": campo,
     "aria-invalid": erros[campo] ? (true as const) : undefined,
-    "aria-describedby": erros[campo] ? `${id}-${campo}-erro` : undefined,
+    "aria-describedby":
+      [erros[campo] && `${id}-${campo}-erro`, comDica && `${id}-${campo}-dica`].filter(Boolean).join(" ") || undefined,
   });
   const erroDe = (campo: Campo) =>
     erros[campo] ? (
@@ -430,6 +628,31 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
     );
   }
 
+  if (repetido) {
+    return (
+      <JaTemPedido
+        pedido={repetido}
+        enviando={enviando}
+        linkConversa={linkConversa}
+        onContinuar={() => irPara(repetido.checkoutUrl)}
+        onVoltar={() => {
+          router.refresh();
+          onVoltar();
+        }}
+      />
+    );
+  }
+  if (mudanca) {
+    return (
+      <MudouValor
+        mudanca={mudanca}
+        enviando={enviando}
+        onContinuar={() => void abrirPagamento(mudanca.total)}
+        onVoltar={fecharMudanca}
+      />
+    );
+  }
+
   return (
     <form ref={formRef} onSubmit={aoEnviar} noValidate className="flex min-h-0 flex-1 flex-col">
       <div data-lenis-prevent className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-4">
@@ -437,7 +660,8 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
           <button
             type="button"
             onClick={onVoltar}
-            className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-m px-2 text-sm font-medium text-texto-2 hover:bg-superficie-2 hover:text-texto"
+            disabled={enviando}
+            className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-m px-2 text-sm font-medium text-texto-2 hover:bg-superficie-2 hover:text-texto disabled:opacity-50"
           >
             <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
             Voltar para a sacola
@@ -449,7 +673,7 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
 
         {aviso}
 
-        <fieldset className="space-y-4">
+        <fieldset disabled={enviando} className="space-y-4 disabled:opacity-70">
           <legend className="mb-3 text-base font-semibold text-texto">Seus dados</legend>
           <Campo id={`${id}-nome`} rotulo="Nome">
             <input
@@ -483,10 +707,10 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
             />
             {erroDe("whatsapp")}
           </Campo>
-          <Campo id={`${id}-email`} rotulo="E-mail" dica="O Mercado Pago manda o recibo para ele.">
+          <Campo id={`${id}-email`} rotulo="E-mail" dica="Vamos mandar as novidades do pedido para este e-mail.">
             <input
               id={`${id}-email`}
-              {...campoProps("email")}
+              {...campoProps("email", true)}
               type="email"
               inputMode="email"
               autoComplete="email"
@@ -504,7 +728,7 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
           </Campo>
         </fieldset>
 
-        <fieldset>
+        <fieldset disabled={enviando} className="disabled:opacity-70">
           <legend className="mb-3 text-base font-semibold text-texto">Entrega</legend>
           <div className="grid grid-cols-2 gap-2">
             {(
@@ -556,8 +780,15 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
                 {freteAtual?.estado !== "erro" && erroDe("cep")}
               </Campo>
 
+              <p role="status" className="sr-only">
+                {freteAtual?.estado === "carregando"
+                  ? "Calculando o frete…"
+                  : freteAtual?.estado === "pronto"
+                    ? `Frete calculado. ${freteAtual.opcoes.length === 1 ? "1 opção" : `${freteAtual.opcoes.length} opções`}, a partir de ${formatarPreco(Math.min(...freteAtual.opcoes.map((o) => o.preco)))}. Agora falta o resto do endereço.`
+                    : ""}
+              </p>
               {freteAtual?.estado === "carregando" && (
-                <p role="status" aria-busy="true" className="text-sm text-texto-2">
+                <p aria-hidden className="text-sm text-texto-2">
                   Calculando o frete…
                 </p>
               )}
@@ -645,7 +876,7 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
                       {erroDe("logradouro")}
                     </Campo>
                   )}
-                  <div className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-3">
+                  <div className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] items-end gap-3">
                     <Campo id={`${id}-numero`} rotulo="Número">
                       <input
                         id={`${id}-numero`}
@@ -721,6 +952,26 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
                     </div>
                   )}
                   {pedeCidade && erroDe("cidade")}
+                  <Campo
+                    id={`${id}-cpf`}
+                    rotulo="CPF"
+                    dica="Os Correios e as transportadoras pedem o CPF de quem recebe."
+                  >
+                    <input
+                      id={`${id}-cpf`}
+                      {...campoProps("cpf", true)}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      placeholder="000.000.000-00"
+                      value={cpf}
+                      onChange={(e) => {
+                        setCpf(lerCampoCpf(e));
+                        limparErro("cpf");
+                      }}
+                      className={`${CLASSE_CAMPO} max-w-52 tabular-nums ${erros.cpf ? "border-erro" : "border-borda-campo"}`}
+                    />
+                    {erroDe("cpf")}
+                  </Campo>
                 </>
               )}
             </div>
@@ -766,13 +1017,18 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
         <p className="flex items-start gap-2 text-xs leading-5 text-texto-3">
           <LockKeyhole size={14} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0" />
           <span>
-            Você paga no ambiente seguro do Mercado Pago, com Pix, cartão (até {PARCELAS_MAXIMAS}x) ou boleto. Quando o
-            pagamento abre, separamos estes livros para você por {MINUTOS_RESERVA} minutos.
+            Você paga no ambiente seguro do Mercado Pago, com Pix, cartão (até {PARCELAS_MAXIMAS}x) ou saldo do Mercado
+            Pago. Quando o pagamento abre, separamos estes livros para você por {MINUTOS_RESERVA} minutos.
           </span>
         </p>
       </div>
 
       <footer className="shrink-0 space-y-2 border-t border-borda bg-superficie-2 px-5 py-4">
+        {erros.frete && freteAtual?.estado !== "pronto" && (
+          <p role="alert" className="rounded-m bg-aviso-fundo px-3 py-2 text-sm leading-5 text-aviso">
+            {erros.frete}
+          </p>
+        )}
         {erroGeral && (
           <div role="alert" className="rounded-m bg-erro-fundo px-3 py-2 text-sm leading-5 text-erro">
             <p>{erroGeral.texto}</p>
@@ -780,10 +1036,11 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
           </div>
         )}
         <button
+          ref={botaoRef}
           type="submit"
-          disabled={enviando}
+          aria-disabled={enviando}
           aria-busy={enviando}
-          className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover disabled:opacity-70"
+          className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover aria-disabled:opacity-70"
         >
           {enviando
             ? "Abrindo o Mercado Pago…"
@@ -797,6 +1054,123 @@ export function EtapaPagamento({ itens: daSacola, onVoltar }: { itens: Livro[]; 
   );
 }
 
+/** "O frete mudou de… para…": nada segue para o pagamento sem a pessoa ver o total novo. */
+function MudouValor({
+  mudanca,
+  enviando,
+  onContinuar,
+  onVoltar,
+}: {
+  mudanca: MudancaValor;
+  enviando: boolean;
+  onContinuar: () => void;
+  onVoltar: () => void;
+}) {
+  const tituloRef = useRef<HTMLHeadingElement>(null);
+  // Também quando muda de novo depois do "Continuar".
+  useEffect(() => tituloRef.current?.focus(), [mudanca]);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6">
+        <h3 ref={tituloRef} tabIndex={-1} className="titulo text-[22px] leading-7 outline-none">
+          O valor mudou
+        </h3>
+        <div className="mt-4 space-y-1 rounded-m bg-aviso-fundo px-4 py-3 leading-6 text-aviso">
+          {mudanca.frases.map((frase) => (
+            <p key={frase}>{frase}</p>
+          ))}
+        </div>
+        <p className="mt-4 text-lg leading-7 font-semibold text-texto tabular-nums">
+          Novo total: {formatarPreco(mudanca.total)}
+        </p>
+        <p className="mt-1 text-sm leading-6 text-texto-2">Nada foi cobrado ainda.</p>
+      </div>
+      <footer className="shrink-0 space-y-2 border-t border-borda bg-superficie-2 px-5 py-4">
+        <button
+          type="button"
+          onClick={onContinuar}
+          aria-disabled={enviando}
+          aria-busy={enviando}
+          className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover aria-disabled:opacity-70"
+        >
+          {enviando ? "Abrindo o Mercado Pago…" : "Continuar"}
+          {!enviando && <IconeSeta />}
+        </button>
+        <button
+          type="button"
+          onClick={onVoltar}
+          disabled={enviando}
+          className="pressionavel inline-flex h-12 w-full items-center justify-center rounded-m border border-borda bg-superficie px-5 font-semibold text-texto hover:bg-superficie-2 disabled:opacity-70"
+        >
+          Voltar
+        </button>
+      </footer>
+    </div>
+  );
+}
+
+/** Esta tentativa já tinha criado um pedido, com outro total ou outros dados: a pessoa confere antes de pagar. */
+function JaTemPedido({
+  pedido,
+  enviando,
+  linkConversa,
+  onContinuar,
+  onVoltar,
+}: {
+  pedido: PedidoRepetido;
+  enviando: boolean;
+  linkConversa: string | null;
+  onContinuar: () => void;
+  onVoltar: () => void;
+}) {
+  const tituloRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => tituloRef.current?.focus(), []);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6">
+        <h3 ref={tituloRef} tabIndex={-1} className="titulo text-[22px] leading-7 outline-none">
+          Você já tem um pedido com estes livros
+        </h3>
+        <p className="mt-4 leading-6 text-texto-2">
+          O pedido {pedido.codigo} está esperando pagamento. Ele vale com os dados e a entrega que você escolheu quando
+          ele foi criado.
+        </p>
+        <p className="mt-4 text-lg leading-7 font-semibold text-texto tabular-nums">Total: {formatarPreco(pedido.total)}</p>
+        {pedido.pedidoUrl && (
+          <a
+            href={pedido.pedidoUrl}
+            className="-ml-1 mt-1 inline-flex min-h-11 items-center rounded-p px-1 font-semibold text-verde-acao underline underline-offset-2"
+          >
+            Ver o pedido
+          </a>
+        )}
+        <p className="mt-2 text-sm leading-6 text-texto-2">Precisa mudar alguma coisa nele? Fale com a gente antes de pagar.</p>
+        <LinkConversa href={linkConversa} verbo="Falar" className={`${CLASSE_LINK_ERRO} text-verde-acao`} />
+      </div>
+      <footer className="shrink-0 space-y-2 border-t border-borda bg-superficie-2 px-5 py-4">
+        <button
+          type="button"
+          onClick={() => !enviando && onContinuar()}
+          aria-disabled={enviando}
+          aria-busy={enviando}
+          className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover aria-disabled:opacity-70"
+        >
+          {enviando ? "Abrindo o Mercado Pago…" : "Continuar o pagamento"}
+          {!enviando && <IconeSeta />}
+        </button>
+        <button
+          type="button"
+          onClick={onVoltar}
+          disabled={enviando}
+          className="pressionavel inline-flex h-12 w-full items-center justify-center rounded-m border border-borda bg-superficie px-5 font-semibold text-texto hover:bg-superficie-2 disabled:opacity-70"
+        >
+          Voltar para a sacola
+        </button>
+      </footer>
+    </div>
+  );
+}
+
 /** Leva o pedido para a conversa com a gente. Sem o número da loja configurado, abre o Instagram. */
 function LinkConversa({
   href,
@@ -804,7 +1178,7 @@ function LinkConversa({
   className,
 }: {
   href: string | null;
-  verbo?: "Pedir" | "Combinar";
+  verbo?: "Pedir" | "Combinar" | "Falar";
   className: string;
 }) {
   return (
@@ -835,7 +1209,7 @@ function Campo({
         {opcional && <span className="font-normal text-texto-3"> (opcional)</span>}
       </label>
       {children}
-      {dica && <p className="mt-1.5 text-xs text-texto-3">{dica}</p>}
+      {dica && <p id={`${id}-dica`} className="mt-1.5 text-xs text-texto-3">{dica}</p>}
     </div>
   );
 }

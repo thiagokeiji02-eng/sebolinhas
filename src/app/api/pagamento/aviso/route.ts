@@ -9,7 +9,10 @@ import { validarAssinatura } from "@/lib/pagamento/mercadoPago";
  * com o nosso token, qual é a situação. Um aviso falso, no máximo, faz o site conferir uma order
  * de verdade. A assinatura (x-signature) é conferida e registrada no log.
  * Aviso repetido não muda nada (o banco aceita o mesmo resultado várias vezes).
+ * Os e-mails do pedido saem depois da resposta (after, em sincronizarOrder).
  */
+
+export const maxDuration = 60;
 
 const JANELA_MS = 60_000;
 const MAX_POR_JANELA = 60;

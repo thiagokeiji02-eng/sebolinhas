@@ -59,7 +59,8 @@ export function PainelLateral({
     for (const item of fundo) item.el.inert = true;
 
     const t = window.setTimeout(() => {
-      painel.current?.focus({ preventScroll: true });
+      // Quem já clicou ou começou a escrever num campo continua nele.
+      if (!painel.current?.contains(document.activeElement)) painel.current?.focus({ preventScroll: true });
     }, 220);
     const tecla = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented) {
@@ -161,7 +162,7 @@ export function PainelLateral({
                       </div>
                     </div>
                     <div className="ct-peek__rolagem">
-                      <PostagemDetalhe postagem={postagem} etapas={etapas} hoje={hoje} modo="peek" idTitulo={idTitulo} />
+                      <PostagemDetalhe key={postagem.id} postagem={postagem} etapas={etapas} hoje={hoje} modo="peek" idTitulo={idTitulo} />
                     </div>
                   </motion.div>
                 </div>

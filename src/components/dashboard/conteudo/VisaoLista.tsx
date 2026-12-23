@@ -14,6 +14,7 @@ import {
   type Postagem,
 } from "@/data/conteudo";
 import { CURVA, MOLA_RAPIDA } from "../movimento";
+import { CampoData } from "./CampoData";
 import { Superficie, chaveLayout, LinhaAgenda, useTela } from "./Cartoes";
 import { Flutuante } from "./Flutuante";
 import { acoes } from "./loja";
@@ -157,12 +158,12 @@ function Linha({ p, i }: { p: Postagem; i: number }) {
         <EditorRedes p={p} />
       </td>
       <td>
-        <input
-          type="datetime-local"
+        <CampoData
+          tipo="datetime-local"
           className="ct-celula ct-celula--data"
-          value={p.publicacao}
+          valor={p.publicacao}
           aria-label="Data e hora da publicação"
-          onChange={(e) => e.target.value && mudar({ publicacao: e.target.value })}
+          aoMudar={(publicacao) => mudar({ publicacao })}
         />
       </td>
       <td>
@@ -178,12 +179,13 @@ function Linha({ p, i }: { p: Postagem; i: number }) {
         {p.etapa === "publicado" ? (
           <span className="texto-3">—</span>
         ) : (
-          <input
-            type="date"
+          <CampoData
+            tipo="date"
             className={`ct-celula ct-celula--data ${prazo && prazo < hoje ? "ct-celula--vencida" : ""}`}
-            value={p.prazos[p.etapa] ?? ""}
+            valor={p.prazos[p.etapa] ?? ""}
+            podeLimpar
             aria-label={`Prazo da etapa ${etapas.find((e) => e.id === p.etapa)?.nome}`}
-            onChange={(e) => mudar({ prazos: { ...p.prazos, [p.etapa]: e.target.value || undefined } })}
+            aoMudar={(data) => mudar({ prazos: { ...p.prazos, [p.etapa]: data || undefined } })}
           />
         )}
       </td>

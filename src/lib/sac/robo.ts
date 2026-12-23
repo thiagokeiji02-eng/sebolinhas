@@ -20,6 +20,8 @@ import {
 import {
   ATALHOS,
   DESISTE,
+  JA_PAGOU,
+  LINK_DO_PEDIDO,
   INTENCOES,
   NAO,
   DEFEITO,
@@ -100,6 +102,15 @@ export function detectar(textoOriginal: string): { id: IntencaoId; pontos: numbe
     if (p) p.pontos += frete.pontos;
     else achados.push({ id: "pedido", pontos: frete.pontos });
     achados.splice(achados.indexOf(frete), 1);
+  }
+  // "Paguei no Pix e a página diz falta pagar": é o pedido. Cobrança errada continua sendo pagamento.
+  if (pagamento && achados.includes(pagamento) && tem(texto, JA_PAGOU) && !tem(texto, PROBLEMA_PAGAMENTO)) {
+    const p = achados.find((a) => a.id === "pedido");
+    if (p) p.pontos += pagamento.pontos;
+    else achados.push({ id: "pedido", pontos: pagamento.pontos });
+    achados.splice(achados.indexOf(pagamento), 1);
+  } else if (achados.length === 0 && tem(texto, JA_PAGOU)) {
+    achados.push({ id: "pedido", pontos: 1 });
   }
   // CEP conta como frete; código de pedido sozinho ("SB-1001"), como pedido.
   if (acharCep(texto) && !acharCodigo(texto)) {
@@ -457,7 +468,7 @@ export function responder(c0: Conversa, entrada: Entrada, acervoTentado = false)
       case "pedido": {
         const esperando = !!base && naoRecebeu(base);
         return levar(
-          R.pedido(codigo, esperando),
+          R.pedido(codigo, esperando, !!base && tem(base, LINK_DO_PEDIDO)),
           citarSeContar(PRONTA.pedido(codigo), base),
           esperando ? "Diz que não recebeu o pedido" : "Pergunta sobre um pedido",
         );
@@ -496,7 +507,7 @@ export function responder(c0: Conversa, entrada: Entrada, acervoTentado = false)
         if (base && tem(base, PROBLEMA_PAGAMENTO)) {
           return levar(R.problemaPagamento, citar(PRONTA.oi, base), "Problema de pagamento (sempre com a equipe)");
         }
-        diz({ autor: "robo", texto: R.pagamento, link: { rotulo: "Ver o acervo", href: linkAcervo() } });
+        diz({ autor: "robo", texto: base && tem(base, ["boleto"]) ? `${R.semBoleto} ${R.pagamento}` : R.pagamento, link: { rotulo: "Ver o acervo", href: linkAcervo() } });
         perguntarResolveu("pagamento");
         return fim();
       case "vender":

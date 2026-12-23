@@ -14,6 +14,7 @@ import {
   type Conservacao,
   type Livro as LivroSite,
 } from "@/data/livros";
+import { AUTOR_A_DEFINIR, autorConhecido } from "@/lib/autor";
 
 export type RegistroLivroBanco = {
   id: string;
@@ -136,6 +137,14 @@ export function conservacaoDeEstado(estado: string): Conservacao {
   return "otimo";
 }
 
+/** Código do pedido do site que prende o livro ("SB-1042"), ou null: reserva feita à mão ou livro livre. */
+export function pedidoDoLivro(reservadoPara: string | null | undefined): string | null {
+  return /^Pedido (SB-\d+) \(online\)( · pago)?$/.exec(reservadoPara ?? "")?.[1] ?? null;
+}
+
+/** O autor como aparece na loja e no painel: "A definir" enquanto não se sabe quem é. */
+export const autorNaTela = (autor: string | null | undefined) => autorConhecido(autor) ?? AUTOR_A_DEFINIR;
+
 export function ehCapaPlaceholder(url: string | null | undefined): boolean {
   return !url || url.startsWith("/livros/exemplo-");
 }
@@ -183,7 +192,8 @@ export function urlCapaGenerica({
     id,
     titulo: titulo || "Livro do acervo",
   });
-  if (autor) qs.set("autor", autor);
+  const nomeAutor = autorConhecido(autor);
+  if (nomeAutor) qs.set("autor", nomeAutor);
   if (categoria) qs.set("categoria", categoria);
   return `/api/capa?${qs.toString()}`;
 }
@@ -214,7 +224,7 @@ export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE
   return {
     id: r.id,
     titulo: r.titulo,
-    autor: r.autor,
+    autor: autorNaTela(r.autor),
     editora: r.editora || "",
     ano: r.ano,
     estado: r.estado,
@@ -239,7 +249,7 @@ export function bancoParaLivroPainel(r: RegistroLivroBanco): LivroPainel {
   return {
     id: r.id,
     titulo: r.titulo,
-    autor: r.autor,
+    autor: autorNaTela(r.autor),
     categoria: r.categoria as Categoria,
     estado: resumoEstado(r.estado),
     preco: Number(r.preco),

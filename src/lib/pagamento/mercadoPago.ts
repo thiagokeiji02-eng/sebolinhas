@@ -53,6 +53,7 @@ export async function criarOrder(dados: {
     external_reference: dados.codigo,
     total_amount: dinheiro(total),
     description: `Pedido ${dados.codigo} · sebolinhas`,
+    // Duração no formato ISO 8601, contada da criação ("PT60M" = 60 minutos).
     ...(comValidade ? { expiration_time: `PT${dados.minutosValidade}M` } : {}),
     payer: { email: dados.email, ...separarNome(dados.nome) },
     items: dados.itens.map((i) => ({
@@ -69,7 +70,8 @@ export async function criarOrder(dados: {
         // O Mercado Pago só volta sozinho para endereços https (no ar, sempre).
         ...(https ? { auto_return: "approved" } : {}),
       },
-      payment_method: { max_installments: PARCELAS_MAXIMAS },
+      // "ticket" é o boleto (e o pagamento em lotérica), que demora dias para compensar.
+      payment_method: { max_installments: PARCELAS_MAXIMAS, not_allowed_types: ["ticket"] },
     },
   });
 
@@ -91,7 +93,7 @@ export async function criarOrder(dados: {
     if (resp.status === 400) {
       const texto = await resp.text();
       console.error("[mercado pago] criar order 400:", texto.slice(0, 300));
-      // Se a validade for o problema, tenta sem ela (a reserva de 30 min no banco continua valendo).
+      // Se a validade for o problema, tenta sem ela (o prazo da reserva no banco continua valendo).
       if (/expiration/i.test(texto)) resp = await enviar(false);
       else return { ok: false, status: 400 };
     }
@@ -119,7 +121,10 @@ export type OrderConsultada = {
   situacao: SituacaoPagamento | null;
   pagamentoId: string | null;
   forma: string | null;
+  /** null se o Mercado Pago não informar ou se o detalhe da order for desconhecido. */
   valorPago: number | null;
+  /** Soma das devoluções. null se o Mercado Pago não informar. */
+  valorDevolvido: number | null;
 };
 
 const FORMAS: Record<string, string> = {
@@ -133,7 +138,7 @@ const FORMAS: Record<string, string> = {
   digital_currency: "Linha de crédito",
 };
 
-/** Nome da forma de pagamento para mostrar ao cliente ("pix" → "Pix", "ticket" → "Boleto"). */
+/** Nome da forma de pagamento para mostrar ao cliente ("pix" → "Pix", "credit_card" → "Cartão de crédito"). */
 export function nomeDaForma(forma: string): string {
   const f = forma.trim();
   const chave = f.toLowerCase();
@@ -141,13 +146,27 @@ export function nomeDaForma(forma: string): string {
   return nome ?? f.charAt(0).toUpperCase() + f.slice(1);
 }
 
+/**
+ * Contestação do cartão. A documentação das orders não lista o nome exato (lida em 22/12/2026), então
+ * valem os nomes que o Mercado Pago usa nos pagamentos e as variações deles.
+ */
+const CONTESTADO = /charge[_-]?back|charged[_-]?back|in_mediation|dispute/i;
+
+/** Detalhes de "processed" que dizem que o valor inteiro entrou. */
+const PAGO_INTEIRO = ["", "accredited", "processed"];
+
 /** Traduz a situação da order para o que o banco entende. null = ainda não há o que registrar. */
 export function situacaoDaOrder(status: string, detalhe: string): SituacaoPagamento | null {
-  if (status === "processed" && (detalhe === "accredited" || detalhe === "processed" || !detalhe)) return "aprovado";
+  // Contestação e devolução vêm antes: nenhuma variação delas pode passar por aprovado.
+  if (CONTESTADO.test(status) || CONTESTADO.test(detalhe)) return "contestado";
+  if (detalhe === "partially_refunded") return "devolvido_parcial";
+  if (status === "refunded" || detalhe === "refunded") return "devolvido";
+  // Detalhe desconhecido também é dinheiro que entrou; buscarOrder deixa o valor em branco, e a equipe confere.
+  if (status === "processed") return "aprovado";
   // in_review: análise antifraude do Mercado Pago (pode levar até 2 dias).
   if (status === "action_required" || status === "processing" || status === "in_review") return "pendente";
   if (status === "failed" || status === "canceled" || status === "expired") return "recusado";
-  // created: ninguém pagou ainda. refunded / charged_back: a equipe resolve no painel do Mercado Pago.
+  // created: ninguém pagou ainda.
   return null;
 }
 
@@ -176,7 +195,11 @@ export async function buscarOrder(id: string): Promise<OrderConsultada | "inexis
       status?: string;
       status_detail?: string;
       total_paid_amount?: string | number;
-      transactions?: { payments?: { id?: string; status?: string; payment_method?: { id?: string; type?: string } }[] };
+      total_amount?: string | number;
+      transactions?: {
+        payments?: { id?: string; status?: string; status_detail?: string; payment_method?: { id?: string; type?: string } }[];
+        refunds?: { amount?: string | number; status?: string }[];
+      };
     };
     if (!o.id || !o.external_reference) return null;
     const pagamentos = o.transactions?.payments ?? [];
@@ -185,19 +208,51 @@ export async function buscarOrder(id: string): Promise<OrderConsultada | "inexis
     const status = String(o.status ?? "");
     const detalhe = String(o.status_detail ?? "");
     const pago = Number(o.total_paid_amount);
+    let situacao = situacaoDaOrder(status, detalhe);
+    // A contestação também pode aparecer só no pagamento, com a order ainda "processed".
+    if (situacao === "aprovado" && pagamentos.some((p) => CONTESTADO.test(`${p.status} ${p.status_detail}`))) {
+      situacao = "contestado";
+    }
+    const devolvido = (o.transactions?.refunds ?? [])
+      .filter((r) => !/fail|reject|cancel/i.test(r.status ?? ""))
+      .reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    // Devolução total sem a lista de devoluções: vale o que foi pago.
+    const inteiro = situacao === "devolvido" ? (pago > 0 ? pago : Number(o.total_amount)) : 0;
     return {
       id: o.id,
       codigo: o.external_reference,
       status,
       statusDetail: detalhe,
-      situacao: situacaoDaOrder(status, detalhe),
-      pagamentoId: ultimo?.id ? String(ultimo.id) : null,
+      situacao,
+      // Sem forma escolhida, ninguém tentou pagar: o banco usa isso para não mandar e-mail a quem desistiu.
+      pagamentoId: ultimo?.id && metodo ? String(ultimo.id) : null,
       forma: metodo ? FORMAS[metodo.id ?? ""] ?? FORMAS[metodo.type ?? ""] ?? metodo.type ?? null : null,
-      valorPago: Number.isFinite(pago) && pago > 0 ? pago : null,
+      valorPago: pago > 0 && (situacao !== "aprovado" || PAGO_INTEIRO.includes(detalhe)) ? pago : null,
+      valorDevolvido: Math.round((devolvido || inteiro || 0) * 100) / 100 || null,
     };
   } catch (e) {
     console.error("[mercado pago] buscar order erro de rede:", String(e).slice(0, 200));
     return null;
+  }
+}
+
+/**
+ * Tenta encerrar uma cobrança ainda não paga. Melhor esforço: se o Mercado Pago não aceitar, ela vence
+ * sozinha, e um pagamento que chegue depois é tratado como atrasado.
+ */
+export async function cancelarOrder(id: string): Promise<boolean> {
+  if (!/^[A-Za-z0-9_-]{1,80}$/.test(id) || !token()) return false;
+  try {
+    const resp = await fetch(`${API()}/v1/orders/${encodeURIComponent(id)}/cancel`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token()}`, "X-Idempotency-Key": `sebolinhas-cancelar-${id}` },
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!resp.ok) console.warn("[mercado pago] order não encerrada:", id, resp.status);
+    return resp.ok;
+  } catch (e) {
+    console.warn("[mercado pago] encerrar order, erro de rede:", String(e).slice(0, 200));
+    return false;
   }
 }
 

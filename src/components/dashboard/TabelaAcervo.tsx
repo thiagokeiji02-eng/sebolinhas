@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Pencil, Search } from "lucide-react";
 import { livros as livrosExemplo, type Estado, type Livro } from "@/data/dashboard";
+import { pedidoDoLivro } from "@/lib/acervo/adaptador";
 import { Abas, idAba } from "./Abas";
 import { CapaMini } from "./CapaMini";
 import { ChipSituacao, SeloEstado } from "./Selos";
@@ -11,6 +13,7 @@ import { diaMes, diasAtras, emNumero, emReais } from "./formato";
 import { linhaTabela } from "./movimento";
 import { Roleta } from "./Numeros";
 import { Periodo, dentroDoPeriodo, type PeriodoId } from "./Periodo";
+import "./edicao.css";
 
 type Aba = "todos" | "disponiveis" | "reservados" | "vendidos" | "semfoto";
 
@@ -223,6 +226,7 @@ export function TabelaAcervo({
               <AnimatePresence initial={false}>
                 {visiveis.map((l, i) => {
                   const dias = diasAtras(l.entrada);
+                  const pedido = pedidoDoLivro(l.reservadoPara);
                   return (
                     <motion.tr
                       key={l.id}
@@ -249,6 +253,16 @@ export function TabelaAcervo({
                       </td>
                       <td>
                         <ChipSituacao situacao={l.situacao} />
+                        {pedido && (
+                          <Link
+                            href={`/dashboard/pedidos?pedido=${pedido}`}
+                            className="ev-link ev-link--tabela"
+                            title={`${l.situacao} pelo pedido ${pedido}`}
+                          >
+                            <span className="sr-only">Abrir o pedido </span>
+                            {pedido}
+                          </Link>
+                        )}
                       </td>
                       <td className="col-opcional num">
                         <span className="celula-dupla celula-dupla--dir">

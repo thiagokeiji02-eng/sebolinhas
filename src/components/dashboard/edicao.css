@@ -1,0 +1,136 @@
+/* Edição a duas mãos no dashboard: conflito entre versões e livro preso a um pedido do site. */
+.painel .ev-conflito {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--aviso) 25%, transparent);
+  border-radius: var(--raio-m);
+  background: var(--aviso-fundo);
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 20px;
+}
+.painel .ev-conflito p {
+  margin: 0;
+}
+.painel .ev-conflito__titulo {
+  color: var(--aviso);
+  font-weight: 600;
+}
+.painel .ev-conflito__campo {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.painel .ev-conflito__campo + .ev-conflito__campo {
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--aviso) 25%, transparent);
+}
+.painel .ev-conflito__texto {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.painel .ev-conflito__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.painel .ev-conflito__botao {
+  height: 44px;
+  padding: 0 16px;
+}
+.painel .ev-versoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+}
+.painel .ev-versao {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie);
+}
+.painel .ev-versao__nome {
+  color: var(--texto-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.painel .ev-versao__texto {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+/* Vazia, a região de aviso não ocupa o espaço entre os campos. */
+.painel .ev-status:empty {
+  margin-bottom: -14px;
+}
+.painel .ev-pedido {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--raio-m);
+  background: var(--aviso-fundo);
+  color: var(--aviso);
+  font-size: 14px;
+  line-height: 20px;
+}
+.painel .ev-pedido p {
+  margin: 0;
+}
+.painel .ev-pedido svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.painel .ev-link {
+  position: relative;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* Área de toque de 44 px, com o texto do tamanho normal. */
+.painel .ev-link::after {
+  content: "";
+  position: absolute;
+  inset: -13px -6px;
+}
+.painel .ev-link--tabela {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  color: var(--texto-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+/* Na tela e na ficha do Conteúdo, separa o aviso do que vem depois. */
+.painel .ev-conflito--conteudo {
+  margin: 0 0 16px;
+}
+.painel .ac-editor .ac-editor__corpo input:not([type="checkbox"]):not([type="radio"]):disabled,
+.painel .ac-editor .ac-editor__corpo select:disabled {
+  border-color: var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.painel .ac-editor__rodape[hidden] {
+  display: none;
+}
+.painel .ev-descartar {
+  margin: 0;
+  font-weight: 600;
+}
+.painel .ev-aviso-data {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+}
+.painel .ct-menu__data:has(.ev-aviso-data) {
+  flex-wrap: wrap;
+}

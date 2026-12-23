@@ -81,6 +81,8 @@ function Chat({ caminho }: { caminho: string }) {
   const [rotulo, setRotulo] = useState(false);
   const [oculto, setOculto] = useState(false);
   const [desvio, setDesvio] = useState(0);
+  /** O botão está por cima de algo marcado com data-sac-livre (valores e contato da página do pedido). */
+  const [encoberto, setEncoberto] = useState(false);
   const [lidas, setLidas] = useState(0);
   const [noHorario, setNoHorario] = useState(true);
   const [roboDigitando, setRoboDigitando] = useState(false);
@@ -226,6 +228,36 @@ function Chat({ caminho }: { caminho: string }) {
       cancelAnimationFrame(quadro);
     };
   }, [anotarVisto]);
+
+  // Rolando a página, o botão some enquanto estaria por cima do que está marcado com data-sac-livre.
+  useEffect(() => {
+    let quadro = 0;
+    const conferir = () => {
+      quadro = 0;
+      const b = botaoRef.current?.getBoundingClientRect();
+      setEncoberto(
+        !!b &&
+          Array.from(document.querySelectorAll("[data-sac-livre]")).some((el) => {
+            const r = el.getBoundingClientRect();
+            return r.height > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+          }),
+      );
+    };
+    const agendar = () => {
+      if (!quadro) quadro = requestAnimationFrame(conferir);
+    };
+    agendar();
+    const obs = new MutationObserver(agendar);
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar);
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("scroll", agendar);
+      window.removeEventListener("resize", agendar);
+      cancelAnimationFrame(quadro);
+    };
+  }, [caminho]);
 
   /* ---------- Abrir e fechar ---------- */
 
@@ -501,6 +533,7 @@ function Chat({ caminho }: { caminho: string }) {
               type="button"
               className="sac-botao"
               data-so-icone={soIcone ? "" : undefined}
+              data-encoberto={encoberto ? "" : undefined}
               onClick={abrir}
               aria-label={`Fale com a gente: abrir o chat de atendimento${rotuloNovas}`}
               aria-haspopup="dialog"

@@ -7,6 +7,7 @@ import {
   PackageCheck,
   Tag,
   Truck,
+  Undo2,
   type LucideIcon,
 } from "lucide-react";
 import type { Estado, SituacaoLivro, SituacaoPedido } from "@/data/dashboard";
@@ -22,15 +23,16 @@ const situacoes: Record<SituacaoLivro | SituacaoPedido, { tom: Tom; Icone: Lucid
   Enviado: { tom: "info", Icone: Truck },
   Entregue: { tom: "sucesso", Icone: PackageCheck },
   Cancelado: { tom: "erro", Icone: CircleX },
+  Devolvido: { tom: "neutro", Icone: Undo2 },
 };
 
-/** Chip de situação: sempre ícone + texto, nunca só a cor. */
-export function ChipSituacao({ situacao }: { situacao: SituacaoLivro | SituacaoPedido }) {
+/** Chip de situação: sempre ícone + texto, nunca só a cor. `rotulo` troca só o texto ("Retirado"). */
+export function ChipSituacao({ situacao, rotulo }: { situacao: SituacaoLivro | SituacaoPedido; rotulo?: string }) {
   const { tom, Icone } = situacoes[situacao];
   return (
     <span className={`chip chip--${tom}`}>
       <Icone size={16} strokeWidth={1.75} aria-hidden="true" />
-      {situacao}
+      {rotulo ?? situacao}
     </span>
   );
 }

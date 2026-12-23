@@ -1,3 +1,4 @@
+import { autorConhecido } from "@/lib/autor";
 import type { Genero, Idade } from "./categorias";
 
 /** Estado de conservação resumido, usado nos filtros e no selo da grade. */
@@ -253,7 +254,8 @@ export function livrosDaSaga(livro: Livro, lista: Livro[] = livros): Livro[] {
  */
 export function parecidos(livro: Livro, lista: Livro[] = livros, quantidade = 4) {
   const escolhidos: Livro[] = [];
-  const autores = new Set([livro.autor]);
+  // Livros sem autor definido não contam como sendo do mesmo autor.
+  const autores = new Set([autorConhecido(livro.autor)]);
   const slugProprio = livro.saga ? slugSaga(livro.saga) : "";
   const etapas: ((l: Livro) => boolean)[] = [
     (l) => l.genero === livro.genero && l.idade === livro.idade,
@@ -267,9 +269,10 @@ export function parecidos(livro: Livro, lista: Livro[] = livros, quantidade = 4)
   for (const criterio of etapas) {
     for (const l of candidatos) {
       if (escolhidos.length >= quantidade) return escolhidos;
-      if (l.id === livro.id || autores.has(l.autor) || !criterio(l)) continue;
+      const autor = autorConhecido(l.autor);
+      if (l.id === livro.id || escolhidos.includes(l) || (autor && autores.has(autor)) || !criterio(l)) continue;
       escolhidos.push(l);
-      autores.add(l.autor);
+      autores.add(autor);
     }
   }
   return escolhidos;
