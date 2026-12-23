@@ -2,6 +2,7 @@
 
 - **Postagem:** `p-2026-12-22-nostalgia-2012` · terça, 22/12/2026, 19h · Reels e TikTok
 - **Status:** v3 entregue em 21/12: **Sussurro saiu, a pedido do Thiago** (agora são cinco livros), braço extra corrigido na cena da Academia e resposta com uma capa simples feita em código, com o título dentro. 67,4 s, -13,9 LUFS, layout fixo 9:16, render na RTX com NVENC. Arquivo em `Videos\Estudio\02_finalizados\2026-12-22_sebolinhas-estante-2012_silhueta-v3\` e folha em `midia/folha-v3.jpg`. Aguardando a aprovação final.
+- **v4 (22/12), em roteiro:** o fio solto e o livro em "T" da abertura já foram corrigidos no código (quadros conferidos, vídeo ainda não renderizado). Gancho novo aguardando a escolha do Thiago (seção "Gancho novo").
 - **Formato:** 9:16, 1080×1920, 30 fps, cerca de 78 s (cada rodada: pista de 4 a 5 s + 3 s de cronômetro + 2 s de resposta)
 - **Ideia (pedido do Thiago, 21/12):** um **jogo de adivinhação** em seis rodadas. Em cada uma: a pista, o cronômetro de 3 s com tique-taque e, **logo em seguida, a resposta** ("Se você falou Crepúsculo, acertou!"). Depois da sexta, a pergunta "E aí, quantos livros você acertou?" e o fechamento no sebo.
 - **Livros:** `L028` Crepúsculo · `L033` Fallen · `L037` Para Sempre · `L047` Academia de Vampiros · `L046` 16 Luas
@@ -33,6 +34,30 @@
 > E aí, quantos livros você acertou?
 >
 > Você cresceu. Mas eles continuam aqui, no nosso sebo!
+
+## Gancho novo (v4): três opções, aguardando escolha
+
+Troca só os primeiros 5 s (trechos 1 e 2). Da primeira pista em diante, nada muda.
+
+### A · As sombras saem do livro (recomendada)
+> Em 2012, um desses livros tirou o seu sono. Tenta adivinhar os cinco!
+
+| Tempo | Fala | O que aparece | Som |
+|---|---|---|---|
+| 0,0–0,4 s | (nada) | Quarto quase preto. O livro se abre e um clarão ilumina o rosto dela em silhueta | Impacto grave e página virando |
+| 0,4–2,0 s | Em 2012, um desses livros | A luz do livro joga sombras gigantes na parede (árvores, um portão, uma torre), crescendo na direção da câmera; "2012" acende na janela | Sopro subindo |
+| 2,0–3,2 s | tirou o seu sono. | As sombras tomam a parede inteira e o relógio da mesinha marca 03:12 | Corte seco para silêncio |
+| 3,2–5,0 s | Tenta adivinhar os cinco! | As sombras voltam de uma vez para a prateleira e acendem as cinco lombadas, uma por batida | Cinco batidas e entra a música |
+
+### B · Desafio direto
+> Aposto que você não acerta os cinco. Todos são de 2012!
+
+Cinco lombadas sem título caem uma a uma na frente da câmera, com um baque cada, e param em pé com um "?" aceso. O cronômetro dá uma volta rápida e tudo recua para a prateleira do quarto.
+
+### C · Voltando no tempo
+> Volta comigo para 2012. Qual livro estava na sua cama?
+
+A mulher adulta, de costas no sebo, toca uma lombada. Os anos correm para trás (2026 a 2012), as estantes viram as paredes do quarto e ela volta a ser a garota lendo na cama. Conversa com o final ("Você cresceu").
 
 ## O jogo na tela
 
