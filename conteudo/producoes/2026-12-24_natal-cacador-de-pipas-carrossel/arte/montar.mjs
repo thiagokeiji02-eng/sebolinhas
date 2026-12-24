@@ -62,6 +62,36 @@ function livroAberto(x, y, w, cor) {
 // Logo provisório da marca (mesmo desenho de src/components/Logo.tsx, versão negativa): o símbolo no lugar do "i".
 const logo = (y, tam) => `<div style="left:0;right:0;top:${y}px;text-align:center;font:700 ${tam}px/1 Logo;letter-spacing:-.01em;color:#EEF1EE;white-space:nowrap">sebol<svg viewBox="-4 -6 58 113" style="display:inline-block;width:.58em;height:1.13em;vertical-align:-.07em"><g fill="none" stroke="#7DBA5E" stroke-width="8" stroke-linecap="round"><path d="M25 4 V92"/><path d="M22.5 90 C20 66 14 42 7 18"/><path d="M27.5 90 C30 66 36 42 43 18"/></g><path d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z" fill="#EEF1EE"/></svg>nhas</div>`;
 
+// Criança de papel recortado: gorro de Natal, livro aberto numa mão, a outra coçando a cabeça.
+function crianca(x, y, w) {
+  const PELE = "#C88C5E", CABELO = "#3B2016", AZUL = "#2F5E8C";
+  const p = (d, cor, extra = "") => `<g filter="url(#sb)"><path d="${d}" fill="${cor}" ${extra}/><path d="${d}" fill="url(#pn)" style="mix-blend-mode:soft-light"/></g>`;
+  const linha = (d, cor, e = 6) => `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const interroga = (a, b, tam, cor, g) => `<g transform="translate(${a} ${b}) rotate(${g})" filter="url(#sb)"><text font-family="Titulo" font-size="${tam}" fill="${cor}" stroke="${cor}" stroke-width="${tam * 0.035}" text-anchor="middle">?</text></g>`;
+  return `<svg style="${caixa(x, y, w, w)}overflow:visible" viewBox="0 0 700 700"><defs><filter id="sb" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-opacity=".32"/></filter><pattern id="pn" width="1080" height="1350" patternUnits="userSpaceOnUse"><image href="imagens/tecido.png" width="1080" height="1350"/></pattern></defs>
+  ${p("M232,184 C206,250 214,330 246,368 L462,366 C492,322 496,246 468,184 Z", CABELO)}
+  ${p("M322,330 L380,330 L386,400 L316,400 Z", "#B1774B")}
+  ${p("M214,700 L226,470 C232,410 278,384 318,380 C334,400 368,400 384,380 C426,384 470,408 478,468 L492,700 Z", C.pinho)}
+  ${[[300, 440], [360, 452], [420, 436], [268, 500]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="9" fill="${[C.mostarda, C.creme, C.vermelho][i % 3]}"/>`).join("")}
+  ${p("M244,206 C240,130 458,128 458,206 C464,292 416,350 351,350 C286,350 238,292 244,206 Z", PELE)}
+  ${p("M236,216 C232,150 286,118 352,118 C420,118 470,150 466,216 C446,206 430,190 418,172 C384,198 288,204 262,186 C258,200 248,210 236,216 Z", CABELO)}
+  ${p("M242,146 C262,58 338,8 420,26 C486,40 528,92 536,156 L506,164 C492,132 470,112 446,104 C456,120 460,134 462,150 Z", C.vermelho)}
+  ${p("M226,150 C290,120 412,118 478,148 C486,160 484,178 474,186 C412,160 292,162 232,188 C220,180 218,162 226,150 Z", "#FBF3DF")}
+  ${p("M494,170 C494,146 548,144 550,172 C552,200 496,202 494,170 Z", "#FBF3DF")}
+  <circle cx="284" cy="284" r="19" fill="#D9694F" opacity=".45"/><circle cx="418" cy="284" r="19" fill="#D9694F" opacity=".45"/>
+  <ellipse cx="308" cy="246" rx="17" ry="19" fill="#FFF9EC"/><ellipse cx="396" cy="246" rx="17" ry="19" fill="#FFF9EC"/><circle cx="314" cy="239" r="10" fill="#22130D"/><circle cx="402" cy="239" r="10" fill="#22130D"/>
+  ${linha("M286,216 Q306,206 328,216", CABELO, 8)}${linha("M376,206 Q398,188 420,202", CABELO, 8)}${linha("M348,262 Q342,276 354,278", "#9A5F38", 5)}${linha("M330,314 Q342,302 354,311 T378,307", "#7A2A1E", 6)}
+  ${p("M440,420 C486,414 520,440 540,462 L556,330 L604,338 C604,420 596,500 566,520 C532,536 470,520 446,500 Z", "#23563B")}
+  ${p("M554,342 C540,312 512,292 478,270 C466,260 474,246 490,252 L520,266 C508,250 500,238 510,232 C522,226 540,250 556,266 C590,286 606,312 606,344 Z", PELE)}
+  ${p("M112,470 L236,496 L236,662 L108,634 Z", AZUL)}${p("M360,468 L236,496 L236,662 L366,632 Z", "#28527B")}
+  ${p("M122,458 L236,484 L236,498 L112,472 Z", "#FBF3DF")}${p("M350,456 L236,484 L236,498 L360,470 Z", "#F1E2BD")}
+  <g transform="translate(300 566) rotate(12)"><path d="M0,-36 L26,-4 L0,40 L-26,-4 Z" fill="${C.mostarda}"/><path d="M0,-36 L-26,-4 L0,-4 Z" fill="${C.creme}"/><path d="M0,40 C10,54 -8,62 4,76" fill="none" stroke="${C.creme}" stroke-width="3"/></g>
+  ${p("M218,470 C176,486 150,540 152,592 C176,622 214,612 226,590 C232,560 244,540 262,530 Z", "#23563B")}
+  ${p("M150,584 C136,604 142,632 164,640 C190,648 222,634 224,612 C226,596 214,588 200,586 Z", PELE)}
+  ${interroga(640, 220, 300, C.mostarda, 9)}
+  </svg>`;
+}
+
 const LAMINAS = [
   { fundo: C.mostarda, h: `
     ${circulo(286, 430, 430, "#F0C76A")}${recorte(96, 372, 300, "pagina-a.png", "transform:rotate(-5deg);filter:drop-shadow(2px 5px 4px #0003)")}
@@ -81,9 +111,8 @@ const LAMINAS = [
     ${capa(120, 100, 520, -3)}
     ${cartao(440, 690, 580, 540, C.creme, C.bordo, 84, "num deles, ganhei o caçador de pipas de uma prima que eu sempre admirei muito.")}${arroba(C.creme)}` },
   { fundo: C.vinho, h: `${faixa(968, 0, 112, 1350, C.mostarda)}
-    ${circulo(400, 60, 520, C.bordo)}
-    ${recorte(70, 120, 800, "livro-aberto.png", "transform:rotate(-3deg);filter:drop-shadow(4px 9px 8px #0007)")}
-    ${recorte(640, 60, 300, "flor.png", "transform:rotate(8deg);filter:drop-shadow(3px 7px 6px #0007)")}
+    ${circulo(190, 50, 560, C.bordo)}
+    ${crianca(150, 40, 640)}
     ${cartao(80, 640, 660, 400, C.mostarda, C.vinho, 84, "eu tinha onze anos. era cedo para aquela história. foi uma leitura difícil,")}
     ${cartao(396, 1000, 540, 210, C.musgo, C.creme, 84, "que me mudou completamente.")}${arroba(C.creme, "left:80px")}` },
   { fundo: C.bordo, h: `

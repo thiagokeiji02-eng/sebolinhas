@@ -45,7 +45,6 @@ def salva(im, m, nome, larg, borda=6, sat=1.25, ganho=1.08, furo=False, gira=0, 
     cv2.imwrite(os.path.join(D, nome), np.dstack([np.clip(cor, 0, 255), papel * 255]).astype(np.uint8))
 
 masc = lambda n: cv2.resize(cv2.imread(os.path.join(O, n + "-mascara.png"), 0), abre(n).shape[1::-1])
-salva(abre("pagina"), masc("pagina"), "livro-aberto.png", 900, sat=1.0)
 
 # Pedaços de papel rasgado, cada um em um PNG.
 rng = np.random.default_rng(12)
@@ -74,7 +73,6 @@ for nome, mz in (("bola-dourada", None), ("bola-vermelha", 177)):
     salva(b, m, nome + ".png", 560, gira=cv2.ROTATE_180, matiz=mz, sat=1.0)
 g = abre("guirlanda"); circ = lambda c, rr: [(int(c[0] + rr * np.cos(t)), int(c[1] + rr * np.sin(t))) for t in np.linspace(0, 6.283, 60)]
 salva(g, grab(g, (165, 15, 730, 715), [circ((518, 338), 92)]), "guirlanda.png", 760, furo=True, sat=1.3)
-f = abre("flor"); salva(f, grab(f, (190, 100, 660, 650)), "flor.png", 620)
 
 # Trama de tecido (cinza médio) usada nos fundos e cartões.
 r = np.random.default_rng(24); L, A = 1080, 1350

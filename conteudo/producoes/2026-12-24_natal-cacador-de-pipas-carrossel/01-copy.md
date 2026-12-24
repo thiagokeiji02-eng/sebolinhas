@@ -31,7 +31,7 @@ Agora me conta: qual livro marcou um Natal seu? 📚
 
 Feliz Natal! 🎄
 
-Fotos (editadas): Wystan, Lee Coursey, Don Stott e Colleen, via Flickr, CC BY 2.0
+Fotos (editadas): Wystan, Lee Coursey e Don Stott, via Flickr, CC BY 2.0
 
 #sebolinhas #natal #ocacadordepipas #amoler #livrosusados
 ```
@@ -41,7 +41,7 @@ Fotos (editadas): Wystan, Lee Coursey, Don Stott e Colleen, via Flickr, CC BY 2.
 1. Colagem: árvore de Natal de papel recortado, com bolinhas coloridas, sobre uma pilha de três livros, em fundo mostarda.
 2. Presente vermelho de bolinhas com laço amarelo, ao lado de uma página de livro rasgada.
 3. Livro O Caçador de Pipas sobre fundo verde-musgo, com um círculo mostarda.
-4. Livro aberto com uma flor de Natal vermelha no canto.
+4. Criança de papel recortado, com gorro de Natal e um livro na mão, coçando a cabeça com cara de dúvida ao lado de um ponto de interrogação.
 5. Bola de Natal dourada pendurada sobre um livro aberto de papel recortado, em fundo vermelho bordô.
 6. Guirlanda de Natal com bolas coloridas e uma pipa de papel presa a ela.
 7. Duas bolas de Natal, uma dourada e uma vermelha, penduradas no mesmo fio.
@@ -52,10 +52,9 @@ Fotos (editadas): Wystan, Lee Coursey, Don Stott e Colleen, via Flickr, CC BY 2.
 
 Fotos com licença CC BY 2.0 (uso comercial permitido, com crédito, por isso a linha de crédito na legenda). Recortadas e recoloridas:
 
-- Livro aberto e páginas rasgadas: Wystan, https://www.flickr.com/photos/70251312@N00/10841808326
+- Páginas de livro: Wystan, https://www.flickr.com/photos/70251312@N00/10841808326
 - Guirlanda: "Wreath", Lee Coursey, https://www.flickr.com/photos/leeco/11299013654
 - Bolas: "Christmas balls", Don Stott, https://www.flickr.com/photos/31195063@N00/3043032308
-- Flor: "topper", Colleen, https://www.flickr.com/photos/mommiedaze/5259372969/
 
-Árvore, presente, pipa, livros empilhados e formas: desenhados em código (`arte/montar.mjs`).
+Criança, árvore, presente, pipa, livros abertos, livros empilhados e formas: desenhados em código (`arte/montar.mjs`).
 Capa de O Caçador de Pipas (lâminas 3 e 8): da editora, enviada pelo Thiago.
