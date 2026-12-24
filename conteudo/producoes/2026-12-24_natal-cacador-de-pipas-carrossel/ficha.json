@@ -9,10 +9,10 @@
   ],
   "formato": "Carrossel 9 lâminas · 1080×1350 (4:5)",
   "dataPublicacao": null,
-  "etapaDashboard": "revisao",
+  "etapaDashboard": "agendado",
   "proximo": {
     "quem": "Thiago",
-    "tarefa": "Aprovar as lâminas e a legenda e escolher a data.",
+    "tarefa": "Escolher a data e publicar no Instagram.",
     "arquivo": "01-copy.md"
   },
   "livros": [
@@ -24,7 +24,7 @@
     }
   ],
   "pendencias": [
-    "Aguardando aprovação do Thiago.",
+    "Aprovado pelo Thiago em 24/12/2026; falta definir data e hora.",
     "Postagem ainda não cadastrada no Dashboard."
   ],
   "notas": [
