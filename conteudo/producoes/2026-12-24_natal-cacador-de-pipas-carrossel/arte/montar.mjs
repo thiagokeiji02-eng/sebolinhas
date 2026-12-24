@@ -55,11 +55,11 @@ const LAMINAS = [
     ${cartao(240, 1070, 640, 144, C.vinho, C.mostarda, 88, "pode se expandir.")}
     <svg style="left:690px;top:40px" width="390" height="520" viewBox="0 0 390 520"><path d="M196,250 C150,360 60,330 20,500" fill="none" stroke="${C.vinho}" stroke-width="4"/><g filter="drop-shadow(4px 7px 4px #0006)"><path d="M250,60 L330,170 L196,250 L140,130 Z" fill="${C.bordo}"/><path d="M250,60 L140,130 L228,158 Z" fill="${C.creme}"/><path d="M196,250 L330,170 L228,158 Z" fill="${C.vinho}"/></g></svg>${arroba(C.vinho)}` },
   { fundo: C.musgo, h: `
-    ${recorte(372, 392, 780, "maos.png", "filter:drop-shadow(5px 9px 7px #0007)")}
+    ${recorte(376, 388, 780, "maos.png", "filter:drop-shadow(5px 9px 7px #0007)")}
     ${recorte(-70, 560, 470, "roseira.png", "transform:rotate(-14deg);filter:drop-shadow(4px 7px 5px #0006)")}
     ${t(64, 62, 104, C.creme, "também descobri que<br>as pessoas mudam,")}
     ${t(64, 290, 104, C.mostarda, "amadurecem,")}${t(64, 392, 104, C.mostarda, "se arrependem.")}
-    ${cartao(340, 900, 680, 340, C.bordo, C.creme, 100, "e que o amor,<br>às vezes, <em>transcende.</em>")}${arroba(C.creme)}` },
+    ${cartao(340, 920, 700, 340, C.bordo, C.creme, 100, "e que o amor,<br>às vezes, <em>transcende.</em>")}${arroba(C.creme)}` },
   { fundo: C.vinho, h: `
     ${recorte(-120, -110, 620, "pinheiro.png", "transform:rotate(-24deg);filter:drop-shadow(4px 7px 5px #0007)")}
     ${recorte(640, 560, 560, "sorva.png", "transform:rotate(28deg);filter:drop-shadow(4px 7px 5px #0007)")}
