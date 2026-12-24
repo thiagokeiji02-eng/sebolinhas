@@ -9,7 +9,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const SAIDA = path.join(AQUI, "..", "laminas");
 
 const TEXTOS = [
-  "O Natal em que um livro mudou o <b>meu mundo</b>",
+  "O Natal é uma época mágica. E eu descobri isso <b>num livro.</b>",
   "No Natal, eu sempre ganhava livros. Quem me dava presente sabia <b>o quanto eu amava ler.</b>",
   "Num deles, ganhei <b>O Caçador de Pipas</b> de uma prima que eu sempre admirei muito.",
   "Eu tinha 11 anos. Era cedo para aquela história. Foi uma leitura difícil, que <b>me mudou completamente.</b>",
@@ -116,7 +116,7 @@ const fonte = (n, a) => `@font-face{font-family:"${n}";src:url(data:font/woff2;b
 const pagina = (i) => `<!doctype html><meta charset="utf-8"><style>${fonte("Caveat", "caveat-latin-700-normal.woff2")}${fonte("DM Sans", "dm-sans-latin-500-normal.woff2")}${fonte("Fraunces", "fraunces-latin-500-normal.woff2")}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;background:${COR.noite}}svg{position:absolute;inset:0}
 .leg{position:absolute;left:72px;right:72px;top:896px;height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;color:${COR.gelo}}
-p{font:700 ${i === 0 ? 114 : 76}px/${i === 0 ? 0.98 : 1.08} Caveat;text-wrap:balance}b{color:#A9D88C}
+p{font:700 ${i === 0 ? 104 : 76}px/${i === 0 ? 0.98 : 1.08} Caveat;text-wrap:balance}b{color:#A9D88C}
 .perg{font:500 34px/1.3 "DM Sans";color:${COR.creme}}.pe{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:500 27px "DM Sans";color:${COR.suave};opacity:.85}</style>
 <svg viewBox="0 0 1080 1350" width="1080" height="1350"><defs>
 <linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#1B2D23"/><stop offset="1" stop-color="#2B4636"/></linearGradient>

@@ -7,7 +7,7 @@
 
 ## Lâminas
 
-1. O Natal em que um livro mudou o meu mundo
+1. O Natal é uma época mágica. E eu descobri isso num livro.
 2. No Natal, eu sempre ganhava livros. Quem me dava presente sabia o quanto eu amava ler.
 3. Num deles, ganhei O Caçador de Pipas de uma prima que eu sempre admirei muito.
 4. Eu tinha 11 anos. Era cedo para aquela história. Foi uma leitura difícil, que me mudou completamente.
