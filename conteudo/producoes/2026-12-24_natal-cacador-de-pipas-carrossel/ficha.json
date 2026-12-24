@@ -1,15 +1,34 @@
 {
   "id": "2026-12-24_natal-cacador-de-pipas-carrossel",
-  "fluxo": "carrossel-ilustrado",
+  "fluxo": "carrossel-colagem",
   "postagemDashboardId": null,
-  "titulo": "O Natal em que um livro mudou o meu mundo",
+  "titulo": "O Natal é uma época mágica. E eu descobri isso num livro.",
   "tipo": "carrossel",
-  "redes": ["ig-feed"],
+  "redes": [
+    "ig-feed"
+  ],
   "formato": "Carrossel 8 lâminas · 1080×1350 (4:5)",
   "dataPublicacao": null,
   "etapaDashboard": "revisao",
-  "proximo": { "quem": "Thiago", "tarefa": "Aprovar as lâminas e a legenda e escolher a data.", "arquivo": "01-copy.md" },
-  "livros": [{ "chave": "L002", "idDashboard": "L002", "titulo": "O Caçador de Pipas", "autor": "Khaled Hosseini" }],
-  "pendencias": ["Aguardando aprovação do Thiago.", "Postagem ainda não cadastrada no Dashboard."],
-  "notas": ["Fonte manuscrita Caveat nos textos, a pedido do Thiago (o padrão da marca é Fraunces e DM Sans).", "Disponibilidade do L002 não conferida: este ambiente não acessa o Supabase."]
+  "proximo": {
+    "quem": "Thiago",
+    "tarefa": "Aprovar as lâminas e a legenda e escolher a data.",
+    "arquivo": "01-copy.md"
+  },
+  "livros": [
+    {
+      "chave": "L002",
+      "idDashboard": "L002",
+      "titulo": "O Caçador de Pipas",
+      "autor": "Khaled Hosseini"
+    }
+  ],
+  "pendencias": [
+    "Aguardando aprovação do Thiago.",
+    "Postagem ainda não cadastrada no Dashboard."
+  ],
+  "notas": [
+    "Cores e tipografia seguem as referências do Thiago (exceção ao guia da marca, só neste post).",
+    "Disponibilidade do L002 não conferida: este ambiente não acessa o Supabase."
+  ]
 }
