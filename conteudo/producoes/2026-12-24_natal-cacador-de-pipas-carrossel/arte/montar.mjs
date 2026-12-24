@@ -8,64 +8,99 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const SAIDA = path.join(AQUI, "..", "laminas");
 
-const C = { vinho: "#4A0E1A", bordo: "#7E1C27", musgo: "#3B4524", mostarda: "#DDA636", creme: "#F5E3BB" };
+const C = { vinho: "#4A0E1A", bordo: "#7E1C27", musgo: "#3B4524", mostarda: "#DDA636", creme: "#F5E3BB", pinho: "#1F4A33", azul: "#2C5AA0", vermelho: "#C8242F" };
 
 // Peças. t = texto solto; cartao = bloco de cor com texto; img = foto ou recorte.
 const caixa = (x, y, w, h) => `left:${x}px;top:${y}px;${w ? `width:${w}px;` : ""}${h ? `height:${h}px;` : ""}`;
 const t = (x, y, tam, cor, txt, extra = "") => `<div class="t" style="${caixa(x, y)}font-size:${tam}px;color:${cor};${extra}">${txt}</div>`;
 const cartao = (x, y, w, h, fundo, cor, tam, txt, extra = "") => `<div class="cartao pano" style="${caixa(x, y, w, h)}--f:${fundo};color:${cor};font-size:${tam}px;${extra}"><span>${txt}</span></div>`;
-const foto = (x, y, w, h, arq, pos = "center", extra = "") => `<div class="foto" style="${caixa(x, y, w, h)}background-image:url(imagens/${arq});background-position:${pos};${extra}"></div>`;
 const recorte = (x, y, w, arq, extra = "") => `<img src="imagens/${arq}" style="${caixa(x, y, w)}${extra}">`;
 const faixa = (x, y, w, h, f) => `<div class="pano" style="${caixa(x, y, w, h)}--f:${f}"></div>`;
-const silhueta = (x, y, w, arq, forca, giro = 0) => `<img src="imagens/${arq}" style="${caixa(x, y, w)}filter:brightness(0);opacity:${forca};transform:rotate(${giro}deg)">`;
 const arroba = (cor, lado = "left:64px") => `<div class="arroba" style="${lado};color:${cor}">@sebolinhas_</div>`;
 // Livro deitado, de papel recortado: capa, miolo e lombada.
 const livro = (x, y, w, h, f, giro = 0) => `<div class="livro" style="${caixa(x, y, w, h)}transform:rotate(${giro}deg)"><div class="pano" style="inset:0;--f:${f}"></div><i></i><b style="left:${w * 0.1}px"></b><b style="left:${w * 0.1 + 14}px"></b></div>`;
 const capa = (x, y, w, giro) => `<div class="exemplar" style="${caixa(x, y, w, w * 1.484)}transform:rotate(${giro}deg)"></div>`;
 
+// Papel recortado: formas lisas com textura de papel e sombra leve.
+const forma = (x, y, w, h, cor, corte, giro = 0) => `<div style="${caixa(x, y, w, h)}filter:drop-shadow(2px 5px 3px #0004);transform:rotate(${giro}deg)"><div class="pano" style="position:absolute;inset:0;--f:${cor};clip-path:${corte}"></div></div>`;
+const circulo = (x, y, d, cor) => forma(x, y, d, d, cor, "ellipse(49% 47% at 50% 50%)", 12);
+const tracejado = (x, y, d, cor) => `<svg style="${caixa(x, y, d, d)}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="${cor}" stroke-width="${330 / d}" stroke-dasharray="${1100 / d} ${900 / d}"/></svg>`;
+const fio = (d, cor = C.creme) => `<svg style="left:0;top:0" width="1080" height="1350"><path d="${d}" fill="none" stroke="${cor}" stroke-width="4"/></svg>`;
+// Árvore de três recortes, estrela riscada e bolinhas de papel. Largura w; altura = 1,3 w.
+function arvore(x, y, w) {
+  const u = w / 400, f = (a, b, c, d, corte, g) => forma(x + a * u, y + b * u, c * u, d * u, C.pinho, corte, g);
+  const pontos = [[196, 118, C.vermelho], [232, 172, C.mostarda], [160, 190, C.azul], [208, 236, C.creme], [262, 232, "#4FA54A"], [140, 250, C.mostarda],
+    [176, 312, C.vermelho], [240, 322, C.azul], [118, 334, C.creme], [290, 336, C.mostarda],
+    [92, 432, C.mostarda], [160, 412, "#4FA54A"], [218, 440, C.vermelho], [282, 418, C.creme], [326, 446, C.azul]];
+  const raios = [0, 60, 120].map((g) => `<line x1="0" y1="-27" x2="0" y2="27" transform="rotate(${g})"/>`).join("");
+  return `<div style="${caixa(x + 168 * u, y + 455 * u, 66 * u, 75 * u)}background:url(imagens/pagina-b.png) center/${330 * u}px;filter:drop-shadow(2px 4px 3px #0004)"></div>`
+    + f(10, 345, 380, 125, "polygon(18% 0,83% 2%,100% 98%,0 100%)", -1) + f(48, 235, 304, 130, "polygon(22% 0,80% 0,100% 97%,0 100%)", 1.2) + f(92, 50, 216, 220, "polygon(50% 0,100% 98%,0 100%)", -0.6)
+    + pontos.map(([a, b, c]) => `<div style="${caixa(x + (a - 9) * u, y + (b - 9) * u, 19 * u, 19 * u)}border-radius:50%;background:${c}"></div>`).join("")
+    + `<svg style="${caixa(x + 165 * u, y + 14 * u, 70 * u, 70 * u)}" viewBox="-35 -35 70 70"><g stroke="${C.vermelho}" stroke-width="8">${raios}</g></svg>`;
+}
+
+// Presente de papel recortado: caixa com bolinhas, tampa, fita e laço.
+function presente(x, y, w) {
+  const u = w / 400, f = (a, b, c, d, cor, corte = "none", g = 0) => forma(x + a * u, y + b * u, c * u, d * u, cor, corte, g);
+  const bolas = [[70, 250], [130, 300], [66, 360], [128, 410], [70, 462], [270, 256], [334, 300], [274, 356], [332, 408], [272, 462]];
+  return f(22, 200, 356, 320, C.vermelho, "polygon(0 0,100% 0,98% 100%,1.5% 99%)")
+    + bolas.map(([a, b]) => `<div style="${caixa(x + (a - 11) * u, y + (b - 11) * u, 23 * u, 23 * u)}border-radius:50%;background:${C.creme}"></div>`).join("")
+    + f(172, 200, 58, 320, C.mostarda) + f(0, 140, 400, 84, "#A81C27", "polygon(0 3%,100% 0,99.5% 97%,.5% 100%)", -0.5) + f(172, 139, 58, 86, C.mostarda)
+    + f(52, 30, 156, 122, C.mostarda, "polygon(100% 88%,62% 100%,10% 84%,0 40%,16% 6%,46% 0,78% 34%)") + f(192, 30, 156, 122, C.mostarda, "polygon(0 88%,38% 100%,90% 84%,100% 40%,84% 6%,54% 0,22% 34%)")
+    + f(92, 66, 78, 54, C.bordo, "polygon(100% 78%,40% 96%,4% 66%,10% 20%,46% 4%)") + f(230, 66, 78, 54, C.bordo, "polygon(0 78%,60% 96%,96% 66%,90% 20%,54% 4%)")
+    + f(172, 94, 58, 58, C.creme, "polygon(8% 4%,94% 0,100% 94%,2% 100%)", 3);
+}
+
 const LAMINAS = [
   { fundo: C.mostarda, h: `
-    ${livro(210, 1140, 520, 74, C.bordo, -1)}${livro(255, 1076, 430, 66, C.musgo, 1)}${livro(228, 1018, 470, 60, C.vinho, -0.6)}
-    ${recorte(112, 338, 600, "arvore.png", "filter:drop-shadow(4px 8px 5px #0005)")}
+    ${circulo(286, 430, 430, "#F0C76A")}${recorte(96, 372, 300, "pagina-a.png", "transform:rotate(-5deg);filter:drop-shadow(2px 5px 4px #0003)")}
+    ${tracejado(40, 560, 440, C.bordo)}
+    ${livro(180, 1140, 520, 74, C.bordo, -1)}${livro(225, 1076, 430, 66, C.musgo, 1)}${livro(198, 1018, 470, 60, C.vinho, -0.6)}
+    ${arvore(170, 344, 510)}
     ${t(64, 56, 150, C.vinho, "o natal é")}${t(486, 172, 150, C.vinho, "uma época")}
     ${t(640, 312, 150, C.bordo, "mágica.")}
     ${t(736, 640, 104, C.vinho, "e eu<br>descobri<br>isso")}${t(560, 1188, 134, C.bordo, "num livro.")}${arroba(C.vinho)}` },
   { fundo: C.bordo, h: `${faixa(0, 0, 112, 1350, C.musgo)}
-    ${foto(392, 110, 688, 930, "presentes.jpg", "60% 50%")}
+    ${circulo(430, 90, 590, C.vinho)}${recorte(230, 130, 330, "pagina-a.png", "transform:rotate(-7deg);filter:drop-shadow(2px 5px 4px #0005)")}
+    ${presente(500, 150, 440)}
     ${cartao(160, 640, 530, 470, C.musgo, C.creme, 82, "no natal, eu sempre ganhava livros. quem me dava presente")}
     ${cartao(500, 1050, 516, 200, C.mostarda, C.vinho, 82, "sabia o quanto eu amava ler.")}${arroba(C.creme, "left:160px")}` },
   { fundo: C.musgo, h: `
-    ${silhueta(-120, -60, 520, "roseira.png", 0.42, -12)}${silhueta(700, -160, 560, "sorva.png", 0.42, 24)}${silhueta(-150, 760, 520, "sorva.png", 0.42, 16)}${silhueta(690, 760, 520, "roseira.png", 0.42, -8)}
+    ${circulo(470, 60, 500, C.mostarda)}
     ${capa(120, 100, 520, -3)}
-    ${cartao(440, 690, 580, 540, C.creme, C.bordo, 84, "num deles, ganhei <em>o caçador de pipas</em> de uma prima que eu sempre admirei muito.")}${arroba(C.creme)}` },
+    ${cartao(440, 690, 580, 540, C.creme, C.bordo, 84, "num deles, ganhei o caçador de pipas de uma prima que eu sempre admirei muito.")}${arroba(C.creme)}` },
   { fundo: C.vinho, h: `${faixa(968, 0, 112, 1350, C.mostarda)}
-    ${foto(0, 120, 900, 600, "leitora.jpg", "45% 50%")}
+    ${circulo(400, 60, 520, C.bordo)}
+    ${recorte(70, 120, 800, "livro-aberto.png", "transform:rotate(-3deg);filter:drop-shadow(4px 9px 8px #0007)")}
+    ${recorte(640, 60, 300, "flor.png", "transform:rotate(8deg);filter:drop-shadow(3px 7px 6px #0007)")}
     ${cartao(80, 640, 660, 400, C.mostarda, C.vinho, 84, "eu tinha onze anos. era cedo para aquela história. foi uma leitura difícil,")}
     ${cartao(396, 1000, 540, 210, C.musgo, C.creme, 84, "que me mudou completamente.")}${arroba(C.creme, "left:80px")}` },
   { fundo: C.bordo, h: `
-    ${silhueta(560, -130, 640, "roseira.png", 0.42, 14)}${silhueta(-200, 640, 600, "roseira.png", 0.42, -20)}
-    ${recorte(110, 312, 652, "menino.png", "filter:drop-shadow(5px 9px 7px #0007)")}
+    ${circulo(60, 480, 560, C.vinho)}${recorte(60, 760, 380, "pagina-b.png", "transform:rotate(-6deg);filter:drop-shadow(2px 5px 4px #0005)")}
+    ${fio("M352,300 V480")}${forma(296, 284, 112, 36, C.mostarda, "polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)", -5)}${recorte(142, 456, 420, "bola-dourada.png", "filter:drop-shadow(5px 12px 9px #0007)")}
     ${t(64, 62, 124, C.mostarda, "ali eu senti")}${t(470, 176, 124, C.mostarda, "uma dor")}
-    ${t(700, 420, 100, C.creme, "que a<br>minha<br>realidade")}
+    ${t(700, 520, 100, C.creme, "que a<br>minha<br>realidade")}
     <div class="pano" style="${caixa(0, 1130, 1080, 220)}--f:${C.vinho}"></div>
     ${t(64, 1150, 104, C.mostarda, "nunca tinha me mostrado.")}${arroba(C.creme)}` },
   { fundo: C.mostarda, h: `${faixa(0, 0, 1080, 210, C.musgo)}
-    ${foto(90, 100, 640, 960, "bazar.jpg", "50% 40%")}
+    <svg style="left:0;top:0" width="1080" height="1350"><path d="M886,290 C840,420 640,540 180,440" fill="none" stroke="${C.vinho}" stroke-width="4"/><g filter="drop-shadow(4px 7px 4px #0006)"><path d="M940,100 L1020,210 L886,290 L830,170 Z" fill="${C.bordo}"/><path d="M940,100 L830,170 L918,198 Z" fill="${C.creme}"/><path d="M886,290 L1020,210 L918,198 Z" fill="${C.vinho}"/></g></svg>
+    ${recorte(60, 90, 640, "guirlanda.png", "filter:drop-shadow(4px 9px 8px #0005)")}
     ${cartao(470, 610, 550, 480, C.bordo, C.creme, 88, "outro lugar, outra cultura, outra família. descobri que o mundo")}
     ${cartao(240, 1070, 640, 144, C.vinho, C.mostarda, 88, "pode se expandir.")}
-    <svg style="left:690px;top:40px" width="390" height="520" viewBox="0 0 390 520"><path d="M196,250 C150,360 60,330 20,500" fill="none" stroke="${C.vinho}" stroke-width="4"/><g filter="drop-shadow(4px 7px 4px #0006)"><path d="M250,60 L330,170 L196,250 L140,130 Z" fill="${C.bordo}"/><path d="M250,60 L140,130 L228,158 Z" fill="${C.creme}"/><path d="M196,250 L330,170 L228,158 Z" fill="${C.vinho}"/></g></svg>${arroba(C.vinho)}` },
+    ${arroba(C.vinho)}` },
   { fundo: C.musgo, h: `
-    ${recorte(376, 388, 780, "maos.png", "filter:drop-shadow(5px 9px 7px #0007)")}
-    ${recorte(-70, 560, 470, "roseira.png", "transform:rotate(-14deg);filter:drop-shadow(4px 7px 5px #0006)")}
+    ${circulo(520, 400, 520, "#2A3319")}${fio("M930,0 V330 M930,330 L716,560 M930,330 L890,470")}
+    ${recorte(560, 536, 320, "bola-dourada.png", "transform:rotate(5deg);filter:drop-shadow(4px 10px 8px #0007)")}
+    ${recorte(742, 446, 300, "bola-vermelha.png", "transform:rotate(-4deg);filter:drop-shadow(4px 10px 8px #0007)")}
+    ${recorte(70, 620, 330, "pagina-a.png", "transform:rotate(-6deg);filter:drop-shadow(2px 5px 4px #0005)")}
     ${t(64, 62, 104, C.creme, "também descobri que<br>as pessoas mudam,")}
     ${t(64, 290, 104, C.mostarda, "amadurecem,")}${t(64, 392, 104, C.mostarda, "se arrependem.")}
-    ${cartao(340, 920, 700, 340, C.bordo, C.creme, 100, "e que o amor,<br>às vezes, <em>transcende.</em>")}${arroba(C.creme)}` },
+    ${cartao(300, 900, 700, 330, C.bordo, C.creme, 100, "e que o amor,<br>às vezes, <em>transcende.</em>")}${arroba(C.creme)}` },
   { fundo: C.vinho, h: `
-    ${recorte(-120, -110, 620, "pinheiro.png", "transform:rotate(-24deg);filter:drop-shadow(4px 7px 5px #0007)")}
-    ${recorte(640, 560, 560, "sorva.png", "transform:rotate(28deg);filter:drop-shadow(4px 7px 5px #0007)")}
-    ${capa(560, 90, 400, 4)}
-    ${cartao(84, 560, 620, 490, C.creme, C.vinho, 92, "natal, para mim,<br>é isso: compartilhar lembranças.<br><em>e ganhar livros.</em>")}
-    ${cartao(330, 1050, 660, 190, C.mostarda, C.vinho, 76, "e você, qual livro marcou um natal seu?")}${arroba(C.creme, "left:84px")}` },
+    ${circulo(420, 60, 560, C.bordo)}
+    ${arvore(84, 54, 400)}${capa(560, 90, 400, 4)}
+    ${cartao(84, 585, 620, 500, C.creme, C.vinho, 92, "natal, para mim,<br>é isso: compartilhar lembranças.<br><em>e ganhar livros.</em>")}
+    ${cartao(330, 1060, 660, 190, C.mostarda, C.vinho, 76, "e você, qual livro marcou um natal seu?")}${arroba(C.creme, "left:84px")}` },
 ];
 
 const pagina = (l) => `<!doctype html><meta charset="utf-8"><style>

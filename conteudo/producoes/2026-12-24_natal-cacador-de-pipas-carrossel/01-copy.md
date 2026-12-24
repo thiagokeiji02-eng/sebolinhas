@@ -3,7 +3,7 @@
 - **Formato:** carrossel de 8 lâminas, `1080×1350` (4:5)
 - **Livro citado:** `L002` O Caçador de Pipas, Khaled Hosseini
 - **Origem:** relato pessoal enviado pelo Thiago em 24/12/2026, editado para o Instagram.
-- **Arte:** colagem no estilo das referências enviadas pelo Thiago: vinho e vermelho bordô, verde-musgo, mostarda e creme, tecido, recortes antigos e serifada estreita em minúsculas. Exceção à paleta da marca, só para este post.
+- **Arte:** colagem natalina no estilo das referências do Thiago: fundos de tecido em bordô, verde-musgo e mostarda, papel recortado, páginas rasgadas e um enfeite por lâmina. Cores e fonte são exceção ao guia da marca, só neste post.
 - **Montagem:** `arte/preparar-imagens.py` (recortes) e `arte/montar.mjs` (lâminas).
 
 ## Lâminas
@@ -30,30 +30,30 @@ Agora me conta: qual livro marcou um Natal seu? 📚
 
 Feliz Natal! 🎄
 
+Fotos (editadas): Wystan, Lee Coursey, Don Stott e Colleen, via Flickr, CC BY 2.0
+
 #sebolinhas #natal #ocacadordepipas #amoler #livrosusados
 ```
 
 ## Texto alternativo
 
-1. Colagem: gravura antiga de uma árvore de Natal enfeitada, apoiada em uma pilha de três livros, sobre fundo mostarda.
-2. Gravura de uma mulher e uma criança com enfeites de Natal junto à janela, com uma guirlanda.
-3. Livro O Caçador de Pipas sobre fundo verde-musgo com sombras de folhas.
-4. Gravura de uma menina lendo um livro grande, com a cabeça apoiada na mão.
-5. Recorte de gravura de um menino lendo uma folha, sobre fundo vermelho bordô.
-6. Gravura de um bazar com janela em arco e uma pipa de papel no canto.
-7. Desenho de duas mãos entrelaçadas ao lado de uma roseira, sobre fundo verde-musgo.
-8. Livro O Caçador de Pipas entre galhos de pinheiro e frutinhas vermelhas.
+1. Colagem: árvore de Natal de papel recortado, com bolinhas coloridas, sobre uma pilha de três livros, em fundo mostarda.
+2. Presente vermelho de bolinhas com laço amarelo, ao lado de uma página de livro rasgada.
+3. Livro O Caçador de Pipas sobre fundo verde-musgo, com um círculo mostarda.
+4. Livro aberto com uma flor de Natal vermelha no canto.
+5. Bola de Natal dourada pendurada por um fio, sobre fundo vermelho bordô.
+6. Guirlanda de Natal com bolas coloridas e uma pipa de papel presa a ela.
+7. Duas bolas de Natal, uma dourada e uma vermelha, penduradas no mesmo fio.
+8. Árvore de Natal de papel ao lado do livro O Caçador de Pipas.
 
 ## Origem das imagens
 
-Obras em domínio público (CC0) do Smithsonian Open Access:
+Fotos com licença CC BY 2.0 (uso comercial permitido, com crédito, por isso a linha de crédito na legenda). Recortadas e recoloridas:
 
-- Árvore: "The Christmas-Tree", Winslow Homer, 1858 (Cooper Hewitt, `CHSDM-96735_02`)
-- Lâmina 2: "Christmas Greens", 1887-1893 (SAAM `1972.84.2`)
-- Lâmina 4: "Girl Reading" (SAAM `1971.170`)
-- Lâmina 5: "A Boy Reading", c. 1760-1770, a partir de Guercino (Cooper Hewitt, `CHSDM-89E58A569A862`)
-- Lâmina 6: "A Bazaar", c. 1880-1890 (SAAM `1973.122.70`)
-- Lâmina 7: "Study of Clasped Hands", c. 1895 (Cooper Hewitt, `CHSDM-1D55DAF494862`)
-- Plantas: aquarelas de Mary Vaux Walcott (SAAM `1970.355.608`, `.681` e `.500`)
+- Livro aberto e páginas rasgadas: Wystan, https://www.flickr.com/photos/70251312@N00/10841808326
+- Guirlanda: "Wreath", Lee Coursey, https://www.flickr.com/photos/leeco/11299013654
+- Bolas: "Christmas balls", Don Stott, https://www.flickr.com/photos/31195063@N00/3043032308
+- Flor: "topper", Colleen, https://www.flickr.com/photos/mommiedaze/5259372969/
 
-Não é domínio público: a capa de O Caçador de Pipas (lâminas 3 e 8), da editora, enviada pelo Thiago.
+Árvore, presente, pipa, livros empilhados e formas: desenhados em código (`arte/montar.mjs`).
+Capa de O Caçador de Pipas (lâminas 3 e 8): da editora, enviada pelo Thiago.
