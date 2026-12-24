@@ -17,7 +17,7 @@
 4. Entrega: MP4 H.264 + AAC, folha de quadros e créditos; marcar a pauta na `LISTA-CONTEUDO.md` como "aguardando aprovação do Thiago" (Regra 11).
 
 ## Versão em papel recortado (24/12/2026, Claude Code (nuvem))
-O Thiago viu a versão em silhuetas, pediu outro estilo de desenho e gostou do papel recortado, igual ao do carrossel de Natal. É uma exceção à silhueta da Regra 10, só neste vídeo. **Aguardando aprovação do Thiago.** Folha de quadros: `midia/folha-papel-recortado.jpg`.
+O Thiago viu a versão em silhuetas, pediu outro estilo de desenho e gostou do papel recortado, igual ao do carrossel de Natal. É uma exceção à silhueta da Regra 10, só neste vídeo. **Aprovado pelo Thiago em 24/12/2026.** Folha de quadros: `midia/folha-papel-recortado.jpg`.
 
 - **Animação:** `cena/papel/cena.js` (bonecos articulados, 12 poses por segundo, como stop motion). Mesma história e mesmos textos do roteiro; a cor entra como papel rasgado e o vídeo fecha com o logo provisório.
 - **Som:** `cena/papel/trilha.py`, todo sintetizado em código. "Noite Feliz" (1818) e "Jingle Bells" (1857) são de domínio público, com arranjo próprio: não há crédito a dar. Diferença do plano: os efeitos não são gravações reais.
