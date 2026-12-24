@@ -33,7 +33,7 @@
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
 | `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 22/12/2026 |
-| *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[A]` **aprovado pelo Thiago em 24/12/2026**, falta definir data e hora | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
+| *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[x]` **publicado pelo Thiago** (informado em 24/12/2026) | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 | `p-2026-12-24-asmr-natal` | Feliz Natal: o presente que coloriu o mundo (vídeo 9:16) — `[~]` refeito em papel recortado, **aguardando aprovação do Thiago** | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/` | 24/12/2026 |
 
 ---
@@ -252,3 +252,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 24/12/2026 | Claude Code (nuvem) | Carrossel "O Natal é uma época mágica. E eu descobri isso num livro." **aprovado pelo Thiago** (`[A]`). Faltam: escolher data e hora, cadastrar no Dashboard e publicar no Instagram. Manter na legenda a linha de crédito das fotos (CC BY 2.0). |
 | 24/12/2026 | Claude Code (nuvem) | Assumido o vídeo "Feliz Natal: o presente que coloriu o mundo" (`[~]`). O Thiago pediu outro estilo de desenho e gostou do **papel recortado**, igual ao do carrossel (exceção à silhueta da Regra 10, só neste vídeo). |
 | 24/12/2026 | Claude Code (nuvem) | Vídeo "Feliz Natal: o presente que coloriu o mundo" pronto em papel recortado (30 s, com trilha). **Aguardando aprovação do Thiago.** O MP4 foi entregue na conversa (não vai para o Git); como gerar de novo está em `02-video-e-animacoes.md`. |
+| 24/12/2026 | Claude Code (nuvem) | Carrossel "O Natal é uma época mágica. E eu descobri isso num livro." **publicado** (`[x]`), informado pelo Thiago. Ainda não cadastrado no Dashboard. O vídeo de Natal continua aguardando aprovação. |

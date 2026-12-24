@@ -9,10 +9,10 @@
   ],
   "formato": "Carrossel 9 lâminas · 1080×1350 (4:5)",
   "dataPublicacao": null,
-  "etapaDashboard": "agendado",
+  "etapaDashboard": "publicado",
   "proximo": {
     "quem": "Thiago",
-    "tarefa": "Escolher a data e publicar no Instagram.",
+    "tarefa": "Cadastrar no Dashboard como publicado.",
     "arquivo": "01-copy.md"
   },
   "livros": [
@@ -24,7 +24,7 @@
     }
   ],
   "pendencias": [
-    "Aprovado pelo Thiago em 24/12/2026; falta definir data e hora.",
+    "Publicado pelo Thiago (informado em 24/12/2026).",
     "Postagem ainda não cadastrada no Dashboard."
   ],
   "notas": [
