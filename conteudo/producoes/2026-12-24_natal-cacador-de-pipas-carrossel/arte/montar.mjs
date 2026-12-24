@@ -1,4 +1,4 @@
-// Monta as 8 lâminas (1080×1350) em colagem e exporta em PNG.
+// Monta as 9 lâminas (1080×1350) em colagem e exporta em PNG.
 // Uso: node arte/montar.mjs [folha-de-contato.png]   (precisa do Playwright com Chromium)
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -51,6 +51,17 @@ function presente(x, y, w) {
     + f(172, 94, 58, 58, C.creme, "polygon(8% 4%,94% 0,100% 94%,2% 100%)", 3);
 }
 
+// Livro aberto de papel recortado: capa, folhas e páginas impressas. Largura w; altura = 0,62 w.
+function livroAberto(x, y, w, cor) {
+  const u = w / 600, f = (a, b, c, d, k, corte) => forma(x + a * u, y + b * u, c * u, d * u, k, corte);
+  const E = "polygon(3% 9%,22% 1%,48% 0,74% 4%,100% 15%,100% 100%,74% 90%,48% 87%,22% 89%,0 97%)", D = "polygon(0 15%,26% 4%,52% 0,78% 1%,97% 9%,100% 97%,78% 89%,52% 87%,26% 90%,0 100%)";
+  const pagina = (a, corte, dx) => `<div style="${caixa(x + a * u, y + 14 * u, 272 * u, 326 * u)}filter:drop-shadow(1px 3px 2px #0003)"><div style="position:absolute;inset:0;clip-path:${corte};background:linear-gradient(${dx > 0 ? 90 : 270}deg,#0000 78%,#5a3a1a55),url(imagens/folha-livro.jpg) center/cover"></div></div>`;
+  return f(0, 34, 600, 330, cor, "polygon(1% 5%,49% 12%,51% 12%,99% 5%,100% 96%,52% 100%,48% 100%,0 96%)")
+    + f(18, 26, 282, 326, "#D9C08C", E) + f(300, 26, 282, 326, "#D9C08C", D) + pagina(28, E, 1) + pagina(300, D, -1);
+}
+// Logo provisório da marca (mesmo desenho de src/components/Logo.tsx, versão negativa): o símbolo no lugar do "i".
+const logo = (y, tam) => `<div style="left:0;right:0;top:${y}px;text-align:center;font:700 ${tam}px/1 Logo;letter-spacing:-.01em;color:#EEF1EE;white-space:nowrap">sebol<svg viewBox="-4 -6 58 113" style="display:inline-block;width:.58em;height:1.13em;vertical-align:-.07em"><g fill="none" stroke="#7DBA5E" stroke-width="8" stroke-linecap="round"><path d="M25 4 V92"/><path d="M22.5 90 C20 66 14 42 7 18"/><path d="M27.5 90 C30 66 36 42 43 18"/></g><path d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z" fill="#EEF1EE"/></svg>nhas</div>`;
+
 const LAMINAS = [
   { fundo: C.mostarda, h: `
     ${circulo(286, 430, 430, "#F0C76A")}${recorte(96, 372, 300, "pagina-a.png", "transform:rotate(-5deg);filter:drop-shadow(2px 5px 4px #0003)")}
@@ -76,10 +87,10 @@ const LAMINAS = [
     ${cartao(80, 640, 660, 400, C.mostarda, C.vinho, 84, "eu tinha onze anos. era cedo para aquela história. foi uma leitura difícil,")}
     ${cartao(396, 1000, 540, 210, C.musgo, C.creme, 84, "que me mudou completamente.")}${arroba(C.creme, "left:80px")}` },
   { fundo: C.bordo, h: `
-    ${circulo(60, 480, 560, C.vinho)}${recorte(60, 760, 380, "pagina-b.png", "transform:rotate(-6deg);filter:drop-shadow(2px 5px 4px #0005)")}
-    ${fio("M352,300 V480")}${forma(296, 284, 112, 36, C.mostarda, "polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)", -5)}${recorte(142, 456, 420, "bola-dourada.png", "filter:drop-shadow(5px 12px 9px #0007)")}
+    ${circulo(70, 400, 600, C.vinho)}${livroAberto(50, 720, 610, C.mostarda)}
+    ${fio("M352,300 V430")}${forma(296, 284, 112, 36, C.mostarda, "polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)", -5)}${recorte(217, 412, 270, "bola-dourada.png", "filter:drop-shadow(4px 10px 8px #0007)")}
     ${t(64, 62, 124, C.mostarda, "ali eu senti")}${t(470, 176, 124, C.mostarda, "uma dor")}
-    ${t(700, 520, 100, C.creme, "que a<br>minha<br>realidade")}
+    ${t(706, 440, 100, C.creme, "que a<br>minha<br>realidade")}
     <div class="pano" style="${caixa(0, 1130, 1080, 220)}--f:${C.vinho}"></div>
     ${t(64, 1150, 104, C.mostarda, "nunca tinha me mostrado.")}${arroba(C.creme)}` },
   { fundo: C.mostarda, h: `${faixa(0, 0, 1080, 210, C.musgo)}
@@ -99,12 +110,16 @@ const LAMINAS = [
   { fundo: C.vinho, h: `
     ${circulo(420, 60, 560, C.bordo)}
     ${arvore(84, 54, 400)}${capa(560, 90, 400, 4)}
-    ${cartao(84, 585, 620, 500, C.creme, C.vinho, 92, "natal, para mim,<br>é isso: compartilhar lembranças.<br><em>e ganhar livros.</em>")}
-    ${cartao(330, 1060, 660, 190, C.mostarda, C.vinho, 76, "e você, qual livro marcou um natal seu?")}${arroba(C.creme, "left:84px")}` },
+    ${cartao(84, 610, 690, 560, C.creme, C.vinho, 100, "natal, para mim,<br>é isso: compartilhar lembranças.<br><em>e ganhar livros.</em>")}${arroba(C.creme, "left:84px")}` },
+  { fundo: C.bordo, h: `
+    ${circulo(210, 60, 660, C.vinho)}
+    ${livroAberto(260, 372, 560, C.mostarda)}${arvore(390, 70, 300)}
+    ${cartao(100, 760, 880, 280, C.mostarda, C.vinho, 108, "e você, qual livro<br>marcou um natal seu?", "justify-content:center;text-align:center")}
+    ${logo(1098, 118)}<div class="arroba" style="left:0;right:0;text-align:center;color:${C.creme}">@sebolinhas_</div>` },
 ];
 
 const pagina = (l) => `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Titulo;src:url(fontes/instrument-serif-latin-400-normal.woff2)}@font-face{font-family:Mao;src:url(fontes/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Titulo;src:url(fontes/instrument-serif-latin-400-normal.woff2)}@font-face{font-family:Logo;src:url(fontes/fraunces-latin-700-normal.woff2)}@font-face{font-family:Mao;src:url(fontes/caveat-latin-700-normal.woff2)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:Titulo;letter-spacing:-.025em}
 body>*,.livro>*{position:absolute}.pano{background:url(imagens/tecido.png) 0 0/1080px 1350px,var(--f);background-blend-mode:soft-light}
 .t{line-height:.86;white-space:nowrap;-webkit-text-stroke:.018em currentColor}
@@ -132,8 +147,8 @@ for (const [i, l] of LAMINAS.entries()) {
 }
 fs.unlinkSync(tmp);
 if (process.argv[2]) {
-  await p.setViewportSize({ width: 1960, height: 1240 });
-  await p.setContent(`<body style="margin:8px;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${LAMINAS.map((_, i) => `<img style="width:100%" src="data:image/png;base64,${fs.readFileSync(path.join(SAIDA, `lamina-0${i + 1}.png`)).toString("base64")}">`).join("")}`);
+  await p.setViewportSize({ width: 1960, height: 1500 });
+  await p.setContent(`<body style="margin:8px;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${LAMINAS.map((_, i) => `<img style="width:100%" src="data:image/png;base64,${fs.readFileSync(path.join(SAIDA, `lamina-0${i + 1}.png`)).toString("base64")}">`).join("")}`);
   await p.waitForTimeout(600);
   await p.screenshot({ path: process.argv[2] });
 }

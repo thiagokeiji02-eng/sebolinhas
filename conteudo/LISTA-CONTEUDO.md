@@ -33,7 +33,7 @@
 | ID | Título | Livro(s) | Quem está fazendo (Agente + PC) | Pasta / Arquivos em edição | Última atualização |
 |---|---|---|---|---|---|
 | `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 22/12/2026 |
-| *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 8 lâminas) — `[~]` **aguardando aprovação do Thiago** | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
+| *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[~]` **aguardando aprovação do Thiago** | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 
 ---
 
@@ -247,4 +247,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 22/12/2026 | Claude Code (PC Thiago) | `p-2026-12-22-nostalgia-2012` (`[~]`): v4 entregue, com o gancho novo (sombras do livro + letreiro no estilo do Percy, margens maiores) e a abertura corrigida. 66,9 s, -13,9 LUFS. Aguardando aprovação do Thiago. |
 | 22/12/2026 | Claude Code (PC Thiago) | `p-2026-12-22-nostalgia-2012`: `[A]` **v4 aprovada pelo Thiago**, pronta para publicar (vídeo e capa em `02_finalizados`). Vira `[x]` quando ele confirmar que foi ao ar. Falta tirar o `L111` da postagem no Dashboard. |
 | 22/12/2026 | Claude Code (PC Esposa) | Pauta de 24/12 "Feliz Natal: o presente que coloriu o mundo" **liberada** (saiu de "Em andamento agora") a pedido do Thiago, para continuar em outro PC. Prévia pronta, aguardando aprovação do visual. Prompt e referências em `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/PROMPT-continuar.md`. |
-| 24/12/2026 | Claude Code (nuvem) | Carrossel "O Natal é uma época mágica. E eu descobri isso num livro." (`[~]`), a partir de um relato enviado pelo Thiago: 8 lâminas em colagem (estilo e cores das referências do Thiago), legenda e texto alternativo prontos. **Aguardando aprovação do Thiago.** Não está no Dashboard, que não foi sincronizado (sem credencial na nuvem). |
+| 24/12/2026 | Claude Code (nuvem) | Carrossel "O Natal é uma época mágica. E eu descobri isso num livro." (`[~]`), a partir de um relato enviado pelo Thiago: 9 lâminas em colagem (estilo e cores das referências do Thiago), legenda e texto alternativo prontos. **Aguardando aprovação do Thiago.** Não está no Dashboard, que não foi sincronizado (sem credencial na nuvem). |

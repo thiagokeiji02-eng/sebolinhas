@@ -64,6 +64,10 @@ corta = lambda i, a, b, c, d: i[int(b*i.shape[0]):int(d*i.shape[0]), int(a*i.sha
 quente = lambda i: np.clip(i.astype(float) * np.array([.86, 1.0, 1.08]) + 8, 0, 255).astype(np.uint8)
 pag = abre("pagina"); papel("pagina-a.png", quente(corta(pag, .1, .13, .37, .66)), 330, 400); papel("pagina-b.png", quente(corta(pag, .1, .3, .37, .62)), 420, 300)
 
+folha = cv2.resize(quente(corta(pag, .1, .13, .37, .66)), (560, 670), interpolation=cv2.INTER_CUBIC)
+folha = folha[22:-14, :-10]; tom = [int(c) for c in np.percentile(folha.reshape(-1, 3), 75, axis=0)]
+folha = cv2.copyMakeBorder(folha, 84, 50, 40, 50, cv2.BORDER_CONSTANT, value=tom); lim = np.zeros(folha.shape[:2], np.float32); lim[100:-66, 56:-66] = 1; lim = cv2.GaussianBlur(lim, (0, 0), 9)[..., None]; folha = (folha * lim + np.array(tom) * (1 - lim)).astype(np.uint8); cv2.imwrite(os.path.join(D, "folha-livro.jpg"), folha, [1, 90])
+
 b = abre("bola"); m = np.zeros(b.shape[:2], np.uint8)
 cv2.ellipse(m, (509, 588), (258, 243), 0, 0, 360, 255, -1); cv2.fillPoly(m, [np.array([(455, 805), (610, 805), (600, 940), (560, 962), (500, 962), (465, 930)])], 255)
 for nome, mz in (("bola-dourada", None), ("bola-vermelha", 177)):

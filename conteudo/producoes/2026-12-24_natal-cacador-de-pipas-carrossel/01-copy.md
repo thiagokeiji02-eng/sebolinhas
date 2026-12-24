@@ -1,6 +1,6 @@
 # Copy: O Natal em que um livro mudou o meu mundo
 
-- **Formato:** carrossel de 8 lâminas, `1080×1350` (4:5)
+- **Formato:** carrossel de 9 lâminas, `1080×1350` (4:5)
 - **Livro citado:** `L002` O Caçador de Pipas, Khaled Hosseini
 - **Origem:** relato pessoal enviado pelo Thiago em 24/12/2026, editado para o Instagram.
 - **Arte:** colagem natalina no estilo das referências do Thiago: fundos de tecido em bordô, verde-musgo e mostarda, papel recortado, páginas rasgadas e um enfeite por lâmina. Cores e fonte são exceção ao guia da marca, só neste post.
@@ -15,7 +15,8 @@
 5. Ali eu senti uma dor que a minha realidade nunca tinha me mostrado.
 6. Outro lugar, outra cultura, outra família. Descobri que o mundo pode se expandir.
 7. Também descobri que as pessoas mudam, amadurecem, se arrependem. E que o amor, às vezes, transcende.
-8. Natal, para mim, é isso: compartilhar lembranças. E ganhar livros. / E você, qual livro marcou um Natal seu?
+8. Natal, para mim, é isso: compartilhar lembranças. E ganhar livros.
+9. E você, qual livro marcou um Natal seu? (com o logo provisório da sebolinhas)
 
 ## Legenda
 
@@ -41,10 +42,11 @@ Fotos (editadas): Wystan, Lee Coursey, Don Stott e Colleen, via Flickr, CC BY 2.
 2. Presente vermelho de bolinhas com laço amarelo, ao lado de uma página de livro rasgada.
 3. Livro O Caçador de Pipas sobre fundo verde-musgo, com um círculo mostarda.
 4. Livro aberto com uma flor de Natal vermelha no canto.
-5. Bola de Natal dourada pendurada por um fio, sobre fundo vermelho bordô.
+5. Bola de Natal dourada pendurada sobre um livro aberto de papel recortado, em fundo vermelho bordô.
 6. Guirlanda de Natal com bolas coloridas e uma pipa de papel presa a ela.
 7. Duas bolas de Natal, uma dourada e uma vermelha, penduradas no mesmo fio.
 8. Árvore de Natal de papel ao lado do livro O Caçador de Pipas.
+9. Árvore de Natal de papel saindo de um livro aberto, com o logo da sebolinhas embaixo.
 
 ## Origem das imagens
 
