@@ -25,3 +25,4 @@ O Thiago viu a versão em silhuetas, pediu outro estilo de desenho e gostou do p
   1. `node render.cjs <pasta>` gera os 900 quadros (precisa do Playwright com Chromium).
   2. `python3 trilha.py trilha.wav` gera o som (precisa do numpy).
   3. `ffmpeg -framerate 30 -i <pasta>/%04d.jpg -i trilha.wav -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t 30 feliz-natal.mp4`
+- **Capa do Reel:** `midia/capa-reel.jpg`. Gerar de novo: `node render.cjs <pasta> capa`.

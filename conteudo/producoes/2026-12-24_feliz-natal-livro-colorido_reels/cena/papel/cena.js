@@ -194,3 +194,23 @@ function fecho(t, q) {
   sobe(.2, () => { ctx.drawImage(LOGO, W / 2 - 400, 950, 800, 170); ctx.fillStyle = '#EAC35F'; ctx.textAlign = 'center'; ctx.font = '600 46px "DM Sans"'; ctx.fillText('@sebolinhas_', W / 2, 1200); });
   ctx.restore();
 }
+// Capa do Reel (1080×1920): tudo que importa fica entre y 240 e 1680, a área 3:4 da grade do perfil.
+function capa() {
+  const D = 200, t = 21.3, q = t, g = oc, desce = (c, fn) => { c.save(); c.translate(0, D); fn(); c.restore(); };
+  g.clearRect(0, 0, W, H); g.fillStyle = '#A32A36'; g.fillRect(0, 0, W, H);
+  desce(g, () => {
+    p(g, 'parede'); g.save(); g.beginPath(); g.rect(-80, -280, 1240, 206); g.clip(); em(g, () => p(g, 'parede'), { y: -1080 }); g.restore();
+    raios(g, BX, 1120, .8, t); p(g, 'chao'); frente(g, t, q, 1);
+    crianca(g, t, q); livroMaos(g, t, q);
+    [['dragao', 372, 672, .84], ['pegaso', 806, 712, .86, -1], ['raposa', 872, 1262, 1.06], ['leao', 322, 1266, .92], ['planeta', 915, 930, .95]].forEach(([n, x, y, s, v = 1]) => em(g, () => corpo[n](g, q + 1), { x, y, sx: s * v, sy: s }));
+    [[592, 615, 1.3, 0], [650, 535, .8, 1], [545, 530, .7, 2], [735, 960, .8, 0], [425, 850, .9, 1], [1000, 830, .7, 2]].forEach(([x, y, s, k]) => em(g, () => p(g, 'e' + k), { x, y, s, r: x }));
+  });
+  ctx.save(); ctx.filter = 'grayscale(1) brightness(.72) contrast(.95)'; ctx.drawImage(off, 0, 0); ctx.restore();
+  desce(ctx, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 28; ctx.fillStyle = '#F5EAD0'; rasgo(ctx, 680, 18); ctx.fill(); ctx.restore(); });
+  ctx.save(); ctx.translate(0, D); rasgo(ctx, 680); ctx.translate(0, -D); ctx.clip(); ctx.drawImage(off, 0, 0); ctx.restore();
+  ctx.textAlign = 'center'; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+  ctx.font = '600 132px Fraunces'; ctx.fillStyle = '#F9ECCB'; ctx.fillText('O presente que', W / 2, 408);
+  const a = 'coloriu', b = ' o mundo', la = ctx.measureText(a).width, lb = ctx.measureText(b).width, x0 = (W - la - lb) / 2; ctx.textAlign = 'left';
+  ctx.fillStyle = OURO; ctx.fillText(a, x0, 552); ctx.fillStyle = '#F9ECCB'; ctx.fillText(b, x0 + la, 552);
+  ctx.textAlign = 'center'; ctx.font = '600 44px "DM Sans"'; ctx.fillText('@sebolinhas_', W / 2, 1662); ctx.shadowColor = 'transparent';
+}
