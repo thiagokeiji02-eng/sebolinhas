@@ -42,7 +42,7 @@ Fotos (editadas): Wystan, Lee Coursey e Don Stott, via Flickr, CC BY 2.0
 2. Presente vermelho de bolinhas com laço amarelo, ao lado de uma página de livro rasgada.
 3. Livro O Caçador de Pipas sobre fundo verde-musgo, com um círculo mostarda.
 4. Criança de papel recortado, com gorro de Natal e um livro na mão, coçando a cabeça com cara de dúvida ao lado de um ponto de interrogação.
-5. Bola de Natal dourada pendurada sobre um livro aberto de papel recortado, em fundo vermelho bordô.
+5. Bola de Natal dourada pendurada sobre um livro aberto de papel recortado, em fundo mostarda.
 6. Guirlanda de Natal com bolas coloridas e uma pipa de papel presa a ela.
 7. Duas bolas de Natal, uma dourada e uma vermelha, penduradas no mesmo fio.
 8. Árvore de Natal de papel ao lado do livro O Caçador de Pipas.

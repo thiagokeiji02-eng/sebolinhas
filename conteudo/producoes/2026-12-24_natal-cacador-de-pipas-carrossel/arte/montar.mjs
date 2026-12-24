@@ -59,8 +59,8 @@ function livroAberto(x, y, w, cor) {
   return f(0, 34, 600, 330, cor, "polygon(1% 5%,49% 12%,51% 12%,99% 5%,100% 96%,52% 100%,48% 100%,0 96%)")
     + f(18, 26, 282, 326, "#D9C08C", E) + f(300, 26, 282, 326, "#D9C08C", D) + pagina(28, E, 1) + pagina(300, D, -1);
 }
-// Logo provisório da marca (mesmo desenho de src/components/Logo.tsx, versão negativa): o símbolo no lugar do "i".
-const logo = (y, tam) => `<div style="left:0;right:0;top:${y}px;text-align:center;font:700 ${tam}px/1 Logo;letter-spacing:-.01em;color:#EEF1EE;white-space:nowrap">sebol<svg viewBox="-4 -6 58 113" style="display:inline-block;width:.58em;height:1.13em;vertical-align:-.07em"><g fill="none" stroke="#7DBA5E" stroke-width="8" stroke-linecap="round"><path d="M25 4 V92"/><path d="M22.5 90 C20 66 14 42 7 18"/><path d="M27.5 90 C30 66 36 42 43 18"/></g><path d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z" fill="#EEF1EE"/></svg>nhas</div>`;
+// Logo provisório da marca (mesmo desenho de src/components/Logo.tsx, versão para fundo claro): o símbolo no lugar do "i".
+const logo = (y, tam) => `<div style="left:0;right:0;top:${y}px;text-align:center;font:700 ${tam}px/1 Logo;letter-spacing:-.01em;color:#1C2B22;white-space:nowrap">sebol<svg viewBox="-4 -6 58 113" style="display:inline-block;width:.58em;height:1.13em;vertical-align:-.07em"><g fill="none" stroke="#2F6B2B" stroke-width="8" stroke-linecap="round"><path d="M25 4 V92"/><path d="M22.5 90 C20 66 14 42 7 18"/><path d="M27.5 90 C30 66 36 42 43 18"/></g><path d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z" fill="#1C2B22"/></svg>nhas</div>`;
 
 // Criança de papel recortado: gorro de Natal, livro aberto numa mão, a outra coçando a cabeça.
 function crianca(x, y, w) {
@@ -115,19 +115,19 @@ const LAMINAS = [
     ${crianca(150, 40, 640)}
     ${cartao(80, 640, 660, 400, C.mostarda, C.vinho, 84, "eu tinha onze anos. era cedo para aquela história. foi uma leitura difícil,")}
     ${cartao(396, 1000, 540, 210, C.musgo, C.creme, 84, "que me mudou completamente.")}${arroba(C.creme, "left:80px")}` },
-  { fundo: C.bordo, h: `
-    ${circulo(70, 400, 600, C.vinho)}${livroAberto(50, 720, 610, C.mostarda)}
-    ${fio("M352,300 V430")}${forma(296, 284, 112, 36, C.mostarda, "polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)", -5)}${recorte(217, 412, 270, "bola-dourada.png", "filter:drop-shadow(4px 10px 8px #0007)")}
-    ${t(64, 62, 124, C.mostarda, "ali eu senti")}${t(470, 176, 124, C.mostarda, "uma dor")}
-    ${t(706, 440, 100, C.creme, "que a<br>minha<br>realidade")}
+  { fundo: C.mostarda, h: `
+    ${circulo(70, 400, 600, C.vinho)}${livroAberto(50, 720, 610, C.bordo)}
+    ${fio("M352,300 V430", C.vinho)}${forma(296, 284, 112, 36, C.bordo, "polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)", -5)}${recorte(217, 412, 270, "bola-dourada.png", "filter:drop-shadow(4px 10px 8px #0007)")}
+    ${t(64, 62, 124, C.vinho, "ali eu senti")}${t(470, 176, 124, C.bordo, "uma dor")}
+    ${t(706, 440, 100, C.vinho, "que a<br>minha<br>realidade")}
     <div class="pano" style="${caixa(0, 1130, 1080, 220)}--f:${C.vinho}"></div>
     ${t(64, 1150, 104, C.mostarda, "nunca tinha me mostrado.")}${arroba(C.creme)}` },
-  { fundo: C.mostarda, h: `${faixa(0, 0, 1080, 210, C.musgo)}
-    <svg style="left:0;top:0" width="1080" height="1350"><path d="M886,290 C840,420 640,540 180,440" fill="none" stroke="${C.vinho}" stroke-width="4"/><g filter="drop-shadow(4px 7px 4px #0006)"><path d="M940,100 L1020,210 L886,290 L830,170 Z" fill="${C.bordo}"/><path d="M940,100 L830,170 L918,198 Z" fill="${C.creme}"/><path d="M886,290 L1020,210 L918,198 Z" fill="${C.vinho}"/></g></svg>
+  { fundo: C.bordo, h: `${faixa(0, 0, 1080, 210, C.musgo)}
+    <svg style="left:0;top:0" width="1080" height="1350"><path d="M886,290 C840,420 640,540 180,440" fill="none" stroke="${C.creme}" stroke-width="4"/><g filter="drop-shadow(4px 7px 4px #0006)"><path d="M940,100 L1020,210 L886,290 L830,170 Z" fill="${C.mostarda}"/><path d="M940,100 L830,170 L918,198 Z" fill="${C.creme}"/><path d="M886,290 L1020,210 L918,198 Z" fill="${C.vinho}"/></g></svg>
     ${recorte(60, 90, 640, "guirlanda.png", "filter:drop-shadow(4px 9px 8px #0005)")}
-    ${cartao(470, 610, 550, 480, C.bordo, C.creme, 88, "outro lugar, outra cultura, outra família. descobri que o mundo")}
+    ${cartao(470, 610, 550, 480, C.mostarda, C.vinho, 88, "outro lugar, outra cultura, outra família. descobri que o mundo")}
     ${cartao(240, 1070, 640, 144, C.vinho, C.mostarda, 88, "pode se expandir.")}
-    ${arroba(C.vinho)}` },
+    ${arroba(C.creme)}` },
   { fundo: C.musgo, h: `
     ${circulo(520, 400, 520, "#2A3319")}${fio("M930,0 V330 M930,330 L716,560 M930,330 L890,470")}
     ${recorte(560, 536, 320, "bola-dourada.png", "transform:rotate(5deg);filter:drop-shadow(4px 10px 8px #0007)")}
@@ -140,11 +140,11 @@ const LAMINAS = [
     ${circulo(420, 60, 560, C.bordo)}
     ${arvore(84, 54, 400)}${capa(560, 90, 400, 4)}
     ${cartao(84, 610, 690, 560, C.creme, C.vinho, 100, "natal, para mim,<br>é isso: compartilhar lembranças.<br><em>e ganhar livros.</em>")}${arroba(C.creme, "left:84px")}` },
-  { fundo: C.bordo, h: `
+  { fundo: C.mostarda, h: `
     ${circulo(210, 60, 660, C.vinho)}
-    ${livroAberto(260, 372, 560, C.mostarda)}${arvore(390, 70, 300)}
-    ${cartao(100, 760, 880, 280, C.mostarda, C.vinho, 108, "e você, qual livro<br>marcou um natal seu?", "justify-content:center;text-align:center")}
-    ${logo(1098, 118)}<div class="arroba" style="left:0;right:0;text-align:center;color:${C.creme}">@sebolinhas_</div>` },
+    ${livroAberto(260, 372, 560, C.bordo)}${arvore(390, 70, 300)}
+    ${cartao(100, 760, 880, 280, C.bordo, C.creme, 108, "e você, qual livro<br>marcou um natal seu?", "justify-content:center;text-align:center")}
+    ${logo(1098, 118)}<div class="arroba" style="left:0;right:0;text-align:center;color:${C.vinho}">@sebolinhas_</div>` },
 ];
 
 const pagina = (l) => `<!doctype html><meta charset="utf-8"><style>
@@ -176,8 +176,8 @@ for (const [i, l] of LAMINAS.entries()) {
 }
 fs.unlinkSync(tmp);
 if (process.argv[2]) {
-  await p.setViewportSize({ width: 1960, height: 1500 });
-  await p.setContent(`<body style="margin:8px;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${LAMINAS.map((_, i) => `<img style="width:100%" src="data:image/png;base64,${fs.readFileSync(path.join(SAIDA, `lamina-0${i + 1}.png`)).toString("base64")}">`).join("")}`);
+  await p.setViewportSize({ width: 1960, height: 2480 });
+  await p.setContent(`<body style="margin:8px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:8px">${LAMINAS.map((_, i) => `<img style="width:100%" src="data:image/png;base64,${fs.readFileSync(path.join(SAIDA, `lamina-0${i + 1}.png`)).toString("base64")}">`).join("")}`);
   await p.waitForTimeout(600);
   await p.screenshot({ path: process.argv[2] });
 }
