@@ -245,7 +245,8 @@ function final(t,q){const k=io(P(t,TT.fim-.02,TT.fim+.65));g.save();g.shadowColo
   const a=s=>out(P(t,TT.fim+.45+s,TT.fim+.85+s));T(()=>{T(()=>F(CORACAO,K.azul,0),0,0,2.4+.12*Math.sin(q*6))},560,520,a(0));tira('Você já leu',560,720,'600 92px Fraunces',K.choc,K.marfim,a(.05),-.012);tira('o livro?',560,866,'600 92px Fraunces',K.petro,K.oliva,a(.2),.012);txt('Comenta aqui.',560,1010,'600 62px Fraunces',K.azulc,a(.35));
   g.save();g.globalAlpha=a(.5);g.drawImage(LOGO,560-340,1080,680,144.5);g.restore();txt('@sebolinhas_',560,1284,'600 44px "DM Sans"',K.oliva,a(.55))}
 // Capa do Reel: tudo que importa entre y 240 e 1680 (recorte 3:4 da grade)
-function capa(){const q=2;g=tela;g.setTransform(1,0,0,1,0,0);F(ret(0,0,W,H),K.cinza,0,{liso:1});
-  T(()=>{F('M40,1440L120,1100H960L1040,1440Z',K.choc);T(()=>{F('M120,0H960V-600H120Z',K.choc);fundoA()},0,1104);F('M66,1424L140,1104H940L1014,1424Z','#E3EAEC',0);popA(q,()=>1);chuvaCor(3.3,1,150,455,540,1290,14);chuvaCor(3.3,1,690,930,540,1290,12);
+// v: 'lareira' (beijo como no livro), 'canoa' (tempestade) ou 'chuva' (beijo do filme)
+function capa(v='canoa'){const q=2,[fu,po,ch]={lareira:[fundoR,popR,'#EADFD0'],canoa:[fundoT,popT,'#9DB9C9'],chuva:[fundoA,popA,'#E3EAEC']}[v];g=tela;g.setTransform(1,0,0,1,0,0);F(ret(0,0,W,H),K.cinza,0,{liso:1});
+  T(()=>{F('M40,1440L120,1100H960L1040,1440Z',K.choc);T(()=>{F('M120,0H960V-600H120Z',K.choc);fu()},0,1104);F('M66,1424L140,1104H940L1014,1424Z',ch,0);po(q,()=>1);if(v!=='lareira'){chuvaCor(3.3,1,150,455,540,1290,14);chuvaCor(3.3,1,690,930,540,1290,12)}
     [[110,700],[70,930],[985,760],[1010,980],[300,560],[800,590],[930,520],[170,500]].forEach(([x,y],i)=>T(()=>cartinha(i),x,y,1.15,1.15,(i%2?1:-1)*(.15+i*.03)))},0,130);
   tira('Se o filme emociona,',540,350,'600 88px Fraunces',K.marfim,K.petro,1,-.015);tira('espere o livro.',540,498,'600 116px Fraunces',K.choc,K.oliva,1,.012);tira('@sebolinhas_',540,1638,'600 42px "DM Sans"',K.marfim,K.choc,1,0)}

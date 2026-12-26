@@ -265,3 +265,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão (26/12): cena do beijo enviada pelo Thiago entrou na abertura. Vídeo e capa prontos, aguardando aprovação. |
 | 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão (26/12): correção apontada pelo Thiago. No livro, a chuva pega os dois na canoa e o beijo é depois, perto da lareira. Vídeo atualizado, aguardando aprovação. |
 | 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão: vídeo **aprovado pelo Thiago**, versão com a trilha, marcado `[A]` para 26/12 às 19h. Publicação manual por ele. |
+| 26/12/2026 | Claude Code (nuvem) | Capa do Reel de Diário de uma Paixão: duas opções fiéis ao livro (`midia/capa-diario-canoa.jpg`, recomendada, e `midia/capa-diario-lareira.jpg`), além da do beijo na chuva (`midia/capa-diario.jpg`). **Aguardando a escolha do Thiago.** |
