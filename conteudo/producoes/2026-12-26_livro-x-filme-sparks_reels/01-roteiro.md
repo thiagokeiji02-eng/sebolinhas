@@ -1,6 +1,6 @@
 # Diário de uma Paixão: o livro faz sentir mais
 
-Vídeo 9:16 · 57 s · Reels e TikTok · 26/12/2026 às 19h · **aguardando aprovação do Thiago**. Feito por Claude Code (nuvem).
+Vídeo 9:16 · 57 s · Reels e TikTok · 26/12/2026 às 19h · **aprovado pelo Thiago em 25/12/2026, versão com a trilha**. Feito por Claude Code (nuvem).
 
 **Mudança pedida pelo Thiago (25/12/2026):** sai a comparação de dois livros. Fica só Diário de uma Paixão, com a abertura sobre o vídeo dele e, no resto, só informações e curiosidades do livro, contadas como uma narração contínua.
 **Estilo:** livro pop-up em papel liso, na paleta enviada por ele, sem estampas. Exceção à silhueta da Regra 10, só para este vídeo.
