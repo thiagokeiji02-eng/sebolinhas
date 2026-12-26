@@ -1,6 +1,6 @@
 {
   "id": "2026-12-26_livro-x-filme-sparks_reels",
-  "titulo": "Livro × filme: Diário de uma Paixão e Um Amor para Recordar",
+  "titulo": "Diário de uma Paixão: o livro faz sentir mais",
   "redes": [
     "ig-reels",
     "tiktok"
@@ -12,10 +12,6 @@
     {
       "idDashboard": "L014",
       "titulo": "Diário de uma Paixão"
-    },
-    {
-      "idDashboard": "L021",
-      "titulo": "Um Amor para Recordar"
     }
   ],
   "responsaveis": {
@@ -27,9 +23,9 @@
   },
   "statusEtapas": {
     "roteiro": "pronto",
-    "video": "pronto; aguardando aprovação do Thiago",
-    "som": "pronto; aguardando aprovação do Thiago",
-    "capa": "pronto; aguardando aprovação do Thiago",
+    "video": "prévia pronta; falta o vídeo do Thiago na abertura",
+    "som": "prévia pronta",
+    "capa": "pronta; aguardando aprovação do Thiago",
     "publicacao": "pendente"
   }
 }
