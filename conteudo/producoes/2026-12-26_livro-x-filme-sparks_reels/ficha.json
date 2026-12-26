@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-26_livro-x-filme-sparks_reels",
+  "titulo": "Livro × filme: Diário de uma Paixão e Um Amor para Recordar",
+  "redes": ["ig-reels", "tiktok"],
+  "formato": "Vídeo 9:16 · 28,5 s · papel recortado em código",
+  "dataPublicacao": "2026-12-26T19:00",
+  "postagemDashboardId": "p-2026-12-26-livro-x-filme-sparks",
+  "livros": [{ "idDashboard": "L014", "titulo": "Diário de uma Paixão" }, { "idDashboard": "L021", "titulo": "Um Amor para Recordar" }],
+  "responsaveis": { "roteiro": "Claude Code (nuvem)", "video": "Claude Code (nuvem)", "animacoes": "Claude Code (nuvem)", "voz": "sem narração", "publicacao": "Thiago" },
+  "statusEtapas": { "roteiro": "pronto", "video": "pronto; aguardando aprovação do Thiago", "som": "pronto; aguardando aprovação do Thiago", "capa": "pronta; aguardando aprovação do Thiago", "publicacao": "pendente" }
+}

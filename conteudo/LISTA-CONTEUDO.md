@@ -35,6 +35,7 @@
 | `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 22/12/2026 |
 | *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[x]` **publicado pelo Thiago** (informado em 24/12/2026) | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 | `p-2026-12-24-asmr-natal` | Feliz Natal: o presente que coloriu o mundo (vídeo 9:16) — `[A]` **aprovado pelo Thiago, publicar hoje, 24/12, às 19h** (papel recortado) | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/` | 24/12/2026 |
+| `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[~]` pronto em papel recortado, **aguardando aprovação do Thiago** | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
 
 ---
 
@@ -255,3 +256,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 24/12/2026 | Claude Code (nuvem) | Carrossel "O Natal é uma época mágica. E eu descobri isso num livro." **publicado** (`[x]`), informado pelo Thiago. Ainda não cadastrado no Dashboard. O vídeo de Natal continua aguardando aprovação. |
 | 24/12/2026 | Claude Code (nuvem) | Vídeo "Feliz Natal: o presente que coloriu o mundo" **aprovado pelo Thiago** (`[A]`) para 24/12 às 19h. Publicação manual pelo Thiago (Reels e TikTok). Falta atualizar a postagem `p-2026-12-24-asmr-natal` no Dashboard. |
 | 24/12/2026 | Claude Code (nuvem) | Capa do Reel de Natal criada, a pedido do Thiago: "O presente que coloriu o mundo" (`midia/capa-reel.jpg`, 1080×1920). **Capa aguardando aprovação do Thiago**; o vídeo já está aprovado para as 19h. |
+| 25/12/2026 | Claude Code (nuvem) | Vídeo "Livro × filme" de 26/12 pronto (28,5 s, com trilha e capa), no papel recortado do Natal a pedido do Thiago (exceção à Regra 10, só neste vídeo). **Aguardando aprovação do Thiago.** MP4 entregue na conversa; roteiro e como gerar de novo em `01-roteiro.md`. |

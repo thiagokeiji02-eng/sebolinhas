@@ -1,6 +1,7 @@
 // Uso: node render.cjs <pasta de saída> [t1,t2,...]  (ou: node render.cjs <pasta> capa; sem tempos: 900 quadros, 30 fps, em 4 abas)
+// Outro vídeo com as mesmas peças: CENA=<cena.js> SEG=<segundos> node render.cjs <pasta>
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
-const D = __dirname, saida = process.argv[2], tempos = process.argv[3] === 'capa' ? ['capa'] : process.argv[3] ? process.argv[3].split(',').map(Number) : [...Array(900)].map((_, i) => i / 30);
+const D = __dirname, saida = process.argv[2], tempos = process.argv[3] === 'capa' ? ['capa'] : process.argv[3] ? process.argv[3].split(',').map(Number) : [...Array(Math.round((process.env.SEG || 30) * 30))].map((_, i) => i / 30);
 const CAR = path.join(D, '../../../2026-12-24_natal-cacador-de-pipas-carrossel/arte');
 const b64 = (f, t) => `data:${t};base64,${fs.readFileSync(f).toString('base64')}`;
 const tec = b64(path.join(CAR, 'imagens/tecido.png'), 'image/png'), F = n => b64(path.join(D, 'fontes', n), 'font/woff2');
@@ -15,6 +16,7 @@ const logo = `<div id="l" style="width:800px;height:170px;display:flex;align-ite
     const png = 'data:image/png;base64,' + (await p.locator('#l').screenshot({ omitBackground: true })).toString('base64');
     await p.setContent(`<style>${css}body{margin:0}</style><canvas id="c" width="1080" height="1920"></canvas>`);
     await p.addScriptTag({ content: fs.readFileSync(path.join(D, 'cena.js'), 'utf8') });
+    if (process.env.CENA) await p.addScriptTag({ content: fs.readFileSync(process.env.CENA, 'utf8') });
     await p.evaluate(async ([tec, png]) => { await Promise.all([document.fonts.load('600 84px Fraunces'), document.fonts.load('600 46px "DM Sans"')]); const im = async s => { const i = new Image(); i.src = s; await i.decode(); return i; }; window.TEC = await im(tec); window.LOGO = await im(png); await preparar(tec); }, [tec, png]);
     for (let n = k; n < tempos.length; n += N) { const d = await p.evaluate(t => { t === 'capa' ? capa() : draw(t); return document.getElementById('c').toDataURL('image/jpeg', .95); }, tempos[n]); fs.writeFileSync(path.join(saida, String(n).padStart(4, '0') + '.jpg'), Buffer.from(d.slice(23), 'base64')); }
     await b.close();
