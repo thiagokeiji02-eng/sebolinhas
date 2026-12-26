@@ -1,7 +1,7 @@
 // CENA=diario.js escolhe a cena
 // node render-popup.cjs <pasta> [t1,t2,... | capa]   (sem tempos: 1225 quadros, 24 fps)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'../..'),ft=path.join(R,'2026-12-24_feliz-natal-livro-colorido_reels/cena/papel/fontes'),CAR=path.join(R,'2026-12-24_natal-cacador-de-pipas-carrossel/arte');
-const b=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64'),[,,out,x]=process.argv,ts=x==='capa'?['capa']:x?x.split(',').map(Number):[...Array(1225)].map((_,i)=>i/24),N=Math.min(+process.env.ABAS||4,ts.length);
+const b=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64'),[,,out,x]=process.argv,ts=x==='capa'?['capa']:x?x.split(',').map(Number):[...Array(+process.env.QUADROS||1225)].map((_,i)=>i/24),N=Math.min(+process.env.ABAS||4,ts.length);
 const css=`@font-face{font-family:Fraunces;font-weight:300 700;src:url(${b(ft+'/fraunces.woff2','font/woff2')})}@font-face{font-family:"DM Sans";font-weight:400 700;src:url(${b(ft+'/dm-sans.woff2','font/woff2')})}@font-face{font-family:Logo;src:url(${b(CAR+'/fontes/fraunces-latin-700-normal.woff2','font/woff2')})}`;
 const logo=fs.readFileSync(path.join(R,'2026-12-24_feliz-natal-livro-colorido_reels/cena/papel/render.cjs'),'utf8').match(/const logo = `([^`]+)`/)[1];
 fs.mkdirSync(out,{recursive:true});

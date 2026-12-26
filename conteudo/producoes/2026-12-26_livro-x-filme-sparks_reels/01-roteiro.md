@@ -1,24 +1,27 @@
 # Diário de uma Paixão: o livro faz sentir mais
 
-Vídeo 9:16 · 51 s · Reels e TikTok · 26/12/2026 às 19h · **em andamento: falta o vídeo que o Thiago vai mandar para a abertura; depois, aprovação dele**. Feito por Claude Code (nuvem).
+Vídeo 9:16 · 53 s · Reels e TikTok · 26/12/2026 às 19h · **em andamento: falta o vídeo que o Thiago vai mandar para a abertura; depois, aprovação dele**. Feito por Claude Code (nuvem).
 
-**Mudança pedida pelo Thiago (25/12/2026):** sai a comparação de dois livros. Fica só Diário de uma Paixão, com a abertura sobre o vídeo dele e, no resto, só informações e curiosidades do livro.
+**Mudança pedida pelo Thiago (25/12/2026):** sai a comparação de dois livros. Fica só Diário de uma Paixão, com a abertura sobre o vídeo dele e, no resto, só informações e curiosidades do livro, contadas como uma narração contínua.
 **Estilo:** livro pop-up em papel liso, na paleta enviada por ele, sem estampas. Exceção à silhueta da Regra 10, só para este vídeo.
 
 | Tempo | Cena | Na tela |
 |---|---|---|
 | 0 a 4,5 s | **Vídeo do Thiago** (na prévia, uma televisão desenhada) | Você se emocionou com esse filme? |
 | 4,5 a 8,6 s | O livro cai e vira enchente | O livro te fará sentir muito mais. |
-| 8,6 a 12,7 s | Noah idoso lê para uma mulher | No livro · O livro começa com Noah aos 80, lendo para alguém. |
-| 12,7 a 16,8 s | Casa reformada e jornal | Ele reforma uma casa velha. Allie vê a notícia no jornal. |
-| 16,8 a 20,9 s | Vestido de noiva, calendário e mala | E vai atrás dele, a três semanas de se casar. |
-| 20,9 a 25 s | O beijo na chuva | São quase 14 anos de espera até este reencontro. |
-| 25 a 29,1 s | Quarto com bilhetes | E Noah esconde poemas no travesseiro dela. |
-| 29,1 a 35,2 s | Avós e noivos | Na vida real · Os avós da noiva não puderam ir ao casamento do autor. Os noivos foram até eles e ouviram esta história. |
-| 35,2 a 43,4 s | O autor à noite; os livros se empilham | O autor escreveu aos 28, à noite, depois do trabalho. E ficou 56 semanas entre os mais vendidos dos EUA. |
-| 43,4 a 51 s | Livro, lenços e fechamento | Já separa os lencinhos. · Você já leu o livro? Comenta aqui. |
+| 8,6 a 12,7 s | Noah idoso ao lado de uma mulher | Todo dia, um homem de 80 anos se senta ao lado de uma mulher. |
+| 12,7 a 16,8 s | Corações sobem do caderno | Abre um caderno e lê para ela uma história de amor. |
+| 16,8 a 20,9 s | A casa | É sobre um rapaz que nunca esqueceu um amor de verão. |
+| 20,9 a 25 s | O jornal aparece | Quase 14 anos depois, ela vê uma notícia dele no jornal. |
+| 25 a 29,1 s | Vestido de noiva, calendário e mala | Só que faltam três semanas para o casamento dela. |
+| 29,1 a 33,2 s | O beijo na chuva | Mesmo assim, ela vai. E a chuva alcança os dois. |
+| 33,2 a 37,3 s | De volta à leitura | A leitura termina. Amanhã, ele vai começar de novo. |
+| 37,3 a 41,4 s | Quarto à noite, com poemas | E, enquanto ela dorme, deixa um poema no travesseiro. |
+| 41,4 a 45,5 s | Avós e noivos, em foto de álbum | Na vida real · A inspiração foi um casal real, mais de 60 anos juntos. |
+| 45,5 a 49,6 s | Livro e lenços | Quem é ela? O livro te conta. |
+| 49,6 a 53,1 s | Fechamento | Você já leu o livro? Comenta aqui. |
 
-**Legenda:** Se o filme já te emocionou, espere até ler o livro. São quase 14 anos de espera, poemas escondidos e uma história que nasceu de um casal de verdade: os avós da esposa do autor. Você já leu Diário de uma Paixão?
+**Legenda:** Todo dia, ele senta ao lado dela, abre um caderno e lê a mesma história de amor. Quem é ela? Se o filme já te emocionou, espere até ler o livro. Você já leu Diário de uma Paixão?
 
 **Fatos e fontes (lidos pelo resumo da busca; os sites não abrem nesta nuvem):**
 - Noah aos 80 lendo para uma mulher; casa comprada e reformada por quase um ano; notícia no jornal; casamento em três semanas; quase 14 anos: LitCharts e SuperSummary, The Notebook.
@@ -30,7 +33,7 @@ Vídeo 9:16 · 51 s · Reels e TikTok · 26/12/2026 às 19h · **em andamento: f
 **Arte e som:** cenas desenhadas em código; capa do livro ilustrada (não é a edição real). Trilha: Gymnopédie nº 1, de Erik Satie (1888, domínio público), arranjo próprio.
 
 **Gerar de novo (o MP4 não vai para o Git), dentro desta pasta:**
-1. `CENA=diario.js node cena/render-popup.cjs <pasta>` (com `capa` no fim, gera só a capa)
+1. `CENA=diario.js QUADROS=1274 node cena/render-popup.cjs <pasta>` (com `capa` no fim, gera só a capa)
 2. `python3 cena/trilha-diario.py trilha.wav`
 3. `ffmpeg -framerate 24 -i <pasta>/%04d.jpg -i trilha.wav -af loudnorm=I=-14.6:TP=-1.5:LRA=9,aresample=48000 -r 30 -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest midia/diario-de-uma-paixao_previa.mp4`
 
