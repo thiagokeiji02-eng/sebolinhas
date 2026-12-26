@@ -1,4 +1,4 @@
-// Diário de uma Paixão: só o livro e suas curiosidades. draw(t), 53 s; tempos casados com trilha-diario.py.
+// Diário de uma Paixão: só o livro e suas curiosidades. draw(t), 57 s; tempos casados com trilha-diario.py.
 const W=1080,H=1920,cv=document.getElementById('c'),tela=cv.getContext('2d');let g=tela;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),L=(a,b,k)=>a+(b-a)*k,P=(t,a,b)=>cl((t-a)/(b-a)),io=k=>(k=cl(k),k<.5?4*k**3:1-(2-2*k)**3/2),out=k=>1-(1-cl(k))**3;
 const mola=k=>{k=cl(k);return k>=1?1:1-Math.exp(-6*k)*Math.cos(9*k)};
@@ -37,7 +37,7 @@ const casal=(c,q)=>{ // de perfil, um de frente para o outro
 };
 const txt=(s,x,y,f,c,a=1,al='center')=>{g.save();g.globalAlpha*=a;g.font=f;g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.restore()};
 
-const TT={livro:4.5,A:8.6,real:41.4,D:45.5,fim:49.6};
+const TT={livro:4.5,A:8.6,real:45.5,D:49.6,fim:53.7};
 const K={choc:'#4E3029',marrom:'#8F6B55',petro:'#24424D',petro2:'#3F6472',azul:'#8FB3D1',azulc:'#BFD4E4',oliva:'#DAD69B',cinza:'#CFD2DA',marfim:'#F8F3E7',pele:'#E9BE9D',ruivo:'#8A4B31'};
 const CA={p:K.pele,r1:K.marfim,r2:'#A9C8E0',c1:'#6A4632',c2:K.ruivo,e1:0,e2:'flor'},CB={p:K.pele,r1:K.marrom,r2:K.oliva,c1:'#33241F',c2:'#5B3A2B',e1:0,e2:'flor'};
 const palco=fn=>T(()=>T(fn,-540,-1104),540,1000,.86);
@@ -139,10 +139,28 @@ function popW(q,k){
   dobra(1380,k(.35),()=>T(()=>{const m=new Path2D();m.roundRect(-130,-170,260,170,22);F('M-44,-168Q-44,-214 0,-214Q44,-214 44,-168H26Q26,-196 0,-196Q-26,-196 -26,-168Z',K.choc);F(m,K.marrom);F(ret(-90,-170,22,170),K.choc,0,{w:1});F(ret(68,-170,22,170),K.choc,0,{w:1});T(()=>F(CORACAO,K.oliva),0,-84,.8)},770,0));
   faixa(1402,k(.6),K.azulc,0,0,6,40);
 }
+// ---- a tempestade na canoa (no livro, a chuva pega os dois no passeio)
+const pessoa=(lado,c,q)=>T(()=>{const r=Math.sin(q*1.3+lado)*.03;if(lado>0){T(()=>{F(ELE,K.pele);cara();F(CABELO_H,'#6A4632')},0,0,1,1,r);F(CORPO,K.marfim)}else{T(()=>{F(ELE,K.pele);cara()},0,0,1,1,r);F(CORPO,'#A9C8E0','flor');T(()=>F(CABELO_M,K.ruivo),0,0,1,1,r)}},c,0,lado*1.05,1.05);
+function fundoT(){parede('#35596A',()=>{F(bola(540,-150,330),'#456B7C');[[250,-470,1],[540,-510,1.25],[830,-460,1]].forEach(([x,y,s])=>T(()=>{[[-70,10,46],[-20,-10,62],[45,-4,54],[95,14,40]].forEach(([a,b,r])=>F(bola(a,b,r),'#9FB4C2'))},x,y,s))})}
+function popT(q,k){
+  dobra(1130,k(0),()=>{F('M160,0V-110Q260,-210 370,-120Q470,-230 590,-110Q720,-200 920,-100V0Z',K.petro)});pinheiro(205,1145,1,k(.1),'#1C343D');pinheiro(880,1147,.9,k(.2),'#1C343D');
+  faixa(1200,k(.25),K.petro2,0,q*60);
+  dobra(1300,k(.4),()=>T(()=>{pessoa(1,-135,q);pessoa(-1,135,q);T(()=>{F(ret(-7,-150,14,300),K.oliva);F('M-24,140H24L18,230Q0,246 -18,230Z',K.oliva)},-215,20,1,1,.5+Math.sin(q*2.4)*.16);T(()=>{F(CANOA,K.marrom);F('M-292,-24Q-200,26 0,26Q200,26 292,-24L288,-4Q200,46 0,46Q-200,46 -288,-4Z',K.marfim)},0,190)},540,-262,1,1,Math.sin(q*1.9)*.035));
+  faixa(1345,k(.6),K.azul,0,-q*80,20);faixa(1402,k(.75),K.azulc,0,q*60,18);
+}
+// ---- o beijo em frente à lareira
+function fundoR(){parede('#D9C7AE',()=>{janela(210,-490,210,220,K.petro)})}
+function popR(q,k){
+  dobra(1240,k(0),()=>{F(ret(560,-470,330,470),K.marfim);F(ret(530,-490,390,36),K.marrom);const b=new Path2D();b.roundRect(610,-290,230,290,[110,110,0,0]);F(b,K.choc);
+    const ch=(s,c,f)=>T(()=>F('M0,0Q-70,-20 -52,-86Q-40,-70 -28,-84Q-34,-140 6,-176Q4,-128 34,-104Q44,-116 40,-130Q78,-70 52,-22Q36,0 0,0Z',c),725,-14,s,s*(1+Math.sin(q*9+f)*.09),Math.sin(q*6+f)*.05);ch(1.15,'#C98A5A',0);ch(.8,K.oliva,2);ch(.45,K.marfim,4);
+    F('M640,-22H810V0H640Z',K.marrom);F(ret(600,-556,54,66),K.azul);T(()=>F(CORACAO,K.marrom),800,-520,.8)});
+  dobra(1385,k(.35),()=>{F('M170,0Q400,-60 660,0Z',K.azulc);T(()=>casal(CA,q),390,-262,1);F('M212,-10Q196,-150 300,-168Q390,-120 484,-168Q584,-150 568,-10Z',K.petro2);F('M300,-168Q390,-120 484,-168L478,-140Q390,-92 306,-140Z',K.oliva)});
+  const h=k(.9);if(h>0)T(()=>F(CORACAO,K.marrom),390,940+Math.sin(q*2.5)*6,.75*h);
+}
 const chao=(t,a,b)=>P(t,a,a+.5)*(1-P(t,b-.4,b));
 // páginas: [início, fundo, cena que se levanta, cor do chão, extra por cima]
 const LIVROS=[{fim:TT.real,p:[[8.6,fundoL,popL,'#EADFD0',(t,q)=>{for(let i=0;i<9;i++){const k=P(t,12.9+i*.32,15.1+i*.32),f=1-P(t,16.2,16.5);if(k>0&&k<1)T(()=>F(CORACAO,[K.marrom,K.azul,K.oliva][i%3]),L(440,560,k)+Math.sin(q*2+i*2)*45,L(1190,640,k),(.5+i%3*.18)*Math.min(1,k*6),(.5+i%3*.18)*Math.min(1,k*6),Math.sin(q*2+i)*.2,Math.min(1,(1-k)*4)*f)}}],[16.8,fundoH,popH,'#DCE5D6',()=>{}],[25,fundoW,popW,'#DDE6EC',()=>{}],
-  [29.1,fundoA,popA,'#E3EAEC',(t,q)=>chuvaCor(q,chao(t,29.45,33.1),150,930,530,1290,34)],[33.2,fundoL,popL,'#EADFD0',()=>{}],[37.3,fundoQ,popQ,'#EADFD0',(t,q)=>salta(t,q,38.6,40.7,0)]]}];
+  [29.1,fundoT,popT,'#9DB9C9',(t,q)=>chuvaCor(q,chao(t,29.45,33.1),150,930,530,1290,44)],[33.2,fundoR,popR,'#EADFD0',()=>{}],[37.3,fundoL,popL,'#EADFD0',()=>{}],[41.4,fundoQ,popQ,'#EADFD0',(t,q)=>salta(t,q,42.7,44.8,0)]]}];
 function livro(t,q){for(const {fim,p} of LIVROS){const ini=p[0][0];if(t<ini-.35||t>=fim)continue;
   const ab=out(P(t,ini-.35,ini+.4)),desce=io(P(t,fim-.45,fim));let i=0,v=0;p.forEach((x,j)=>{if(j&&t>x[0]-.2){v=io(P(t,x[0]-.2,x[0]+.5));i=v>=.5?j:j-1;if(v>=1)v=0}});
   const at=p[i],ant=p[i-1],prox=p[i+1],virando=v>0;
@@ -160,7 +178,7 @@ const F1=()=>{T(fundoB,0,1104);F(ret(138,1104,804,300),K.petro2);popB(QF,()=>1,0
 const vovos={p:K.pele,r1:K.marrom,r2:K.azul,c1:'#EFEDE8',c2:'#DEDAD2',e1:0,e2:'flor'},noivos={p:K.pele,r1:K.petro,r2:'#FFFDF6',c1:'#6A4632',c2:'#5B3A2B',e1:0,e2:0};
 const R0=()=>{const q=QF;F(ret(138,560,804,700),'#D9C7AE');F(ret(610,610,170,200),K.marfim);F(ret(626,626,138,168),K.azul);T(()=>F(CORACAO,K.marfim),695,706,1.1);F(ret(330,630,120,150),K.marfim);F(ret(344,644,92,122),K.oliva);
   const s=new Path2D();s.roundRect(150,900,400,330,60);F(s,K.petro2);T(()=>casal(vovos,q),348,936,.98);
-  T(()=>{casal(noivos,q);F('M58,-78Q150,-104 178,10Q196,130 214,260H128Q136,90 104,-10Q92,-50 58,-78Z','#FFFDF6');[0,1,2,3].forEach(i=>F(bola(66+i*19,-80+i*i*4,10),i%2?K.oliva:K.azulc,0,{w:1}));F(bola(-50,118,12),K.oliva);const c=mola(P(q,42.3,43.1));if(c>0)T(()=>F(CORACAO,K.oliva),0,-120,c*(.8+.07*Math.sin(q*4)))},738,930,1.02)};
+  T(()=>{casal(noivos,q);F('M58,-78Q150,-104 178,10Q196,130 214,260H128Q136,90 104,-10Q92,-50 58,-78Z','#FFFDF6');[0,1,2,3].forEach(i=>F(bola(66+i*19,-80+i*i*4,10),i%2?K.oliva:K.azulc,0,{w:1}));F(bola(-50,118,12),K.oliva);const c=mola(P(q,46.4,47.2));if(c>0)T(()=>F(CORACAO,K.oliva),0,-120,c*(.8+.07*Math.sin(q*4)))},738,930,1.02)};
 const costas=(roupa,cab,rabo,q)=>{F('M-78,20Q-84,-122 0,-134Q84,-122 78,20Z',roupa);F(ret(-14,-156,28,34),K.pele);F(bola(0,-196,54),cab);if(rabo)T(()=>F('M-14,0Q-30,60 0,104Q30,60 14,0Z',cab),0,-200,1.15,1.15,Math.sin(q*2)*.08)};
 const R1=()=>{const q=QF;F(ret(138,560,804,700),K.azulc);F(bola(540,880,230),K.oliva);F(onda(930,10,220,400,q*30),K.azul);F(onda(990,10,260,300,-q*30),K.petro2);F('M100,1120Q540,1040 980,1120V1300H100Z',K.marrom);
   T(()=>costas(K.petro,'#6A4632',0,q),450,1130,1.25);T(()=>costas(K.marfim,K.ruivo,1,q),640,1150,1.05);F('M430,1000Q560,960 690,1040Q706,1060 690,1074Q560,1010 440,1056Z',K.petro);F(bola(692,1058,17),K.pele)};
@@ -190,13 +208,13 @@ const gotas=(t,a,b,x0,y0,n,sem)=>{const r=rnd(sem);for(let i=0;i<n;i++){const ti
 // textos de cada obra: nome fixo em cima, etiqueta que vira e legenda em duas tiras
 const MARCAS=[[TT.A,'no livro',K.oliva,K.petro],[TT.real,'na vida real',K.marrom,K.marfim]];
 const LEG=[[8.6,12.7,'Todo dia, um homem de 80 anos','se senta ao lado de uma mulher.'],[12.7,16.8,'Abre um caderno e lê para ela','uma história de amor.'],[16.8,20.9,'É sobre um rapaz que nunca','esqueceu um amor de verão.'],[20.9,25,'Quase 14 anos depois, ela vê','uma notícia dele no jornal.'],
-  [25,29.1,'Só que faltam três semanas','para o casamento dela.'],[29.1,33.2,'Mesmo assim, ela vai.','E a chuva alcança os dois.'],[33.2,37.3,'A leitura termina. Amanhã,','ele vai começar de novo.'],[37.3,41.4,'E, enquanto ela dorme, deixa','um poema no travesseiro.'],[41.4,45.5,'A inspiração foi um casal real,','mais de 60 anos juntos.']];
+  [25,29.1,'Só que faltam três semanas','para o casamento dela.'],[29.1,33.2,'Mesmo assim, ela vai.','E a chuva alcança os dois.'],[33.2,37.3,'Mas o beijo só acontece','depois, perto da lareira.'],[37.3,41.4,'A leitura termina. Amanhã,','ele vai começar de novo.'],[41.4,45.5,'E, enquanto ela dorme, deixa','um poema no travesseiro.'],[45.5,49.6,'A inspiração foi um casal real,','mais de 60 anos juntos.']];
 function textos(t){
   [[TT.A,TT.D-.3,'Diário de uma Paixão']].forEach(([a,b,n])=>{if(t<a||t>b)return;const k=P(t,a+.4,a+.75)*(1-P(t,b-.2,b));tira(n,540,320,'600 76px Fraunces',K.marfim,K.petro,k);
     let i=0;MARCAS.forEach((m,j)=>{if(t>m[0]+.1)i=j});const m=MARCAS[i],pr=MARCAS[i+1],vira=Math.min(m[0]==a?1:P(t,m[0]+.1,m[0]+.3),pr?1-P(t,pr[0]-.1,pr[0]+.1):1);if(k>0)T(()=>tira(m[1],0,0,'700 42px "DM Sans"',m[3],m[2],1,.012),540,434,1,Math.max(.05,vira),0,k)});
   LEG.forEach(([a,b,l1,l2])=>{if(t<a||t>b)return;const s=1-P(t,b-.2,b-.03),f='600 56px Fraunces';tira(l1,540,l2?1335:1362,f,K.choc,K.marfim,out(P(t,a+.4,a+.7))*s,.008);if(l2)tira(l2,540,1420,f,K.marfim,K.marrom,out(P(t,a+.75,a+1.05))*s,-.01)});
 }
-function mesa(t){F(ret(0,0,W,H),K.cinza,0,{liso:1});[[37.3,TT.real,'#6F93AD'],[TT.real,TT.D,'#E3D8C4']].forEach(([a,b,c])=>{const n=io(P(t,a-.2,a+.5))*(1-io(P(t,b+(b==TT.D?-.3:.5),b+(b==TT.D?.3:.55))));if(n>0){g.save();g.globalAlpha=n;F(ret(0,0,W,H),c,0,{liso:1});g.restore()}})}
+function mesa(t){F(ret(0,0,W,H),K.cinza,0,{liso:1});[[41.4,TT.real,'#6F93AD'],[TT.real,TT.D,'#E3D8C4']].forEach(([a,b,c])=>{const n=io(P(t,a-.2,a+.5))*(1-io(P(t,b+(b==TT.D?-.3:.5),b+(b==TT.D?.3:.55))));if(n>0){g.save();g.globalAlpha=n;F(ret(0,0,W,H),c,0,{liso:1});g.restore()}})}
 
 // trecho do filme enviado pelo Thiago (window.QUADRO, posto pelo render): fundo desfocado e película na frente
 function cinema(t){const a=1-io(P(t,TT.livro-.08,TT.livro+.3));if(a<=0)return;g.save();g.globalAlpha=a;g.filter='blur(38px) brightness(.62)';g.drawImage(QUADRO,-760,-60,2600,2040);g.restore()}

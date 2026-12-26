@@ -1,6 +1,6 @@
 # Diário de uma Paixão: o livro faz sentir mais
 
-Vídeo 9:16 · 53 s · Reels e TikTok · 26/12/2026 às 19h · **aguardando aprovação do Thiago**. Feito por Claude Code (nuvem).
+Vídeo 9:16 · 57 s · Reels e TikTok · 26/12/2026 às 19h · **aguardando aprovação do Thiago**. Feito por Claude Code (nuvem).
 
 **Mudança pedida pelo Thiago (25/12/2026):** sai a comparação de dois livros. Fica só Diário de uma Paixão, com a abertura sobre o vídeo dele e, no resto, só informações e curiosidades do livro, contadas como uma narração contínua.
 **Estilo:** livro pop-up em papel liso, na paleta enviada por ele, sem estampas. Exceção à silhueta da Regra 10, só para este vídeo.
@@ -14,17 +14,19 @@ Vídeo 9:16 · 53 s · Reels e TikTok · 26/12/2026 às 19h · **aguardando apro
 | 16,8 a 20,9 s | A casa | É sobre um rapaz que nunca esqueceu um amor de verão. |
 | 20,9 a 25 s | O jornal aparece | Quase 14 anos depois, ela vê uma notícia dele no jornal. |
 | 25 a 29,1 s | Vestido de noiva, calendário e mala | Só que faltam três semanas para o casamento dela. |
-| 29,1 a 33,2 s | O beijo na chuva | Mesmo assim, ela vai. E a chuva alcança os dois. |
-| 33,2 a 37,3 s | De volta à leitura | A leitura termina. Amanhã, ele vai começar de novo. |
-| 37,3 a 41,4 s | Quarto à noite, com poemas | E, enquanto ela dorme, deixa um poema no travesseiro. |
-| 41,4 a 45,5 s | Avós e noivos, em foto de álbum | Na vida real · A inspiração foi um casal real, mais de 60 anos juntos. |
-| 45,5 a 49,6 s | Livro e lenços | Quem é ela? O livro te conta. |
-| 49,6 a 53,1 s | Fechamento | Você já leu o livro? Comenta aqui. |
+| 29,1 a 33,2 s | Tempestade na canoa | Mesmo assim, ela vai. E a chuva alcança os dois. |
+| 33,2 a 37,3 s | Os dois perto do fogo | Mas o beijo só acontece depois, perto da lareira. |
+| 37,3 a 41,4 s | De volta à leitura | A leitura termina. Amanhã, ele vai começar de novo. |
+| 41,4 a 45,5 s | Quarto à noite, com poemas | E, enquanto ela dorme, deixa um poema no travesseiro. |
+| 45,5 a 49,6 s | Avós e noivos, em foto de álbum | Na vida real · A inspiração foi um casal real, mais de 60 anos juntos. |
+| 49,6 a 53,7 s | Livro e lenços | Quem é ela? O livro te conta. |
+| 53,7 a 57,2 s | Fechamento | Você já leu o livro? Comenta aqui. |
 
 **Legenda:** Todo dia, ele senta ao lado dela, abre um caderno e lê a mesma história de amor. Quem é ela? Se o filme já te emocionou, espere até ler o livro. Você já leu Diário de uma Paixão?
 
 **Fatos e fontes (lidos pelo resumo da busca; os sites não abrem nesta nuvem):**
 - Noah aos 80 lendo para uma mulher; casa comprada e reformada por quase um ano; notícia no jornal; casamento em três semanas; quase 14 anos: LitCharts e SuperSummary, The Notebook.
+- Tempestade no passeio de canoa e beijo só depois, em casa, perto do fogo (no filme, o beijo é na chuva): apontado pelo Thiago e conferido no LitCharts, cap. 7.
 - Poemas no travesseiro e nos bolsos: SuperSummary, caps. 11 e 12.
 - Avós da esposa, visita dos noivos: nicholassparks.com/work/the-notebook. Só partes da história entraram no livro.
 - Escrito aos 28 anos, em seis meses, à noite e num dia do fim de semana; 56 semanas na lista do New York Times: nicholassparks.com, "The Notebook Writing Notes", e Wikipedia.
@@ -35,7 +37,7 @@ Vídeo 9:16 · 53 s · Reels e TikTok · 26/12/2026 às 19h · **aguardando apro
 **Arte e som:** fora a abertura, cenas desenhadas em código; capa do livro ilustrada (não é a edição real). Trilha: Gymnopédie nº 1, de Erik Satie (1888, domínio público), arranjo próprio.
 
 **Gerar de novo (o MP4 não vai para o Git), dentro desta pasta:**
-1. `CLIPE=<pasta com os quadros do trecho> CENA=diario.js QUADROS=1274 node cena/render-popup.cjs <pasta>` (sem `CLIPE`, a abertura usa a televisão desenhada; com `capa` no fim, gera só a capa)
+1. `CLIPE=<pasta com os quadros do trecho> CENA=diario.js QUADROS=1372 node cena/render-popup.cjs <pasta>` (sem `CLIPE`, a abertura usa a televisão desenhada; com `capa` no fim, gera só a capa)
 2. `python3 cena/trilha-diario.py trilha.wav`
 3. `ffmpeg -framerate 24 -i <pasta>/%04d.jpg -i trilha.wav -af loudnorm=I=-14.6:TP=-1.5:LRA=9,aresample=48000 -r 30 -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest midia/diario-de-uma-paixao.mp4`
 
