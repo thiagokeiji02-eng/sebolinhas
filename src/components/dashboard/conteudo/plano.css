@@ -1,0 +1,168 @@
+/*
+  Página "Categorias de conteúdo" (/dashboard/conteudo/plano). Só leitura.
+  Escopada em .painel, com prefixo pc- e os tokens de dashboard.css.
+*/
+
+.painel {
+  .pc {
+    max-width: 1080px;
+    font-size: 15px;
+    line-height: 23px;
+    overflow-wrap: break-word;
+  }
+  .pc-voltar {
+    margin: 0 0 8px -12px;
+  }
+  .pc-linha {
+    padding: 32px 36px;
+    border-radius: var(--raio-g);
+    background: var(--verde-acao-hover);
+    color: var(--fundo);
+    p {
+      max-width: 60ch;
+    }
+    .pc-linha__frase {
+      max-width: none;
+      margin-bottom: 8px;
+      font-size: 32px;
+      line-height: 40px;
+      text-wrap: balance;
+    }
+  }
+  .pc-linha__frase,
+  .pc h2,
+  .pc h3,
+  .pc-gancho,
+  .pc-categoria__pensamento {
+    font-family: var(--fonte-titulo);
+    font-variation-settings: "SOFT" 100;
+    font-weight: 500;
+  }
+  .pc-secao {
+    padding-top: 40px;
+  }
+  .pc h2 {
+    margin-bottom: 12px;
+    font-size: 23px;
+    line-height: 30px;
+  }
+  .pc h3 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .pc .pc-avatar {
+    color: var(--verde-acao);
+  }
+  .pc-rotulo {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--texto-3);
+  }
+  .pc-subtitulo {
+    margin: 28px 0 8px;
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 600;
+  }
+  .pc-nota {
+    max-width: 66ch;
+    margin-top: 14px;
+    color: var(--texto-2);
+  }
+  .pc-perfil,
+  .pc-categoria__dados {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 32px;
+  }
+  .pc-perfil {
+    margin-top: 16px;
+  }
+  .pc-dado--largo {
+    grid-column: 1 / -1;
+  }
+  .pc-gancho,
+  .pc-categoria__pensamento {
+    font-size: 19px;
+    line-height: 27px;
+  }
+
+  /* Linhas de duas colunas: travas, avatares de apoio e escolha rápida */
+  .pc-escolha {
+    padding: 0;
+    list-style: none;
+  }
+  .pc-travas > div,
+  .pc-escolha a {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 4px 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--borda);
+  }
+  .pc-travas dt {
+    font-weight: 600;
+  }
+  .pc-escolha a {
+    color: inherit;
+    text-decoration: none;
+    strong {
+      font-weight: 600;
+      color: var(--verde-acao);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover strong {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  .pc-categoria {
+    display: grid;
+    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    gap: 40px;
+    height: auto;
+    margin-bottom: 16px;
+    padding: 28px 32px;
+    h3 {
+      margin-bottom: 8px;
+    }
+  }
+  .pc-categoria__rotulo {
+    margin-top: 16px;
+  }
+  .pc-categoria__pensamento {
+    color: var(--verde-acao);
+  }
+
+  @media (max-width: 899px) {
+    .pc-categoria {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+  @media (max-width: 599px) {
+    .pc-linha {
+      padding: 24px 20px;
+      .pc-linha__frase {
+        font-size: 27px;
+        line-height: 34px;
+      }
+    }
+    .pc-perfil,
+    .pc-categoria__dados,
+    .pc-travas > div,
+    .pc-escolha a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pc-perfil,
+    .pc-categoria__dados {
+      row-gap: 14px;
+    }
+    .pc-categoria {
+      padding: 22px 18px;
+    }
+  }
+}

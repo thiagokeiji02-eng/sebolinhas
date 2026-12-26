@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   DndContext,
@@ -214,6 +215,9 @@ export function ConteudoTela() {
                     setAviso({ texto: "Exemplo restaurado." });
                   }}
                 />
+                <Link href="/dashboard/conteudo/plano" className="botao botao--secundario">
+                  Categorias
+                </Link>
                 <button type="button" className="botao botao--principal" onClick={() => criarNoDia(somarDias(hoje, 3))}>
                   <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
                   Nova postagem

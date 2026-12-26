@@ -1,6 +1,6 @@
 # Proposta: página "Categorias de conteúdo" no Dashboard
 
-**Status:** aguardando a aprovação do Thiago. Escrita em 26/12/2026 por Claude Code (nuvem), a partir das respostas dele.
+**Status:** página aprovada pelo Thiago em 26/12/2026 e implementada no mesmo dia. A troca da Regra 10 (colagem no lugar das silhuetas) ainda espera a confirmação dele. Escrita em 26/12/2026 por Claude Code (nuvem), a partir das respostas dele.
 
 ## O que é
 Uma página que separa os conteúdos em **seis categorias, cada uma com a sua intenção**. Serve de guia para a equipe e para os agentes antes de criar qualquer peça. **Não é cronograma:** não tem datas, calendário nem lista de postagens (isso continua na tela Conteúdo).
@@ -104,11 +104,11 @@ Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você m
 **Indicar**
 - Intenção: Ajudar quem quer ler e não sabe por onde começar.
 - A pessoa termina pensando: Esse é para mim.
-- Use no dia em que: Há uma ocasião ou um sentimento em comum: férias, saudade, volta às aulas.
+- Use no dia em que: Há uma ocasião ou um sentimento em comum: férias ou saudade.
 - Formatos: Carrossel com 3 a 5 livros, ranking
 - Convite: "Guarde para quando precisar"
 - Deu certo se crescer: Vezes em que foi salvo
-- Exemplos das nossas pautas: Livros leves para a praia; ranking do Nicholas Sparks; clássicos do vestibular
+- Exemplos das nossas pautas: Livros leves para a praia; ranking do Nicholas Sparks
 - Quadro fixo: Livro para o que você sente
 - Gancho para a nostálgica das sagas: Qual saga reler quando a vida adulta cansa.
 
