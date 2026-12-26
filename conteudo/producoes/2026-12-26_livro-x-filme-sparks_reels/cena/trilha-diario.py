@@ -34,7 +34,7 @@ for a in np.sort(rng.uniform(.1, 2, 10)): gota(a, rng.uniform(-.7, .7))
 baque(80, 4.5, .3); poe(papel(.4, 420), 4.47, .12)
 t = T(2.3); s = filtro(rng.normal(size=len(t)), 150, 1500); poe(s / s.std() * np.sin(np.pi * t / 2.3) ** 1.5 * (.8 + .2 * np.sin(t * 9)), 4.55, .03, 0, .4)   # enchente
 for a, d in ((.25, 3.7),): poe(projetor(d), a, .045, 0, .15); poe(sopro(.6, 400, 4000), a - .2, .024, .2, .3); poe(papel(.3, 300), a + .15, .1)
-poe(chuva(4), 29.3, .014, 0, .2)
+poe(chuva(4.3), .1, .02, 0, .2); poe(chuva(4), 29.3, .014, 0, .2)
 for base in (8.6, 16.8, 25, 29.1, 33.2, 37.3):
     poe(sopro(.7, 300, 3500), base - .45, .03, -.2, .3); poe(papel(.7, 380), base - .3, .11)
     for i, k in enumerate((0, .15, .3, .5, .7, .85)): pop(base + .22 + k * .75, 260 + 55 * i, np.sin(i * 2) * .5)

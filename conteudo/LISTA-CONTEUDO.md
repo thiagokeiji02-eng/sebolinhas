@@ -35,7 +35,7 @@
 | `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 22/12/2026 |
 | *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[x]` **publicado pelo Thiago** (informado em 24/12/2026) | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 | `p-2026-12-24-asmr-natal` | Feliz Natal: o presente que coloriu o mundo (vídeo 9:16) — `[A]` **aprovado pelo Thiago, publicar hoje, 24/12, às 19h** (papel recortado) | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/` | 24/12/2026 |
-| `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[~]` **em andamento**: o Thiago pediu só Diário de uma Paixão (sai o `L021`); prévia narrada de 53 s pronta, falta o vídeo dele para a abertura e a aprovação | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
+| `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[~]` **aguardando aprovação do Thiago**: só Diário de uma Paixão (sai o `L021`), vídeo narrado de 53 s com a cena do beijo na abertura | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
 
 ---
 
@@ -262,3 +262,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 25/12/2026 | Claude Code (nuvem) | Livro × filme (26/12): vídeo refeito em livro pop-up, com a paleta do Thiago, o beijo na chuva, menos textura e mais histórias do livro e da vida real do autor (51 s). Aguardando aprovação. |
 | 25/12/2026 | Claude Code (nuvem) | 26/12: a pauta passa a ser só **Diário de uma Paixão**, com informações e curiosidades do livro. Prévia e capa prontas; falta o vídeo do Thiago para a abertura. No Dashboard, o título e o `L021` ainda precisam ser trocados. |
 | 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão (26/12): textos refeitos como uma história narrada, a pedido do Thiago. Falta o trecho do beijo em arquivo para a abertura. |
+| 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão (26/12): cena do beijo enviada pelo Thiago entrou na abertura. Vídeo e capa prontos, aguardando aprovação. |

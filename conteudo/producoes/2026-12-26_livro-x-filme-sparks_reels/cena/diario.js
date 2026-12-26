@@ -198,13 +198,17 @@ function textos(t){
 }
 function mesa(t){F(ret(0,0,W,H),K.cinza,0,{liso:1});[[37.3,TT.real,'#6F93AD'],[TT.real,TT.D,'#E3D8C4']].forEach(([a,b,c])=>{const n=io(P(t,a-.2,a+.5))*(1-io(P(t,b+(b==TT.D?-.3:.5),b+(b==TT.D?.3:.55))));if(n>0){g.save();g.globalAlpha=n;F(ret(0,0,W,H),c,0,{liso:1});g.restore()}})}
 
+// trecho do filme enviado pelo Thiago (window.QUADRO, posto pelo render): fundo desfocado e película na frente
+function cinema(t){const a=1-io(P(t,TT.livro-.08,TT.livro+.3));if(a<=0)return;g.save();g.globalAlpha=a;g.filter='blur(38px) brightness(.62)';g.drawImage(QUADRO,-760,-60,2600,2040);g.restore()}
+function pelicula(q){const w=1000,h=755;F(ret(-w/2,-h-150,w,h+150),K.choc,0,{liso:1});g.drawImage(QUADRO,-w/2,-h-75,w,h);g.fillStyle=K.marfim;for(let i=-1;i<15;i++)[-h-131,-56].forEach(y=>{const x=-w/2+((i*76+q*60)%1064+1064)%1064-50;if(x>-w/2+6&&x<w/2-44){g.beginPath();g.roundRect(x,y,38,36,6);g.fill()}})}
 function draw(t){
   const q=t;g=tela;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';mesa(t);
   if(t<TT.A+.5){ // abertura: a televisão chora, o livro cai por cima e vira enchente
     const cai=P(t,TT.livro-.43,TT.livro),amassa=io(P(t,TT.livro-.08,TT.livro+.2)),sai=io(P(t,TT.A-.3,TT.A+.25)),treme=t>TT.livro&&t<TT.livro+.35?Math.sin(t*90)*9*(1-P(t,TT.livro,TT.livro+.35)):0;
-    T(()=>{const c=bola(540,1190,470);T(()=>F(c,K.azulc,0),0,860,1,.28);
-      if(amassa<1)T(()=>tv(q),540,1190,1.02+amassa*.25,(1.02+Math.sin(t*5)*.008)*(1-amassa)*mola(P(t,-.6,.5)));
-      if(t<TT.livro)gotas(t,-1.2,TT.livro,540,1000,14,5);else gotas(t,TT.livro+.1,TT.A-.1,540,1040,18,9);
+    const filme=window.QUADRO;if(filme)cinema(t);
+    T(()=>{const c=bola(540,1190,470);T(()=>F(c,K.azulc,0),0,860,1,.28,0,filme?P(t,TT.livro,TT.livro+.25):1);
+      if(amassa<1&&filme)T(()=>pelicula(q),540,1450,L(1,1.035,P(t,0,TT.livro))+amassa*.2,L(1,1.035,P(t,0,TT.livro))*(1-amassa));else if(amassa<1)T(()=>tv(q),540,1190,1.02+amassa*.25,(1.02+Math.sin(t*5)*.008)*(1-amassa)*mola(P(t,-.6,.5)));
+      if(t<TT.livro){if(!filme)gotas(t,-1.2,TT.livro,540,1000,14,5)}else gotas(t,TT.livro+.1,TT.A-.1,540,1040,18,9);
       if(cai>0){const am=t>TT.livro?Math.exp(-7*(t-TT.livro))*Math.cos(20*(t-TT.livro))*.16:0;T(()=>fechado('A',q),540,L(-200,1200,cai*cai),1.28*(1+am),1.28*(1-am)*(1-sai),(1-cai)*.35)}
       if(t>TT.livro){const s=out(P(t,TT.livro+.1,TT.livro+1))*(1-sai);[[1330,K.azulc,0,60,26],[1420,K.azul,0,-80,30],[1530,K.petro2,0,70,32],[1660,K.petro,0,-60,34]].forEach(([y,c,e,v,a],i)=>F(onda(L(2060,y,s)+Math.sin(t*3+i)*8,a,230,800,t*v),c,e))}},treme,treme*.6);
     tira('Você se emocionou',540,320,'600 88px Fraunces',K.marfim,K.petro,1-P(t,3.9,4.1),-.015);tira('com esse filme?',540,446,'600 88px Fraunces',K.choc,K.oliva,1-P(t,3.9,4.1),.015);
