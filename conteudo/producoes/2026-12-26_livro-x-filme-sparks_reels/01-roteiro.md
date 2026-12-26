@@ -1,6 +1,6 @@
 # Livro × filme: Diário de uma Paixão e Um Amor para Recordar
 
-Vídeo 9:16 · 28,5 s · Reels e TikTok · 26/12/2026 às 19h · **aguardando aprovação do Thiago**. Feito por Claude Code (nuvem).
+Vídeo 9:16 · 28,5 s · Reels e TikTok · 26/12/2026 às 19h · **em revisão: a versão em papel recortado não foi aprovada; aguardando o Thiago escolher entre os três estilos de `midia/tres-estilos.jpg`**. Feito por Claude Code (nuvem).
 
 **Estilo:** papel recortado, o mesmo do vídeo de Natal, a pedido do Thiago (25/12/2026). É exceção à silhueta da Regra 10, só para este vídeo.
 **Ideia:** no filme você vê (cinza, com tiras de película); no livro você sente (o papel rasga e entra a cor). Pilar 1 da Regra 11.

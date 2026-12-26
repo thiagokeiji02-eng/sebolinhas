@@ -7,5 +7,5 @@
   "postagemDashboardId": "p-2026-12-26-livro-x-filme-sparks",
   "livros": [{ "idDashboard": "L014", "titulo": "Diário de uma Paixão" }, { "idDashboard": "L021", "titulo": "Um Amor para Recordar" }],
   "responsaveis": { "roteiro": "Claude Code (nuvem)", "video": "Claude Code (nuvem)", "animacoes": "Claude Code (nuvem)", "voz": "sem narração", "publicacao": "Thiago" },
-  "statusEtapas": { "roteiro": "pronto", "video": "pronto; aguardando aprovação do Thiago", "som": "pronto; aguardando aprovação do Thiago", "capa": "pronta; aguardando aprovação do Thiago", "publicacao": "pendente" }
+  "statusEtapas": { "roteiro": "pronto", "video": "em revisão; aguardando escolha do estilo", "som": "em revisão; aguardando escolha do estilo", "capa": "em revisão; aguardando escolha do estilo", "publicacao": "pendente" }
 }
