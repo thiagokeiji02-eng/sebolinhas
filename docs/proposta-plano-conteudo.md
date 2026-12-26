@@ -1,9 +1,9 @@
-# Proposta: página "Plano de conteúdo" no Dashboard
+# Proposta: página "Categorias de conteúdo" no Dashboard
 
 **Status:** aguardando a aprovação do Thiago. Escrita em 26/12/2026 por Claude Code (nuvem), a partir das respostas dele.
 
 ## O que é
-Uma página que explica **o que a sebolinhas publica, para quem, com que voz e por quê**. Serve de guia para a equipe e para os agentes antes de criar qualquer peça. **Não é cronograma:** não tem datas, calendário nem lista de postagens (isso continua na tela Conteúdo).
+Uma página que separa os conteúdos em **cinco categorias, cada uma com a sua intenção**. Serve de guia para a equipe e para os agentes antes de criar qualquer peça. **Não é cronograma:** não tem datas, calendário nem lista de postagens (isso continua na tela Conteúdo).
 
 ## O que o Thiago decidiu
 | Tema | Decisão |
@@ -24,14 +24,86 @@ Uma página que explica **o que a sebolinhas publica, para quem, com que voz e p
 
 ## Onde fica e como funciona
 - **Rota:** `/dashboard/conteudo/plano`, protegida pelo mesmo login do Dashboard.
-- **Como chegar:** botão "Plano de conteúdo" no topo da tela Conteúdo. Na página, um link "Conteúdo" volta. O item "Conteúdo" do menu continua marcado.
+- **Como chegar:** botão "Categorias" no topo da tela Conteúdo. Na página, um link "Conteúdo" volta. O item "Conteúdo" do menu continua marcado.
 - **Só leitura:** o texto fica no código, num arquivo próprio (`src/data/planoConteudo.ts`). Para mudar, o Thiago pede a um agente. Editar pela tela exigiria banco de dados e fica fora desta versão.
-- **Índice:** no computador, uma lista das seções acompanha a rolagem; no celular, a lista aparece no começo da página.
-- **Celular:** uma coluna, sem rolagem lateral, toques de pelo menos 44 px. As tabelas viram listas.
+- **Escolha rápida:** a tabela "O que você quer que aconteça hoje?" leva, por link, à categoria certa.
+- **Celular:** uma coluna, sem rolagem lateral, toques de pelo menos 44 px. Cada categoria vira um bloco.
 - **Sem carregamento nem erro de rede:** a página não busca dados.
-- **Acessibilidade:** títulos em ordem, índice como navegação, teclado e contraste AA. Sem animação além da entrada padrão do painel.
+- **Acessibilidade:** títulos em ordem, teclado e contraste AA. Sem animação além da entrada padrão do painel.
 
-## Texto da página
+## Texto da página (versão 2: por categorias)
+*O Thiago pediu em 26/12: separar os conteúdos em categorias, para entender a intenção de cada conteúdo naquele dia. São estas as informações que vão para o site.*
+
+### A nossa linha
+**A gente conta o que o livro faz sentir.** Todo conteúdo parte daí. A categoria diz o que esse sentimento precisa provocar naquele dia.
+
+### O que você quer que aconteça hoje?
+| Se hoje a gente quer | A categoria é |
+|---|---|
+| Ser descoberta por gente nova | Emocionar |
+| Mostrar que o livro vai além do filme | Despertar curiosidade |
+| Ajudar alguém a escolher o que ler | Indicar |
+| Ouvir quem já nos segue | Conversar |
+| Levar um livro para a casa de alguém | Vender |
+
+Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você mais quer que aconteça.
+
+### As cinco categorias
+
+**Emocionar**
+- Intenção: Fazer a pessoa sentir algo antes de pensar em comprar.
+- A pessoa termina pensando: Isso mexeu comigo.
+- Use no dia em que: Queremos ser lembrados e alcançar gente nova.
+- Formatos: Vídeo narrado, carrossel de história, frase de livro
+- Convite: Nenhum, ou só "marque quem precisa ver"
+- Deu certo se crescer: Compartilhamentos
+- Exemplos das nossas pautas: O Natal contado por O Caçador de Pipas; o vídeo Feliz Natal; a frase de O Pequeno Príncipe
+- Quadro fixo: Primeira página
+
+**Despertar curiosidade**
+- Intenção: Mostrar que o livro guarda algo que a pessoa ainda não sabe.
+- A pessoa termina pensando: Preciso descobrir o resto.
+- Use no dia em que: Existe um filme famoso, um segredo ou um fato pouco conhecido.
+- Formatos: Vídeo que revela aos poucos, encontro às cegas
+- Convite: "O livro te conta"
+- Deu certo se crescer: Vídeo assistido até o fim
+- Exemplos das nossas pautas: Diário de uma Paixão, o livro e o filme; encontro às cegas com Morte Súbita
+- Quadro fixo: Você viu o filme?
+
+**Indicar**
+- Intenção: Ajudar quem quer ler e não sabe por onde começar.
+- A pessoa termina pensando: Esse é para mim.
+- Use no dia em que: Há uma ocasião ou um sentimento em comum: férias, saudade, volta às aulas.
+- Formatos: Carrossel com 3 a 5 livros, ranking
+- Convite: "Guarde para quando precisar"
+- Deu certo se crescer: Vezes em que foi salvo
+- Exemplos das nossas pautas: Livros leves para a praia; ranking do Nicholas Sparks; clássicos do vestibular
+- Quadro fixo: Livro para o que você sente
+
+**Conversar**
+- Intenção: Ouvir o leitor e criar laço com ele.
+- A pessoa termina pensando: Aqui tem gente como eu.
+- Use no dia em que: Queremos conhecer o público e aproximar quem já nos segue.
+- Formatos: Pergunta em carrossel, enquete e caixinha nos stories
+- Convite: "Conta para a gente"
+- Deu certo se crescer: Comentários e respostas
+- Exemplos das nossas pautas: Que livro marcou um momento da sua vida?; quantos livros você leu em 2026?
+- Quadro fixo: Pergunta da estante
+
+**Vender**
+- Intenção: Apresentar um livro ou uma coleção que está à venda.
+- A pessoa termina pensando: Quero esse na minha estante.
+- Use no dia em que: O livro está disponível no site, com preço, e o público já foi aquecido pelas outras categorias.
+- Formatos: Vídeo da coleção completa, ficha do livro
+- Convite: "Veja o livro no link da bio"
+- Deu certo se crescer: Toques no link e pedidos
+- Exemplos das nossas pautas: Os Instrumentos Mortais completo; Os Heróis do Olimpo e As Crônicas dos Kane
+- Quadro fixo: Coleção completa
+
+Datas como Natal e Dia do Leitor são a ocasião, não a categoria: o post de Natal pode emocionar, indicar ou vender.
+
+## Guia de apoio (não vai para a página)
+*Texto da versão 1. Continua valendo para quem cria as peças: público, voz, quadros, visual e conferência.*
 
 ### 1. A nossa linha
 **A gente conta o que o livro faz sentir.**
@@ -132,6 +204,9 @@ A Regra 10 do `AGENTS.md` ainda diz que todo vídeo usa **silhuetas escuras com 
 ## Cuidados
 - **Cena de filme:** trechos têm direitos autorais e a rede pode bloquear. Como "Você viu o filme?" vai se repetir, a cena passa a ser recriada em colagem.
 - **Primeira página:** a abertura é contada com palavras nossas, sem copiar o texto do livro.
+
+## Ideia para depois (não incluída)
+Mostrar a categoria em cada postagem do calendário, para ver a intenção de cada dia. Mexe nas postagens salvas no banco, por isso seria uma proposta à parte.
 
 ## Arquivos
 - Novos: `src/app/dashboard/conteudo/plano/page.tsx`, `src/components/dashboard/conteudo/PlanoConteudo.tsx`, `src/components/dashboard/conteudo/plano.css`, `src/data/planoConteudo.ts`.
