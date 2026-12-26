@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **24/12/2026**, por **Claude Code (nuvem)**.
+Última atualização: **25/12/2026**, por **Claude Code (nuvem)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -35,7 +35,7 @@
 | `p-2026-12-22-nostalgia-2012` | Estante de 2012: sagas sobrenaturais (vídeo 9:16) | `L028`, `L033`, `L037`, `L047`, `L046` | Claude Code (PC Thiago) | `conteudo/producoes/2026-12-22_estante-de-2012_reels/` | 22/12/2026 |
 | *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[x]` **publicado pelo Thiago** (informado em 24/12/2026) | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 | `p-2026-12-24-asmr-natal` | Feliz Natal: o presente que coloriu o mundo (vídeo 9:16) — `[A]` **aprovado pelo Thiago, publicar hoje, 24/12, às 19h** (papel recortado) | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/` | 24/12/2026 |
-| `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[~]` **em revisão: o Thiago pediu visual próprio, diferente do Natal**; com textura de colagem; aguardando ele escolher entre A (livro pop-up) e B (caixa de luz) | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
+| `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[~]` **aguardando aprovação do Thiago**: vídeo de 51 s em livro pop-up, na paleta dele, com trilha e capa novas | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
 
 ---
 
@@ -259,3 +259,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 25/12/2026 | Claude Code (nuvem) | Vídeo "Livro × filme" de 26/12 pronto (28,5 s, com trilha e capa), no papel recortado do Natal a pedido do Thiago (exceção à Regra 10, só neste vídeo). **Aguardando aprovação do Thiago.** MP4 entregue na conversa; roteiro e como gerar de novo em `01-roteiro.md`. |
 | 25/12/2026 | Claude Code (nuvem) | "Livro × filme": a versão em papel recortado **não foi aprovada** (muito igual ao Natal; o Thiago quer outras cores, visual e animação). Três estilos animados enviados a ele (`midia/tres-estilos.jpg`): livro pop-up, traço de tinta e caixa de luz. **Aguardando a escolha.** |
 | 25/12/2026 | Claude Code (nuvem) | "Livro × filme": o Thiago prefere a **textura de colagem**, como no vídeo de Natal, mas com cores, visual e animação próprios. Duas amostras em colagem enviadas (`midia/dois-estilos-colagem.jpg`): A, livro pop-up; B, caixa de luz. **Aguardando a escolha.** |
+| 25/12/2026 | Claude Code (nuvem) | Livro × filme (26/12): vídeo refeito em livro pop-up, com a paleta do Thiago, o beijo na chuva, menos textura e mais histórias do livro e da vida real do autor (51 s). Aguardando aprovação. |
