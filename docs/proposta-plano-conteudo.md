@@ -3,7 +3,7 @@
 **Status:** aguardando a aprovação do Thiago. Escrita em 26/12/2026 por Claude Code (nuvem), a partir das respostas dele.
 
 ## O que é
-Uma página que separa os conteúdos em **cinco categorias, cada uma com a sua intenção**. Serve de guia para a equipe e para os agentes antes de criar qualquer peça. **Não é cronograma:** não tem datas, calendário nem lista de postagens (isso continua na tela Conteúdo).
+Uma página que separa os conteúdos em **seis categorias, cada uma com a sua intenção**. Serve de guia para a equipe e para os agentes antes de criar qualquer peça. **Não é cronograma:** não tem datas, calendário nem lista de postagens (isso continua na tela Conteúdo).
 
 ## O que o Thiago decidiu
 | Tema | Decisão |
@@ -16,6 +16,15 @@ Uma página que separa os conteúdos em **cinco categorias, cada uma com a sua i
 | Quadros | Você viu o filme? · Livro para o que você sente · Primeira página |
 | Marca visual | Colagem de papel |
 | Presença | Ninguém da equipe aparece |
+
+## Avatares (respostas do Thiago em 26/12)
+- **Principal:** a nostálgica das sagas, de 21 a 28 anos. Os outros dois públicos viram apoio.
+- **Travas:** medo do estado do livro, falta de tempo e não conhecer a loja. Por isso entrou a categoria **Dar confiança**.
+- **É uma hipótese:** o Thiago ainda não sabe quem compra hoje. Conferir com a idade dos seguidores e os salvamentos, e rever se não bater.
+- **Por que combina:** 62 dos 126 livros são de 14 sagas (registro de 19/12 no `docs/STATUS.md`).
+- **Idade e época:** quem tem de 21 a 28 anos em 2026 tinha de 7 a 14 em 2012. A onda mais forte para essa pessoa é a de Jogos Vorazes, Percy Jackson e A Seleção; Crepúsculo pega mais quem está perto dos 28.
+- **Sai do foco das redes (continua à venda no site):** clássicos do vestibular, Jorge Amado, biografias e ensaios.
+- **A divisão 6, 2 e 2 é sugestão** de Claude Code (nuvem), assim como os avatares de apoio.
 
 ## O que eu supus (o Thiago não respondeu; pode mudar)
 1. **Quem vê:** só a equipe, dentro do Dashboard, com login.
@@ -31,11 +40,30 @@ Uma página que separa os conteúdos em **cinco categorias, cada uma com a sua i
 - **Sem carregamento nem erro de rede:** a página não busca dados.
 - **Acessibilidade:** títulos em ordem, teclado e contraste AA. Sem animação além da entrada padrão do painel.
 
-## Texto da página (versão 2: por categorias)
+## Texto da página (versão 3: avatares e categorias)
 *O Thiago pediu em 26/12: separar os conteúdos em categorias, para entender a intenção de cada conteúdo naquele dia. São estas as informações que vão para o site.*
 
 ### A nossa linha
 **A gente conta o que o livro faz sentir.** Todo conteúdo parte daí. A categoria diz o que esse sentimento precisa provocar naquele dia.
+
+### Com quem a gente fala
+**Avatar principal: a nostálgica das sagas**
+- Quem é: Tem de 21 a 28 anos. Cresceu com as sagas e hoje divide o dia entre trabalho, estudo e celular.
+- O que sente: Saudade de quando um livro fazia perder o sono.
+- O que quer: Voltar a um mundo em que já morou e ter a coleção na estante.
+- Onde a gente encontra: Jogos Vorazes, Percy Jackson, Harry Potter, Os Instrumentos Mortais, A Seleção, Crepúsculo e Fallen.
+
+| O que trava | Como o conteúdo responde |
+|---|---|
+| E se vier rasgado ou riscado? | Mostrar o estado de cada livro com honestidade, sem esconder marca. |
+| Vou comprar e deixar parado. | Convidar para um capítulo, não para uma meta. |
+| Nunca ouvi falar dessa loja. | Explicar como funciona, do pedido à entrega, e responder toda pergunta. |
+
+**Avatares de apoio**
+- A romântica: Chora com filme e livro e marca a amiga. Chega por Diário de uma Paixão, A Culpa é das Estrelas e Um Dia.
+- Quem parou de ler: Lia muito e a rotina engoliu. Chega por filmes que já viu e por livros leves, como Melancia.
+
+De cada 10 conteúdos, 6 falam com a nostálgica das sagas, 2 com a romântica e 2 com quem parou de ler.
 
 ### O que você quer que aconteça hoje?
 | Se hoje a gente quer | A categoria é |
@@ -44,11 +72,12 @@ Uma página que separa os conteúdos em **cinco categorias, cada uma com a sua i
 | Mostrar que o livro vai além do filme | Despertar curiosidade |
 | Ajudar alguém a escolher o que ler | Indicar |
 | Ouvir quem já nos segue | Conversar |
+| Mostrar que dá para comprar sem medo | Dar confiança |
 | Levar um livro para a casa de alguém | Vender |
 
 Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você mais quer que aconteça.
 
-### As cinco categorias
+### As seis categorias
 
 **Emocionar**
 - Intenção: Fazer a pessoa sentir algo antes de pensar em comprar.
@@ -59,6 +88,7 @@ Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você m
 - Deu certo se crescer: Compartilhamentos
 - Exemplos das nossas pautas: O Natal contado por O Caçador de Pipas; o vídeo Feliz Natal; a frase de O Pequeno Príncipe
 - Quadro fixo: Primeira página
+- Gancho para a nostálgica das sagas: Você tinha 11 anos e esperava uma carta que nunca chegou.
 
 **Despertar curiosidade**
 - Intenção: Mostrar que o livro guarda algo que a pessoa ainda não sabe.
@@ -69,6 +99,7 @@ Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você m
 - Deu certo se crescer: Vídeo assistido até o fim
 - Exemplos das nossas pautas: Diário de uma Paixão, o livro e o filme; encontro às cegas com Morte Súbita
 - Quadro fixo: Você viu o filme?
+- Gancho para a nostálgica das sagas: A ideia de Jogos Vorazes nasceu trocando de canal.
 
 **Indicar**
 - Intenção: Ajudar quem quer ler e não sabe por onde começar.
@@ -79,6 +110,7 @@ Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você m
 - Deu certo se crescer: Vezes em que foi salvo
 - Exemplos das nossas pautas: Livros leves para a praia; ranking do Nicholas Sparks; clássicos do vestibular
 - Quadro fixo: Livro para o que você sente
+- Gancho para a nostálgica das sagas: Qual saga reler quando a vida adulta cansa.
 
 **Conversar**
 - Intenção: Ouvir o leitor e criar laço com ele.
@@ -89,6 +121,18 @@ Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você m
 - Deu certo se crescer: Comentários e respostas
 - Exemplos das nossas pautas: Que livro marcou um momento da sua vida?; quantos livros você leu em 2026?
 - Quadro fixo: Pergunta da estante
+- Gancho para a nostálgica das sagas: Qual saga você nunca terminou?
+
+**Dar confiança**
+- Intenção: Tirar o medo de comprar um livro usado de uma loja que ainda não se conhece.
+- A pessoa termina pensando: Posso comprar aqui.
+- Use no dia em que: Alguém pergunta se é seguro, ou logo antes de um conteúdo de venda.
+- Formatos: Carrossel explicativo, perguntas nos stories
+- Convite: "Pergunte o que quiser"
+- Deu certo se crescer: Perguntas e conversas iniciadas
+- Exemplos das nossas pautas: Categoria nova: ainda sem pauta
+- Quadro fixo: Sem susto
+- Gancho para a nostálgica das sagas: O que "bom estado" quer dizer por aqui.
 
 **Vender**
 - Intenção: Apresentar um livro ou uma coleção que está à venda.
@@ -99,6 +143,7 @@ Cada conteúdo tem uma categoria só. Se parecer ter duas, escolha a que você m
 - Deu certo se crescer: Toques no link e pedidos
 - Exemplos das nossas pautas: Os Instrumentos Mortais completo; Os Heróis do Olimpo e As Crônicas dos Kane
 - Quadro fixo: Coleção completa
+- Gancho para a nostálgica das sagas: Os cinco Percy Jackson, juntos de novo.
 
 Datas como Natal e Dia do Leitor são a ocasião, não a categoria: o post de Natal pode emocionar, indicar ou vender.
 
