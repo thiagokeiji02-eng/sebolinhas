@@ -1,0 +1,128 @@
+﻿id;livro;autor;preco_proposto;situacao;observacao;usado_tipico;usado_min;usado_max;novo_loja
+L001;O Lado Bom da Vida;Matthew Quick;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;49,90;
+L002;O Caçador de Pipas;Khaled Hosseini;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;69,90;54,30
+L003;Um Dia;David Nicholls;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;77,00;68,72
+L004;Melancia;Marian Keyes;10,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;8,00;54,00;58,33
+L005;Férias!;Marian Keyes;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;64,00;41,57
+L006;O Casamento;Nicholas Sparks;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;44,46;44,52
+L007;O Melhor de Mim;Nicholas Sparks;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;49,90;46,54
+L008;A Cidade do Sol;Khaled Hosseini;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;49,90;35,30
+L009;O Milagre;Nicholas Sparks;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;64,92;55,83
+L010;Cidades de Papel;John Green;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;58,69;47,62
+L011;A Última Música;Nicholas Sparks;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;36,00;
+L012;Clube da Luta;Chuck Palahniuk;50,00;Pesquisado;Os anúncios podem incluir edições especiais. Confira a edição.;64,00;14,00;200,00;134,98
+L013;Quem é Você, Alasca?;John Green;15,00;Pesquisado;Referência só da Estante Virtual (mínimo e máximo).;;10,00;74,00;53,91
+L014;Diário de uma Paixão;Nicholas Sparks;10,00;Pesquisado;;16,00;9,00;35,00;62,21
+L015;A Cabana;William P. Young;15,00;Pesquisado;;19,00;12,00;44,00;27,92
+L016;A Hospedeira;Stephenie Meyer;;Apagar;Você pediu para apagar, mas ainda aparece na loja.;;;;
+L017;O Teorema Katherine;John Green;15,00;Pesquisado;;19,00;9,00;36,00;56,44
+L018;As Crônicas de Nárnia;C. S. Lewis;;Confirmar livro;Volume único ou box? Se for o volume único, algo perto de R$ 60 (novo custa R$ 166,74).;;;;166,74
+L019;A Culpa é das Estrelas;John Green;15,00;Pesquisado;;21,00;14,00;35,00;42,24
+L020;Will & Will;John Green e David Levithan;10,00;Pesquisado;Poucos anúncios para comparar (5).;17,00;13,00;22,00;39,12
+L021;Um Amor para Recordar;Nicholas Sparks;10,00;Pesquisado;;15,00;9,00;29,00;48,61
+L022;Uma Carta de Amor;Nicholas Sparks;15,00;Pesquisado;;19,50;10,00;40,00;62,12
+L023;Um Porto Seguro;Nicholas Sparks;10,00;Pesquisado;;16,00;9,00;55,00;57,92
+L024;Uma Curva na Estrada;Nicholas Sparks;15,00;Pesquisado;;19,50;9,00;40,00;57,66
+L025;À Primeira Vista;Nicholas Sparks;15,00;Pesquisado;;19,00;9,00;35,00;54,72
+L026;O Pequeno Príncipe;Antoine de Saint-Exupéry;10,00;Ajustado;Baixou de R$ 15: o novo custa só R$ 11,21.;18,00;9,00;44,00;11,21
+L027;Hamlet;William Shakespeare;10,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;19,00
+L028;Crepúsculo;Stephenie Meyer;;Decidir;"Box Coleção Branca, nunca lido. Sugiro R$ 450 pelo conjunto. Até você decidir, fica ""A combinar"".";22,00;16,00;33,00;49,00
+L029;Lua Nova;Stephenie Meyer;;Decidir;"Box Coleção Branca, nunca lido. Sugiro R$ 450 pelo conjunto. Até você decidir, fica ""A combinar"".";21,50;13,00;74,00;47,01
+L030;Eclipse;Stephenie Meyer;;Decidir;"Box Coleção Branca, nunca lido. Sugiro R$ 450 pelo conjunto. Até você decidir, fica ""A combinar"".";20,00;10,00;67,00;62,32
+L031;Amanhecer;Stephenie Meyer;;Decidir;"Box Coleção Branca, nunca lido. Sugiro R$ 450 pelo conjunto. Até você decidir, fica ""A combinar"".";23,00;10,00;74,00;63,37
+L032;A Breve Segunda Vida de Bree Tanner;Stephenie Meyer;;Decidir;"Box Coleção Branca, nunca lido. Sugiro R$ 450 pelo conjunto. Até você decidir, fica ""A combinar"". Confirme se este volume faz parte do box.";19,00;15,00;70,00;
+L033;Fallen;Lauren Kate;15,00;Pesquisado;;19,00;12,00;39,00;69,90
+L034;Tormenta;Lauren Kate;15,00;Pesquisado;;19,00;9,00;40,00;63,05
+L035;Paixão;Lauren Kate;10,00;Pesquisado;;16,00;14,00;30,00;43,44
+L036;Êxtase;Lauren Kate;15,00;Pesquisado;Poucos anúncios para comparar (4).;20,50;15,00;35,00;42,63
+L037;Para Sempre;Alyson Noël;15,00;Pesquisado;O preço do novo pode ser de outra edição.;18,00;9,00;45,00;19,00
+L038;Lua Azul;Alyson Noël;10,00;Pesquisado;;17,00;9,00;58,00;54,44
+L039;Terra de Sombras;Alyson Noël;15,00;Pesquisado;;18,00;14,00;30,00;
+L040;Chama Negra;Alyson Noël;15,00;Pesquisado;;20,50;11,00;47,00;
+L041;Estrela da Noite;Alyson Noël;15,00;Pesquisado;;20,50;15,00;28,00;33,03
+L042;Infinito;Alyson Noël;15,00;Pesquisado;;23,00;12,00;130,00;
+L043;A Seleção;Kiera Cass;15,00;Pesquisado;;19,00;15,00;33,00;46,80
+L044;A Elite;Kiera Cass;15,00;Pesquisado;;20,00;15,00;50,00;42,94
+L045;A Escolha;Kiera Cass;15,00;Pesquisado;;19,00;15,00;34,00;46,80
+L046;16 Luas;Kami Garcia e Margaret Stohl;15,00;Pesquisado;;20,00;10,00;70,00;
+L047;Academia de Vampiros — volume 1;Richelle Mead;15,00;Pesquisado;;19,00;13,00;35,00;45,35
+L048;Extraordinário;R. J. Palacio;15,00;Pesquisado;;22,00;11,00;31,00;44,71
+L049;A Menina que Roubava Livros;Markus Zusak;15,00;Pesquisado;;21,50;14,00;50,00;50,14
+L050;Biografia de Amy Winehouse;A definir;;Confirmar livro;Há várias biografias da Amy. Preciso do autor e da editora.;;;;33,20
+L051;Morte Súbita;J. K. Rowling;10,00;Pesquisado;;17,00;9,00;35,00;46,31
+L052;A Invenção de Hugo Cabret;Brian Selznick;45,00;Pesquisado;;55,00;13,00;144,00;94,58
+L053;A Casa de Hades;Rick Riordan;25,00;Pesquisado;;32,50;16,00;85,00;63,93
+L054;Precisamos Falar Sobre o Kevin;Lionel Shriver;30,00;Pesquisado;;36,00;18,00;112,00;53,90
+L055;Antologia poética — Manuel Bandeira;Manuel Bandeira;15,00;Estimado;Sem preço de usado. Calculado pelo preço do novo. Confirme a editora.;;;;48,76
+L056;Livro de Paulo Leminski — título a confirmar;Paulo Leminski;;Confirmar livro;Falta o título do livro.;;;;
+L057;O Arqueiro — volume 1;A definir;;Confirmar livro;Faltam o autor e o título completo.;;;;
+L058;Jogos Vorazes;Suzanne Collins;20,00;Pesquisado;Poucos anúncios para comparar (4).;28,00;25,00;34,00;162,98
+L059;Em Chamas;Suzanne Collins;25,00;Pesquisado;Poucos anúncios para comparar (3).;33,00;23,00;50,00;89,53
+L060;A Esperança;Suzanne Collins;20,00;Pesquisado;;26,00;11,00;40,00;73,27
+L061;O Guia do Mochileiro das Galáxias;Douglas Adams;35,00;Já decidido;Preço que você definiu em 21/12: R$ 35 avulso, R$ 150 a coleção.;24,50;12,00;63,00;38,15
+L062;O Restaurante no Fim do Universo;Douglas Adams;35,00;Já decidido;Preço que você definiu em 21/12: R$ 35 avulso, R$ 150 a coleção.;17,00;9,00;60,00;48,48
+L063;A Vida, o Universo e Tudo Mais;Douglas Adams;35,00;Já decidido;Preço que você definiu em 21/12: R$ 35 avulso, R$ 150 a coleção.;19,00;12,00;49,00;28,02
+L064;Até Mais, e Obrigado pelos Peixes!;Douglas Adams;35,00;Já decidido;Preço que você definiu em 21/12: R$ 35 avulso, R$ 150 a coleção.;16,00;9,00;49,00;25,03
+L065;Praticamente Inofensiva;Douglas Adams;35,00;Já decidido;Preço que você definiu em 21/12: R$ 35 avulso, R$ 150 a coleção.;15,50;12,00;49,00;48,43
+L066;One Direction: Uma Biografia;A definir;;Confirmar livro;Há várias biografias da banda. Preciso do autor e da editora.;;;;52,72
+L067;Memórias de um Sargento de Milícias;Manuel Antônio de Almeida;10,00;Pesquisado;O novo custa R$ 8,01, menos que o nosso mínimo de R$ 10.;16,00;9,00;36,00;8,01
+L068;O Cortiço;Aluísio Azevedo;10,00;Ajustado;Baixou de R$ 15: o novo custa só R$ 18,00.;20,00;9,00;45,00;18,00
+L069;Vidas Secas;Graciliano Ramos;10,00;Ajustado;Baixou de R$ 15: o novo custa só R$ 12,44.;18,50;9,00;39,00;12,44
+L070;O Menino Maluquinho;Ziraldo;10,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;29,90
+L071;Onze Minutos;Paulo Coelho;10,00;Pesquisado;;15,00;9,00;49,00;65,00
+L072;Dias Gomes — O Pagador de Promessas;Dias Gomes;15,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;41,48
+L073;Triste Fim de Policarpo Quaresma;Lima Barreto;10,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;19,00
+L074;Amores de Azavedo;Lira dos Vinte Anos;;Confirmar livro;"Título e autor parecem trocados no cadastro. Pode ser ""Lira dos Vinte Anos"", de Álvares de Azevedo.";;;;
+L075;A Rosa do Povo;Carlos Drummond de Andrade;25,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;69,90
+L076;Sócrates;A definir;;Confirmar livro;Faltam o autor e a editora.;;;;
+L077;Graciliano Ramos — São Bernardo;Graciliano Ramos;10,00;Ajustado;Baixou de R$ 15: o novo custa só R$ 19,00.;18,50;9,00;80,00;19,00
+L078;O Diário de Anne Frank;Anne Frank;10,00;Ajustado;Baixou de R$ 15: o novo custa só R$ 19,00.;21,50;9,00;70,00;19,00
+L079;Hannibal;Thomas Harris;15,00;Pesquisado;Poucos anúncios para comparar (8).;20,00;10,00;41,00;46,15
+L080;O Silêncio dos Inocentes;Thomas Harris;15,00;Pesquisado;;19,50;13,00;89,00;56,11
+L081;Sushi;Marian Keyes;10,00;Pesquisado;;17,00;9,00;70,00;49,90
+L082;Marley & Eu;John Grogan;10,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;37,18
+L083;Harry Potter e a Pedra Filosofal;J. K. Rowling;20,00;Pesquisado;;28,00;15,00;129,00;40,35
+L084;Harry Potter e a Câmara Secreta;J. K. Rowling;25,00;Pesquisado;;32,00;20,00;69,00;47,62
+L085;Harry Potter e o Prisioneiro de Azkaban;J. K. Rowling;25,00;Pesquisado;;32,00;14,00;122,00;42,47
+L086;Harry Potter e o Cálice de Fogo;J. K. Rowling;25,00;Pesquisado;;35,00;19,00;100,00;60,28
+L087;Mitologia;A definir;;Confirmar livro;Faltam o autor e a editora.;;;;
+L088;Tem Alguém Aí?;Marian Keyes;15,00;Pesquisado;;21,00;9,00;52,00;22,00
+L089;Noites de Tormenta;Nicholas Sparks;10,00;Pesquisado;;14,50;9,00;35,00;63,05
+L090;Homem de Sorte;Nicholas Sparks;15,00;Pesquisado;;18,00;9,00;45,00;
+L091;Água para Elefantes;Sara Gruen;15,00;Pesquisado;;18,00;10,00;37,00;
+L092;O País do Carnaval;Jorge Amado;20,00;Estimado;Sem preço de referência. Segue os outros livros do Jorge Amado.;;;;
+L093;Capitães da Areia;Jorge Amado;25,00;Pesquisado;;30,00;15,00;85,00;42,62
+L094;Tenda dos Milagres;Jorge Amado;20,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;63,05
+L095;Jubiabá;Jorge Amado;25,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;78,03
+L096;Pastores da Noite;Jorge Amado;25,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;78,20
+L097;Seara Vermelha;Jorge Amado;20,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;57,83
+L098;Mar Morto;Jorge Amado;20,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;55,64
+L099;São Jorge dos Ilhéus;Jorge Amado;25,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;73,19
+L100;Coração de Vidro e O Palácio Japonês;José Mauro de Vasconcelos;15,00;Estimado;Sem preço de usado. Calculado pelo preço do novo. Confirme se é a edição com O Palácio Japonês.;;;;40,81
+L101;Um Doce Olhar;José Mauro de Vasconcelos;15,00;Estimado;Sem preço de referência. Segue o outro livro do José Mauro de Vasconcelos.;;;;
+L102;O Trono de Fogo;Rick Riordan;20,00;Pesquisado;;28,00;14,00;60,00;58,55
+L103;A Sombra da Serpente;Rick Riordan;25,00;Pesquisado;Poucos anúncios para comparar (7).;35,00;20,00;50,00;61,09
+L104;A Maldição do Tigre;Colleen Houck;15,00;Pesquisado;Confirme qual volume da saga é.;21,50;10,00;65,00;
+L105;Shada;Gareth Roberts;;Confirmar livro;Livro difícil de achar e sem nenhum preço de referência ainda. Pesquisar antes.;;;;
+L106;Contos de Imaginação e Mistério;Edgar Allan Poe;20,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;62,59
+L107;O Harém de Kadafi;Annick Cojean;15,00;Estimado;Sem preço de usado. Calculado pelo preço do novo.;;;;48,88
+L108;Crescendo;Becca Fitzpatrick;20,00;Pesquisado;;24,00;13,00;40,00;
+L109;Silêncio;Becca Fitzpatrick;20,00;Pesquisado;O preço do novo pode ser de outra edição.;26,00;11,00;45,00;24,02
+L110;Finale;Becca Fitzpatrick;20,00;Estimado;Só 1 anúncio, a R$ 300, fora da curva. Segue Crescendo e Silêncio, da mesma série.;;;;
+L111;Sussurro;Becca Fitzpatrick;15,00;Pesquisado;;22,00;10,00;55,00;
+L112;O Herói Perdido;Rick Riordan;20,00;Pesquisado;;25,00;15,00;85,00;62,84
+L113;O Filho de Netuno;Rick Riordan;25,00;Pesquisado;;30,00;17,00;60,00;63,92
+L114;A Marca de Atena;Rick Riordan;25,00;Pesquisado;;30,00;18,00;85,00;64,73
+L115;O Sangue do Olimpo;Rick Riordan;25,00;Pesquisado;Poucos anúncios para comparar (8).;30,50;21,00;85,00;63,71
+L116;Cidade dos Ossos;Cassandra Clare;20,00;Ajustado;Subiu de R$ 15 para os 6 volumes somarem R$ 130, o valor de mercado do kit.;21,00;9,00;45,00;55,90
+L117;Cidade das Cinzas;Cassandra Clare;20,00;Ajustado;Subiu de R$ 15 para os 6 volumes somarem R$ 130, o valor de mercado do kit.;20,00;10,00;42,00;49,00
+L118;Cidade de Vidro;Cassandra Clare;20,00;Ajustado;Subiu de R$ 15 para os 6 volumes somarem R$ 130, o valor de mercado do kit.;22,00;9,00;40,00;53,10
+L119;Cidade dos Anjos Caídos;Cassandra Clare;20,00;Pesquisado;;24,50;15,00;40,00;71,12
+L120;Cidade das Almas Perdidas;Cassandra Clare;20,00;Pesquisado;;25,50;15,00;50,00;55,30
+L121;Cidade do Fogo Celestial;Cassandra Clare;30,00;Ajustado;Subiu de R$ 25 para os 6 volumes somarem R$ 130, o valor de mercado do kit.;32,00;15,00;85,00;69,43
+L122;O Ladrão de Raios;Rick Riordan;20,00;Pesquisado;;27,00;15,00;125,00;50,15
+L123;O Mar de Monstros;Rick Riordan;20,00;Pesquisado;;25,00;10,00;61,00;44,52
+L124;A Maldição do Titã;Rick Riordan;20,00;Pesquisado;;26,00;15,00;65,00;54,71
+L125;A Batalha do Labirinto;Rick Riordan;30,00;Ajustado;A pesquisa sugeria R$ 40, mas só há 3 anúncios (R$ 27 a R$ 54). Fica mais perto dos outros volumes de Percy Jackson.;50,00;27,00;54,00;53,85
+L126;O Último Olimpiano;Rick Riordan;20,00;Pesquisado;Poucos anúncios para comparar (1).;29,00;29,00;29,00;46,80
+mulherzinhas-yesi;Mulherzinhas;Louisa May Alcott;;Confirmar livro;Não entrou na pesquisa. Há muitas edições, então preciso da editora.;;;;
