@@ -12,7 +12,7 @@
 2. Marian Keyes pega o pior dia da vida de uma mulher e conta de um jeito que faz rir. Não para fingir que não dói. Para mostrar que dá para atravessar. Comece pelas irmãs Walsh.
 3. **Melancia** (Claire): No dia em que a filha nasce, o marido avisa que vai embora. Ela volta para a casa dos pais com um bebê e o coração partido. “Como ele esteve presente ao parto, só posso supor que os dois acontecimentos tiveram alguma relação entre si.”
 4. **Férias!** (Rachel): Ela perde o emprego, o namorado e, por causa das drogas, quase a vida. A família a interna, e ela imagina um spa. “Depois de pensar bem no assunto, um centro de reabilitação me pareceu uma boa ideia. Uma ótima ideia.”
-5. **Tem Alguém Aí?** (Anna): Um acidente a leva de volta à casa dos pais, com o corpo quebrado. E Aidan, o amor dela, não responde. “Quando uma pessoa deslocou a ‘rótula’ nunca mais esquece.”
+5. **Tem Alguém Aí?** (Anna): Um acidente a leva de volta à casa dos pais, com o corpo quebrado. E Aidan, o amor dela, não responde. “Liguei para minha mãe para agradecer por ter me dado à luz, e ela disse: ‘Que escolha eu tinha? Você estava lá dentro, de que outro jeito ia sair?’” (tradução nossa)
 6. **Sushi** (Lisa, Ashling e Clodagh): Aqui não são irmãs. São três mulheres que, por fora, dão conta de tudo. Por dentro, cada uma está desabando. “Ela conseguiu rir por entre as lágrimas, mas sua garganta doía como se estivesse entalada com um pedregulho.”
 7. Guarde para o dia em que precisar rir.
 
@@ -47,7 +47,7 @@ Guarde este post para o dia em que precisar rir.
 ## Origem das citações (pedido do Thiago; transcritas por leitores, não conferidas no livro impresso)
 - Melancia: https://www.pensador.com/autor/marian_keyes_livro_melancia/
 - Férias!, págs. 19 e 20 (Bertrand Brasil, 2004): https://abookaholicgirl.wordpress.com/2016/06/27/ferias-por-marian-keyes/
-- Tem Alguém Aí?, pág. 395: http://petalasdeliberdade.blogspot.com/2014/11/resenha-livro-tem-alguem-ai-marian-keyes.html
+- Tem Alguém Aí? (escolha do Thiago): https://citacoes.in/autores/marian-keyes/ ; mesma indicação em https://www.goodreads.com/author/quotes/6104.Marian_Keyes . Original: "I rang my mother to thank her for giving birth to me and she said, 'What choice had I? You were in there, how else were you going to get out?'" Tradução nossa; o texto da edição brasileira pode ser diferente.
 - Sushi, sem página (a resenha não diz qual personagem é "ela"): http://chaeleitura.blogspot.com/2018/02/resenha-sushi-marian-keyes.html
 
 **Sem spoiler:** não contar por que Aidan não responde. Se alguém contar nos comentários, vale ocultar.
