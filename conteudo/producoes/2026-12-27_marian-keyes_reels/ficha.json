@@ -12,7 +12,7 @@
   "etapaDashboard": "revisao",
   "proximo": {
     "quem": "Thiago",
-    "tarefa": "Gerar a narração no ElevenLabs (blocos 1 e 2) e enviar os áudios.",
+    "tarefa": "Gerar a narração no ElevenLabs (prompt único) e enviar o áudio.",
     "arquivo": "02-narracao-elevenlabs.md"
   },
   "livros": [
