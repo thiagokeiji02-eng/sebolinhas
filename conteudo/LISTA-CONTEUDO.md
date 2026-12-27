@@ -272,3 +272,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: na lâmina de Tem Alguém Aí?, entrou a citação da mãe enviada pelo Thiago (tradução nossa). **Aguardando aprovação.** |
 | 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: na lâmina de Melancia, entrou a citação da telenovela enviada pelo Thiago (texto em português do Pensador). **Aguardando aprovação.** |
 | 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: na lâmina de Sushi, entrou a citação do divórcio enviada pelo Thiago (tradução nossa). **Aguardando aprovação.** |
+| 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: as 7 lâminas refeitas com a estética aveludada do carrossel de Natal e as cores de praia (pedido do Thiago). **Aguardando aprovação.** |

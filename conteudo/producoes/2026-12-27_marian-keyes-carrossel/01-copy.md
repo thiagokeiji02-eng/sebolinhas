@@ -4,7 +4,7 @@
 - **Status:** aguardando aprovação do Thiago
 - **Categoria:** Indicar · **Livros:** `L004` Melancia, `L005` Férias!, `L088` Tem Alguém Aí?, `L081` Sushi
 - **Direção do Thiago (26/12):** destacar a situação difícil das irmãs e o tom de humor dos livros.
-- **Ideia visual:** colagem de papel; cada mulher tem a sua nuvem de chuva particular num dia de praia. No fim, o sol volta.
+- **Ideia visual:** colagem em tecido aveludado, como o carrossel de Natal, com as cores de praia (pedido do Thiago, 26/12); cada mulher tem a sua nuvem de chuva particular num dia de praia. No fim, o sol volta.
 - **Saiu:** `L071` Onze Minutos. É de Paulo Coelho, não da Marian Keyes.
 
 ## Lâminas
@@ -24,15 +24,17 @@ Claire é deixada no dia em que a filha nasce. Rachel vai parar numa clínica ac
 
 Guarde este post para o dia em que precisar rir.
 
+Páginas de livro (foto editada): Wystan, via Flickr, CC BY 2.0
+
 #sebolinhas #mariankeyes #irmaswalsh #dicadelivro #leiturasdeferias
 ```
 
 ## Texto alternativo
-1. Colagem de papel: mulher de óculos escuros numa cadeira de praia, com uma nuvem de chuva só em cima dela e sol ao lado.
-2. Livro aberto com uma nuvem de chuva numa página e um sol na outra.
+1. Colagem em tecido: mulher de óculos escuros numa cadeira de praia, com uma nuvem de chuva só em cima dela e sol ao lado.
+2. Duas páginas de livro rasgadas: uma com uma nuvem de chuva, outra com um sol.
 3. Claire com um bebê no colo, sob uma nuvem, ao lado de uma fatia de melancia.
 4. Rachel de roupão, toalha na cabeça e óculos escuros, sob uma nuvem, ao lado de uma mala.
-5. Anna com um curativo na testa, num sofá, sob uma nuvem, ao lado de um celular sem resposta.
+5. Anna com um curativo na testa, numa poltrona, sob uma nuvem, ao lado de um celular sem resposta.
 6. Três sushis com rosto, cada um com a sua nuvem de chuva.
 7. As três irmãs sorrindo ao sol, com a nuvem indo embora, e o logo da sebolinhas.
 
@@ -54,4 +56,4 @@ Guarde este post para o dia em que precisar rir.
 
 **Sem spoiler:** não contar por que Aidan não responde. Se alguém contar nos comentários, vale ocultar.
 
-**Montagem:** `node arte/montar.cjs`
+**Montagem:** `node arte/montar-veludo.mjs` (a primeira versão, em papel liso, é `arte/montar.cjs` com `laminas.js`). Tecido, páginas e fontes vêm de `../2026-12-24_natal-cacador-de-pipas-carrossel/arte`. Foto das páginas: https://www.flickr.com/photos/70251312@N00/10841808326
