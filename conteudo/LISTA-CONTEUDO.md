@@ -36,7 +36,7 @@
 | *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[x]` **publicado pelo Thiago** (informado em 24/12/2026) | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 | `p-2026-12-24-asmr-natal` | Feliz Natal: o presente que coloriu o mundo (vídeo 9:16) — `[A]` **aprovado pelo Thiago, publicar hoje, 24/12, às 19h** (papel recortado) | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/` | 24/12/2026 |
 | `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[A]` **aprovado pelo Thiago em 25/12 para 26/12 às 19h**: só Diário de uma Paixão (sai o `L021`), vídeo narrado de 57 s, versão com a trilha; o Thiago publica | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
-| `p-2026-12-27-carrossel-praia` | A vida delas desabou. E você vai rir. (Marian Keyes, carrossel de 7 lâminas) — `[~]` **aguardando aprovação do Thiago**, para 27/12 às 19h (sai o `L071`, que é de outro autor) | `L004`, `L005`, `L088`, `L081` | Claude Code (nuvem) | `conteudo/producoes/2026-12-27_marian-keyes-carrossel/` |
+| `p-2026-12-27-carrossel-praia` | A vida delas desabou. E você vai rir. (Marian Keyes) — `[~]` **virou Reel animado a pedido do Thiago; em produção**, para 27/12 às 19h (sai o `L071`, que é de outro autor) | `L004`, `L005`, `L088`, `L081` | Claude Code (nuvem) | `conteudo/producoes/2026-12-27_marian-keyes_reels/` (carrossel de base em `2026-12-27_marian-keyes-carrossel/`) |
 
 ---
 
