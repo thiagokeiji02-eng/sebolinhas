@@ -270,3 +270,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 26/12/2026 | Claude Code (nuvem) | Pauta de 27/12 assumida e produzida: carrossel da Marian Keyes, com a dificuldade de cada irmã e o humor do livro (direção do Thiago). **Aguardando aprovação.** |
 | 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: citações dos livros nas lâminas 3 a 6 (pedido do Thiago), transcritas de resenhas e ainda não conferidas no livro impresso. **Aguardando aprovação.** |
 | 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: na lâmina de Tem Alguém Aí?, entrou a citação da mãe enviada pelo Thiago (tradução nossa). **Aguardando aprovação.** |
+| 26/12/2026 | Claude Code (nuvem) | Carrossel da Marian Keyes: na lâmina de Melancia, entrou a citação da telenovela enviada pelo Thiago (texto em português do Pensador). **Aguardando aprovação.** |
