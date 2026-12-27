@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-27_marian-keyes_reels",
+  "fluxo": "reel-colagem-animada",
+  "postagemDashboardId": "p-2026-12-27-carrossel-praia",
+  "titulo": "A vida delas desabou. E você vai rir. (Marian Keyes)",
+  "tipo": "reels",
+  "redes": [
+    "ig-reels"
+  ],
+  "formato": "Reel 9:16 · 1080×1920 · 76 s",
+  "dataPublicacao": "2026-12-27T19:00",
+  "etapaDashboard": "revisao",
+  "proximo": {
+    "quem": "Thiago",
+    "tarefa": "Aprovar o Reel, a capa e a legenda.",
+    "arquivo": "01-roteiro.md"
+  },
+  "livros": [
+    {
+      "chave": "L004",
+      "idDashboard": "L004",
+      "titulo": "Melancia",
+      "autor": "Marian Keyes"
+    },
+    {
+      "chave": "L005",
+      "idDashboard": "L005",
+      "titulo": "Férias!",
+      "autor": "Marian Keyes"
+    },
+    {
+      "chave": "L088",
+      "idDashboard": "L088",
+      "titulo": "Tem Alguém Aí?",
+      "autor": "Marian Keyes"
+    },
+    {
+      "chave": "L081",
+      "idDashboard": "L081",
+      "titulo": "Sushi",
+      "autor": "Marian Keyes"
+    }
+  ],
+  "pendencias": [
+    "Aprovação do Thiago.",
+    "No Dashboard: trocar formato para Reel, título e legenda, e tirar o L071."
+  ],
+  "notas": [
+    "Disponibilidade e preço não conferidos: este ambiente não acessa o Supabase."
+  ]
+}
