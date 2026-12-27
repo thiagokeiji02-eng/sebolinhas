@@ -1,0 +1,49 @@
+# Copy: A vida delas desabou. E você vai rir.
+
+- **Formato:** carrossel de 7 lâminas, `1080×1350` (4:5) · pauta `p-2026-12-27-carrossel-praia`, 27/12/2026 às 19h
+- **Status:** aguardando aprovação do Thiago
+- **Categoria:** Indicar · **Livros:** `L004` Melancia, `L005` Férias!, `L088` Tem Alguém Aí?, `L081` Sushi
+- **Direção do Thiago (26/12):** destacar a situação difícil das irmãs e o tom de humor dos livros.
+- **Ideia visual:** colagem de papel; cada mulher tem a sua nuvem de chuva particular num dia de praia. No fim, o sol volta.
+- **Saiu:** `L071` Onze Minutos. É de Paulo Coelho, não da Marian Keyes.
+
+## Lâminas
+1. A vida delas desabou. E você vai rir. (Marian Keyes para ler na praia)
+2. Marian Keyes pega o pior dia da vida de uma mulher e conta de um jeito que faz rir. Não para fingir que não dói. Para mostrar que dá para atravessar. Comece pelas irmãs Walsh.
+3. **Melancia** (Claire): No dia em que a filha nasce, o marido avisa que vai embora. Ela volta para a casa dos pais com um bebê e o coração partido. *Ela se olha no espelho e vê uma melancia.*
+4. **Férias!** (Rachel): Ela perde o emprego, o namorado e, por causa das drogas, quase a vida. A família a interna numa clínica. *Ela vai achando que é um spa com gente famosa.*
+5. **Tem Alguém Aí?** (Anna): Um acidente a leva de volta à casa dos pais, com o corpo quebrado. E Aidan, o amor dela, não responde. *Só que sossego não existe na casa dos Walsh.*
+6. **Sushi** (Lisa, Ashling e Clodagh): Aqui não são irmãs. São três mulheres que, por fora, dão conta de tudo. Por dentro, cada uma está desabando. *Lisa sonhava com Nova York. Ganhou Dublin.*
+7. Guarde para o dia em que precisar rir.
+
+## Legenda
+```text
+Tem livro que faz companhia num dia ruim. Os da Marian Keyes ainda fazem rir no meio dele.
+
+Claire é deixada no dia em que a filha nasce. Rachel vai parar numa clínica achando que é um spa. Anna volta para a casa dos pais em pedaços, à espera de uma resposta que não chega. As três são irmãs, e nenhuma perde o humor.
+
+Guarde este post para o dia em que precisar rir.
+
+#sebolinhas #mariankeyes #irmaswalsh #dicadelivro #leiturasdeferias
+```
+
+## Texto alternativo
+1. Colagem de papel: mulher de óculos escuros numa cadeira de praia, com uma nuvem de chuva só em cima dela e sol ao lado.
+2. Livro aberto com uma nuvem de chuva numa página e um sol na outra.
+3. Claire com um bebê no colo, sob uma nuvem, ao lado de uma fatia de melancia.
+4. Rachel de roupão, toalha na cabeça e óculos escuros, sob uma nuvem, ao lado de uma mala.
+5. Anna com um curativo na testa, num sofá, sob uma nuvem, ao lado de um celular sem resposta.
+6. Três sushis com rosto, cada um com a sua nuvem de chuva.
+7. As três irmãs sorrindo ao sol, com a nuvem indo embora, e o logo da sebolinhas.
+
+## Fontes
+- Melancia: https://www.record.com.br/en/products/melancia
+- Férias!: https://www.record.com.br/produto/ferias/
+- Tem Alguém Aí?: https://www.skoob.com.br/book/64460 e https://www.penguin.co.uk/books/55149/anybody-out-there/9780141904757
+- Sushi: https://skoob.com.br/sushi-947ed1248.html e https://www.record.com.br/products/sushi
+- Irmãs Walsh (série): https://www.penguinrandomhouse.com/series/0S5/walsh-family/
+- Humor como sobrevivência: https://sundaypost.com/fp/interview-bestselling-author-marian-keyes-on-humour-being-her-lifeline-and-calling-time-on-toxic-masculinity
+
+**Sem spoiler:** não contar por que Aidan não responde. Se alguém contar nos comentários, vale ocultar.
+
+**Montagem:** `node arte/montar.cjs`

@@ -36,6 +36,7 @@
 | *(sem ID no Dashboard)* | O Natal é uma época mágica. E eu descobri isso num livro. (carrossel, 9 lâminas) — `[x]` **publicado pelo Thiago** (informado em 24/12/2026) | `L002` | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_natal-cacador-de-pipas-carrossel/` | 24/12/2026 |
 | `p-2026-12-24-asmr-natal` | Feliz Natal: o presente que coloriu o mundo (vídeo 9:16) — `[A]` **aprovado pelo Thiago, publicar hoje, 24/12, às 19h** (papel recortado) | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-24_feliz-natal-livro-colorido_reels/` | 24/12/2026 |
 | `p-2026-12-26-livro-x-filme-sparks` | Livro × filme: Diário de uma Paixão e Um Amor para Recordar (vídeo 9:16) — `[A]` **aprovado pelo Thiago em 25/12 para 26/12 às 19h**: só Diário de uma Paixão (sai o `L021`), vídeo narrado de 57 s, versão com a trilha; o Thiago publica | `L014`, `L021` | Claude Code (nuvem) | `conteudo/producoes/2026-12-26_livro-x-filme-sparks_reels/` | 25/12/2026 |
+| `p-2026-12-27-carrossel-praia` | A vida delas desabou. E você vai rir. (Marian Keyes, carrossel de 7 lâminas) — `[~]` **aguardando aprovação do Thiago**, para 27/12 às 19h (sai o `L071`, que é de outro autor) | `L004`, `L005`, `L088`, `L081` | Claude Code (nuvem) | `conteudo/producoes/2026-12-27_marian-keyes-carrossel/` |
 
 ---
 
@@ -266,3 +267,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão (26/12): correção apontada pelo Thiago. No livro, a chuva pega os dois na canoa e o beijo é depois, perto da lareira. Vídeo atualizado, aguardando aprovação. |
 | 25/12/2026 | Claude Code (nuvem) | Diário de uma Paixão: vídeo **aprovado pelo Thiago**, versão com a trilha, marcado `[A]` para 26/12 às 19h. Publicação manual por ele. |
 | 26/12/2026 | Claude Code (nuvem) | Capa do Reel de Diário de uma Paixão: duas opções fiéis ao livro (`midia/capa-diario-canoa.jpg`, recomendada, e `midia/capa-diario-lareira.jpg`), além da do beijo na chuva (`midia/capa-diario.jpg`). **Aguardando a escolha do Thiago.** |
+| 26/12/2026 | Claude Code (nuvem) | Pauta de 27/12 assumida e produzida: carrossel da Marian Keyes, com a dificuldade de cada irmã e o humor do livro (direção do Thiago). **Aguardando aprovação.** |
