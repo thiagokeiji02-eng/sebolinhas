@@ -1,6 +1,7 @@
 # Marca Seboreando
 
 **Aprovado pelo Thiago em 28/12/2026:** nome, logo "Bilhete", tom de vinho T2 e combinação M4.
+**Símbolo redesenhado e escolhido pelo Thiago em 27/12/2026:** S próprio (opção 2), mancha B1, pingos 2b e nome N1.
 **O site, o Dashboard e as redes ainda usam a marca antiga.** A troca está descrita em
 `docs/proposta-troca-de-marca.md` e espera a aprovação dele.
 
@@ -61,13 +62,22 @@ exemplo e nos títulos das folhas de apresentação; não faz parte da marca.
 
 Tudo em `logo/`, com as letras em curvas (não precisa ter a fonte instalada).
 
+- **O S** é desenho próprio, não é a letra da fonte. No símbolo, ele é maior que a xícara e passa por cima dela.
+  No nome, é o mesmo S, no tamanho das outras letras (que continuam na Square Peg).
+- **A mancha de xícara** imita café que secou no papel: contorno torto em curvas, um lado mais cheio e a borda
+  mais escura. Quase sólida, com pouca textura. Não trocar por círculo liso.
+- **Os pingos** são três, discretos e sem repetir desenho: dois do mesmo tamanho e um menor. Só no símbolo.
+- **Em tamanho pequeno** (ícone de até uns 64 px), usar os `favicon*`: traço mais grosso, sem tons e sem pingos.
+
 | Onde | Palavra | Símbolo |
 |---|---|---|
-| Sobre o vinho | `seboreando-fundo-escuro.svg` (e `.png`) | `simbolo-fundo-escuro.svg` |
-| Sobre papel ou linho | `seboreando-fundo-claro.svg` (e `.png`) | `simbolo-fundo-claro.svg` |
+| Sobre o vinho | `seboreando-fundo-escuro.svg` (e `.png`) | `simbolo-fundo-escuro.svg` (e `.png`) |
+| Sobre papel ou linho | `seboreando-fundo-claro.svg` (e `.png`) | `simbolo-fundo-claro.svg` (e `.png`) |
 | Sobre mostarda | `seboreando-sobre-mostarda.svg` | `simbolo-sobre-mostarda.svg` |
 | Menor que uns 160 px de largura | `seboreando-pequeno-*.svg` (traço reforçado) | use os de `favicon/` |
 | Uma cor só (carimbo, nota) | `seboreando-uma-cor-*.svg` | `simbolo-uma-cor-*.svg` |
+
+`xicara-fundo-claro.svg` e `xicara-fundo-escuro.svg`: a mancha sozinha, para enfeitar fundos (como na abertura do site).
 
 `favicon/`: `favicon.svg`, `favicon-16`, `favicon-32`, ícone do iPhone (180), ícone de 512 e a foto do perfil
 do Instagram (1080, com folga para o corte redondo).
@@ -98,12 +108,13 @@ repete em peças próximas.
 | `previas/` | Imagens prontas: a marca, o site e as redes. **Comece por aqui.** |
 | `prototipo/` | As mesmas telas em HTML; abrem direto no navegador. São desenho, não o site de verdade. |
 | `gerador/` | O código que cria o protótipo e o logo, para mudar cor ou texto. |
-| `explorado/` | As opções comparadas antes da escolha (T0 a T5, M1 a M12, V1 a V8). |
+| `explorado/` | As opções comparadas antes da escolha (T0 a T5, M1 a M12, V1 a V8) e os estudos do símbolo (`refino-*`). |
 
 Os livros dos exemplos existem no acervo, mas as capas são desenhos ilustrativos. Preços ficaram de fora de propósito.
 
 **Para refazer:** dentro de `gerador/`, `python3 gerar.py` cria os HTML em `prototipo/`. Para o logo e o favicon em SVG,
-`pip install fonttools brotli` e `python3 exportar_logo.py`. A paleta fica no começo de `kit.py`. Para gerar uma imagem,
+`pip install fonttools brotli` e `python3 exportar_logo.py`. O desenho do S, da mancha e dos pingos sai de
+`desenho.py` (`pip install numpy scipy opencv-python`), que grava `desenho.json`; só rode se quiser mudar a forma. A paleta fica no começo de `kit.py`. Para gerar uma imagem,
 dentro de `prototipo/` e com o Playwright instalado:
 `node ../gerador/fotografar.cjs site.html,site.png,1440,1.5` (arquivo, saída, largura, escala). As versões em PNG do
 logo e do favicon foram exportadas dos SVG pelo navegador; se o desenho mudar, exporte de novo.

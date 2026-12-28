@@ -1,5 +1,5 @@
 # Peças que as três telas usam: fontes, cores, logo, capas ilustrativas e moldura da folha de redes.
-import math, os
+import json, os
 AQUI=os.path.dirname(os.path.abspath(__file__)); SAIDA=os.path.join(AQUI,'..','prototipo','')
 # ---- paleta aprovada (base T2 + combinação M4)
 N,PG,MA,NV,TE='#4C1B17','#FBFAF7','#E3B23C','#E9E4DA','#8F6200' # vinho-terra, papel, mostarda, linho, ocre
@@ -10,12 +10,25 @@ def esq(c,sw=1.0): return f"stroke='{c}' stroke-width='{sw}' fill='none' stroke-
 def sv(W,vb,inner,st=''):
     x,y,w_,h=vb; return f"<svg width='{W}' height='{W*h/w_:.1f}' viewBox='{x} {y} {w_} {h}' style='display:block;overflow:visible;{st}'>{inner}</svg>"
 def tx(f,w,s,c,x=0,y=0,fs=100,sw=0,ex=''): return f"<text x='{x}' y='{y}' font-family='{f}' font-weight='{w}' font-size='{fs}' fill='{c}' {f'stroke={chr(39)}{c}{chr(39)} stroke-width={chr(39)}{sw}{chr(39)} stroke-linejoin=round' if sw else ''} {ex}>{s}</text>"
-def xic(cx,cy,r,c,sw): # anel de xicara fino, nao fecha
-    C=2*math.pi*r
-    return f"<g {esq(c,sw)}><circle cx='{cx}' cy='{cy}' r='{r}' stroke-dasharray='{C*.86} {C*.14}' transform='rotate(-62 {cx} {cy})'/><circle cx='{cx+r*.05}' cy='{cy-r*.04}' r='{r*1.2}' stroke-width='{sw*.5}' stroke-dasharray='{C*.62} {C*.16} {C*.2} {C*.24}' transform='rotate(40 {cx} {cy})'/></g>"
+# ---- desenho próprio da marca: S, mancha de xícara e pingos (curvas geradas por desenho.py)
+D=json.load(open(os.path.join(AQUI,'desenho.json')))
+def forma(d,c,op=1,sw=0): return f"<path d='{d}' fill='{c}' fill-rule='evenodd'"+(f" fill-opacity='{op:.3f}'" if op<1 else '')+(f" stroke='{c}' stroke-width='{sw:.2f}' stroke-linejoin='round'" if sw else '')+'/>'
+def mancha(camadas,c,base): # tons empilhados: base = quanto a parte mais clara cobre o fundo (0 a 1)
+    ant=0; x=''; n=len(camadas)-1
+    for i,d in enumerate(camadas): op=base+(1-base)*i/n; x+=forma(d,c,(op-ant)/(1-ant) if ant<1 else 1); ant=op
+    return x
+UMA_COR=('#000','#fff') # nestas, a mancha fica cheia, sem tons
+def simbolo(c,r,sw=0): # sw: 0 desenho completo; 1 ou mais, ícone pequeno; 4 ou mais, bem pequeno
+    if sw>=1: a,s_=D['p16' if sw>=4 else 'p32']; return forma(a,r)+forma(s_,c)
+    if c in UMA_COR: return forma(D['anel'][0],r)+forma(D['pingos'][0],r)+forma(D['s'],c)          # uma cor só: tudo cheio
+    b=.68 if r==MA else .72 if r==c else .52; return mancha(D['anel'],r,b)+forma(D['pingos'][0],r,b)+forma(D['pingos'][1],r,.4)+forma(D['s'],c)
+def s_e_o(c,r,sw=0): # o "s" e o "o" do nome; as outras letras são da Square Peg
+    o=forma(D['o'][0],r,1,sw/.335) if c in UMA_COR or sw>=1 else mancha(D['o'],r,.82 if r==MA else .72)
+    return f"<g transform='translate(10.4 -14.6) scale(.375)'>{forma(D['s_nome'],c,1,sw/.375)}</g><g transform='translate(273.5 -14) scale(.335)'>{o}</g>"
+def xicara(W,r,st=''): return sv(W,(-50,-50,100,100),mancha(D['xicara'],r,.68 if r==MA else .52),st)   # a mancha sozinha, como enfeite
 # A bilhete
-def LA(W,c,r,sw=0): return sv(W,(-1,-70,291,82),tx('Peg',400,'seboreand',c,sw=sw)+xic(273,-14,12.2,r,3.1+sw))
-def SA(z,c,r,sw=0): return sv(z,(-50,-50,100,100),xic(0,0,37,r,3.2+sw*.8)+tx('Peg',400,'s',c,-21,29,fs=205,sw=sw*1.2))
+def LA(W,c,r,sw=0): return sv(W,(-3,-70,293,82),tx('Peg',400,'eboreand',c,x=19.3,sw=sw)+s_e_o(c,r,sw))
+def SA(z,c,r,sw=0): return sv(z,(-50,-50,100,100),simbolo(c,r,sw))
 # ---- capas ilustrativas, so formas
 B={
 'jogos':('Jogos Vorazes','Suzanne Collins','raiva','#2C4A40','#F0C15F','<circle cx=100 cy=168 r=58 fill="none" stroke="#E9B44C" stroke-width="10"/><circle cx=100 cy=168 r=20 fill="#C8402B"/><path d="M28 240L160 108" stroke="#F3EFE6" stroke-width="8"/><path d="M172 96l-8 34-26-26z" fill="#F3EFE6"/>'),
