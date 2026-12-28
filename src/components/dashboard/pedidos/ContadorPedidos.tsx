@@ -100,7 +100,7 @@ export function ContadorPedidos() {
         mostrarAviso({ ...t, duracao: 15_000, esperarAba: true });
         if ("Notification" in window && Notification.permission === "granted") {
           try {
-            const n = new Notification("Pedidos do sebolinhas", { body: t.texto, tag: `sebolinhas-${t.id}` });
+            const n = new Notification("Pedidos do Seboreando", { body: t.texto, tag: `sebolinhas-${t.id}` });
             n.onclick = () => {
               window.focus();
               router.push(`/dashboard/pedidos?pedido=${t.pedido}`);

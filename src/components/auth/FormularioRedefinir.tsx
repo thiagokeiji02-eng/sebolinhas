@@ -64,13 +64,13 @@ export function FormularioRedefinir() {
       <section className="entrar-cartao" aria-labelledby={`${ids}-titulo`}>
         <div className="entrar-topo">
           <div className="entrar-logo">
-            <Logo className="text-[28px]" />
+            <Logo versao="cor" pequeno className="h-9" />
           </div>
           <h1 id={`${ids}-titulo`} className="entrar-titulo">
             Definir nova senha
           </h1>
           <p className="entrar-subtitulo">
-            Escolha uma senha segura para acessar o painel e o acervo do sebolinhas.
+            Escolha uma senha segura para acessar o painel e o acervo do Seboreando.
           </p>
         </div>
 

@@ -40,7 +40,7 @@ export function MensagemChat({
   }
 
   const quem =
-    m.autor === "cliente" ? "Você" : m.autor === "equipe" ? (m.nome ?? "Equipe sebolinhas") : "sebolinhas";
+    m.autor === "cliente" ? "Você" : m.autor === "equipe" ? (m.nome ?? "Equipe Seboreando") : "Seboreando";
 
   // Formulário de recado: só enquanto a pessoa ainda não deixou nome e contato.
   const mostraRecado = m.tipo === "recado" && conversa.foraDoHorario && !conversa.whatsapp && conversa.estado === "esperando";

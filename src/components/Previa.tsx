@@ -170,7 +170,7 @@ export default function Previa({ livro, naSacola, onAdicionar, onRemover, onVerS
 
           <Folha dura>
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-tinta p-8 text-center">
-              <p className="titulo text-2xl text-gelo">A prévia termina aqui.</p>
+              <p className="text-xl font-medium text-gelo">A prévia termina aqui.</p>
               <p className="max-w-[16rem] text-gelo">
                 {livro.reservado ? "Este exemplar está reservado." : "O livro inteiro vai com você para casa."}
               </p>

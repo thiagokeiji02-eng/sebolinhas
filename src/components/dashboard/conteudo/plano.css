@@ -35,7 +35,6 @@
   .pc-gancho,
   .pc-categoria__pensamento {
     font-family: var(--fonte-titulo);
-    font-variation-settings: "SOFT" 100;
     font-weight: 500;
   }
   .pc-secao {

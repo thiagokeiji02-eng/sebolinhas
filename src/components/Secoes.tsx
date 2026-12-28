@@ -6,41 +6,52 @@ import { SeletorCategorias } from "./categorias/SeletorCategorias";
 import { GENEROS, IDADES } from "@/data/categorias";
 import type { Livro } from "@/data/livros";
 
-/* Seções fixas da página inicial, na ordem do guia de marca (página 12). */
+/* Seções fixas da página inicial — visual oficial Seboreando (docs/marca-seboreando/previas/site.png). */
 
+// Perfil antigo preservado até o novo @ ser definido pelo Thiago.
 export const INSTAGRAM = "https://www.instagram.com/sebolinhas_/";
 
 const CONTEUDO = "mx-auto w-full max-w-[1200px] px-4 md:px-8 lg:px-12";
 
-/** 2. Abertura: "Prazer, sebolinhas", o slogan e o botão para o acervo. */
+/** 2. Abertura em vinho-terra: título manuscrito em minúsculas, botão mostarda e mancha de xícara. */
 export function Abertura() {
   return (
-    <section id="inicio" aria-labelledby="titulo-abertura" className={`${CONTEUDO} py-16 text-center md:py-24`}>
-      <RevelarGrupo imediato className="flex flex-col items-center">
-        <RevelarItem imediato>
-          <p className="sobretitulo text-verde-acao">Sebo online</p>
-        </RevelarItem>
+    <section
+      id="inicio"
+      aria-labelledby="titulo-abertura"
+      className="fundo-escuro relative overflow-hidden bg-vinho text-papel"
+    >
+      {/* Mancha decorativa da xícara no canto inferior direito */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/marca/xicara-fundo-escuro.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-28 -bottom-36 w-[220px] max-w-none select-none sm:-right-24 sm:-bottom-32 sm:w-[280px] md:-right-20 md:-bottom-36 md:w-[400px]"
+      />
+      <RevelarGrupo imediato className={`${CONTEUDO} relative py-14 md:py-20 lg:py-24`}>
         <RevelarItem imediato visivelInicial>
-          <h1 id="titulo-abertura" className="mt-6 flex flex-col items-center">
-            <span className="titulo text-[40px] leading-[46px] text-texto-2 md:text-[56px] md:leading-[62px]">
-              Prazer,
-            </span>
-            <Logo className="mt-3 text-[clamp(48px,14.5vw,64px)] sm:text-[88px] md:mt-4 md:text-[120px]" />
+          <h1
+            id="titulo-abertura"
+            className="titulo origin-left -rotate-2 text-[clamp(56px,15vw,84px)] leading-[0.9] text-papel sm:text-[96px] md:text-[120px] lg:text-[138px] motion-reduce:rotate-0"
+          >
+            não leia no ônibus.
+            <br />
+            você vai passar
+            <br className="hidden md:block" /> do ponto.
           </h1>
         </RevelarItem>
-        <RevelarItem imediato>
-          <p className="citacao mt-6 max-w-[22ch] text-[22px] leading-[30px] text-texto-2 md:text-[28px] md:leading-9">
-            onde a realidade e a imaginação se encontram
-          </p>
-        </RevelarItem>
-        <RevelarItem imediato>
+        <RevelarItem imediato className="mt-12 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-9 md:mt-16">
           <Link
             href="/acervo"
-            className="pressionavel mt-10 inline-flex h-12 items-center gap-2 rounded-m bg-verde-acao px-5 font-semibold text-superficie hover:bg-verde-acao-hover"
+            className="pressionavel inline-flex h-12 shrink-0 items-center gap-2 rounded-pilula border-[1.5px] border-mostarda bg-transparent px-7 text-base font-medium text-mostarda hover:bg-mostarda hover:text-vinho md:h-[52px] md:text-lg"
           >
             Ver o acervo
             <IconeSeta />
           </Link>
+          <p className="max-w-[23ch] text-base leading-6 text-papel/90 sm:max-w-[30ch] md:text-lg md:leading-7">
+            Livros usados, com o aviso que a gente queria ter recebido.
+          </p>
         </RevelarItem>
       </RevelarGrupo>
     </section>
@@ -63,9 +74,9 @@ export function Categorias({ livros }: { livros: Livro[] }) {
   return (
     <section aria-labelledby="titulo-categorias" className={`${CONTEUDO} py-12 md:py-16`}>
       <Revelar>
-        <p className="sobretitulo text-verde-acao">Categorias</p>
-        <h2 id="titulo-categorias" className="titulo mt-3 text-[26px] leading-[34px] md:text-[32px] md:leading-10">
-          Escolha por onde começar.
+        <p className="sobretitulo text-cobre-texto">Categorias</p>
+        <h2 id="titulo-categorias" className="titulo mt-2 text-[44px] leading-[0.98] md:text-[58px]">
+          escolha por onde começar.
         </h2>
       </Revelar>
       <SeletorCategorias generos={generos} idades={idades} />
@@ -73,31 +84,31 @@ export function Categorias({ livros }: { livros: Livro[] }) {
   );
 }
 
-/** 5. Quem está por trás: faixa verde com o símbolo. */
+/** 5. Quem está por trás: faixa em linho com o símbolo oficial. */
 export function QuemEsta() {
   return (
-    <section id="sobre" aria-labelledby="titulo-sobre" className="fundo-verde bg-verde-acao text-superficie">
+    <section id="sobre" aria-labelledby="titulo-sobre" className="bg-linho text-vinho">
       <RevelarGrupo className={`${CONTEUDO} py-16 md:py-24`}>
         <RevelarItem>
-          <Simbolo versao="branco" className="h-16 w-auto" />
+          <Simbolo versao="cor" pequeno={false} className="h-20 w-auto" />
         </RevelarItem>
         <RevelarItem>
-          <p className="sobretitulo mt-8 text-verde-suave">Quem está por trás</p>
+          <p className="sobretitulo mt-8 text-cobre-texto">Quem está por trás</p>
         </RevelarItem>
         <RevelarItem>
-          <h2 id="titulo-sobre" className="titulo mt-3 max-w-[16ch] text-[32px] leading-10 md:text-[44px] md:leading-[52px]">
-            Uma leitora desde criança.
+          <h2 id="titulo-sobre" className="titulo mt-2 max-w-[14ch] text-[52px] leading-[0.96] md:text-[68px]">
+            uma leitora desde criança.
           </h2>
         </RevelarItem>
-        <RevelarItem className="mt-6 max-w-[640px] space-y-4 text-lg leading-7">
+        <RevelarItem className="mt-6 max-w-[640px] space-y-4 text-lg leading-7 text-texto-2">
           <p>Sou literalmente apaixonada por livros.</p>
           <p>
-            Meu grande sonho sempre foi passar a maior parte do meu tempo lendo e falando sobre eles. O sebolinhas
+            Meu grande sonho sempre foi passar a maior parte do meu tempo lendo e falando sobre eles. O Seboreando
             nasceu desse sonho: os livros daqui são do nosso acervo, guardados há mais de 15 anos e escolhidos um a um.
           </p>
         </RevelarItem>
         <RevelarItem>
-          <blockquote className="citacao mt-8 max-w-[30ch] text-[22px] leading-[30px] md:text-2xl md:leading-8">
+          <blockquote className="citacao mt-8 max-w-[34ch] text-xl leading-7 text-vinho md:text-2xl md:leading-8">
             Fazer livro bom circular, de quem já leu para quem ainda vai ler.
           </blockquote>
         </RevelarItem>
@@ -126,23 +137,23 @@ export function ComoFunciona() {
   return (
     <section aria-labelledby="titulo-como" className={`${CONTEUDO} py-16 md:py-24`}>
       <Revelar>
-        <p className="sobretitulo text-verde-acao">Como funciona</p>
-        <h2 id="titulo-como" className="titulo mt-3 text-[26px] leading-[34px] md:text-[32px] md:leading-10">
-          Do nosso acervo para a sua estante.
+        <p className="sobretitulo text-cobre-texto">Como funciona</p>
+        <h2 id="titulo-como" className="titulo mt-2 text-[44px] leading-[0.98] md:text-[58px]">
+          do nosso acervo para a sua estante.
         </h2>
       </Revelar>
       <RevelarGrupo como="ol" className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
         {PASSOS.map((p, i) => (
           <RevelarItem como="li" key={p.titulo} className="flex gap-4 md:flex-col">
-            {/* Número em Fraunces itálico cobre-texto (5,6:1 no gelo): acento editorial. */}
+            {/* Número em Hanken Grotesk leve ocre (5,1:1 no papel): acento editorial. */}
             <span
               aria-hidden
-              className="citacao w-8 shrink-0 text-[36px] leading-10 text-cobre-texto tabular-nums md:w-auto"
+              className="w-8 shrink-0 text-[34px] leading-10 font-light text-cobre-texto tabular-nums md:w-auto"
             >
               {i + 1}
             </span>
             <div>
-              <h3 className="text-lg leading-[26px] font-semibold">{p.titulo}</h3>
+              <h3 className="text-lg leading-[26px] font-medium">{p.titulo}</h3>
               <p className="mt-1 max-w-[34ch] text-texto-2">{p.texto}</p>
             </div>
           </RevelarItem>
@@ -152,46 +163,48 @@ export function ComoFunciona() {
   );
 }
 
-/** 7. Convite: "Qual livro você está procurando?" */
+/** 7. Convite em mostarda: "procurando um livro? conta pra gente." (mesma função de hoje). */
 export function Convite() {
   return (
-    <section id="convite" aria-labelledby="titulo-convite" className={`${CONTEUDO} pb-16 md:pb-24`}>
-      <Revelar className="rounded-g border border-borda bg-superficie px-6 py-12 text-center md:py-16">
-        <h2 id="titulo-convite" className="titulo mx-auto max-w-[18ch] text-[26px] leading-[34px] md:text-[32px] md:leading-10">
-          Qual livro você está procurando?
-        </h2>
-        <p className="mx-auto mt-3 max-w-[48ch] text-texto-2">
-          Se não estiver na estante, conta para a gente. Procuramos no acervo e te avisamos.
-        </p>
-        <a
-          href={INSTAGRAM}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pressionavel mt-8 inline-flex h-12 items-center gap-2 rounded-m border-[1.5px] border-verde-acao bg-superficie px-5 font-semibold text-verde-acao hover:bg-verde-suave"
-        >
-          <IconeInstagram />
-          Chame a gente no Instagram
-        </a>
+    <section id="convite" aria-labelledby="titulo-convite" className="bg-mostarda text-vinho">
+      <Revelar className={`${CONTEUDO} flex flex-col items-start gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-20`}>
+        <div>
+          <h2 id="titulo-convite" className="titulo max-w-[12ch] text-[52px] leading-[0.94] md:text-[72px]">
+            procurando um livro? conta pra gente.
+          </h2>
+        </div>
+        <div className="max-w-[440px]">
+          <p className="text-lg leading-7 text-vinho">
+            Se não estiver na estante, conta para a gente. Procuramos no acervo e te avisamos quando ele aparecer.
+          </p>
+          <a
+            href={INSTAGRAM}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pressionavel mt-6 inline-flex h-12 items-center gap-2 rounded-pilula bg-vinho px-6 font-medium text-papel hover:bg-verde-acao-hover"
+          >
+            <IconeInstagram />
+            Chame a gente no Instagram
+          </a>
+        </div>
       </Revelar>
     </section>
   );
 }
 
 /**
- * 8. Rodapé em negativo sobre a tinta, com o fio broto de borda a borda no topo.
- * O trecho final do fio é cobre: dois segmentos chapados, sem gradiente.
+ * 8. Rodapé em vinho-terra, com o fio mostarda de borda a borda no topo.
  */
 export function Rodape() {
   return (
-    <footer className="fundo-escuro mt-auto bg-tinta text-gelo">
-      <div aria-hidden className="flex h-1">
-        <div className="flex-1 bg-broto" />
-        <div className="w-16 bg-cobre md:w-24" />
-      </div>
+    <footer className="fundo-escuro mt-auto bg-vinho text-papel">
+      <div aria-hidden className="h-1 bg-mostarda" />
       <div className={`${CONTEUDO} grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-end md:py-16`}>
         <div>
-          <Logo versao="negativo" className="text-[32px]" />
-          <p className="citacao mt-4 text-xl leading-7">onde a realidade e a imaginação se encontram</p>
+          <Logo versao="negativo" className="h-14 md:h-16" />
+          <p className="mt-4 max-w-[34ch] text-base leading-6 text-papel/90">
+            Livros usados, com o aviso que a gente queria ter recebido.
+          </p>
         </div>
         <ul className="flex flex-col gap-1 md:items-end">
           <li>
@@ -199,26 +212,26 @@ export function Rodape() {
               href={INSTAGRAM}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-medium text-gelo underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center gap-2 font-medium text-papel underline-offset-4 hover:underline"
             >
               <IconeInstagram />
               @sebolinhas_
             </a>
           </li>
           <li>
-            <Link href="/acervo" className="inline-flex min-h-11 items-center text-gelo underline-offset-4 hover:underline">
+            <Link href="/acervo" className="inline-flex min-h-11 items-center text-papel underline-offset-4 hover:underline">
               Acervo
             </Link>
           </li>
           <li>
-            <Link href="/#sobre" className="inline-flex min-h-11 items-center text-gelo underline-offset-4 hover:underline">
+            <Link href="/#sobre" className="inline-flex min-h-11 items-center text-papel underline-offset-4 hover:underline">
               Sobre
             </Link>
           </li>
         </ul>
       </div>
-      <div className="border-t border-texto-2">
-        <p className={`${CONTEUDO} py-5 text-sm text-gelo/80`}>© 2026 sebolinhas. Livros usados, escolhidos um a um.</p>
+      <div className="border-t border-papel/15">
+        <p className={`${CONTEUDO} py-5 text-sm text-papel/85`}>© 2026 Seboreando. Livros usados, escolhidos um a um.</p>
       </div>
     </footer>
   );

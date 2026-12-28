@@ -8,14 +8,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# sebolinhas — contexto compartilhado (fonte única de verdade)
+# Seboreando — contexto compartilhado (fonte única de verdade)
 
 Este arquivo vale para **todos os agentes** que trabalham no projeto (Claude Code, Antigravity e outros).
 Regras do projeto ficam **só aqui**. O bloco acima, entre `BEGIN/END:nextjs-agent-rules`, é gerado pelo
 `next dev`: não edite nem apague.
 
 ## Visão geral
-**sebolinhas** é um sebo online (livros usados) com duas partes no mesmo app Next.js:
+**Seboreando** (*de sebo* + *saborear*) é um sebo online (livros usados) com duas partes no mesmo app Next.js:
 - **Site da loja** (`/`, `/acervo`): vitrine com a estante de novidades, acervo completo com filtros,
   ficha do livro com prévia folheável, sacola e chat de atendimento (SAC).
 - **Dashboard de gestão** (`/dashboard/**`): visão geral, acervo, pedidos, clientes, relatórios,
@@ -213,7 +213,7 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
      3. **Qualquer ação manual do Thiago** antes ou depois (ex.: aprovar proposta, rodar SQL no
         Supabase ou testar uma tela no navegador).
 10. **Identidade fixa dos vídeos do sebo (decidida pelo Thiago em 20/12/2026).** Vale para todo vídeo
-    da sebolinhas, em qualquer agente e computador. Detalhes em `conteudo/PIPELINE.md` (seção 4) e
+    do Seboreando, em qualquer agente e computador. Detalhes em `conteudo/PIPELINE.md` (seção 4) e
     `conteudo/biblioteca/identidade-dark.md` (seção 6).
     - **Estilo:** animação **2.5D feita em código** (camadas com profundidade, em Remotion,
       HyperFrames ou outro motor de código). **Não é 3D realista nem imagem gerada por IA.**
@@ -266,22 +266,27 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
   formato puder mudar.
 
 ## UI e marca
-- Guia oficial: "Sebolinhas — Guia de marca para UI (site e dashboard)" (PDF em `docs/referencias/`).
+- Guia oficial: `docs/marca-seboreando/README.md` (e `cores.css`, `logo/`, `favicon/`, `previas/`).
   Em caso de dúvida, o guia vence.
-- Nome sempre **sebolinhas**, em minúsculas. O logo atual é provisório até chegarem os arquivos oficiais.
-- **Cores:** interface quase toda gelo `#EEF1EE`, branco e tinta `#1C2B22`; verde de ação `#2F6B2B`
-  (hover `#24521F`), verde da marca `#3D8B37`, broto `#7DBA5E`, verde suave `#DDEBD8`. **Cobre**
-  (`#C2783F` detalhe, `#8E4F26` texto, `#F6E8DC` fundo) só em pequenos detalhes de novidade ou
-  destaque. Sem laranja, sem texturas de madeira, papel ou sépia.
-- **Tipos:** Fraunces só em títulos (≥18 px, peso 500, SOFT 100) e no título do livro; DM Sans no
-  resto. Raios 6 / 10 / 16 / 999 px.
+- Nome: **Seboreando** (no masculino, "o Seboreando") em texto corrido; no logo, `seboreando` em minúsculas.
+  Os arquivos oficiais ficam em `public/marca/` (copiados de `docs/marca-seboreando/`): use
+  `seboreando-pequeno-*.svg` abaixo de 160 px de largura e `favicon.svg` até ~64 px.
+- **Cores:** **vinho-terra** `#4C1B17` (base: fundos grandes e textos), **papel** `#FBFAF7` (fundo de leitura
+  e texto sobre vinho), **linho** `#E9E4DA` (separa seções), **mostarda** `#E3B23C` (xícara, botões e
+  destaques sobre vinho; blocos cheios com texto em vinho) e **ocre** `#8F6200` (caneta, círculos e xícara
+  em fundo claro). Verde de sucesso, vermelho de erro e amarelo de aviso continuam com cores próprias (a
+  mostarda da marca não se confunde com o amarelo de aviso no Dashboard).
+- **Tipos:** **Square Peg** só em títulos grandes e em minúsculas no site (nunca em texto corrido, preço,
+  formulários ou no Dashboard). **Hanken Grotesk** (300, 400 e 500) em todo o resto e no Dashboard inteiro.
+  Raios 6 / 10 / 16 / 999 px.
 - **Movimento:** fluido e calmo. Anime só `transform`, `opacity`, `clip-path` e traço de SVG, com
   `cubic-bezier(0.2, 0, 0, 1)` ou springs sem quique. Sempre respeite `prefers-reduced-motion`
   (só fades curtos).
 - **Celular primeiro:** a maioria acessa pelo celular. Alvos de toque ≥ 44 px, nada de rolagem
   lateral escondida para achar conteúdo importante, sempre testar em 375 px.
-- **Acessibilidade:** foco visível, navegação por teclado, `aria-*` corretos, contraste AA.
-- **Textos:** português do Brasil, tom simples e acolhedor, sem emoji na interface.
+- **Acessibilidade:** foco visível (mostarda sobre vinho, vinho sobre fundo claro), navegação por teclado,
+  `aria-*` corretos, contraste AA.
+- **Textos:** português do Brasil, tom simples, acolhedor e com humor leve, sem emoji na interface.
 
 ## Variáveis de ambiente
 Copie `.env.example` para `.env.local`. Nunca versione valores reais.

@@ -116,9 +116,9 @@ function VitrineConteudo({
           ) : (
             <>
               <Revelar>
-                <p className="sobretitulo text-verde-acao">Novidades</p>
-                <h2 id="titulo-acervo" className="titulo mt-3 text-[26px] leading-[34px] md:text-[32px] md:leading-10">
-                  Chegaram agora
+                <p className="sobretitulo text-cobre-texto">Novidades</p>
+                <h2 id="titulo-acervo" className="titulo mt-2 text-[44px] leading-[0.98] md:text-[58px]">
+                  chegaram agora
                 </h2>
                 <p className="mt-3 max-w-[640px] text-lg leading-7 text-texto-2">
                   Os últimos livros que entraram na loja.{" "}

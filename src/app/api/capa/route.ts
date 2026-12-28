@@ -10,55 +10,55 @@ type PaletaCapa = {
   detalhe: string;
 };
 
-// Paletas derivadas estritamente dos tokens oficiais do guia de marca do sebolinhas.
+// Paletas oficiais da marca Seboreando (vinho-terra, papel, linho, mostarda e ocre) — todas com contraste AA.
 const PALETAS: PaletaCapa[] = [
   {
-    fundo: "#EEF1EE",
-    lombada: "#DDEBD8",
-    borda: "#D3DAD3",
-    titulo: "#1C2B22",
-    subtitulo: "#3B4A40",
-    detalhe: "#3D8B37",
+    fundo: "#FBFAF7",
+    lombada: "#E9E4DA",
+    borda: "#DED7CA",
+    titulo: "#4C1B17",
+    subtitulo: "#6B443E",
+    detalhe: "#8F6200",
+  },
+  {
+    fundo: "#E9E4DA",
+    lombada: "#4C1B17",
+    borda: "#CFC7B8",
+    titulo: "#4C1B17",
+    subtitulo: "#6B443E",
+    detalhe: "#7D5400",
+  },
+  {
+    fundo: "#4C1B17",
+    lombada: "#38120F",
+    borda: "#6B443E",
+    titulo: "#FBFAF7",
+    subtitulo: "#E9E4DA",
+    detalhe: "#E3B23C",
+  },
+  {
+    fundo: "#E3B23C",
+    lombada: "#4C1B17",
+    borda: "#B88B20",
+    titulo: "#4C1B17",
+    subtitulo: "#4C1B17",
+    detalhe: "#4C1B17",
+  },
+  {
+    fundo: "#F6EDD6",
+    lombada: "#8F6200",
+    borda: "#C9B88E",
+    titulo: "#4C1B17",
+    subtitulo: "#6B443E",
+    detalhe: "#7D5400",
   },
   {
     fundo: "#FFFFFF",
-    lombada: "#DDEBD8",
-    borda: "#D3DAD3",
-    titulo: "#1C2B22",
-    subtitulo: "#3B4A40",
-    detalhe: "#2F6B2B",
-  },
-  {
-    fundo: "#DDEBD8",
-    lombada: "#7DBA5E",
-    borda: "#3D8B37",
-    titulo: "#1C2B22",
-    subtitulo: "#24521F",
-    detalhe: "#2F6B2B",
-  },
-  {
-    fundo: "#1C2B22",
-    lombada: "#2F6B2B",
-    borda: "#3B4A40",
-    titulo: "#EEF1EE",
-    subtitulo: "#DDEBD8",
-    detalhe: "#7DBA5E",
-  },
-  {
-    fundo: "#F6E8DC",
-    lombada: "#C2783F",
-    borda: "#C2783F",
-    titulo: "#1C2B22",
-    subtitulo: "#8E4F26",
-    detalhe: "#8E4F26",
-  },
-  {
-    fundo: "#F6F8F6",
-    lombada: "#2F6B2B",
-    borda: "#D3DAD3",
-    titulo: "#1C2B22",
-    subtitulo: "#5C6B61",
-    detalhe: "#3D8B37",
+    lombada: "#E3B23C",
+    borda: "#DED7CA",
+    titulo: "#4C1B17",
+    subtitulo: "#6B443E",
+    detalhe: "#8F6200",
   },
 ];
 
@@ -173,7 +173,7 @@ export function GET(request: NextRequest) {
       : ""
   }
   <line x1="196" y1="590" x2="308" y2="590" stroke="${paleta.borda}" stroke-width="1.5"/>
-  <text x="252" y="622" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" letter-spacing="0.4" fill="${paleta.detalhe}">sebolinhas</text>
+  <text x="252" y="622" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" letter-spacing="0.4" fill="${paleta.detalhe}">Seboreando</text>
   <text x="252" y="642" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" letter-spacing="1.2" fill="${paleta.subtitulo}" opacity="0.72">CAPA PROVISÓRIA DE PRÉVIA</text>
 </svg>`;
 

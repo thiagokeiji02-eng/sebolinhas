@@ -369,8 +369,8 @@ function linhasResumo(p: PedidoAviso): { itens: [string, string][]; valores: [st
   };
 }
 
-const rodapeCliente = "Você recebeu este e-mail porque fez um pedido no site do sebolinhas.";
-const rodapeEquipe = "Aviso automático do site para a equipe do sebolinhas.";
+const rodapeCliente = "Você recebeu este e-mail porque fez um pedido no site do Seboreando.";
+const rodapeEquipe = "Aviso automático do site para a equipe do Seboreando.";
 
 function emTexto(c: Conteudo, a: Aviso, ctx: ContextoEmail): string {
   const cliente = a.destinatario === "cliente";
@@ -392,22 +392,22 @@ function emTexto(c: Conteudo, a: Aviso, ctx: ContextoEmail): string {
         ]
       : []),
     "--",
-    "sebolinhas",
+    "Seboreando",
     ...(cliente ? [`Fale com a gente no ${ctx.contato.nome}: ${ctx.contato.url}`, rodapeCliente] : [rodapeEquipe]),
   ].join("\n");
 }
 
-const FONTE = "font-family:'DM Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;";
-const TITULO = "font-family:Fraunces,Georgia,'Times New Roman',serif;font-weight:500;";
+const FONTE = "font-family:'Hanken Grotesk',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;";
+const TITULO = "font-family:'Hanken Grotesk',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-weight:500;";
 
 function emHtml(c: Conteudo, a: Aviso, ctx: ContextoEmail): string {
   const cliente = a.destinatario === "cliente";
   const r = c.resumo ? linhasResumo(a.pedido) : null;
   const e = escapar;
   const paragrafo = (t: string) =>
-    `<p style="margin:0 0 14px;${FONTE}font-size:16px;line-height:24px;color:#3B4A40;">${e(t)}</p>`;
+    `<p style="margin:0 0 14px;${FONTE}font-size:16px;line-height:24px;color:#6B443E;">${e(t)}</p>`;
   const linha = ([rotulo, valor]: [string, string], forte: boolean, borda: boolean) => {
-    const estilo = `${FONTE}font-size:${forte ? 16 : 15}px;line-height:22px;padding:9px 0;color:#1C2B22;${forte ? "font-weight:700;" : ""}${borda ? "border-top:1px solid #D3DAD3;" : ""}`;
+    const estilo = `${FONTE}font-size:${forte ? 16 : 15}px;line-height:22px;padding:9px 0;color:#4C1B17;${forte ? "font-weight:700;" : ""}${borda ? "border-top:1px solid #DED7CA;" : ""}`;
     return `<tr><td valign="top" style="${estilo}word-break:break-word;">${e(rotulo)}</td><td valign="top" align="right" style="${estilo}padding-left:16px;white-space:nowrap;">${e(valor)}</td></tr>`;
   };
 
@@ -419,24 +419,24 @@ function emHtml(c: Conteudo, a: Aviso, ctx: ContextoEmail): string {
 <meta name="color-scheme" content="light">
 <title>${e(c.assunto)}</title>
 </head>
-<body style="margin:0;padding:0;background:#EEF1EE;">
+<body style="margin:0;padding:0;background:#FBFAF7;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${e(c.previa)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF1EE" style="background:#EEF1EE;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FBFAF7" style="background:#FBFAF7;">
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
-<tr><td style="padding:0 8px 16px;${TITULO}font-size:24px;line-height:32px;color:#2F6B2B;">sebolinhas</td></tr>
-<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #D3DAD3;border-radius:16px;padding:28px 24px;">
-<p style="margin:0 0 6px;${FONTE}font-size:14px;line-height:20px;color:#5C6B61;">Pedido ${e(a.pedido.codigo)}</p>
-<h1 style="margin:0 0 16px;${TITULO}font-size:28px;line-height:34px;color:#1C2B22;">${e(c.titulo)}</h1>
+<tr><td style="padding:0 8px 16px;${TITULO}font-size:24px;line-height:32px;color:#4C1B17;">Seboreando</td></tr>
+<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #DED7CA;border-radius:16px;padding:28px 24px;">
+<p style="margin:0 0 6px;${FONTE}font-size:14px;line-height:20px;color:#7D5952;">Pedido ${e(a.pedido.codigo)}</p>
+<h1 style="margin:0 0 16px;${TITULO}font-size:26px;line-height:34px;color:#4C1B17;">${e(c.titulo)}</h1>
 ${[...(cliente ? [saudacao(a.pedido.cliente_nome)] : []), ...c.paragrafos].map(paragrafo).join("\n")}
 ${
   c.destaque
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 14px;"><tr><td bgcolor="#EEF1EE" style="background:#EEF1EE;border-radius:10px;padding:12px 16px;${FONTE}font-size:14px;line-height:20px;color:#3B4A40;">${e(c.destaque.rotulo)}<br><strong style="font-size:18px;line-height:26px;color:#1C2B22;word-break:break-all;">${e(c.destaque.valor)}</strong></td></tr></table>`
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 14px;"><tr><td bgcolor="#E9E4DA" style="background:#E9E4DA;border-radius:10px;padding:12px 16px;${FONTE}font-size:14px;line-height:20px;color:#6B443E;">${e(c.destaque.rotulo)}<br><strong style="font-size:18px;line-height:26px;color:#4C1B17;word-break:break-all;">${e(c.destaque.valor)}</strong></td></tr></table>`
     : ""
 }
 ${
   c.botao
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 6px;"><tr><td bgcolor="#2F6B2B" style="background:#2F6B2B;border-radius:10px;"><a href="${e(c.botao.url)}" target="_blank" style="display:inline-block;padding:13px 22px;${FONTE}font-size:16px;line-height:22px;font-weight:600;color:#FFFFFF;text-decoration:none;">${e(c.botao.texto)}</a></td></tr></table>`
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 6px;"><tr><td bgcolor="#4C1B17" style="background:#4C1B17;border-radius:999px;"><a href="${e(c.botao.url)}" target="_blank" style="display:inline-block;padding:13px 24px;${FONTE}font-size:16px;line-height:22px;font-weight:500;color:#FBFAF7;text-decoration:none;">${e(c.botao.texto)}</a></td></tr></table>`
     : ""
 }
 ${
@@ -445,14 +445,14 @@ ${
 ${r.itens.map((i) => linha(i, false, true)).join("\n")}
 ${r.valores.map((v, i) => linha(v, i === r.valores.length - 1, true)).join("\n")}
 </table>
-${r.notas.map((n) => `<p style="margin:8px 0 0;${FONTE}font-size:14px;line-height:21px;color:#5C6B61;">${e(n)}</p>`).join("\n")}`
+${r.notas.map((n) => `<p style="margin:8px 0 0;${FONTE}font-size:14px;line-height:21px;color:#7D5952;">${e(n)}</p>`).join("\n")}`
     : ""
 }
 </td></tr>
-<tr><td style="padding:18px 8px 0;${FONTE}font-size:13px;line-height:20px;color:#5C6B61;">
+<tr><td style="padding:18px 8px 0;${FONTE}font-size:13px;line-height:20px;color:#7D5952;">
 ${
   cliente
-    ? `<a href="${e(ctx.contato.url)}" target="_blank" style="color:#2F6B2B;font-weight:600;">Fale com a gente no ${e(ctx.contato.nome)}</a><br>${e(rodapeCliente)}`
+    ? `<a href="${e(ctx.contato.url)}" target="_blank" style="color:#4C1B17;font-weight:500;">Fale com a gente no ${e(ctx.contato.nome)}</a><br>${e(rodapeCliente)}`
     : e(rodapeEquipe)
 }
 </td></tr>

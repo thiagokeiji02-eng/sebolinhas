@@ -427,7 +427,7 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
           transition={{ duration: 0.18, ease: EASE_MARCA }}
           className="flex flex-col items-center"
         >
-          <p className="titulo text-[22px] leading-[30px] md:text-2xl md:leading-8">{livro.titulo}</p>
+          <p className="text-[20px] leading-7 font-medium md:text-[22px] md:leading-7">{livro.titulo}</p>
           <p className="mt-1 text-sm text-texto-2">
             {livro.autor}
             {livro.ano && (
@@ -451,7 +451,7 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
           transition={{ duration: 0.18, ease: EASE_MARCA }}
           className="flex flex-col items-center"
         >
-          <p className="titulo text-[22px] leading-[30px] md:text-2xl md:leading-8">O acervo completo</p>
+          <p className="text-[20px] leading-7 font-medium md:text-[22px] md:leading-7">O acervo completo</p>
           <p className="mt-1 text-sm text-texto-2 tabular-nums">
             {total} livros, com filtros por gênero, idade do leitor, estado e preço.
           </p>

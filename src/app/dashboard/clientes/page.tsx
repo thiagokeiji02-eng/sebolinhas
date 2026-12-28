@@ -9,7 +9,7 @@ export default function Clientes() {
     <>
       <CabecalhoPagina
         titulo="Clientes"
-        descricao="Quem já comprou no sebolinhas, o que levou e o que costuma procurar."
+        descricao="Quem já comprou no Seboreando, o que levou e o que costuma procurar."
       />
       <EstadoVazio
         frase="Esta tela ainda está sendo desenhada."

@@ -36,9 +36,9 @@ export function VoltamosJa({ idTitulo }: PropsAviso) {
   return (
     <Aviso
       idTitulo={idTitulo}
-      titulo="Voltamos já"
+      titulo="voltamos já"
       texto="Não conseguimos abrir a estante agora. Espere um pouco e tente de novo."
-      mensagem="Oi, sebolinhas! Não consegui ver os livros no site. Pode me ajudar?"
+      mensagem="Oi, Seboreando! Não consegui ver os livros no site. Pode me ajudar?"
       situacao={tentou && !tentando ? "Ainda não deu. Tente de novo daqui a alguns minutos." : ""}
     >
       <button
@@ -62,9 +62,9 @@ export function EstanteVazia({ idTitulo }: PropsAviso) {
   return (
     <Aviso
       idTitulo={idTitulo}
-      titulo="A estante está vazia por enquanto"
+      titulo="a estante está vazia por enquanto"
       texto="Nenhum livro à venda no momento. Quando entrar livro novo, ele aparece aqui."
-      mensagem="Oi, sebolinhas! Estou procurando um livro. Pode me ajudar?"
+      mensagem="Oi, Seboreando! Estou procurando um livro. Pode me ajudar?"
     />
   );
 }
@@ -91,7 +91,7 @@ function Aviso({
   return (
     <div className="flex flex-col items-center rounded-g border border-borda bg-superficie px-6 py-12 text-center md:py-16">
       <Simbolo className="h-16 w-auto" />
-      <h2 id={idTitulo} className="titulo mt-6 max-w-[20ch] text-[26px] leading-[34px] md:text-[32px] md:leading-10">
+      <h2 id={idTitulo} className="titulo mt-6 max-w-[16ch] text-[44px] leading-[0.98] md:text-[54px]">
         {titulo}
       </h2>
       <p className="mt-3 max-w-[44ch] text-lg leading-7 text-texto-2">{texto}</p>

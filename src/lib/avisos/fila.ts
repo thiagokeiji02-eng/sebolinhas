@@ -73,7 +73,7 @@ export async function enviarAvisosPendentes(codigo?: string, avisoId?: string): 
 
 async function enviarUm(correio: ReturnType<typeof abrirCorreio>, aviso: Aviso): Promise<ResultadoEnvio> {
   try {
-    const whatsapp = linkWhatsappLoja(`Olá! Quero falar sobre o pedido ${aviso.pedido.codigo} do site do sebolinhas.`);
+    const whatsapp = linkWhatsappLoja(`Olá! Quero falar sobre o pedido ${aviso.pedido.codigo} do site do Seboreando.`);
     const email = montarEmail(aviso, {
       site: enderecoDoSite(),
       contato: whatsapp ? { nome: "WhatsApp", url: whatsapp } : { nome: "Instagram", url: INSTAGRAM },

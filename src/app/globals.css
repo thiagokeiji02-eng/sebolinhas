@@ -1,52 +1,57 @@
 @import "tailwindcss";
 
 /*
-  sebolinhas: tokens de interface
-  Fonte: "Sebolinhas — Guia de marca para UI (site e dashboard)", seção Tokens em CSS.
-  Os tokens de interface ainda são proposta e dependem do aval da dona da marca.
+  Seboreando: tokens de interface
+  Fonte: docs/marca-seboreando/README.md e cores.css (vinho-terra, papel, linho, mostarda e ocre).
   Use só estas cores; nada de hex solto nos componentes.
 */
 @theme {
-  /* Marca */
-  --color-verde-cebolinha: #3d8b37;
-  --color-tinta: #1c2b22;
-  --color-gelo: #eef1ee;
-  --color-broto: #7dba5e;
+  /* Paleta oficial Seboreando */
+  --color-vinho: #4c1b17;
+  --color-papel: #fbfaf7;
+  --color-linho: #e9e4da;
+  --color-mostarda: #e3b23c;
+  --color-ocre: #8f6200;
+
+  /* Aliases legados mapeados para a nova marca (evita quebrar classes existentes) */
+  --color-verde-cebolinha: #8f6200;
+  --color-tinta: #4c1b17;
+  --color-gelo: #fbfaf7;
+  --color-broto: #e3b23c;
 
   /* Interface */
-  --color-fundo: #eef1ee;
+  --color-fundo: #fbfaf7;
   --color-superficie: #ffffff;
-  --color-superficie-2: #f6f8f6;
-  --color-texto: #1c2b22;
-  --color-texto-2: #3b4a40;
-  --color-texto-3: #5c6b61;
-  --color-verde-acao: #2f6b2b;
-  --color-verde-acao-hover: #24521f;
-  --color-verde-suave: #ddebd8;
-  --color-borda: #d3dad3;
-  --color-borda-campo: #7a877e;
-  --color-foco: #2f6b2b;
+  --color-superficie-2: #e9e4da;
+  --color-texto: #4c1b17;
+  --color-texto-2: #6b443e;
+  --color-texto-3: #7d5952;
+  --color-verde-acao: #4c1b17;
+  --color-verde-acao-hover: #38120f;
+  --color-verde-suave: #f3e9e6;
+  --color-borda: #ded7ca;
+  --color-borda-campo: #8b776e;
+  --color-foco: #4c1b17;
 
-  /* Estados: texto e fundo */
-  --color-sucesso: #2f6b2b;
-  --color-sucesso-fundo: #e3efe0;
-  --color-aviso: #8a5a00;
-  --color-aviso-fundo: #fdf1d8;
+  /* Estados: cores próprias e distintas da paleta da marca */
+  --color-sucesso: #2a6b38;
+  --color-sucesso-fundo: #e4f2e7;
+  --color-aviso: #9a5800;
+  --color-aviso-fundo: #fff0d1;
   --color-erro: #b3261e;
   --color-erro-fundo: #fbe4e2;
   --color-info: #1f5f8b;
   --color-info-fundo: #e1eef7;
 
   /*
-    Acento cobre (Cobre polido): detalhe pequeno, no máximo ~5% da tela.
-    cobre: só gráfico (pontos, fios, marcadores); ~3:1 no gelo, nunca texto sobre gelo/branco.
-    cobre-texto: quando o cobre for texto (5,6:1 no gelo, 6,4:1 no branco).
-    cobre-suave: fundo de selo, com texto cobre-texto.
-    Nunca em botões de ação, links principais, foco ou estados.
+    Acento ocre (antigo cobre): detalhe pequeno.
+    cobre: ocre (#8f6200, 5,1:1 no papel).
+    cobre-texto: ocre escuro (#7d5400, >= 5,5:1 no papel, branco e fundo suave).
+    cobre-suave: fundo quente discreto, com texto cobre-texto.
   */
-  --color-cobre: #c2783f;
-  --color-cobre-texto: #8e4f26;
-  --color-cobre-suave: #f6e8dc;
+  --color-cobre: #8f6200;
+  --color-cobre-texto: #7d5400;
+  --color-cobre-suave: #f6edd6;
 
   /* Cantos: rounded-p, rounded-m, rounded-g, rounded-pilula */
   --radius-p: 6px;
@@ -54,22 +59,27 @@
   --radius-g: 16px;
   --radius-pilula: 999px;
 
-  /* Sombras na cor da tinta, nunca preto puro: shadow-1, shadow-2, shadow-3 */
-  --shadow-1: 0 1px 2px rgb(28 43 34 / 0.06), 0 1px 3px rgb(28 43 34 / 0.08);
-  --shadow-2: 0 4px 12px rgb(28 43 34 / 0.1);
-  --shadow-3: 0 12px 32px rgb(28 43 34 / 0.16);
+  /* Sombras na cor do vinho-terra, nunca preto puro: shadow-1, shadow-2, shadow-3 */
+  --shadow-1: 0 1px 2px rgb(76 27 23 / 0.06), 0 1px 3px rgb(76 27 23 / 0.08);
+  --shadow-2: 0 4px 12px rgb(76 27 23 / 0.1);
+  --shadow-3: 0 12px 32px rgb(76 27 23 / 0.16);
 
   /* Movimento: curto e sem quique */
   --ease-marca: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
-  --font-titulo: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-titulo: var(--font-square-peg), cursive;
 }
 
-/* Os mesmos tokens com os nomes do guia, para quem preferir var(--fundo) etc. */
+/* Os mesmos tokens com os nomes em CSS puro, para quem preferir var(--fundo) etc. */
 :root {
+  --vinho: var(--color-vinho);
+  --papel: var(--color-papel);
+  --linho: var(--color-linho);
+  --mostarda: var(--color-mostarda);
+  --ocre: var(--color-ocre);
   --verde-cebolinha: var(--color-verde-cebolinha);
   --tinta: var(--color-tinta);
   --gelo: var(--color-gelo);
@@ -115,18 +125,16 @@
   --sombra-3: var(--shadow-3);
 }
 
-/* Fraunces: peso 500, eixo SOFT em 100, tamanho óptico automático. Nunca abaixo de 18px. */
+/* Square Peg: só em títulos grandes e em minúsculas no site. */
 @utility titulo {
   font-family: var(--font-titulo);
-  font-weight: 500;
-  font-variation-settings: "SOFT" 100;
+  font-weight: 400;
+  line-height: 0.98;
 }
 
 @utility citacao {
-  font-family: var(--font-titulo);
-  font-style: italic;
-  font-weight: 400;
-  font-variation-settings: "SOFT" 100;
+  font-family: var(--font-sans);
+  font-weight: 300;
 }
 
 /* Rótulo acima de títulos ("SEBO ONLINE"). Única exceção à regra de não usar caixa-alta. */
@@ -154,12 +162,10 @@ body {
   outline-offset: 2px;
 }
 
-/* Em fundo escuro (rodapé) o anel vira broto; na faixa verde, branco. */
-.fundo-escuro :focus-visible {
-  outline-color: var(--color-broto);
-}
+/* Em fundo escuro (vinho-terra: abertura e rodapé) o anel vira mostarda (7,3:1). */
+.fundo-escuro :focus-visible,
 .fundo-verde :focus-visible {
-  outline-color: var(--color-superficie);
+  outline-color: var(--color-mostarda);
 }
 
 /*

@@ -35,7 +35,7 @@ export function descricaoEvento(p: Postagem, etapas: Etapa[]) {
   if (prazos.length) linhas.push("", "Prazos:", ...prazos);
   if (p.legenda) linhas.push("", "Legenda:", p.legenda);
   if (p.hashtags.length) linhas.push(p.hashtags.map((h) => `#${h}`).join(" "));
-  linhas.push("", "Painel sebolinhas · Conteúdo");
+  linhas.push("", "Painel Seboreando · Conteúdo");
   return linhas.join("\n");
 }
 

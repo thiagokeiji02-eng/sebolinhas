@@ -114,7 +114,7 @@ export function FolhaFiltros({ livros, filtros, sagas = [], onAplicar, onFechar 
         >
           <span aria-hidden className="mx-auto h-1 w-10 rounded-pilula bg-borda" />
           <div className="flex items-center justify-between gap-2 pt-2 pb-2">
-            <h2 id={idTitulo} ref={titulo} tabIndex={-1} className="titulo text-[22px] leading-[30px] outline-none">
+            <h2 id={idTitulo} ref={titulo} tabIndex={-1} className="text-[20px] leading-7 font-medium outline-none">
               Filtrar e ordenar
             </h2>
             <div className="flex items-center">

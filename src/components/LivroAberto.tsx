@@ -309,7 +309,7 @@ function Detalhes({
         tabIndex={-1}
         variants={entrada}
         transition={{ duration: 0.28, ease: EASE_MARCA }}
-        className="titulo text-[32px] leading-10 outline-none md:text-[44px] md:leading-[52px]"
+        className="text-[28px] leading-9 font-medium outline-none md:text-[34px] md:leading-[42px]"
       >
         {livro.titulo}
       </motion.h2>
@@ -416,7 +416,7 @@ function FaixaSaga({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h3 id="titulo-saga" className="titulo text-[22px] leading-[30px]">
+          <h3 id="titulo-saga" className="text-[20px] leading-7 font-medium">
             {tituloSecao}
           </h3>
           <p className="mt-1 text-sm text-texto-2 tabular-nums">
@@ -528,7 +528,7 @@ function TambemPodeGostar({ livros, onEscolher }: { livros: Livro[]; onEscolher:
       transition={{ duration: 0.28, delay: 0.18, ease: EASE_MARCA }}
       className="mt-10 border-t border-borda pt-8 md:mt-12"
     >
-      <h3 id="titulo-parecidos" className="titulo text-[22px] leading-[30px]">
+      <h3 id="titulo-parecidos" className="text-[20px] leading-7 font-medium">
         Você também pode gostar
       </h3>
       <ul className="mt-5 grid max-w-[680px] grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 md:gap-x-6">

@@ -1497,7 +1497,7 @@
   .ct-peek__veu {
     position: absolute;
     inset: 0;
-    background: rgba(28, 43, 34, 0.18);
+    background: rgba(76, 27, 23, 0.18);
     pointer-events: auto;
   }
   .ct-peek {
@@ -2784,7 +2784,7 @@
   .ct-dia-modal__veu {
     position: fixed;
     inset: 0;
-    background: rgb(28 43 34 / 0.34);
+    background: rgb(76 27 23 / 0.34);
   }
   .ct-dia-modal {
     position: relative;
@@ -2819,9 +2819,8 @@
   }
   .ct-dia-modal__titulo {
     margin: 0;
-    font-family: var(--fonte-titulo), Georgia, serif;
+    font-family: var(--fonte-titulo);
     font-weight: 500;
-    font-variation-settings: "SOFT" 100;
     font-size: 22px;
     line-height: 28px;
     color: var(--tinta);

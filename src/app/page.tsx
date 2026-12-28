@@ -18,7 +18,7 @@ async function VitrineComBanco() {
 
 function HomeCarregando() {
   return (
-    <main aria-busy="true" className="min-h-screen bg-[#EEF1EE] px-4 py-12 md:px-8 lg:px-12">
+    <main aria-busy="true" className="min-h-screen bg-fundo px-4 py-12 md:px-8 lg:px-12">
       <div className="mx-auto max-w-[1200px] space-y-6">
         <div className="h-10 w-48 rounded-m bg-superficie" />
         <div className="h-64 w-full rounded-g bg-superficie" />

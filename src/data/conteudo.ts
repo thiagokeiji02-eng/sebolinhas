@@ -1,4 +1,4 @@
-// Postagens das redes sociais do sebolinhas: do roteiro ao post publicado.
+// Postagens das redes sociais do Seboreando: do roteiro ao post publicado.
 // Os dados abaixo são o exemplo inicial; o que a equipe edita fica salvo no
 // navegador (localStorage) pela loja em components/dashboard/conteudo/loja.ts.
 
@@ -72,7 +72,7 @@ export const ORDEM_ETAPAS: EtapaId[] = ETAPAS_PADRAO.map((e) => e.id);
 
 /** Cores na ordem fixa dos gráficos do guia de marca (a cor segue a rede, nunca a posição). */
 export const REDES: Record<RedeId, { nome: string; curto: string; cor: string }> = {
-  "ig-reels": { nome: "Instagram Reels", curto: "Reels", cor: "#3d8b37" },
+  "ig-reels": { nome: "Instagram Reels", curto: "Reels", cor: "#4c1b17" },
   "ig-feed": { nome: "Instagram feed", curto: "Feed", cor: "#2a78d6" },
   "yt-shorts": { nome: "YouTube Shorts", curto: "Shorts", cor: "#eb6834" },
   tiktok: { nome: "TikTok", curto: "TikTok", cor: "#6250d6" },

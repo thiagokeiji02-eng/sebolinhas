@@ -1,4 +1,4 @@
-// Textos da página "Categorias de conteúdo" (/dashboard/conteudo/plano): com quem a sebolinhas
+// Textos da página "Categorias de conteúdo" (/dashboard/conteudo/plano): com quem o Seboreando
 // fala e qual é a intenção de cada postagem. Aprovado pelo Thiago em docs/proposta-plano-conteudo.md.
 // Não tem datas: o cronograma continua na tela Conteúdo.
 

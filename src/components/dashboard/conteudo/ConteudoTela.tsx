@@ -203,7 +203,7 @@ export function ConteudoTela() {
                 <IndicadorSincronizacao />
                 {CLIENT_ID && <GoogleConexao />}
                 <MaisAcoes
-                  aoExportar={() => baixarIcs(visiveis, etapas, "postagens-sebolinhas.ics")}
+                  aoExportar={() => baixarIcs(visiveis, etapas, "postagens-seboreando.ics")}
                   aoRestaurar={() => {
                     if (supabaseConfigurado()) {
                       void recarregarConteudo();

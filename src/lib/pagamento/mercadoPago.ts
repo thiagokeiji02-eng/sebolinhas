@@ -52,7 +52,7 @@ export async function criarOrder(dados: {
     processing_mode: "manual",
     external_reference: dados.codigo,
     total_amount: dinheiro(total),
-    description: `Pedido ${dados.codigo} · sebolinhas`,
+    description: `Pedido ${dados.codigo} · Seboreando`,
     // Duração no formato ISO 8601, contada da criação ("PT60M" = 60 minutos).
     ...(comValidade ? { expiration_time: `PT${dados.minutosValidade}M` } : {}),
     payer: { email: dados.email, ...separarNome(dados.nome) },

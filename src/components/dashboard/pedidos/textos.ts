@@ -172,7 +172,7 @@ export function situacaoDoEmail(a: AvisoEmail): string {
 /** Mensagem que já vai escrita no WhatsApp. Quem envia é a pessoa. */
 export function mensagemWhatsapp(p: PedidoPainel, origem: string): string {
   const nome = p.nome.trim().split(/\s+/)[0] ?? "";
-  const inicio = `Oi, ${nome}! Aqui é do sebolinhas, sobre o seu pedido ${p.codigo}.`;
+  const inicio = `Oi, ${nome}! Aqui é do Seboreando, sobre o seu pedido ${p.codigo}.`;
   const link = p.token ? ` ${origem}/pedido/${p.codigo}?t=${p.token}` : "";
   if (p.problema) return `${inicio} `;
   switch (p.situacao) {

@@ -240,7 +240,7 @@
     border: 0;
     border-radius: var(--raio-p);
     background: transparent;
-    color: var(--broto, #7dba5e);
+    color: var(--mostarda, #e3b23c);
     font-weight: 700;
     &:hover,
     &:focus-visible {

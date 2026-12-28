@@ -1072,7 +1072,7 @@ function MudouValor({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6">
-        <h3 ref={tituloRef} tabIndex={-1} className="titulo text-[22px] leading-7 outline-none">
+        <h3 ref={tituloRef} tabIndex={-1} className="text-[20px] leading-7 font-medium outline-none">
           O valor mudou
         </h3>
         <div className="mt-4 space-y-1 rounded-m bg-aviso-fundo px-4 py-3 leading-6 text-aviso">
@@ -1128,7 +1128,7 @@ function JaTemPedido({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6">
-        <h3 ref={tituloRef} tabIndex={-1} className="titulo text-[22px] leading-7 outline-none">
+        <h3 ref={tituloRef} tabIndex={-1} className="text-[20px] leading-7 font-medium outline-none">
           Você já tem um pedido com estes livros
         </h3>
         <p className="mt-4 leading-6 text-texto-2">

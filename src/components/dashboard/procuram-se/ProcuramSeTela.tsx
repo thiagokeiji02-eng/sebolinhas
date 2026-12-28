@@ -45,10 +45,10 @@ type Achado = { livro: Livro; reservado: boolean };
 
 function linkWhatsapp(pedido: PedidoProcura, achado: Achado | undefined) {
   const texto = !achado
-    ? `Oi! Aqui é do sebolinhas. Você pediu *${pedido.livro}* no nosso site. Ainda estamos procurando e avisamos assim que ele chegar.`
+    ? `Oi! Aqui é do Seboreando. Você pediu *${pedido.livro}* no nosso site. Ainda estamos procurando e avisamos assim que ele chegar.`
     : achado.reservado
-      ? `Oi! Aqui é do sebolinhas. Você pediu *${pedido.livro}* no nosso site. Temos um, mas ele está reservado agora. Se ficar livre, avisamos você.`
-      : `Oi! Aqui é do sebolinhas. Você pediu *${pedido.livro}* no nosso site e ele chegou! Quer que a gente separe para você?`;
+      ? `Oi! Aqui é do Seboreando. Você pediu *${pedido.livro}* no nosso site. Temos um, mas ele está reservado agora. Se ficar livre, avisamos você.`
+      : `Oi! Aqui é do Seboreando. Você pediu *${pedido.livro}* no nosso site e ele chegou! Quer que a gente separe para você?`;
   return `https://wa.me/55${pedido.whatsapp}?text=${encodeURIComponent(texto)}`;
 }
 

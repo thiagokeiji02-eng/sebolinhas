@@ -12,19 +12,19 @@ import "./categorias.css";
 */
 const FASES: { folhas: string[]; cor: string }[] = [
   {
-    cor: "var(--color-broto)",
+    cor: "var(--color-ocre)",
     folhas: ["M25 92 V74", "M25 80 C21 77 17 76 12.5 72.5", "M25 79 C29 76 33 75 37.5 71.5"],
   },
   {
-    cor: "var(--color-broto)",
+    cor: "var(--color-ocre)",
     folhas: ["M25 92 V54", "M22.5 90 C20.5 80 16.5 70 11 62", "M27.5 90 C29.5 80 33.5 70 39 62"],
   },
   {
-    cor: "var(--color-verde-cebolinha)",
+    cor: "var(--color-vinho)",
     folhas: ["M25 92 V28", "M22.5 90 C20 72 15 54 8.5 37", "M27.5 90 C30 72 35 54 41.5 37"],
   },
   {
-    cor: "var(--color-verde-cebolinha)",
+    cor: "var(--color-vinho)",
     folhas: ["M25 4 V92", "M22.5 90 C20 66 14 42 7 18", "M27.5 90 C30 66 36 42 43 18"],
   },
 ];

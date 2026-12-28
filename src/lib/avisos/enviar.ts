@@ -68,7 +68,7 @@ export function abrirCorreio() {
       if (!para.length || !para.every(emailValido)) return { ok: false, erro: "Endereço de e-mail inválido" };
       try {
         await transporte.sendMail({
-          from: { name: "sebolinhas", address: usuario() },
+          from: { name: "Seboreando", address: usuario() },
           to: para,
           subject: email.assunto,
           text: email.texto,

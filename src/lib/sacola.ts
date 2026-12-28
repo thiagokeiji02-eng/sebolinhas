@@ -277,7 +277,7 @@ export function montarMensagemSacola(itens: Livro[], cep = ""): string {
   const blocoCep = cepLimpo.replace(/\D/g, "").length === 8 ? `\nCEP para calcular o frete: ${cepLimpo}` : "";
 
   return [
-    "Oi, sebolinhas! Gostaria de pedir estes livros da minha sacola:",
+    "Oi, Seboreando! Gostaria de pedir estes livros da minha sacola:",
     "",
     ...linhas,
     "",

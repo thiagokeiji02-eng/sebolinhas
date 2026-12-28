@@ -46,7 +46,7 @@ function CascaConteudo({ children, rodape }: { children: ReactNode; rodape: Reac
 export function AcervoCarregando({ total }: { total?: number }) {
   return (
     <div aria-busy="true" className="mx-auto w-full max-w-[1400px] px-4 pt-8 pb-16 md:px-8 md:pt-12 lg:px-12">
-      <h1 className="titulo text-[32px] leading-10 md:text-[40px] md:leading-[48px]">Acervo completo</h1>
+      <h1 className="titulo text-[48px] leading-[0.98] md:text-[60px]">acervo completo</h1>
       <p className="mt-2 text-lg leading-7 text-texto-2 tabular-nums">
         {typeof total === "number" ? `${total} livros usados. ` : ""}Carregando a estante…
       </p>

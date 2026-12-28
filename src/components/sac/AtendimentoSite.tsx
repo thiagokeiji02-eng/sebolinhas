@@ -299,7 +299,7 @@ function Chat({ caminho }: { caminho: string }) {
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- anúncio para leitor de tela, só quando o contador muda */
     if (naoLidas > naoLidasAntes.current && ultimaVisivel && ultimaVisivel.autor !== "cliente") {
-      const de = ultimaVisivel.autor === "equipe" ? (ultimaVisivel.nome ?? "a equipe") : "sebolinhas";
+      const de = ultimaVisivel.autor === "equipe" ? (ultimaVisivel.nome ?? "a equipe") : "Seboreando";
       setAnuncio(`Nova mensagem de ${de} no chat de atendimento. ${naoLidas === 1 ? "1 mensagem nova" : `${naoLidas} mensagens novas`}.`);
     } else if (naoLidas === 0) {
       setAnuncio("");
@@ -591,7 +591,7 @@ function Chat({ caminho }: { caminho: string }) {
                 </span>
                 <div className="sac-topo__texto">
                   <h2 id="sac-titulo" className="sac-topo__titulo">
-                    Atendimento sebolinhas
+                    Atendimento Seboreando
                   </h2>
                   <p className="sac-topo__estado" data-fora={EQUIPE_NO_CHAT && !noHorario && !atendente ? "" : undefined}>
                     {estadoTexto}
@@ -662,7 +662,7 @@ function Chat({ caminho }: { caminho: string }) {
                   )}
                 </AnimatePresence>
                 <p className="sac-sr" role="status">
-                  {digitando ? (equipeDigitando ? `${conversa.atendente ?? "A equipe"} está digitando` : "sebolinhas está digitando") : ""}
+                  {digitando ? (equipeDigitando ? `${conversa.atendente ?? "A equipe"} está digitando` : "Seboreando está digitando") : ""}
                 </p>
               </div>
 

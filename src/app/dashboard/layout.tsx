@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import { redirect } from "next/navigation";
 import { BancoAcordando, PainelNaoConfigurado, SemAcesso } from "@/components/auth/TelasAcesso";
 import { LogoProvisorio } from "@/components/dashboard/LogoProvisorio";
@@ -9,32 +9,25 @@ import { obterSessaoServidor } from "@/lib/supabase/sessao";
 import Carregando from "./loading";
 import "./dashboard.css";
 
-// Fontes da marca, carregadas só no painel (o site da loja usa as dele).
-const fraunces = Fraunces({
+// Hanken Grotesk: fonte única do painel (Square Peg fica só em títulos grandes do site).
+const hankenGrotesk = Hanken_Grotesk({
+  weight: ["300", "400", "500"],
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
-  variable: "--fonte-fraunces",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--fonte-dmsans",
+  variable: "--fonte-hanken",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    template: "%s · Painel sebolinhas",
-    default: "Painel sebolinhas",
+    template: "%s · Painel Seboreando",
+    default: "Painel Seboreando",
   },
   robots: { index: false, follow: false },
 };
 
 export default function LayoutPainel({ children }: LayoutProps<"/dashboard">) {
   return (
-    <div className={`painel-fontes ${fraunces.variable} ${dmSans.variable}`}>
+    <div className={`painel-fontes ${hankenGrotesk.variable}`}>
       <Suspense fallback={<EsqueletoPainel />}>
         <AcessoPainel>{children}</AcessoPainel>
       </Suspense>

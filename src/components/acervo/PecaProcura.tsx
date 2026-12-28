@@ -65,7 +65,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
     setEnviado(true);
   };
 
-  const whatsappLoja = linkWhatsappLoja(`Oi, sebolinhas! Estou procurando um livro: ${livro.trim()}`);
+  const whatsappLoja = linkWhatsappLoja(`Oi, Seboreando! Estou procurando um livro: ${livro.trim()}`);
 
   return (
     <div className="rounded-g border border-borda bg-superficie p-5 text-left shadow-1 md:p-6">
@@ -83,7 +83,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
               <IconeCheck />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="titulo text-[20px] leading-7">Pedido anotado!</p>
+              <p className="text-[20px] leading-7 font-medium">Pedido anotado!</p>
               <p className="mt-1 text-texto-2 [overflow-wrap:anywhere]">
                 Vamos procurar <strong className="font-semibold text-texto">{livro.trim()}</strong>. Assim que ele chegar,
                 chamamos você no WhatsApp <span className="tabular-nums">{formatarWhatsapp(whatsapp)}</span>.
@@ -100,7 +100,7 @@ export function PecaProcura({ sugestao, filtros, onCancelar }: Props) {
               void enviar();
             }}
           >
-            <p className="titulo text-[22px] leading-[30px]">Não achou? A gente procura para você</p>
+            <p className="titulo text-[36px] leading-[0.98] md:text-[44px]">procurando um livro? conta pra gente.</p>
             <p className="mt-1 text-texto-2">
               Deixe o nome do livro e seu WhatsApp. Quando ele chegar, a gente te avisa. Sem compromisso de compra.
             </p>

@@ -1,91 +1,78 @@
 /*
-  PROVISÓRIO. O guia de marca manda usar os arquivos oficiais da pasta "sebolinhas-logo",
-  que ainda não está neste projeto. Este logo foi montado à mão: a palavra em Fraunces
-  com o símbolo (três folhas de cebolinha nascendo de um livro aberto) no lugar do "i".
-  Quando os arquivos oficiais chegarem, troque só este componente (e public/marca/).
+  Logo e símbolo oficiais do Seboreando (docs/marca-seboreando/README.md).
+  Carregados como arquivos SVG de public/marca/ (sem colar ~60 KB no componente).
+  - Menor que ~160 px de largura: use pequeno={true} (traço reforçado).
+  - Símbolo até ~64 px: use pequeno={true} (usa /marca/favicon.svg).
 */
 
-/** cor: sobre fundo claro · negativo: sobre a tinta · branco: sobre a faixa verde. */
-type Versao = "cor" | "negativo" | "branco";
+/** cor: sobre fundo claro · negativo/branco: sobre vinho · mostarda: sobre mostarda. */
+type Versao = "cor" | "negativo" | "branco" | "mostarda";
 
-const CORES: Record<Versao, { texto: string; folhas: string }> = {
-  cor: { texto: "var(--color-tinta)", folhas: "var(--color-verde-cebolinha)" },
-  negativo: { texto: "var(--color-gelo)", folhas: "var(--color-broto)" },
-  branco: { texto: "var(--color-gelo)", folhas: "var(--color-gelo)" },
-};
-
-/**
- * O símbolo, desenhado numa caixa em que 100 unidades = 1em do texto e a linha de
- * base fica em y = 100. Mesmo desenho de public/marca/simbolo.svg.
- */
-function Desenho({ folhas, livro }: { folhas: string; livro: string }) {
-  return (
-    <>
-      <g fill="none" stroke={folhas} strokeWidth={8} strokeLinecap="round">
-        <path d="M25 4 V92" />
-        <path d="M22.5 90 C20 66 14 42 7 18" />
-        <path d="M27.5 90 C30 66 36 42 43 18" />
-      </g>
-      <path
-        d="M1 88.5 Q13 87 25 95 Q37 87 49 88.5 Q50.5 88.7 50.5 90.2 V98 Q50.5 99.4 49 99.4 Q37 99 25 106 Q13 99 1 99.4 Q-0.5 99.4 -0.5 98 V90.2 Q-0.5 88.7 1 88.5 Z"
-        fill={livro}
-      />
-    </>
-  );
+function arquivoLogo(versao: Versao, pequeno: boolean): string {
+  if (versao === "mostarda") return "/marca/seboreando-sobre-mostarda.svg";
+  const escuro = versao === "negativo" || versao === "branco";
+  if (pequeno) {
+    return escuro
+      ? "/marca/seboreando-pequeno-fundo-escuro.svg"
+      : "/marca/seboreando-pequeno-fundo-claro.svg";
+  }
+  return escuro ? "/marca/seboreando-fundo-escuro.svg" : "/marca/seboreando-fundo-claro.svg";
 }
 
-/** Só o símbolo, para usos soltos (rodapé, estado vazio). Decorativo por padrão. */
+function arquivoSimbolo(versao: Versao, pequeno: boolean): string {
+  if (pequeno) return "/marca/favicon.svg";
+  if (versao === "mostarda") return "/marca/simbolo-sobre-mostarda.svg";
+  return versao === "negativo" || versao === "branco"
+    ? "/marca/simbolo-fundo-escuro.svg"
+    : "/marca/simbolo-fundo-claro.svg";
+}
+
+/** Só o símbolo oficial. Até ~64 px usa o favicon de traço reforçado. */
 export function Simbolo({
   versao = "cor",
+  pequeno = true,
   className = "",
   titulo,
 }: {
   versao?: Versao;
+  pequeno?: boolean;
   className?: string;
   titulo?: string;
 }) {
-  const c = CORES[versao];
   return (
-    <svg
-      viewBox="-4 -4 58 114"
-      className={className}
-      role={titulo ? "img" : undefined}
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={arquivoSimbolo(versao, pequeno)}
+      alt={titulo ?? ""}
       aria-hidden={titulo ? undefined : true}
-      aria-label={titulo}
-    >
-      <Desenho folhas={c.folhas} livro={c.texto} />
-    </svg>
+      className={`block aspect-square w-auto shrink-0 ${className}`}
+    />
   );
 }
 
 /**
- * Logo horizontal "sebolinhas". O tamanho vem do font-size (className="text-[32px]").
- * Altura total ≈ 1,15 × font-size.
+ * Logo horizontal oficial "seboreando" (viewBox -6 -76 301 94, proporção ~3,2:1).
+ * A altura vem do className (ex.: className="h-9 md:h-11"). Largura < 160 px => pequeno.
  */
-export function Logo({ versao = "cor", className = "" }: { versao?: Versao; className?: string }) {
-  const c = CORES[versao];
+export function Logo({
+  versao = "cor",
+  pequeno = false,
+  className = "",
+}: {
+  versao?: Versao;
+  pequeno?: boolean;
+  className?: string;
+}) {
   return (
-    <span
-      className={`inline-block leading-none whitespace-nowrap ${className}`}
-      style={{
-        fontFamily: "var(--font-titulo)",
-        fontWeight: 700,
-        fontVariationSettings: '"SOFT" 100, "WONK" 0',
-        letterSpacing: "-0.01em",
-        color: c.texto,
-      }}
-    >
-      <span aria-hidden>
-        sebol
-        <svg
-          viewBox="-4 -6 58 113"
-          style={{ display: "inline-block", width: "0.58em", height: "1.13em", verticalAlign: "-0.07em" }}
-        >
-          <Desenho folhas={c.folhas} livro={c.texto} />
-        </svg>
-        nhas
-      </span>
-      <span className="sr-only">sebolinhas</span>
+    <span className={`inline-flex shrink-0 items-center leading-none ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={arquivoLogo(versao, pequeno)}
+        alt=""
+        aria-hidden="true"
+        className="block h-full w-auto"
+      />
+      <span className="sr-only">Seboreando</span>
     </span>
   );
 }

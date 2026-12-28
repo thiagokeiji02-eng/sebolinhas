@@ -183,14 +183,14 @@ export function FormularioEntrar() {
       <section className="entrar-cartao" aria-labelledby={`${ids}-titulo`}>
         <div className="entrar-topo">
           <div className="entrar-logo">
-            <Logo className="text-[28px]" />
+            <Logo versao="cor" pequeno className="h-9" />
           </div>
           <h1 id={`${ids}-titulo`} className="entrar-titulo">
             {modo === "entrar" ? "Entrar no painel" : "Redefinir senha"}
           </h1>
           <p className="entrar-subtitulo">
             {modo === "entrar"
-              ? "Área reservada para a equipe do sebolinhas."
+              ? "Área reservada para a equipe do Seboreando."
               : "Informe seu e-mail para receber o link de troca de senha."}
           </p>
         </div>
@@ -224,7 +224,7 @@ export function FormularioEntrar() {
                 type="email"
                 autoComplete="email"
                 className="entrar-input"
-                placeholder="voce@sebolinhas.com.br"
+                placeholder="voce@seboreando.com.br"
                 value={email}
                 aria-invalid={campoErro === "email" ? "true" : undefined}
                 onChange={(e) => setEmail(e.target.value)}
@@ -284,7 +284,7 @@ export function FormularioEntrar() {
                 type="email"
                 autoComplete="email"
                 className="entrar-input"
-                placeholder="voce@sebolinhas.com.br"
+                placeholder="voce@seboreando.com.br"
                 value={email}
                 aria-invalid={campoErro === "email" ? "true" : undefined}
                 onChange={(e) => setEmail(e.target.value)}

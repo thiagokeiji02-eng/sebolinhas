@@ -144,7 +144,7 @@ const VAI_ESCRITA = CONTATO === "WhatsApp";
 
 export const R = {
   boasVindas:
-    "Oi! Aqui é o atendimento automático do sebolinhas. Ajudo a achar um livro e tiro dúvidas de entrega, pagamento e trocas. Sobre o que você quer falar?",
+    "Oi! Aqui é o atendimento automático do Seboreando. Ajudo a achar um livro e tiro dúvidas de entrega, pagamento e trocas. Sobre o que você quer falar?",
   privacidade: "Esta conversa fica só neste navegador.",
   privacidadeDetalhe:
     "Ela não vai para a loja e some se você limpar os dados do site. O que a gente recebe é só o pedido de aviso, se você fizer um: o nome do livro e o seu WhatsApp. Aqui no chat, nunca pedimos senha, número de cartão ou CPF.",
@@ -177,7 +177,7 @@ export const R = {
   livroReservado: (quantos: number) =>
     quantos === 1 ? "Achei, mas está reservado por enquanto:" : "Achei, mas estão reservados por enquanto:",
   livroParecidos: (nome: string) => `Não achei “${nome}”. Estes são os mais parecidos que temos:`,
-  usado: "Sim. Todos os livros do sebolinhas são usados, e cada exemplar é único. O estado de cada um vem escrito na ficha do livro.",
+  usado: "Sim. Todos os livros do Seboreando são usados, e cada exemplar é único. O estado de cada um vem escrito na ficha do livro.",
   fotos: "Ainda não temos fotos dos exemplares. A capa que aparece no site é uma ilustração provisória, e as páginas da prévia são de exemplo. O estado de cada livro vem escrito na ficha dele.",
   preco: `“A combinar” quer dizer que o preço desse livro ainda não foi definido. Para saber, pergunte para a gente no ${CONTATO}.`,
   livroNaoAchei: (nome: string) => `Não achei “${nome}” no acervo agora. Quer que a gente te avise pelo WhatsApp se chegar?`,
@@ -202,20 +202,20 @@ export const R = {
   semBoleto: "Não aceitamos boleto.",
   problemaPagamento: `Sinto muito pelo transtorno. Cobrança e dinheiro de volta, quem resolve é a gente, no ${CONTATO}.`,
 
-  vender: `Que bom que você pensou na gente! Hoje os livros do sebolinhas saem do nosso acervo pessoal, e não compramos livros pelo site. Se quiser conversar sobre os seus, chame no ${CONTATO}.`,
+  vender: `Que bom que você pensou na gente! Hoje os livros do Seboreando saem do nosso acervo pessoal, e não compramos livros pelo site. Se quiser conversar sobre os seus, chame no ${CONTATO}.`,
 
-  retirada: `O sebolinhas é um sebo online. Dá para retirar seu pedido sem pagar frete em ${RETIRADA.cidade}: ${RETIRADA.endereco}. É em ${RETIRADA.horario.toLowerCase()}, combinado antes pelo ${CONTATO}.`,
+  retirada: `O Seboreando é um sebo online. Dá para retirar seu pedido sem pagar frete em ${RETIRADA.cidade}: ${RETIRADA.endereco}. É em ${RETIRADA.horario.toLowerCase()}, combinado antes pelo ${CONTATO}.`,
 
   reserva: PAGAMENTO_ONLINE
     ? `Cada livro é um exemplar único, e pôr na sacola ainda não reserva. Ele fica separado por ${MINUTOS_RESERVA} minutos quando você vai para o pagamento.`
     : `Cada livro é um exemplar único, e pôr na sacola ainda não reserva. Ele fica separado quando a gente confirma o pedido pelo ${CONTATO}.`,
 
-  confianca: `O sebolinhas é um sebo online tocado por duas pessoas, com livros usados do acervo pessoal delas. Antes de comprar, você pode conversar com a gente no ${CONTATO}${VAI_ESCRITA ? " ou conhecer o @sebolinhas_ no Instagram" : ", no perfil @sebolinhas_"}. Aqui no chat, nunca pedimos senha, cartão ou CPF.`,
+  confianca: `O Seboreando é um sebo online tocado por duas pessoas, com livros usados do acervo pessoal delas. Antes de comprar, você pode conversar com a gente no ${CONTATO}${VAI_ESCRITA ? " ou conhecer o @sebolinhas_ no Instagram" : ", no perfil @sebolinhas_"}. Aqui no chat, nunca pedimos senha, cartão ou CPF.`,
 
   elogio: "Que bom ler isso! Obrigado pelo carinho. Se precisar de mais alguma coisa, é só chamar.",
 
   reclamacao: `Sinto muito por isso. Aqui quem responde é o atendimento automático, e quem pode resolver é a gente, no ${CONTATO}.`,
-  humano: `Aqui quem responde é o atendimento automático. Para falar com uma pessoa do sebolinhas, chame no ${CONTATO}.`,
+  humano: `Aqui quem responde é o atendimento automático. Para falar com uma pessoa do Seboreando, chame no ${CONTATO}.`,
   outro: `Isso eu não sei responder. Pergunte para a gente no ${CONTATO}.`,
   /** A pessoa continuou contando o caso depois que o botão apareceu. */
   juntei: VAI_ESCRITA
@@ -268,19 +268,19 @@ const doPedido = (codigo: string | null) => (codigo ? ` do pedido ${codigo}` : "
 
 /** O que já vai escrito quando a pessoa toca em "Chamar no WhatsApp". */
 export const PRONTA = {
-  oi: "Oi, sebolinhas! Vim pelo chat do site.",
-  pedido: (codigo: string | null) => `Oi, sebolinhas! Queria saber do meu pedido${codigo ? ` ${codigo}` : ""}.`,
-  frete: (cep: string | null) => `Oi, sebolinhas! Queria saber o frete${cep ? ` para o CEP ${cep}` : ""}.`,
-  troca: (codigo: string | null) => `Oi, sebolinhas! Queria combinar uma troca ou devolução${doPedido(codigo)}.`,
-  defeito: (codigo: string | null) => `Oi, sebolinhas! Meu livro${doPedido(codigo)} chegou com problema.`,
-  estado: "Oi, sebolinhas! Queria saber mais sobre o estado de um livro.",
-  preco: "Oi, sebolinhas! Queria saber o preço de um livro que está “A combinar”.",
-  livro: (nome: string) => `Oi, sebolinhas! Vocês têm “${nome}”?`,
-  aviso: (nome: string) => `Oi, sebolinhas! Podem me avisar quando tiverem “${nome}”?`,
-  vender: "Oi, sebolinhas! Queria conversar sobre uns livros que tenho.",
+  oi: "Oi, Seboreando! Vim pelo chat do site.",
+  pedido: (codigo: string | null) => `Oi, Seboreando! Queria saber do meu pedido${codigo ? ` ${codigo}` : ""}.`,
+  frete: (cep: string | null) => `Oi, Seboreando! Queria saber o frete${cep ? ` para o CEP ${cep}` : ""}.`,
+  troca: (codigo: string | null) => `Oi, Seboreando! Queria combinar uma troca ou devolução${doPedido(codigo)}.`,
+  defeito: (codigo: string | null) => `Oi, Seboreando! Meu livro${doPedido(codigo)} chegou com problema.`,
+  estado: "Oi, Seboreando! Queria saber mais sobre o estado de um livro.",
+  preco: "Oi, Seboreando! Queria saber o preço de um livro que está “A combinar”.",
+  livro: (nome: string) => `Oi, Seboreando! Vocês têm “${nome}”?`,
+  aviso: (nome: string) => `Oi, Seboreando! Podem me avisar quando tiverem “${nome}”?`,
+  vender: "Oi, Seboreando! Queria conversar sobre uns livros que tenho.",
   /** assunto: o nome do último assunto da conversa, se houver. */
   humano: (assunto?: string) =>
-    `Oi, sebolinhas! Vim pelo chat do site e queria falar com vocês${assunto ? ` sobre ${assunto}` : ""}.`,
+    `Oi, Seboreando! Vim pelo chat do site e queria falar com vocês${assunto ? ` sobre ${assunto}` : ""}.`,
 };
 
 /** Põe na mensagem pronta o que a pessoa escreveu no chat. */

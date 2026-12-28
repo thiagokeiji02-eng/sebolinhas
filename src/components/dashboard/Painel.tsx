@@ -55,7 +55,7 @@ type ContaPainel = {
 };
 
 const CONTA_PADRAO: ContaPainel = {
-  nome: "Loja sebolinhas",
+  nome: "Loja Seboreando",
   detalhe: "Equipe do acervo",
   inicial: "S",
 };

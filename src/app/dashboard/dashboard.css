@@ -1,7 +1,8 @@
 /*
-  Painel da loja sebolinhas.
-  Tokens do "Guia de marca para UI" (págs. 16-17), escopados no wrapper .painel
+  Painel da loja Seboreando.
+  Tokens da marca Seboreando (docs/marca-seboreando/README.md), escopados no wrapper .painel
   para não vazar para o site da loja nem receber o CSS global dele.
+  Tipografia única no painel: Hanken Grotesk (300, 400 e 500).
 */
 
 .painel-fontes {
@@ -10,54 +11,61 @@
 }
 
 .painel {
-  /* Marca */
-  --verde-cebolinha: #3d8b37;
-  --tinta: #1c2b22;
-  --gelo: #eef1ee;
+  /* Paleta oficial Seboreando */
+  --vinho: #4c1b17;
+  --papel: #fbfaf7;
+  --linho: #e9e4da;
+  --mostarda: #e3b23c;
+  --ocre: #8f6200;
 
-  /* Interface */
-  --fundo: #eef1ee;
+  /* Aliases legados mapeados para a nova marca */
+  --verde-cebolinha: #4c1b17;
+  --tinta: #4c1b17;
+  --gelo: #fbfaf7;
+  --broto: #e3b23c;
+
+  /* Interface (fundo em papel quente suave para os cartões brancos se destacarem) */
+  --fundo: #f4f0e8;
   --superficie: #ffffff;
-  --superficie-2: #f6f8f6;
-  --texto: #1c2b22;
-  --texto-2: #3b4a40;
-  --texto-3: #5c6b61;
-  --verde-acao: #2f6b2b;
-  --verde-acao-hover: #24521f;
-  --verde-suave: #ddebd8;
-  --borda: #d3dad3;
-  --borda-campo: #7a877e;
-  --foco: #2f6b2b;
+  --superficie-2: #e9e4da;
+  --texto: #4c1b17;
+  --texto-2: #6b443e;
+  --texto-3: #7d5952;
+  --verde-acao: #4c1b17;
+  --verde-acao-hover: #38120f;
+  --verde-suave: #f3e9e6;
+  --borda: #ded7ca;
+  --borda-campo: #8b776e;
+  --foco: #4c1b17;
 
-  /* Estados: texto e fundo */
-  --sucesso: #2f6b2b;
-  --sucesso-fundo: #e3efe0;
-  --aviso: #8a5a00;
-  --aviso-fundo: #fdf1d8;
+  /* Estados: cores próprias, distintas da mostarda da marca */
+  --sucesso: #2a6b38;
+  --sucesso-fundo: #e4f2e7;
+  --aviso: #9a5800;
+  --aviso-fundo: #fff0d1;
   --erro: #b3261e;
   --erro-fundo: #fbe4e2;
   --info: #1f5f8b;
   --info-fundo: #e1eef7;
 
-  /* Gráficos, em ordem fixa */
-  --serie-1: #3d8b37;
+  /* Gráficos, em ordem fixa (sem usar mostarda pura como cor de aviso) */
+  --serie-1: #4c1b17;
   --serie-2: #2a78d6;
-  --serie-3: #eb6834;
+  --serie-3: #b34f2b;
   --serie-4: #6250d6;
-  --serie-5: #eda100;
-  --serie-6: #e87ba4;
+  --serie-5: #2a6b38;
+  --serie-6: #c45f8c;
 
-  /* Cobre polido: acento pequeno (no máximo ~5% da tela). Nunca em botões,
-     foco, estados nem como série inteira de gráfico. */
-  --cobre: #c2783f; /* só detalhe gráfico: 3,5:1 no branco, 3,1:1 no gelo */
-  --cobre-texto: #8e4f26; /* quando o cobre é texto: 6,4:1 no branco, 5,6:1 no gelo */
-  --cobre-suave: #f6e8dc; /* fundo de chip, com texto cobre-texto (5,3:1) */
+  /* Acento editorial ocre (antigo cobre) */
+  --cobre: #8f6200;
+  --cobre-texto: #7d5400;
+  --cobre-suave: #f6edd6;
 
-  /* Tipografia */
-  --fonte-titulo: var(--fonte-fraunces), "Fraunces", Georgia, serif;
-  --fonte-texto: var(--fonte-dmsans), "DM Sans", system-ui, sans-serif;
+  /* Tipografia: Hanken Grotesk em todo o Dashboard */
+  --fonte-titulo: var(--fonte-hanken), "Hanken Grotesk", system-ui, sans-serif;
+  --fonte-texto: var(--fonte-hanken), "Hanken Grotesk", system-ui, sans-serif;
 
-  /* Espaço, cantos e sombras */
+  /* Espaço, cantos e sombras em vinho-terra */
   --esp-1: 4px;
   --esp-2: 8px;
   --esp-3: 12px;
@@ -69,9 +77,9 @@
   --raio-m: 10px;
   --raio-g: 16px;
   --raio-pilula: 999px;
-  --sombra-1: 0 1px 2px rgba(28, 43, 34, 0.06), 0 1px 3px rgba(28, 43, 34, 0.08);
-  --sombra-2: 0 4px 12px rgba(28, 43, 34, 0.1);
-  --sombra-3: 0 12px 32px rgba(28, 43, 34, 0.16);
+  --sombra-1: 0 1px 2px rgba(76, 27, 23, 0.06), 0 1px 3px rgba(76, 27, 23, 0.08);
+  --sombra-2: 0 4px 12px rgba(76, 27, 23, 0.1);
+  --sombra-3: 0 12px 32px rgba(76, 27, 23, 0.16);
 
   /* Movimento: uma curva só, a do guia */
   --curva: cubic-bezier(0.2, 0, 0, 1);
@@ -214,23 +222,35 @@
     min-width: 0;
   }
 
-  /* ---------- Logo provisória ---------- */
+  /* ---------- Logo oficial Seboreando ---------- */
   .logo-provisorio {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: 28px;
+    height: 34px;
   }
-  .logo-provisorio__nome {
-    font-family: var(--fonte-titulo);
-    font-variation-settings: "SOFT" 100;
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 28px;
-    letter-spacing: -0.01em;
-    color: var(--tinta);
+  .logo-provisorio__icone {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    opacity: calc(1 - var(--rotulos));
+    transition: opacity var(--rapido) var(--curva);
+  }
+  .logo-provisorio__palavra {
+    display: block;
+    height: 34px;
+    width: auto;
     opacity: var(--rotulos);
     transition: opacity var(--rapido) var(--curva);
+  }
+  .logo-provisorio[data-recolhido] .logo-provisorio__icone {
+    opacity: 1;
+  }
+  .logo-provisorio[data-recolhido] .logo-provisorio__palavra {
+    opacity: 0;
   }
 
   /* ---------- Menu lateral ---------- */
@@ -822,12 +842,10 @@
   }
   .titulo-pagina {
     font-family: var(--fonte-titulo);
-    font-variation-settings: "SOFT" 100;
-    font-optical-sizing: auto;
     font-weight: 500;
     font-size: 28px;
     line-height: 36px;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
     color: var(--texto);
   }
   .cabecalho__descricao {
@@ -1912,7 +1930,7 @@
     height: 48px;
     border-radius: 4px;
     box-shadow:
-      inset 0 0 0 1px rgba(28, 43, 34, 0.08),
+      inset 0 0 0 1px rgba(76, 27, 23, 0.08),
       var(--sombra-1);
     overflow: hidden;
     vertical-align: middle;
@@ -1935,8 +1953,8 @@
     top: 28%;
     height: 3px;
     border-radius: 2px;
-    background: rgba(28, 43, 34, 0.22);
-    box-shadow: 0 6px 0 rgba(28, 43, 34, 0.12);
+    background: rgba(76, 27, 23, 0.22);
+    box-shadow: 0 6px 0 rgba(76, 27, 23, 0.12);
   }
   .capa-mini--t1 {
     background: var(--sucesso-fundo);
@@ -2093,7 +2111,7 @@
       position: fixed;
       inset: 0;
       z-index: 45;
-      background: rgba(28, 43, 34, 0.32);
+      background: rgba(76, 27, 23, 0.32);
       opacity: 0;
       pointer-events: none;
       transition: opacity var(--medio) var(--curva);
@@ -2370,7 +2388,7 @@
       position: fixed;
       inset: 0;
       z-index: 35;
-      background: rgba(28, 43, 34, 0.32);
+      background: rgba(76, 27, 23, 0.32);
       opacity: 0;
       pointer-events: none;
       transition: opacity var(--medio) var(--curva);
@@ -2612,7 +2630,7 @@
   .ac-editor-veu {
     position: fixed;
     inset: 0;
-    background: rgb(28 43 34 / 0.32);
+    background: rgb(76 27 23 / 0.32);
     animation: painel-aparece 200ms var(--curva) both;
   }
   .ac-editor {
@@ -2637,9 +2655,8 @@
   }
   .ac-editor__titulo {
     margin: 0;
-    font-family: var(--fonte-titulo), Georgia, serif;
+    font-family: var(--fonte-titulo);
     font-weight: 500;
-    font-variation-settings: "SOFT" 100;
     font-size: 20px;
     line-height: 26px;
     color: var(--tinta);

@@ -525,7 +525,7 @@ function SacolaGaveta({
               ref={tituloRef}
               id={idTitulo}
               tabIndex={-1}
-              className="titulo text-[22px] leading-[30px] text-texto outline-none"
+              className="text-[20px] leading-7 font-medium text-texto outline-none"
             >
               {emPagamento ? "Finalizar pedido" : "Sua sacola"}
             </h2>
@@ -634,7 +634,7 @@ function SacolaGaveta({
         >
           {carregandoCatalogo && catalogoDemorou ? (
             <div role="alert" className="flex flex-col items-center px-2 py-12 text-center">
-              <p className="titulo text-[22px] leading-7 text-texto">Não deu para carregar agora</p>
+              <p className="text-[20px] leading-7 font-medium text-texto">Não deu para carregar agora</p>
               <p className="mt-2 max-w-[32ch] text-sm leading-6 text-texto-2">
                 Os livros que você escolheu continuam na sua sacola. Espere um instante e tente de novo.
               </p>
@@ -651,7 +651,7 @@ function SacolaGaveta({
             </div>
           ) : foraDeVenda ? (
             <div role="status" className="flex flex-col items-center px-2 py-12 text-center">
-              <p className="titulo text-[22px] leading-7 text-texto">
+              <p className="text-[20px] leading-7 font-medium text-texto">
                 {ids.length === 1 ? "Este livro não está mais à venda" : "Estes livros não estão mais à venda"}
               </p>
               <p className="mt-2 max-w-[32ch] text-sm leading-6 text-texto-2">
@@ -681,7 +681,7 @@ function SacolaGaveta({
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-pilula bg-superficie-2 text-texto-2">
                 <IconeSacola />
               </span>
-              <p className="titulo mt-4 text-[22px] leading-7 text-texto">Sua sacola está vazia</p>
+              <p className="mt-4 text-[20px] leading-7 font-medium text-texto">Sua sacola está vazia</p>
               <p className="mt-2 max-w-[30ch] text-sm leading-6 text-texto-2">
                 Cada exemplar aqui é único. Quando gostar de um livro, adicione aqui para fazer o pedido.
               </p>

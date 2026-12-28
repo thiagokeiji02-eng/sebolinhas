@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FormularioRedefinir } from "@/components/auth/FormularioRedefinir";
 
 export const metadata: Metadata = {
-  title: "Definir nova senha · sebolinhas",
+  title: "Definir nova senha · Seboreando",
   robots: { index: false, follow: false },
 };
 

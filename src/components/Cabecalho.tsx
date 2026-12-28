@@ -88,7 +88,10 @@ export function Cabecalho({
   }, [menuAberto]);
 
   return (
-    <header ref={cabecalho} className="cabecalho-loja bg-fundo">
+    <header
+      ref={cabecalho}
+      className={`cabecalho-loja ${comBusca ? "fundo-escuro bg-vinho text-papel" : "bg-fundo text-texto"}`}
+    >
       <div
         className={`mx-auto grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:gap-x-8 md:px-8 md:py-4 lg:px-12 ${
           comBusca ? "max-w-[1200px] md:grid-cols-[auto_minmax(0,1fr)_auto]" : "max-w-[1400px]"
@@ -97,13 +100,13 @@ export function Cabecalho({
         <Link
           href={pagina === "inicio" ? "#inicio" : "/"}
           className="-mx-1 inline-flex min-h-11 items-center rounded-p px-1"
-          aria-label="sebolinhas, início"
+          aria-label="Seboreando, início"
         >
-          <Logo className="text-[25px] md:text-[30px]" />
+          <Logo versao={comBusca ? "negativo" : "cor"} pequeno className="h-9 md:h-11" />
         </Link>
 
         {comBusca && (
-          <div ref={caixaBusca} className="order-last col-span-2 md:order-none md:col-span-1">
+          <div ref={caixaBusca} className="order-last col-span-2 text-texto md:order-none md:col-span-1">
             <CampoBusca
               className="mx-auto max-w-[520px]"
               livros={livros}
@@ -133,8 +136,10 @@ export function Cabecalho({
                 <Link
                   href={l.href}
                   aria-current={l.atual ? "page" : undefined}
-                  className={`pressionavel inline-flex h-11 items-center rounded-m px-3 font-medium text-texto hover:bg-superficie ${
-                    l.atual ? "bg-superficie" : ""
+                  className={`pressionavel inline-flex h-11 items-center rounded-m px-3 font-medium ${
+                    comBusca
+                      ? "text-papel hover:bg-papel/10"
+                      : `text-texto hover:bg-superficie ${l.atual ? "bg-superficie" : ""}`
                   }`}
                 >
                   {l.rotulo}
@@ -142,14 +147,16 @@ export function Cabecalho({
               </li>
             ))}
           </ul>
-          <Sacola itens={itensNaSacola} aberta={sacolaAberta} onAbrir={onAbrirSacola} />
+          <Sacola itens={itensNaSacola} aberta={sacolaAberta} escuro={comBusca} onAbrir={onAbrirSacola} />
           <button
             ref={botaoMenu}
             type="button"
             aria-expanded={menuAberto}
             aria-controls={idMenu}
             onClick={() => setMenuAberto((a) => !a)}
-            className="pressionavel inline-flex h-11 w-11 items-center justify-center rounded-m text-texto hover:bg-superficie md:hidden"
+            className={`pressionavel inline-flex h-11 w-11 items-center justify-center rounded-m md:hidden ${
+              comBusca ? "text-papel hover:bg-papel/10" : "text-texto hover:bg-superficie"
+            }`}
           >
             {menuAberto ? <IconeFechar /> : <IconeMenu />}
             <span className="sr-only">{menuAberto ? "Fechar menu" : "Abrir menu"}</span>
@@ -167,7 +174,9 @@ export function Cabecalho({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8, transition: { duration: 0.15, ease: EASE_MARCA } }}
             transition={ABRIR}
-            className="absolute inset-x-0 top-full border-b border-borda bg-superficie shadow-2 md:hidden"
+            className={`absolute inset-x-0 top-full z-40 border-b shadow-2 md:hidden ${
+              comBusca ? "border-papel/15 bg-vinho text-papel" : "border-borda bg-superficie text-texto"
+            }`}
           >
             <nav aria-label="Menu principal">
               <ul className="px-4 py-2">
@@ -177,8 +186,10 @@ export function Cabecalho({
                       href={l.href}
                       aria-current={l.atual ? "page" : undefined}
                       onClick={() => setMenuAberto(false)}
-                      className={`flex h-12 items-center rounded-m px-3 text-lg font-medium text-texto hover:bg-superficie-2 ${
-                        l.atual ? "bg-superficie-2" : ""
+                      className={`flex h-12 items-center rounded-m px-3 text-lg font-medium ${
+                        comBusca
+                          ? "text-papel hover:bg-papel/10"
+                          : `text-texto hover:bg-superficie-2 ${l.atual ? "bg-superficie-2" : ""}`
                       }`}
                     >
                       {l.rotulo}
@@ -346,16 +357,18 @@ function useAutoEsconder({
 
 /**
  * Sacola com contador: o número novo sobe e o antigo sai por cima.
- * A bolinha cheia é cobre (acento): tinta sobre cobre dá só 4,27:1, então o fundo é
- * cobre-texto com número branco (6,37:1). Agora abre a gaveta da sacola.
+ * No cabeçalho vinho, o contador cheio é mostarda com texto vinho (7,3:1).
+ * No cabeçalho claro, é vinho com texto papel (13,6:1).
  */
 function Sacola({
   itens,
   aberta,
+  escuro = false,
   onAbrir,
 }: {
   itens: number;
   aberta: boolean;
+  escuro?: boolean;
   onAbrir?: (botao: HTMLElement | null) => void;
 }) {
   const botaoRef = useRef<HTMLButtonElement>(null);
@@ -370,7 +383,9 @@ function Sacola({
         aria-expanded={aberta}
         aria-label={itens === 0 ? "Abrir sacola (vazia)" : `Abrir sacola (${itens === 1 ? "1 livro" : `${itens} livros`})`}
         onClick={() => onAbrir?.(botaoRef.current)}
-        className="pressionavel inline-flex h-11 items-center gap-2 rounded-m px-3 font-medium text-texto hover:bg-superficie"
+        className={`pressionavel inline-flex h-11 items-center gap-2 rounded-m px-3 font-medium ${
+          escuro ? "text-papel hover:bg-papel/10" : "text-texto hover:bg-superficie"
+        }`}
       >
         <IconeSacola aria-hidden />
         <span aria-hidden className="hidden sm:inline">
@@ -378,8 +393,14 @@ function Sacola({
         </span>
         <span
           aria-hidden
-          className={`relative inline-flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-pilula px-1.5 text-[13px] font-semibold tabular-nums transition-colors duration-200 ease-marca ${
-            itens > 0 ? "bg-cobre-texto text-superficie" : "bg-superficie text-texto-2 ring-1 ring-borda"
+          className={`relative inline-flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-pilula px-1.5 text-[13px] font-medium tabular-nums transition-colors duration-200 ease-marca ${
+            itens > 0
+              ? escuro
+                ? "bg-mostarda text-vinho"
+                : "bg-vinho text-papel"
+              : escuro
+                ? "bg-papel/15 text-papel ring-1 ring-papel/30"
+                : "bg-superficie text-texto-2 ring-1 ring-borda"
           }`}
         >
           <AnimatePresence mode="popLayout" initial={false}>

@@ -5,13 +5,13 @@
 export type RespostaPronta = { atalho: string; texto: string };
 
 export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
-  { atalho: "oi", texto: "Oi, {nome}! Aqui é {atendente}, do sebolinhas. Já li a conversa e vou te ajudar." },
+  { atalho: "oi", texto: "Oi, {nome}! Aqui é {atendente}, do Seboreando. Já li a conversa e vou te ajudar." },
   { atalho: "troca", texto: "Sinto muito pelo problema. Vou te chamar no WhatsApp para combinar a troca ou a devolução do pedido {pedido}." },
   { atalho: "pix", texto: "O Pix aparece na tela de pagamento, com o QR Code e o código copia e cola. Assim que o pagamento for confirmado, o livro fica separado para você." },
   { atalho: "rastreio", texto: "O código de rastreio do pedido {pedido} é {rastreio}. Dá para acompanhar no site dos Correios." },
   { atalho: "atraso", texto: "Sinto muito pela demora, {nome}. Vou conferir o pedido {pedido} e te mando o código de rastreio assim que ele for postado." },
   { atalho: "estorno", texto: "Já pedi o estorno. O prazo para o dinheiro voltar depende da forma de pagamento. Qualquer dúvida, é só me chamar." },
-  { atalho: "venda", texto: "Que bom que você lembrou da gente! Hoje não compramos livros pelo site: os do sebolinhas saem do nosso acervo pessoal. Se quiser, me conta quais são e a gente conversa." },
+  { atalho: "venda", texto: "Que bom que você lembrou da gente! Hoje não compramos livros pelo site: os do Seboreando saem do nosso acervo pessoal. Se quiser, me conta quais são e a gente conversa." },
   { atalho: "foto", texto: "Claro! Vou tirar uma foto a mais do livro e te mando aqui." },
   { atalho: "reserva", texto: "Consigo segurar o livro para você até [prazo]. Depois disso ele volta para o acervo, combinado?" },
   { atalho: "tchau", texto: "Valeu pela conversa, {nome}! Qualquer coisa, é só chamar por aqui." },

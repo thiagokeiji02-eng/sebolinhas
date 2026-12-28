@@ -15,7 +15,7 @@ import { linkWhatsappLoja } from "@/lib/whatsapp";
 import { AtualizarPedido } from "./AtualizarPedido";
 
 export const metadata: Metadata = {
-  title: "Seu pedido · sebolinhas",
+  title: "Seu pedido · Seboreando",
   robots: { index: false, follow: false },
 };
 
@@ -45,7 +45,7 @@ export default function PaginaPedido(props: Props) {
 function Carregando() {
   return (
     <div aria-busy="true">
-      <h1 className="titulo text-[32px] leading-10">Seu pedido</h1>
+      <h1 className="text-[28px] leading-9 font-medium">Seu pedido</h1>
       <p className="mt-2 text-lg leading-7 text-texto-2">Conferindo o pagamento…</p>
       <div className="mt-8 h-40 rounded-g bg-superficie-2" />
     </div>
@@ -125,11 +125,11 @@ function NaoEncontrado({ codigo }: { codigo: string }) {
   // O código vem do endereço: só entra na mensagem se tiver o formato de um código de pedido.
   const talvez = limparCodigo(codigo);
   const mensagem = /^SB-\d{1,9}$/.test(talvez)
-    ? `Olá! Não consegui abrir o pedido ${talvez} no site do sebolinhas.`
-    : "Olá! Não consegui abrir meu pedido no site do sebolinhas.";
+    ? `Olá! Não consegui abrir o pedido ${talvez} no site do Seboreando.`
+    : "Olá! Não consegui abrir meu pedido no site do Seboreando.";
   return (
     <div>
-      <h1 className="titulo text-[32px] leading-10">Pedido não encontrado</h1>
+      <h1 className="text-[28px] leading-9 font-medium">Pedido não encontrado</h1>
       <p className="mt-3 text-lg leading-7 text-texto-2">
         O link pode estar incompleto. Abra o link inteiro do seu pedido, que também vai nos e-mails que mandamos sobre
         ele, ou fale com a gente, que conferimos para você.
@@ -158,7 +158,7 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
   const recusado = aberto && /^failed/.test(mp);
   const linkPagamento = aberto && !emAnalise ? pedido.checkoutUrl : null;
   // Sem o número configurado, o contato é o Instagram.
-  const mensagem = `Olá! Fiz o pedido ${pedido.codigo} no site do sebolinhas.`;
+  const mensagem = `Olá! Fiz o pedido ${pedido.codigo} no site do Seboreando.`;
   const canal = linkWhatsappLoja(mensagem) ? "WhatsApp" : "Instagram";
   const retirada = pedido.entrega === "retirada";
   const rastreio = formatarRastreio(pedido.rastreio);
@@ -295,7 +295,7 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
     <div>
       {pago && <LimparSacola ids={pedido.itens.map((i) => i.livroId)} />}
       <p className="text-sm font-medium text-texto-3 tabular-nums">Pedido {pedido.codigo}</p>
-      <h1 className="titulo mt-1 text-[32px] leading-10 md:text-[40px] md:leading-[48px]">{titulo}</h1>
+      <h1 className="mt-1 text-[28px] leading-9 font-medium md:text-[34px] md:leading-[42px]">{titulo}</h1>
       <p className={`mt-4 rounded-m px-4 py-3 text-base leading-6 ${corFaixa}`} role="status">
         {texto}
       </p>
@@ -340,7 +340,7 @@ function Pedido({ pedido }: { pedido: PedidoPublico }) {
       </div>
 
       <section aria-labelledby="resumo" className="mt-10 rounded-g border border-borda bg-superficie p-5">
-        <h2 id="resumo" className="titulo text-[22px] leading-7">
+        <h2 id="resumo" className="text-[20px] leading-7 font-medium">
           Resumo
         </h2>
         <ul data-sac-livre className="mt-3 divide-y divide-borda">

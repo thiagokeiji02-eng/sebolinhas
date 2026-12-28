@@ -254,7 +254,7 @@ function CartaoGenero({ genero: g }: { genero: ItemGenero }) {
   const conteudo = (
     <>
       <PilhaCapas capas={g.capas} tamanhos="(min-width: 1024px) 110px, (min-width: 768px) 100px, 70px" />
-      <span className="titulo mt-3 block text-lg leading-6 text-texto lg:mt-4 lg:text-xl lg:leading-7">{g.nome}</span>
+      <span className="mt-3 block text-lg leading-6 font-medium text-texto lg:mt-4 lg:text-xl lg:leading-7">{g.nome}</span>
       <span className="mt-1 hidden text-sm text-texto-2 md:block">{g.texto}</span>
       {g.total > 0 ? (
         <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-semibold text-verde-acao tabular-nums md:pt-3">
@@ -301,7 +301,7 @@ function CartaoIdade({ faixa, fase }: { faixa: ItemIdade; fase: 0 | 1 | 2 | 3 })
       </span>
 
       <span className="flex min-w-0 flex-1 flex-col lg:mt-4">
-        <span className="titulo text-xl leading-7">{faixa.nome}</span>
+        <span className="text-xl leading-7 font-medium">{faixa.nome}</span>
         <span className="text-sm text-texto-3 tabular-nums lg:mt-0.5">{faixa.faixa}</span>
         <span className="mt-1 hidden text-sm text-texto-2 lg:block">{faixa.texto}</span>
       </span>

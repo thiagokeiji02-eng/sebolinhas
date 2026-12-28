@@ -1,12 +1,12 @@
 /*
   Chat de atendimento do site (SAC). Tudo com o prefixo .sac- para não vazar.
-  Tokens vêm do :root de globals.css (verde-acao, tinta, gelo…). Sem emoji.
+  Tokens vêm do :root de globals.css (vinho, papel, linho…). Sem emoji.
 */
 
 .sac {
   --sac-curva: var(--ease-marca);
-  --sac-fonte: var(--font-dm-sans), system-ui, sans-serif;
-  --sac-titulo: var(--font-fraunces), Georgia, serif;
+  --sac-fonte: var(--font-hanken), system-ui, sans-serif;
+  --sac-titulo: var(--font-hanken), system-ui, sans-serif;
   --sac-desvio: 0px;
   font-family: var(--sac-fonte);
   color: var(--tinta);
@@ -153,11 +153,13 @@
   width: 40px;
   height: 40px;
   border-radius: var(--raio-pilula);
-  background: var(--verde-suave);
+  overflow: hidden;
 }
+.sac-topo__simbolo img,
 .sac-topo__simbolo svg {
-  width: auto;
-  height: 26px;
+  width: 40px;
+  height: 40px;
+  display: block;
 }
 .sac-topo__texto {
   flex: 1;
@@ -165,8 +167,7 @@
 }
 .sac-topo__titulo {
   margin: 0;
-  font: 500 18px/24px var(--sac-titulo);
-  font-variation-settings: "SOFT" 100;
+  font: 500 17px/22px var(--sac-titulo);
 }
 .sac-topo__estado {
   display: flex;
@@ -183,7 +184,7 @@
   height: 8px;
   flex-shrink: 0;
   border-radius: var(--raio-pilula);
-  background: var(--verde-cebolinha);
+  background: var(--sucesso);
 }
 .sac-topo__estado[data-fora]::before {
   background: var(--aviso, var(--color-aviso));

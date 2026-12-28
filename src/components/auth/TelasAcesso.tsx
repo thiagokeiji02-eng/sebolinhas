@@ -77,7 +77,7 @@ function Cartao({ titulo, texto, children }: { titulo: string; texto: ReactNode;
       <section className="entrar-cartao" aria-labelledby={idTitulo}>
         <div className="entrar-topo">
           <div className="entrar-logo">
-            <Logo className="text-[28px]" />
+            <Logo versao="cor" pequeno className="h-9" />
           </div>
           <h1 id={idTitulo} className="entrar-titulo text-balance">
             {titulo}

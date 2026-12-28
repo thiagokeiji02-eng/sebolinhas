@@ -72,7 +72,7 @@ export function AcervoTela() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "acervo-sebolinhas.csv";
+    a.download = "acervo-seboreando.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();

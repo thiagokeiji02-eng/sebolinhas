@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Hanken_Grotesk, Square_Peg } from "next/font/google";
 import "./globals.css";
 import { AtendimentoSite } from "@/components/sac/AtendimentoSite";
 
-// Fraunces: títulos, título do livro, slogan, citações e o logo provisório.
-// Variável, com os eixos SOFT (usado em 100) e opsz (tamanho óptico automático).
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Square Peg: títulos grandes e em minúsculas no site (nunca em texto corrido nem no Dashboard).
+const squarePeg = Square_Peg({
+  weight: "400",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "opsz"],
+  variable: "--font-square-peg",
+  display: "swap",
 });
 
-// DM Sans: todo o resto da interface (400 texto, 500 rótulos, 600 botões e preços).
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+// Hanken Grotesk: todo o resto da interface (preço, estado, botões, filtros e formulários).
+const hankenGrotesk = Hanken_Grotesk({
+  weight: ["300", "400", "500"],
   subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "sebolinhas",
+  title: "Seboreando",
   description:
-    "sebolinhas, onde a realidade e a imaginação se encontram. Livros do meu acervo pessoal, com o estado de cada exemplar descrito, preço justo e entrega em casa.",
+    "O Seboreando é um sebo online de livros usados do nosso acervo pessoal, com o estado de cada exemplar descrito, preço justo e entrega em casa.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${hankenGrotesk.variable} ${squarePeg.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {children}
         {/* Chat de atendimento (SAC). Some sozinho no /dashboard e com a ficha de um livro aberta. */}

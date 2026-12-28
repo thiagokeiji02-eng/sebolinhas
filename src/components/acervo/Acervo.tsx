@@ -258,7 +258,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   return (
     <div ref={raiz}>
       <div className="mx-auto w-full max-w-[1400px] px-4 pt-8 md:px-8 md:pt-12 lg:px-12">
-        <h1 className="titulo text-[32px] leading-10 md:text-[40px] md:leading-[48px]">Acervo completo</h1>
+        <h1 className="titulo text-[48px] leading-[0.98] md:text-[60px]">acervo completo</h1>
         <p className="mt-2 max-w-[640px] text-lg leading-7 text-texto-2 tabular-nums">
           {livros.length} livros usados, cada um com o estado do exemplar informado. Use a busca ou os filtros para
           achar o seu.
