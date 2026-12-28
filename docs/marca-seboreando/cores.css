@@ -1,0 +1,8 @@
+/* Paleta aprovada do Seboreando (28/12/2026): tom T2 + combinação M4. */
+:root {
+  --vinho: #4c1b17; /* base: fundos grandes e todos os textos */
+  --papel: #fbfaf7; /* fundo das páginas de leitura e texto sobre o vinho */
+  --linho: #e9e4da; /* separa uma seção da outra */
+  --mostarda: #e3b23c; /* xícara, botões e destaques sobre o vinho; blocos cheios com texto em vinho */
+  --ocre: #8f6200; /* a caneta: círculos e xícara em fundo claro */
+}

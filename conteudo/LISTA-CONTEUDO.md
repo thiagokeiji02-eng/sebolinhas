@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — sebolinhas
 
-Última atualização: **27/12/2026**, por **Claude Code (nuvem)**.
+Última atualização: **28/12/2026**, por **Claude Code (nuvem)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -280,3 +280,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 27/12/2026 | Claude Code (nuvem) | Conferência das estantes por 9 fotos do Thiago: 109 livros cadastrados, 31 exemplares a cadastrar, 5 não identificados. Lista e SQL das editoras (58) e dos títulos/autores (10) em `conteudo/acervo/2026-12-27_conferencia-fotos/`. **SQL ainda não rodado.** Atenção antes de usar em post: `L093` parece ser *O Capitão de Longo Curso* (não *Capitães da Areia*, afeta `ID-25`), e dos Harry Potter as fotos mostram os volumes 1, 5, 6 e 7 (não 1 a 4, afeta `ID-20`). |
 | 27/12/2026 | Claude Code (nuvem) | HQs, lote 1 (20 fotos do Thiago; ainda vêm mais): 90 HQs lidas e prontas para cadastrar, `HQ001` a `HQ090`. Planilha e SQL em `conteudo/acervo/2026-12-27_hqs/`. **SQL ainda não rodado**; estado e preço dependem do Thiago. Não usar em post antes de entrarem no acervo. |
 | 27/12/2026 | Claude Code (nuvem) | HQs, lote 2 (8 fotos novas; outras 6 eram repetidas): mais 29 HQs prontas para cadastrar, entre `HQ091` e `HQ123`, sendo 25 da série X-Men 2099 (faltam os nº 2, 3, 10 e 11). Total: 119. **SQL ainda não rodado**; estado e preço dependem do Thiago. |
+| 28/12/2026 | Claude Code (nuvem) | **Marca nova aprovada pelo Thiago: Seboreando.** Guia, logos, cores, letras e exemplos de post em `docs/marca-seboreando/`. As peças já prontas ainda levam a marca antiga; antes de criar ou publicar uma peça, confirme com o Thiago qual marca usar. |
