@@ -61,6 +61,7 @@ sentimento de cada livro (hoje não existe), então pedem uma proposta própria.
 ## O Thiago precisa decidir
 
 1. Aprovar esta proposta (tudo, ou só a Etapa 1).
-2. O endereço do site e o @ do Instagram novos.
+2. O @ do Instagram novo. (O domínio `seboreando.com.br` já está registrado no Registro.br, informado pelo Thiago em
+   28/12/2026; falta ligá-lo ao projeto na Vercel e atualizar `SITE_URL` quando a troca for publicada.)
 3. Se o Dashboard muda junto ou depois.
 4. O que fazer com as peças prontas que levam a marca antiga e ainda não foram publicadas, como o Reel da Marian Keyes.
