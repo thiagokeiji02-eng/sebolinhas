@@ -35,3 +35,7 @@ O Thiago achou que a versão 1 tinha pouca profundidade, textura e sombra, e man
     ffmpeg -framerate 12 -i quadros-v2/%04d.jpg -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p v2.mp4
 
 Nesta nuvem, cada quadro levou cerca de 10 segundos.
+
+## Versão 3: sem moldura (28/12/2026) — é a versão atual
+
+O Thiago **não gostou da moldura de papel** da versão 2: não usar moldura em volta da cena. Em `cena-v3.js` a cena vai até as bordas e a profundidade vem do cenário: céu em ondas de papel, nuvens penduradas em alturas diferentes, duas fileiras de prédios, árvores, ônibus e cinco canteiros que passam mais depressa quanto mais perto. A luz, o relevo do papel e a sombra são os da versão 2. Mesmos comandos, com `cena-v3.js`.
