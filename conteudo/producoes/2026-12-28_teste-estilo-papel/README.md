@@ -19,3 +19,19 @@ Cena de 12 s, 1080×1920, sem som: a leitora não vê o ponto passar, anoitece, 
     ffmpeg -framerate 12 -i quadros-a/%04d.jpg -r 24 -c:v libx264 -crf 19 -pix_fmt yuv420p A.mp4
 
 Para a versão B: `node render.cjs quadros-b 0 24 0-12` e `-framerate 24`. Nesta nuvem, cada quadro levou cerca de 2 segundos.
+
+## Versão 2: caixa de luz em camadas (28/12/2026)
+
+O Thiago achou que a versão 1 tinha pouca profundidade, textura e sombra, e mandou cinco referências (as imagens dele não entram no repositório). O que mudou em `cena-v2.js`:
+
+- **Profundidade:** quatro molduras de papel, uma dentro da outra, do papel claro ao vinho, com a luz saindo do fundo. A câmera anda de leve de um lado para o outro e o que está longe do ônibus desfoca um pouco.
+- **Textura:** relevo de polpa e fibra no papel, sem linhas desenhadas; folhas com dobra no meio.
+- **Sombra:** 16 luzes somadas por quadro (metade direta, metade difusa), por isso a sombra é larga e macia.
+- **Corte limpo**, sem borda rasgada.
+- 12,5 s, sem som. Só a versão stop motion (12 poses por segundo).
+
+    npx esbuild cena-v2.js --bundle --format=iife --outfile=pacote2.js
+    PAC=pacote2.js ABAS=2 node render.cjs quadros-v2 1 12 0-12.5
+    ffmpeg -framerate 12 -i quadros-v2/%04d.jpg -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p v2.mp4
+
+Nesta nuvem, cada quadro levou cerca de 10 segundos.
