@@ -1,7 +1,7 @@
 # Proposta: trocar "sebolinhas" por "Seboreando" no site, no Dashboard e nas redes
 
-**Estado: aguardando a aprovação do Thiago.** Escrita em 28/12/2026 por Claude Code (nuvem). Nenhum código foi
-alterado. A marca em si já está aprovada: veja `docs/marca-seboreando/README.md`.
+**Estado: Etapa 1 aprovada pelo Thiago, com o Dashboard junto, e entregue ao Antigravity.** A Etapa 2 não está aprovada.
+Escrita em 28/12/2026 por Claude Code (nuvem). Nenhum código foi alterado ainda. A marca em si já está aprovada: veja `docs/marca-seboreando/README.md`.
 
 ## O que muda para quem visita
 
@@ -34,6 +34,19 @@ Dá para publicar em duas etapas. **Sugestão: fazer a 1 inteira e só depois a 
 | Link do Instagram | `Secoes.tsx`, `SacolaGaveta.tsx`, `fila.ts` e `intencoes.ts` (só quando o perfil novo existir) |
 | Regras | `AGENTS.md` (nome, "UI e marca" e Regra 10) e modelos de `conteudo/` |
 
+A abertura em vinho e o convite "procurando um livro? conta pra gente." entram na Etapa 1: trocam texto e visual de
+seções que já existem, com a mesma função.
+
+**Arquivos que faltavam na tabela** (conferidos no código por Claude Code (PC Thiago); também são da Etapa 1):
+
+| Arquivo | O que a pessoa vê |
+|---|---|
+| `src/lib/pagamento/mercadoPago.ts` | Só o texto de `description` ("Pedido ... · sebolinhas") |
+| `src/components/auth/FormularioEntrar.tsx` e `FormularioRedefinir.tsx` | Textos e o exemplo `voce@sebolinhas.com.br` |
+| `src/app/dashboard/clientes/page.tsx` | Descrição da página |
+| `src/components/dashboard/AcervoTela.tsx` e `conteudo/ConteudoTela.tsx` | Nome dos arquivos exportados (`.csv` e `.ics`) |
+| `src/components/dashboard/conteudo/google.ts` | Só o texto "Painel sebolinhas · Conteúdo" |
+
 **Etapa 2. Seções novas:** "Avisos de quem já leu" e "hoje eu quero...". Precisam de um lugar para guardar o aviso e o
 sentimento de cada livro (hoje não existe), então pedem uma proposta própria.
 
@@ -45,6 +58,10 @@ sentimento de cada livro (hoje não existe), então pedem uma proposta própria.
   avisos já vistos). Trocar esvazia a sacola e o histórico de quem já usa o site.
 - **`sebolinhasId` e `UID:...@sebolinhas`** em `src/components/dashboard/conteudo/google.ts`. Trocar duplica as
   postagens no Google Agenda.
+- **Outros códigos internos:** `sebolinhasFicha` (`useFicha.ts`), `PRODID:-//sebolinhas//` (`google.ts`), as chaves
+  `X-Idempotency-Key` `sebolinhas-...` (`mercadoPago.ts`; trocar pode repetir uma cobrança ou um cancelamento), os canais
+  `sebolinhas-sac...` (`canal.ts`, `ContadorAtendimento.tsx`), os canais `sebolinhas:...` do Supabase e o `User-Agent` e o
+  contato `.invalid` em `melhorEnvio.ts`.
 - **`https://sebolinhas.invalid`** em `src/lib/supabase/config.ts` (endereço interno).
 - **Migrações antigas** em `supabase/migrations/`, nome do repositório, da branch e do projeto na Vercel. Mudar endereço ou
   branch mexe com a publicação; se um dia for feito, é tarefa separada.
@@ -60,8 +77,8 @@ sentimento de cada livro (hoje não existe), então pedem uma proposta própria.
 
 ## O Thiago precisa decidir
 
-1. Aprovar esta proposta (tudo, ou só a Etapa 1).
+1. ~~Aprovar esta proposta (tudo, ou só a Etapa 1).~~ **Etapa 1 aprovada.**
 2. O @ do Instagram novo. (O domínio `seboreando.com.br` já está registrado no Registro.br, informado pelo Thiago em
    28/12/2026; falta ligá-lo ao projeto na Vercel e atualizar `SITE_URL` quando a troca for publicada.)
-3. Se o Dashboard muda junto ou depois.
+3. ~~Se o Dashboard muda junto ou depois.~~ **Muda junto.**
 4. O que fazer com as peças prontas que levam a marca antiga e ainda não foram publicadas, como o Reel da Marian Keyes.
