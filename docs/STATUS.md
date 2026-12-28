@@ -9,6 +9,7 @@
 
 - `[x]` **Marca aprovada pelo Thiago (28/12/2026, por Claude Code (nuvem)):** a loja "sebolinhas" passa a se chamar **Seboreando** (*de sebo* + *saborear*; não é "Saboreando"). Logo "Bilhete" (letra manuscrita fina, a última letra é a marca da xícara), vinho-terra `#4C1B17` como base, papel, linho, mostarda e ocre; Square Peg nos títulos e Hanken Grotesk no resto. Guia, logos, favicon, fontes, prévias, protótipo e gerador em `docs/marca-seboreando/` (**comece pelo `README.md`**).
 - `[ ]` **Troca no site, no Dashboard e nas redes: aguardando a aprovação do Thiago.** Proposta em `docs/proposta-troca-de-marca.md`. **Nenhum código foi alterado; o site no ar continua com a marca antiga.** Não use "localizar e substituir": as chaves `sebolinhas:...` do navegador e os códigos do Google Agenda não podem mudar (lista na proposta).
+- `[~]` **Refino do símbolo (o "S") (27/12/2026, em andamento por Claude Code (PC Thiago), a pedido do Thiago):** hoje o S é a letra "s" da fonte Square Peg ampliada; ele quer pequenas alterações que deem identidade própria. Arquivos: só `docs/marca-seboreando/`. **Antes de aplicar o logo no site, espere a escolha dele.**
 - **Decisões do Thiago que faltam:** aprovar a proposta (tudo ou só a Etapa 1); @ do Instagram (o domínio `seboreando.com.br` já está registrado, informado por ele em 28/12; falta ligar na Vercel); se o Dashboard muda junto; o que fazer com peças prontas que levam a marca antiga (ex.: Reel da Marian Keyes).
 - Depois da aprovação, atualizar também o nome, a seção "UI e marca" e a Regra 10 no `AGENTS.md`.
 
