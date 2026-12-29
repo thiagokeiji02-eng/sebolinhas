@@ -13,4 +13,4 @@ Feito por Claude Code (nuvem), a partir da planilha online de preços.
 - **Proteções:** não toca em livro vendido, reservado ou de pedido. Rodar de novo não muda nada. Testado num banco local.
 - **Harry Potter:** edição de capa branca, R$ 40 cada (decisão do usuário em 29/12). Vale também para os volumes 5, 6 e 7, que ainda faltam cadastrar (falta o estado). Falta confirmar se os volumes 2, 3 e 4 são da mesma edição.
 - **Crepúsculo:** a pesquisa de 21/12 tinha só a faixa do conjunto (R$ 420 a R$ 480); o avulso nunca foi definido. A loja soma os volumes e não tem preço de conjunto, por isso R$ 90 cada, **aprovado pelo usuário em 29/12, por enquanto**. **Se vender um volume, rever o preço dos outros.**
-- **Continuam a R$ 2,00 no site:** `L074`, `L076`, `L087`, `L091` e `L092`, sem preço; e `L016`, para apagar no Dashboard.
+- **Continuam a R$ 2,00 no site:** `L074`, `L076`, `L087`, `L091` e `L092`, até o usuário confirmar o preço. `L016` (A Hospedeira) foi excluída no Dashboard em 29/12.
