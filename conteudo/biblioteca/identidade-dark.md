@@ -74,6 +74,7 @@ Regra 10 do `AGENTS.md`. Vale para todo vídeo do **Seboreando**, em qualquer ag
 - **Palavras recortadas em papel**, com a letra fina da marca (Square Peg), descendo uma a uma. Sempre sobre fundo livre: vinho no céu claro, papel no céu escuro.
 
 **O que não fazer (decisões do Thiago)**
+- Sombra afastada atrás das frases em fundo claro: ela tem quase a cor da letra e atrapalha a leitura (29/12/2026). Em fundo claro, as palavras ficam rentes ao papel, com sombra curta. A sombra larga continua nas outras peças e nas frases claras sobre fundo escuro.
 - Moldura de papel em volta da cena.
 - Tom de pêssego, cena toda colorida ou infantil demais, letra grossa ou de época.
 - Imagem de IA nas cenas. A capa provisória por IA (seção 5) só pode aparecer no fechamento.

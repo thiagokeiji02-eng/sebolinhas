@@ -81,7 +81,9 @@ const palavra=(txt,fs,cor)=>{const g=new THREE.Group(),k=fs/1000;let w=0;for(con
 const perfil=(gs)=>{const o={};gs.forEach(g=>g.children.forEach(e=>{const p=e.geometry.attributes.position;if(e.geometry.type!='ExtrudeGeometry')return;for(let i=0;i<p.count;i++){const b=Math.round((p.getX(i)+g.position.x)/.12),y=p.getY(i);for(let q=b-1;q<=b+1;q++){const v=o[q]??=[9,-9];v[0]=Math.min(v[0],y);v[1]=Math.max(v[1],y)}}}));return o};
 const frase=(linhas,{y=5,fs=2,lh=.6,cor=C.papel,z=-.92,x=0,rot=-.025,fios=true,pai=cena,max=9,folga=.1}={})=>{const G0=G(pai,x,y,z);G0.rotation.z=rot;let Y=0,ant=null;linhas.forEach((l,n)=>{const t=(l.t||l).split(' ');let f=l.fs||fs,gs,tot;for(let v=0;v<2;v++){gs=t.map(p=>palavra(p,f,l.cor||cor));tot=gs.reduce((a,g)=>a+g.userData.w,0)+.25*f*(t.length-1);if(tot<=max)break;f*=max/tot}
  let X=-tot/2+(l.x||0);gs.forEach(g=>{g.position.x=X+g.userData.w/2;X+=g.userData.w+.25*f});const pf=perfil(gs);if(ant){Y-=lh*f;for(const b in pf)if(ant[b])Y=Math.min(Y,ant[b][0]-pf[b][1]-folga)}
- gs.forEach((g,i)=>{g.position.y=Y;g.position.z=(i%2)*.05;if(fios&&n==0)g.add(fio(g.userData.tx,g.userData.ty-.05));G0.add(g)});ant={...(ant||{})};for(const b in pf)ant[b]=[pf[b][0]+Y,0]});return G0};
+ gs.forEach((g,i)=>{g.position.y=Y;g.position.z=z<-1?0:(i%2)*.05;if(fios&&n==0)g.add(fio(g.userData.tx,g.userData.ty-.05));G0.add(g)});ant={...(ant||{})};for(const b in pf)ant[b]=[pf[b][0]+Y,0]});return G0};
+// em fundo claro as palavras ficam rentes a parede: sombra curta, para nao atrapalhar a leitura
+const RENTE=-1.165;
 // texto pequeno impresso (Hanken)
 const letra=(ls,w,h,fs,cor,{z=.112,x=0,y=0,pai,peso=400,al='center',fonte='Hank',lh=1.32}={})=>{const c=document.createElement('canvas'),q=180;c.width=w*q;c.height=h*q;const g=c.getContext('2d');g.fillStyle=cor;g.font=`${peso} ${fs*q}px ${fonte}`;g.textAlign=al;g.textBaseline='middle';ls.forEach((l,i)=>{const a=[l,al=='left'?4:c.width/2,c.height/2+(i-(ls.length-1)/2)*fs*q*lh];g.fillText(...a);if(fonte=='Peg'){g.strokeStyle=cor;g.lineWidth=.016*q;g.strokeText(...a)}});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,transparent:true}));m.position.set(x,y,z);m.receiveShadow=true;pai.add(m);return m};
 const onda=(y,h,cor,z,passo,amp,x0=-8)=>cena.add(peca(F(s=>{s.moveTo(x0,y);for(let X=x0;X<9;X+=passo)s.quadraticCurveTo(X+passo/2,y+amp*rr(1.4,2.2),X+passo,y);s.lineTo(10,y-h);s.lineTo(x0,y-h);s.closePath()}),cor,{z,irr:.004}));
@@ -167,7 +169,7 @@ L[2]=()=>{parede('#4a1c18',C.noite,'#1f0a08');
  const ga=G(cena,2.7,-5.05,2.75);P(ga,fecha(['M',-1.5,-.5],['C',-1.5,.75,.9,.95,1.25,-.1],['C',1.4,-.5,.9,-.6,0,-.6]),C.areia);P(ga,galho([[1.1,-.35],[.3,-.62],[-.6,-.5]],.17,.12),'#B8A488',{z:.15});const cg=G(ga,-1.05,-.02,.2);P(cg,fecha(['M',-.58,.1],['L',-.52,.78],['L',-.15,.5],['L',.15,.5],['L',.52,.78],['L',.58,.1],['C',.55,-.6,-.55,-.6,-.58,.1]),'#D9C8AF');[-1,1].forEach(k=>P(cg,fecha(['M',-.13,.04],['Q',0,-.1,.13,.04],['Q',0,-.03,-.13,.04]),C.cabelo,{z:.12,e:.012,irr:0},k*.23,.08));P(cg,circ(.055),C.tijolo,{z:.12,e:.02,irr:0},0,-.08);
  return luz(.56,.3,'#E6DACE','#D8CDC6','#3a2c2b','#E3A84C',1.5,[3.9,-1.3,3.1])};
 L[3]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
- frase(['vai chorar',{t:'e dizer que é rinite.',fs:2}],{y:4.35,fs:2.8,cor:C.vinho});
+ frase(['vai chorar',{t:'e dizer que é rinite.',fs:2}],{y:4.35,fs:2.8,cor:C.vinho,z:RENTE});
  onda(-2.0,9,'#D3C3AB',-.5,4.1,.5);
  boneco(cena,0,-2.55,.6,1.2,{pele:PELE[1][0],sombra:PELE[1][1],cabelo:C.cabelo,pent:'cachos',roupa:C.mostarda,gola:C.papel,olho:'fechado',boca:'triste',sr:-.35,sy:.42,nariz:'#C4523F',rosto:'#B5563F',bracos:[[-1.08,-.5,-1.2,1.05,.5],[1.08,-.5,-1.94,-1.05,.5]]});
  // lagrimas
@@ -179,7 +181,7 @@ L[3]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  [[-3.55,-5.1,.55],[-2.65,-5.25,.42],[-3.15,-4.45,.45],[2.0,-5.35,.36]].forEach(([x,y,r],i)=>{const n=9,f=(k)=>F(s=>{for(let a=0;a<n;a++){const q=a/n*6.283+k,m=r*k*rr(.82,1.12);s[a?'lineTo':'moveTo'](Math.cos(q)*m,Math.sin(q)*m)}s.closePath()});P(cena,f(1),'#FFFDF6',{z:2.3+i*.05},x,y);P(cena,f(.62),C.papel,{z:2.42+i*.05},x+.05,y+.04);P(cena,f(.3),C.linho,{z:2.54+i*.05},x-.04,y)});
  return luz(.72,.33)};
 L[4]=()=>{parede('#EBC052',C.mostarda,'#c4952a');
- frase(['vai brigar',{t:'com personagem.',fs:2.3}],{y:4.35,fs:2.8,cor:C.vinho});
+ frase(['vai brigar',{t:'com personagem.',fs:2.3}],{y:4.35,fs:2.8,cor:C.vinho,z:RENTE});
  onda(-3.2,9,'#CF9C2E',-.5,4.4,.45);
  boneco(cena,-2.55,-3.3,.7,1.08,{pele:PELE[2][0],sombra:PELE[2][1],cabelo:'#7A3B24',pent:'curto',barba:0,roupa:C.vinhoM,gola:C.papel,olho:'aberto',or:.23,px:.4,py:-.1,sr:.5,sy:.3,boca:'grito',rosto:'#CF6A50',inc:-.08,dedo:1,bracos:[[-1.08,-.5,-1.35,.5,.5],[1.1,-.5,-.35,.75,.6]]});
  mesa(-5.15,C.barro,'#A58A76',1.5);
@@ -198,7 +200,7 @@ L[5]=(svg)=>{parede('#5A221D',C.vinho,'#3a1512');
  letra(['de sebo + saborear'],8,.8,.46,C.linho,{pai:cena,y:-5.55,z:-1.15});
  return luz(.8,.36)};
 L[6]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
- frase(['livros usados,',{t:'com aviso de quem já leu.',fs:1.7}],{y:5.0,fs:2.3,cor:C.vinho});
+ frase(['livros usados,',{t:'com aviso de quem já leu.',fs:1.7}],{y:5.0,fs:2.3,cor:C.vinho,z:RENTE});
  const prat=y=>{cena.add(peca(ret(17,.36,.03,0,y),C.barro,{z:-1.15,e:.95}))};cena.add(peca(ret(17,9,.02,0,-5.2),'#A58A76',{z:-1.18,e:.08}));prat(-.7);prat(-5.0);
  const capa=(x,y,w,h,cor,tit,aut,cc,des)=>{const g=G(cena,x,y+h/2+.18,-.75);P(g,ret(w,h,.04,.07,-.0),C.papel,{z:-.12,e:.1});P(g,ret(w,h,.05),cor,{z:0});letra(tit,w-.1,.85,tit[0].length>12?.2:.27,cc,{pai:g,y:h/2-.5,peso:500,lh:1.12});letra([aut],w-.2,.3,.19,cor=='#D9A24A'?C.noite:cc,{peso:500,pai:g,y:-h/2+.24});des(g);return g};
  const nota=(x,y,ls,rot,w=3.15,h=1.72)=>{const g=G(cena,x,y,-.08);g.rotation.z=rot;P(g,ret(w,h,.03),'#FFFDF6',{irr:.003});const c=colchete(.085);c.position.set(0,h/2-.13,.12);g.add(c);letra(ls,w-.1,h-.2,.56,C.vinho,{pai:g,y:-.07,fonte:'Peg',lh:.8});return g};
