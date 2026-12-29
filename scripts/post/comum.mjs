@@ -10,7 +10,7 @@ export const CAPAS = path.join(CONTEUDO, "biblioteca", "capas");
 export const MODELO_CARROSSEL = path.join(CONTEUDO, "modelos", "carrossel");
 export const FLUXO = "instagram-v1";
 export const LIMITE_PALAVRAS = 25;
-export const TOTAL_HASHTAGS = 5;
+export const TOTAL_HASHTAGS = 3;
 
 // Etapas do Dashboard (src/data/conteudo.ts) e o que cada uma pede neste fluxo.
 export const ETAPAS = {

@@ -33,9 +33,11 @@ Quer garantir? Acesse o acervo pelo link da bio ou comente "QUERO" que enviamos 
 
 ---
 
-## 4. Hashtags (máximo 5 a 7, foco em busca)
+## 4. Hashtags (exatamente 3, específicas)
 
-`#Seboreando #seboonline #livrosusados #dicasdeleitura #<genero>`
+`#SeboOnline #LivrosUsados #<genero ou comunidade>`
+
+Hashtag ajuda na busca, não aumenta a entrega: título, autor, gênero e "sebo online" também vão escritos na legenda.
 
 ---
 

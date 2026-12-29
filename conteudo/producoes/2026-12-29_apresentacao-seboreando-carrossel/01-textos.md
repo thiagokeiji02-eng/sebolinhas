@@ -1,6 +1,6 @@
 # Apresentação do Seboreando: "não siga este perfil."
 
-Carrossel de 7 lâminas, 1080 × 1350 (4:5). Imagens em `laminas/`. **Estado: aguardando a aprovação do Thiago (29/12/2026).**
+Carrossel de 7 lâminas, 1080 × 1350 (4:5). Imagens em `laminas/`. **Estado: aprovado pelo Thiago para 29/12/2026, às 19h.** Publicação manual por ele.
 
 ## Legenda (pronta para colar)
 
@@ -19,7 +19,7 @@ Um sebo online de livros usados, guardados há mais de 15 anos e escolhidos um a
 
 Agora é com você: qual livro já fez você passar vergonha em público? 👇
 
-#Seboreando #SeboOnline #LivrosUsados #Leitura #BookstagramBrasil
+#SeboOnline #LivrosUsados #BookstagramBrasil
 ```
 
 ## Perfil

@@ -42,7 +42,9 @@ Ao terminar: `npm run post:conferir -- <pasta>`. Se passar, ele avança a etapa 
   - corpo curto;
   - **emoji permitido**, de 2 a 4, com moderação;
   - CTA "comente QUERO" (ou a palavra do post) e link da bio;
-  - **exatamente 5 hashtags**, sempre com `#Seboreando`.
+  - **exatamente 3 hashtags**, específicas do assunto (ex.: `#SeboOnline #LivrosUsados` + gênero ou comunidade).
+    Nada genérico, como `#leitura`, nem o nome da marca, que já está no perfil;
+  - palavras de busca escritas no texto: título, autor, gênero, "sebo online", "livros usados".
 - **Destaque de novidade:** use o selo cobre "Chegou agora" só se o livro entrou nos últimos 15 dias.
 
 ## Regras de imagem (para os prompts do Gemini)
