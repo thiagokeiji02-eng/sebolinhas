@@ -1,8 +1,14 @@
 # Preços aprovados em 29/12/2026
 
-`precos.sql` muda preço, estado e conservação de **112 livros** aprovados pelo usuário na planilha online (soma R$ 2.888). Feito por Claude Code (nuvem).
+Feito por Claude Code (nuvem), a partir da planilha online de preços.
 
-- **Situação:** `[ ]` ainda **não foi rodado** no Supabase (este ambiente não tem acesso ao banco).
-- **Como rodar:** Supabase → SQL Editor → colar o arquivo inteiro → Run. O resultado mostra uma linha por livro; os que não mudaram aparecem primeiro. O esperado é `total_atualizado` = 112.
+| Arquivo | O que faz | Situação |
+|---|---|---|
+| `1-precos-116-livros.sql` | Preço, estado e conservação de **116 livros aprovados** (soma R$ 3.048), com os Harry Potter `L083` a `L086` a R$ 40 cada | `[ ]` aprovado, falta rodar |
+| `2-crepusculo.sql` | Crepúsculo `L028` a `L032` a R$ 90 cada (soma R$ 450) | `[~]` **sugestão**, só rodar se o usuário aprovar |
+
+- **Como rodar:** Supabase → SQL Editor → colar o arquivo inteiro → Run. O resultado mostra uma linha por livro; os que não mudaram aparecem primeiro. O `total_atualizado` esperado é 116 no primeiro e 5 no segundo.
 - **Proteções:** não toca em livro vendido, reservado ou de pedido. Rodar de novo não muda nada. Testado num banco local.
-- **Ficaram de fora:** Harry Potter (`L083` a `L086`), para o usuário rever; box Crepúsculo (`L028` a `L032`), `L074`, `L076`, `L087`, `L091` e `L092`, sem preço; e `L016`, para apagar no Dashboard. **Esses 15 continuam a R$ 2,00 no site.**
+- **Harry Potter:** edição de capa branca, R$ 40 cada (decisão do usuário em 29/12). Vale também para os volumes 5, 6 e 7, que ainda faltam cadastrar (falta o estado). Falta confirmar se os volumes 2, 3 e 4 são da mesma edição.
+- **Crepúsculo:** a pesquisa de 21/12 tinha só a faixa do conjunto (R$ 420 a R$ 480); o avulso nunca foi definido. A loja soma os volumes e não tem preço de conjunto, por isso R$ 90 cada.
+- **Continuam a R$ 2,00 no site:** `L074`, `L076`, `L087`, `L091` e `L092`, sem preço; e `L016`, para apagar no Dashboard.

@@ -1,5 +1,5 @@
--- Preços e estado aprovados na planilha em 29/12/2026: 112 livros.
--- Os Harry Potter (L083 a L086) ficaram de fora, para rever.
+-- Preços e estado aprovados na planilha em 29/12/2026: 116 livros, com os Harry Potter a R$ 40 cada.
+-- Substitui o arquivo anterior, de 112 livros. Pode rodar mesmo se o anterior já tiver sido rodado.
 -- Só mexe em preço, estado e conservação (a conservação acompanha o estado no site).
 -- Não toca em livro vendido, reservado ou de pedido. Rodar de novo não muda nada.
 with nova (id, preco, estado) as (values
@@ -77,6 +77,10 @@ with nova (id, preco, estado) as (values
   ('L080', 25.00, 'Ótimo'),
   ('L081', 25.00, 'Ótimo'),
   ('L082', 20.00, 'Bom'),
+  ('L083', 40.00, 'Bom'),
+  ('L084', 40.00, 'Bom'),
+  ('L085', 40.00, 'Bom'),
+  ('L086', 40.00, 'Bom'),
   ('L088', 30.00, 'Bom'),
   ('L089', 25.00, 'Bom'),
   ('L090', 20.00, 'Bom'),
