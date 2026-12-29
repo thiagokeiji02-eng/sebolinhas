@@ -299,3 +299,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 29/12/2026 | Claude Code (nuvem) | Desenho da cachorra ajustado a pedido: testa lisa, cabelo repartido e olhos sem anel (`conteudo/modelos/post-papel/bichos.js`). |
 | 29/12/2026 | Claude Code (nuvem) | Cachorra **redesenhada do zero** a partir de fotos novas (`conteudo/modelos/post-papel/bichos.js`). Aguardando o ok do desenho. |
 | 29/12/2026 | Claude Code (nuvem) | Seis variações da cachorra para escolha em `conteudo/modelos/post-papel/estudos-cachorra/`. O desenho atual **não foi aprovado**; não usar a cachorra em peça nova até a escolha. |
+| 29/12/2026 | Claude Code (nuvem) | Cachorra: a 4 e a 6 foram as preferidas; feitas de frente e na mesma posição (`4-e-6-de-frente.jpg`). Aguardando a escolha final. |
