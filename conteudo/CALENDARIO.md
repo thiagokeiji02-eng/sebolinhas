@@ -1,4 +1,4 @@
-# Calendário editorial — sebolinhas
+# Calendário editorial — Seboreando
 
 Planejamento oficial de conteúdo das redes (3 Reels e 1 carrossel por semana às **19h**, mais Stories diários).
 Fonte: `Sebolinhas — Plano de conteúdo e cronograma de postagens.pdf` (espelho em `conteudo/cronograma-real-2026-12-17.json` e sincronizado no Supabase em `public.postagens`).
@@ -9,7 +9,7 @@ Fonte: `Sebolinhas — Plano de conteúdo e cronograma de postagens.pdf` (espelh
 
 - **Feed/Reels (16 posts em 4 semanas):** Reels às terças, quintas e sábados ou domingos às **19h**, e 1 carrossel por semana.
 - **Stories todo dia:** 1 enquete ou caixinha de perguntas, 1 *"chegou hoje"* e o link do WhatsApp. No dia de cada Reel, compartilhar o vídeo nos Stories com uma enquete sobre o livro.
-- **Regras do vídeo dark (trailers animados):** seguir a Seção 4 de `conteudo/PIPELINE.md` (voz `Maven` -> Whisper + cenas -> render 1080×1920 em `-14 LUFS` com cartão final `@sebolinhas_`).
+- **Regras do vídeo dark (trailers animados):** seguir a Seção 4 de `conteudo/PIPELINE.md` (voz `Maven` -> Whisper + cenas -> render 1080×1920 em `-14 LUFS` com logo e `@seboreando` no final; Regras 10 e 12 do `AGENTS.md`).
 
 ---
 

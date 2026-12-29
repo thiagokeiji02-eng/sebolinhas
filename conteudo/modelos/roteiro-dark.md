@@ -35,7 +35,7 @@
 - **Texto falado:**
   `...`
 - **Texto na tela (card final):**
-  `<Título do livro> · <Preço> · Disponível na sebolinhas`
+  `<Título do livro> · <Preço> · Disponível no Seboreando` + logo e `@seboreando` (Regra 12)
 
 ---
 
@@ -45,4 +45,4 @@
 - [ ] Zero aparição de rosto (100% canal dark).
 - [ ] Não entrega o final nem resolve o plot twist principal do livro.
 - [ ] Capa revelada apenas nos segundos finais (quando aplicável ao formato).
-- [ ] Nome **sebolinhas** escrito em minúsculas e sem exageros no CTA.
+- [ ] Logo e `@seboreando` no final, arroba discreto no vídeo todo e CTA sem exagero.

@@ -1,5 +1,9 @@
 # Papel: Thiago no Gemini — gerar as imagens
 
+> **Mudou em 29/12/2026 (decisão do Thiago).** Todo post novo é feito em **recortes de papel, em código**, a partir de
+> `conteudo/modelos/post-papel/` (Regra 10 do `AGENTS.md`), com `@seboreando` no canto inferior esquerdo e a xícara na
+> primeira ou na última lâmina (Regra 12). As imagens do Gemini não entram mais nas lâminas. O passo a passo abaixo só vale se o Thiago pedir uma imagem à parte.
+
 Quando o `npm run post:status` mostrar **"Thiago (Gemini)"**, faça assim:
 
 1. Abra `conteudo/producoes/<post>/02-prompts-gemini.md`.
@@ -18,7 +22,7 @@ Quando o `npm run post:status` mostrar **"Thiago (Gemini)"**, faça assim:
 - [ ] Sem livro com título legível (a capa real entra depois, no layout)
 - [ ] O espaço livre para o texto está onde o bloco pediu
 - [ ] Proporção certa: em pé, 4:5 para o feed ou 9:16 para o Reels
-- [ ] Cores calmas: verde-sálvia, gelo, verde-escuro e um pouco de cobre. Nada de neon, laranja forte ou sépia.
+- [ ] Cores calmas: vinho amarronzado, papel, linho e um pouco de mostarda. Nada de neon, laranja forte ou sépia.
 
 Não gostou do resultado? Gere de novo. Se depois de 3 tentativas ainda não sair, anote em `ficha.json` → `notas`
 o que deu errado e chame o Claude para reescrever o prompt.

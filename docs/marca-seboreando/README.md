@@ -2,8 +2,11 @@
 
 **Aprovado pelo Thiago em 28/12/2026:** nome, logo "Bilhete", tom de vinho T2 e combinação M4.
 **Símbolo redesenhado e escolhido pelo Thiago em 27/12/2026:** S próprio (opção 2), mancha B1, pingos 2b e nome N1.
-**O site, o Dashboard e as redes ainda usam a marca antiga.** A troca está descrita em
-`docs/proposta-troca-de-marca.md` e espera a aprovação dele.
+**Site e Dashboard já usam esta marca (28/12/2026).** Nos conteúdos, o perfil passa a ser **`@seboreando`**
+(29/12/2026). O que falta da troca está em `docs/proposta-troca-de-marca.md`.
+
+**Para qualquer IA:** esta pasta tem tudo o que forma a marca. Leia este guia, use os arquivos daqui e siga as
+Regras 10 (estilo) e 12 (assinatura) do `AGENTS.md`.
 
 ## O nome e a ideia
 
@@ -84,6 +87,30 @@ do Instagram (1080, com folga para o corte redondo).
 
 O nome no logo é em minúsculas. Em texto corrido, **Seboreando** com maiúscula.
 
+## Estilo dos posts e vídeos: recortes de papel
+
+Decidido pelo Thiago em 29/12/2026: posts, carrosséis e Reels usam **recortes de papel em camadas**, com as cores e
+as letras deste guia. Modelos prontos: `conteudo/modelos/post-papel/` e `conteudo/modelos/video-papel/`. O que faz o
+estilo e o que evitar está em `conteudo/biblioteca/identidade-dark.md`, seção 6.
+
+## Assinatura: arroba, xícara e logo em todo conteúdo
+
+Regra do Thiago, 29/12/2026 (Regra 12 do `AGENTS.md`). Veja `assinatura/guia-de-posicao.png`.
+
+| Onde | O que vai | Arquivo pronto (`assinatura/`) |
+|---|---|---|
+| Toda lâmina de post e carrossel (1080 × 1350) | `@seboreando` no canto inferior esquerdo: a 72 px da borda, linha de base em y 1284, letra de 32 px | `camada-4x5-fundo-claro` ou `-escuro` |
+| Primeira **ou** última lâmina do carrossel | A marca da xícara: mancha solta, símbolo ou logo | `../logo/xicara-*`, `../logo/simbolo-*`, `../logo/seboreando-*` |
+| Reels, o vídeo todo (1080 × 1920) | `@seboreando` discreto, embaixo à esquerda: a 64 px da borda, linha de base em y 1466 | `camada-9x16-fundo-claro` ou `-escuro` |
+| Reels, no final | Logo com o `@seboreando` embaixo, no centro | `fechamento-9x16-fundo-claro` ou `-escuro` |
+
+- As camadas são **PNG e SVG transparentes, do tamanho da tela**: basta colocar por cima, sem mudar a posição.
+- `fundo-claro` tem letra vinho; `fundo-escuro` tem letra clara. Sobre o vinho, o marrom e as cenas de papel, usar
+  `fundo-escuro`; sobre papel, linho e mostarda, `fundo-claro`.
+- O canto do arroba fica livre: nenhum objeto, texto ou personagem ali.
+- Arroba sempre em Hanken Grotesk 500, nunca na letra manuscrita (some em tamanho pequeno).
+- Exceção só com ordem do Thiago. A única até agora é o carrossel de apresentação "não siga este perfil.".
+
 ## Frases já usadas nos estudos
 
 - não leia no ônibus. você vai passar do ponto. *(abertura do site)*
@@ -105,12 +132,17 @@ repete em peças próximas.
 
 | Pasta | O que é |
 |---|---|
+| `cores.css` | As cores prontas para copiar. |
+| `logo/`, `favicon/`, `fontes/` | Logos, símbolo, xícara, ícones, foto do perfil e as letras com as licenças. |
+| `assinatura/` | `@seboreando`, camadas prontas para post e Reels, fechamento de vídeo e guia de posição. |
 | `previas/` | Imagens prontas: a marca, o site e as redes. **Comece por aqui.** |
 | `prototipo/` | As mesmas telas em HTML; abrem direto no navegador. São desenho, não o site de verdade. |
 | `gerador/` | O código que cria o protótipo e o logo, para mudar cor ou texto. |
 | `explorado/` | As opções comparadas antes da escolha (T0 a T5, M1 a M12, V1 a V8) e os estudos do símbolo (`refino-*`). |
 
 Os livros dos exemplos existem no acervo, mas as capas são desenhos ilustrativos. Preços ficaram de fora de propósito.
+
+**Se o arroba mudar:** trocar `ARROBA` em `gerador/assinatura.py` e rodar os dois arquivos `assinatura.*`.
 
 **Para refazer:** dentro de `gerador/`, `python3 gerar.py` cria os HTML em `prototipo/`. Para o logo e o favicon em SVG,
 `pip install fonttools brotli` e `python3 exportar_logo.py`. O desenho do S, da mancha e dos pingos sai de

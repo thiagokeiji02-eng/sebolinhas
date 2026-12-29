@@ -64,7 +64,7 @@ const latao=new THREE.MeshStandardMaterial({color:'#C99A3B',roughness:.35,metaln
 const colchete=(r=.075)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,12),latao);m.scale.z=.55;m.castShadow=true;return m};
 const fioM=new THREE.MeshStandardMaterial({color:'#4a3a34',roughness:1});
 const fio=(x,y,h=14)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,h,6),fioM);m.position.set(x,y+h/2,.02);return m};
-function escrito(txt,w,h,fs,cor,img){const c=document.createElement('canvas');c.width=w*150;c.height=h*150;const g=c.getContext('2d');g.fillStyle=cor;g.font=`${fs*150}px Peg`;g.textAlign='center';g.textBaseline='middle';txt&&txt.forEach((l,i)=>g.fillText(l,c.width/2,c.height/2+(i-(txt.length-1)/2)*fs*150*.86));if(img)g.drawImage(img,0,0,c.width,c.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:1}));m.receiveShadow=true;m.position.z=.112;return m}
+function escrito(txt,w,h,fs,cor,img,peso='400',letra='Peg'){const c=document.createElement('canvas');c.width=w*150;c.height=h*150;const g=c.getContext('2d');g.fillStyle=cor;g.font=`${peso} ${fs*150}px ${letra}`;g.textAlign='center';g.textBaseline='middle';txt&&txt.forEach((l,i)=>g.fillText(l,c.width/2,c.height/2+(i-(txt.length-1)/2)*fs*150*.86));if(img)g.drawImage(img,0,0,c.width,c.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:1}));m.receiveShadow=true;m.position.z=.112;return m}
 
 
 export let quadro;
@@ -161,7 +161,7 @@ async function monta(logoURL){
  const n1=[...linha(['não','leia'],2.05,C.vinho,5.5,2.7),...linha(['no','ônibus.'],2.05,C.vinho,4.2,2.7)],n2=[...linha(['você','vai','passar'],1.8,'#FFFDF6',5.5,2.7,-.15),...linha(['do','ponto.'],1.8,'#FFFDF6',4.1,2.7,-.55)];
  // arvores grandes, bem perto da camera: passam por cima do ceu, nunca param na frente dos personagens
  const perto=(x0)=>{const g=G(cena,0,0,5.05);g.userData.x=x0;g.add(peca(galho([[.1,-9.5],[-.12,-2],[.08,4],[0,8.5]],.25,.15),C.barro));g.add(peca(galho([[0,3.4],[-.7,4.6],[-1.3,5.6]],.1,.05),C.barro,{z:.06}));[[0,8.0,2.5,C.vinho,.25],[-1.0,7.0,1.75,C.vinhoM,.62],[1.1,6.6,1.9,'#8A4A3C',.98]].forEach(([x,y,R0,c,z])=>g.add(peca(F(s=>{const n=60;for(let k=0;k<=n;k++){const a=k/n*Math.PI*2,q=R0*(1+.03*Math.sin(a*3+x*5)+.02*Math.sin(a*5+y));s[k?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}s.closePath()}),c,{z,irr:.004})));return g};
- const marca=G(cena,0,-14,7.3,peca(ret(4.9,1.66,.06),C.papel),escrito(null,4.2,4.2*94/301,1,C.vinho,logo));
+ const marca=G(cena,0,-14,7.3,peca(ret(4.9,2.2,.06),C.papel),(m=>{m.position.y=.24;return m})(escrito(null,4.2,4.2*94/301,1,C.vinho,logo)),(m=>{m.position.y=-.68;return m})(escrito(['@seboreando'],4.2,.5,.33,C.vinho,null,'500','Hank')));
  const mInt=mat('#E8D9B8');mInt.emi=new THREE.Color(0);
  // ---- tempo
  const vel=t=>4.1*(pv(t,-1,-.5)-pv(t,2.1,3.2)+pv(t,4.5,5.3)*1.6-pv(t,7.8,9.1)*1.6);const ac=[0];const dt=1/240;for(let i=1;i<=240*13;i++)ac.push(ac[i-1]+vel(i*dt)*dt);const S=t=>ac[Math.round(cl(t,0,13)*240)];
@@ -194,10 +194,10 @@ async function monta(logoURL){
   const desce=(gs,a,sai)=>gs.forEach((g,i)=>{const t1=a+i*.2;g.position.y=14-(14-g.userData.y)*pousa(t,t1)+(sai?pv(t,sai+i*.07,sai+.75+i*.07)*10:0);g.rotation.z=t<t1?0:Math.sin((t-t1)*4.2+i*1.7)*.2*Math.exp(-(t-t1)*1.15)+Math.sin(t*1.5+i*2)*.012+j(.004);g.rotation.y=t<t1?0:Math.sin((t-t1)*3+i)*.25*Math.exp(-(t-t1)*1.1)});
   desce(n1,.15,4.45);desce(n2,9.95);pertos.forEach(g=>{g.position.x=g.userData.x-s*VP;g.visible=Math.abs(g.position.x)<10.5;g.rotation.z=Math.sin(t*1.1)*.004+j(.0015)});
   const ap=cl(t/13.5);PX=-.02+.13*ap;PY=-.75*ap;
-  marca.position.y=-14+10.28*pousa(t,11.4);marca.rotation.z=-.025+j(.002);
+  marca.position.y=-14+10.75*pousa(t,11.4);marca.rotation.z=-.025+j(.002);
   mInt.emi.set('#F2C24E').multiplyScalar(nt*.42);const mix=(a,b)=>new THREE.Color(a).lerp(new THREE.Color(b),nt);
   pinta(Math.sin(t*.52-.5)*2.1,.4+Math.sin(t*.37)*.5,.74-nt*.27,.3-nt*.08,mix('#FFF3E2','#E6DACE'),mix('#FAF6F2','#D8CDC6'),.16,mix('#5d534a','#33282a'),mix('#FFE9BF','#D9A25E').multiplyScalar(1.75-nt*1.0),new THREE.Vector3(0,3.2,3.2))}
 }
 window.info=()=>{let m=0,k=0;cena.traverse(o=>{if(o.isMesh){m++;const g=o.geometry;k+=(g.index?g.index.count:g.attributes.position.count)/3}});return{m,k}};
-window.pronto=async(logo)=>{await document.fonts.load('100px Peg');await monta(logo);return true};
+window.pronto=async(logo)=>{await document.fonts.load('100px Peg');await document.fonts.load('500 50px Hank');await monta(logo);return true};
 window.quadro=(t,p)=>{quadro(t,p);return ren.domElement.toDataURL('image/jpeg',.94)};

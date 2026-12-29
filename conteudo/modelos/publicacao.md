@@ -8,7 +8,7 @@
 ## 1. Texto da capa (Thumbnail 9:16)
 
 - **Linha principal (3 a 5 palavras):** `<Ex.: Um livro narrado por um defunto>`
-- **Subtítulo opcional:** `<Ex.: Sem spoilers · Acervo sebolinhas>`
+- **Subtítulo opcional:** `<Ex.: Sem spoilers · Acervo Seboreando>`
 
 ---
 
@@ -28,19 +28,20 @@ Quer garantir? Acesse o acervo pelo link da bio ou comente "QUERO" que enviamos 
 ## 3. Variação curta — TikTok e YouTube Shorts
 
 ```text
-<1 a 2 linhas diretas com o título do livro, o autor e a informação de exemplar único no sebolinhas.>
+<1 a 2 linhas diretas com o título do livro, o autor e a informação de exemplar único no Seboreando.>
 ```
 
 ---
 
 ## 4. Hashtags (máximo 5 a 7, foco em busca)
 
-`#sebolinhas #seboonline #livrosusados #dicasdeleitura #<genero>`
+`#Seboreando #seboonline #livrosusados #dicasdeleitura #<genero>`
 
 ---
 
 ## Checklist pré-publicação
 
+- [ ] Assinatura (Regra 12): `@seboreando` em toda lâmina, xícara na primeira ou na última; no Reels, arroba o vídeo todo e logo com arroba no final.
 - [ ] Conferir se o livro continua `Disponível` em `conteudo/acervo/DISPONIVEIS.md` no dia da postagem.
 - [ ] Confirmar preço e estado de conservação com o cadastro atual.
 - [ ] Atualizar `etapaDashboard` para `agendado` / `publicado` na `ficha.json` e em `conteudo/CALENDARIO.md`.

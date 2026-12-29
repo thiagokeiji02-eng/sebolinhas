@@ -1,4 +1,4 @@
-# Referências visuais para capas provisórias por IA — sebolinhas
+# Referências visuais para capas provisórias por IA — Seboreando
 
 Regra temporária definida pelo Thiago em **17/12/2026**: enquanto não tivermos as fotos oficiais dos exemplares (`tem_foto: false`), é permitido gerar **capas ilustradas provisórias por IA** para carrosséis, Reels e artes de apoio — desde que sigam exatamente esta linha estética **simples, leve, bonita e *aesthetic***.
 
@@ -20,6 +20,6 @@ Assim que a foto real do exemplar for cadastrada (`tem_foto: true`), a foto ofic
 ## Regras práticas na hora de gerar
 
 1. **Simplicidade e respiro:** no máximo 1 a 3 elementos simbólicos da história (sem cenas cheias de personagens ou fundos poluídos).
-2. **Tipografia correta e nítida:** escrever título e autor corretos em português; se o gerador de imagem errar letras, gerar a ilustração limpa e aplicar o texto por cima em `Fraunces` (título) + `DM Sans` (autor).
-3. **Sem 3D plástico, sem neon, sem texturas pesadas de sépia:** manter acabamento editorial fosco e leve, em harmonia com a paleta da **sebolinhas** (`#EEF1EE`, `#1C2B22`, `#2F6B2B`, `#7DBA5E`, `#C2783F`).
+2. **Tipografia correta e nítida:** escrever título e autor corretos em português; se o gerador de imagem errar letras, gerar a ilustração limpa e aplicar o texto por cima em `Hanken Grotesk`.
+3. **Sem 3D plástico, sem neon, sem texturas pesadas de sépia:** manter acabamento editorial fosco e leve, em harmonia com a paleta do **Seboreando** (`docs/marca-seboreando/cores.css`).
 4. **Caráter provisório:** toda capa gerada assim é temporária e deve ser trocada pela foto real do livro assim que o lote for fotografado.

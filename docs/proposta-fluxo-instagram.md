@@ -1,5 +1,8 @@
 # Proposta: fluxo automatizado de posts do Instagram (Claude Code → Gemini → Antigravity)
 
+> **Mudou em 29/12/2026:** post novo é feito em recortes de papel, a partir de `conteudo/modelos/post-papel/` (Regras 10 e 12 do
+> `AGENTS.md`). O `post:montar` e os layouts descritos aqui são da marca antiga.
+
 Data: **17/12/2026** · Autor: Claude Code (PC Thiago) · Status: **aguardando aprovação do Thiago**
 
 ## 1. Objetivo

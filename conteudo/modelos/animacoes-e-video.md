@@ -20,6 +20,7 @@
 ## Checklist técnico (vídeo + animações)
 
 - [ ] Resolução `1080×1920` (9:16), `30 fps` ou `60 fps`.
+- [ ] `@seboreando` discreto o vídeo todo e, no final, logo com o arroba (Regra 12; peças em `docs/marca-seboreando/assinatura/`).
 - [ ] Textos dentro da margem segura do Reels/TikTok/Shorts.
 - [ ] Fechamento usa foto real do exemplar (ou, provisoriamente enquanto `tem_foto: false`, capa ilustrada simples/leve/*aesthetic* seguindo `conteudo/biblioteca/referencias-capas/`).
 - [ ] Arquivo renderizado salvo localmente em `midia/video-final.mp4` (e versão sem legenda em `midia/video-limpo.mp4`, se necessário).

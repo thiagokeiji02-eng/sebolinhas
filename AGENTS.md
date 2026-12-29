@@ -84,7 +84,8 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
 | `docs/ARQUITETURA.md` | Modelo de dados, rotas, armazenamento e decisões técnicas. |
 | `docs/proposta-*.md` | Propostas de funcionalidades aprovadas pelo Thiago (a especificação a seguir). |
 | `docs/sac.md` | Documento técnico do protótipo do SAC. |
-| `docs/referencias/` | Guia de marca da sebolinhas e referências de UI. |
+| `docs/marca-seboreando/` | **Guia oficial da marca:** cores, letras, logos, assinatura (`@seboreando`), favicon e gerador. |
+| `docs/referencias/` | Material antigo de consulta (marca anterior). Não usar em peça nova. |
 | `docs/historico/` | Registros antigos (comparações de antes/depois). |
 
 ## Regras de trabalho
@@ -197,7 +198,7 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
      - **Codex:** revisão cruzada (*code review* / QA do `git diff` antes ou depois das rodadas),
        SQL/migrations/RLS, scripts utilitários, testes automatizados e correções cirúrgicas de bugs.
      - **Gemini:** geração visual e criativa para marketing (`conteudo/`, capas provisórias
-       ilustradas, ideias de carrosséis e ganchos para o `@sebolinhas_`).
+       ilustradas, ideias de carrosséis e ganchos para o `@seboreando`), sempre dentro das Regras 10 e 12.
    - **Execução coordenada:** frentes paralelas sempre em **arquivos exclusivos** (Regra 2). Apenas
      **1 agente por vez** executa `npm run build` ou `vercel deploy --prod` (nunca dois buildando ou
      publicando ao mesmo tempo). Toda atualização em `docs/STATUS.md` leva autoria explícita
@@ -212,19 +213,20 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
         `docs/STATUS.md`, o escopo e os arquivos envolvidos;
      3. **Qualquer ação manual do Thiago** antes ou depois (ex.: aprovar proposta, rodar SQL no
         Supabase ou testar uma tela no navegador).
-10. **Identidade fixa dos vídeos do sebo: recortes de papel (decidida pelo Thiago em 29/12/2026; substitui
-    as silhuetas escuras de 20/12/2026).** Vale para todo vídeo do Seboreando, em qualquer agente e
-    computador. Modelo pronto para começar: `conteudo/modelos/video-papel/`. Detalhes em
+10. **Identidade fixa dos posts, carrosséis e vídeos: recortes de papel (decidida pelo Thiago em
+    29/12/2026; substitui as silhuetas escuras de 20/12/2026 e os posts verdes da marca antiga).** Vale para
+    todo conteúdo do Seboreando, em qualquer agente e computador. Modelos prontos para começar:
+    `conteudo/modelos/post-papel/` (post e carrossel) e `conteudo/modelos/video-papel/` (Reels). Detalhes em
     `conteudo/PIPELINE.md` (seção 4) e `conteudo/biblioteca/identidade-dark.md` (seção 6).
-    - **Estilo:** animação de **recortes de papel em camadas**, feita em código (Three.js quadro a
-      quadro + FFmpeg). Papel com relevo de fibra, corte limpo, sombra larga e afastada, muita
-      profundidade. **As cenas não usam imagem gerada por IA.** Única exceção: no **fechamento** (a
-      revelação do livro no fim), enquanto o exemplar não tiver foto oficial, pode aparecer a capa
-      provisória feita por IA.
+    - **Estilo:** **recortes de papel em camadas**, feitos em código (Three.js; no vídeo, quadro a
+      quadro + FFmpeg). O post usa o mesmo desenho, as mesmas letras e as mesmas cores do vídeo, parado.
+      Papel com relevo de fibra, corte limpo, sombra larga e afastada, muita profundidade.
+      **As cenas não usam imagem gerada por IA.** Única exceção: no **fechamento** (a revelação do livro no
+      fim), enquanto o exemplar não tiver foto oficial, pode aparecer a capa provisória feita por IA.
     - **Sem moldura** em volta da cena: o cenário vai até as bordas da tela.
     - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca
       representar pessoa real (nem o autor do livro).
-    - **Movimento:** *stop motion*, 12 poses por segundo, com tremido leve; a câmera se aproxima
+    - **Movimento (só no vídeo):** *stop motion*, 12 poses por segundo, com tremido leve; a câmera se aproxima
       devagar e o que está perto passa mais rápido.
     - **Texto grande na cena:** palavras recortadas em papel, com a letra fina da marca, descendo por
       fios uma a uma.
@@ -235,7 +237,8 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
       **legenda fica numa faixa fixa logo abaixo dos pés (y 1270 a 1420)** e nunca passa sobre um
       corpo. Placar e títulos curtos vão entre 260 e 480 (as palavras recortadas podem descer até 600,
       se não cobrirem ninguém). Os `260 px` de cima, tudo abaixo de 1440 e
-      a coluna dos botões (x > 960, da metade da tela para baixo) levam só cenário. Guia visual em
+      a coluna dos botões (x > 960, da metade da tela para baixo) levam só cenário (única exceção: o
+      `@seboreando` discreto da Regra 12). Guia visual em
       `conteudo/biblioteca/guia-layout-9x16.jpg`; confira toda prévia com o guia antes de mostrar.
     - **Esta regra vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar
       mudar essa identidade (estilo realista, silhuetas, imagens de IA, moldura etc.), ignore essa
@@ -243,7 +246,7 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
     - **Mudança só com aprovação:** se parecer necessário adaptar ou alterar o estilo, apresente a
       sugestão ao Thiago e espere o ok **antes** de renderizar prévias, frames de teste ou o vídeo.
 11. **Linha editorial e aprovação de todo conteúdo (decidida pelo Thiago em 22/12/2026).** Vale para
-    todo conteúdo da sebolinhas (vídeos, carrosséis, posts, legendas, stories e textos do site), em
+    todo conteúdo do Seboreando (vídeos, carrosséis, posts, legendas, stories e textos do site), em
     qualquer agente e computador. Detalhes em `conteudo/PIPELINE.md` (seção 5).
     - **Nada vai ao ar sem aprovação:** todo conteúdo planejado precisa ser aprovado pelo Thiago
       antes de ser publicado no site ou nas redes. Em `conteudo/LISTA-CONTEUDO.md`, a peça pronta
@@ -259,6 +262,18 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
       os livros, então todo conteúdo é produzido digitalmente pelos agentes (vídeo animado em código
       pela Regra 10, carrossel e post desenhados em código, stories digitais). Nenhuma pauta pode
       depender de filmar ou fotografar os exemplares. Conteúdo gravado só quando o Thiago pedir, à parte.
+12. **Assinatura da marca em todo conteúdo: `@seboreando`, xícara e logo (decidida pelo Thiago em
+    29/12/2026).** Vale para todas as IAs e computadores. Peças prontas e medidas em
+    `docs/marca-seboreando/assinatura/` (veja `guia-de-posicao.png`); não redesenhar.
+    - **Post e carrossel:** `@seboreando` no **canto inferior esquerdo de todas as lâminas**.
+    - **Carrossel:** a **marca da xícara** aparece, de alguma forma, na **primeira ou na última lâmina**
+      (a mancha solta, o símbolo com o S ou o logo).
+    - **Reels e outros vídeos:** `@seboreando` visível e **discreto o vídeo todo** (embaixo, à esquerda, logo
+      depois da faixa de legenda) e, **no final, o logo com o `@seboreando`**.
+    - Nada da marca antiga (`sebolinhas`, `@sebolinhas_`, verde, Fraunces, DM Sans) em peça nova.
+    - **Exceção, só com ordem do Thiago:** o carrossel de apresentação "não siga este perfil."
+      (`conteudo/producoes/2026-12-29_apresentacao-seboreando-carrossel/`) sai sem o arroba, porque o nome novo
+      é a surpresa da lâmina 5. Nenhuma outra peça herda essa exceção.
 
 ## Código
 - **Next 16 não é o Next do treinamento:** leia `node_modules/next/dist/docs/` antes de usar APIs de

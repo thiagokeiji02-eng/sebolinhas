@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
 aqui = pathlib.Path(__file__).resolve().parent
-fonte = TTFont(aqui / "../../../docs/marca-seboreando/fontes/square-peg-latin-400-normal.woff2")
+fonte = TTFont(next(p for p in aqui.parents if (p / "docs/marca-seboreando").exists()) / "docs/marca-seboreando/fontes/square-peg-latin-400-normal.woff2")
 glifos, mapa, saida = fonte.getGlyphSet(), fonte.getBestCmap(), {}
 for letra in sorted(set("".join(sys.argv[1:])) - {" "}):
     if ord(letra) not in mapa:

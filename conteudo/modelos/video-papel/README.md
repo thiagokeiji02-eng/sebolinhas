@@ -4,7 +4,7 @@ Estilo padrão dos vídeos do Seboreando, **aprovado pelo Thiago em 29/12/2026**
 
 ## Como começar um vídeo
 
-1. Copiar esta pasta para `conteudo/producoes/<data>_<nome>/cena/`. **Atenção:** a pasta nova fica um nível mais fundo; em `render.cjs` e `gera-letras.py`, trocar `../../../docs` por `../../../../docs`.
+1. Copiar esta pasta para `conteudo/producoes/<data>_<nome>/cena/`. Os caminhos se ajustam sozinhos.
 2. Trocar o cenário, os personagens e a história. **Não repetir o ônibus:** cada vídeo tem a sua cena.
 3. Se houver frase nova: `python gera-letras.py "todas as frases do vídeo"`.
 4. Renderizar dois ou três quadros, conferir com `conteudo/biblioteca/guia-layout-9x16.jpg` e só então o vídeo todo.
@@ -18,9 +18,16 @@ Precisa do Node com o Playwright (Chromium) e do FFmpeg.
     npx esbuild cena-base.js --bundle --format=iife --outfile=pacote.js
     node render.cjs prova 1 12 2.9,13.2
     ABAS=2 node render.cjs quadros 1 12 0-13.5
-    ffmpeg -framerate 12 -i quadros/%04d.jpg -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart video.mp4
+    ffmpeg -framerate 12 -i quadros/%04d.jpg -i arroba.png -filter_complex "overlay=0:0" -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart video.mp4
+
+`arroba.png` é a cópia de `docs/marca-seboreando/assinatura/camada-9x16-fundo-escuro.png` (letra clara) ou `-claro.png` (letra vinho): escolher a que se lê melhor sobre o chão da cena.
 
 No PowerShell, a variável vai antes, em outra linha: `$env:ABAS=2`. Sem placa de vídeo, cada quadro leva cerca de 8 segundos (13,5 s de vídeo = uns 20 minutos). Quadro que já existe na pasta é pulado: para refazer um trecho, usar pasta nova e copiar só o que continua igual.
+
+## Assinatura (Regra 12)
+
+- **O vídeo todo:** `@seboreando` discreto, embaixo à esquerda (y 1466), pelo comando acima. Deixar esse canto do chão sem planta clara por trás.
+- **No final:** logo com `@seboreando`. A `cena-base.js` já traz a plaquinha com os dois; em outra cena, usar `assinatura/fechamento-9x16-*`.
 
 ## O que tem dentro da cena
 

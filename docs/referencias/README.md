@@ -1,5 +1,7 @@
 # Referências
 
+> **Marca antiga.** A marca atual é o Seboreando: o guia oficial é `docs/marca-seboreando/README.md`.
+
 Material de consulta para design e marca. Nada aqui é código.
 
 - **Guia de marca:** coloque aqui o PDF "Sebolinhas — Guia de marca para UI (site e dashboard)". Ele

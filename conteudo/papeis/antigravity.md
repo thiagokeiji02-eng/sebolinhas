@@ -1,5 +1,9 @@
 # Papel: Antigravity — montar as lâminas
 
+> **Mudou em 29/12/2026 (decisão do Thiago).** Todo post novo é feito em **recortes de papel, em código**, a partir de
+> `conteudo/modelos/post-papel/` (Regra 10 do `AGENTS.md`), com `@seboreando` no canto inferior esquerdo e a xícara na
+> primeira ou na última lâmina (Regra 12). O `npm run post:montar` só refaz peças antigas; os passos 2 a 5 e a parte de layout abaixo valem para elas.
+
 Quando o `npm run post:status` mostrar **"Antigravity"**:
 
 1. Siga a regra 8 do `AGENTS.md` (sincronizar, ler `conteudo/LISTA-CONTEUDO.md` e marcar `[~]`).
@@ -27,9 +31,8 @@ Quando o `npm run post:status` mostrar **"Antigravity"**:
   `conteudo/modelos/carrossel/laminas.json` e acrescente o nome na lista `MODELOS` de `scripts/post/conferir.mjs`.
 
 ## Regras da marca (não negociáveis)
-- **Cores:** gelo `#EEF1EE`, tinta `#1C2B22`, verde de ação `#2F6B2B`, verde da marca `#3D8B37`, broto `#7DBA5E`,
-  verde suave `#DDEBD8`. Cobre (`#C2783F`, `#8E4F26`, `#F6E8DC`) só em detalhes de preço ou novidade.
-- **Fontes:** Fraunces 500 (SOFT 100) só em títulos e no título do livro. DM Sans no resto.
-- **Raios:** 6, 10, 16 e 999 px. Sem laranja, sem textura de madeira, papel velho ou sépia.
+- **Guia:** `docs/marca-seboreando/README.md`. Cores em `cores.css`, letras em `fontes/`, logos em `logo/`.
+- **Assinatura:** peças prontas em `docs/marca-seboreando/assinatura/`; não redesenhar.
+- **Fontes:** Square Peg nas frases, Hanken Grotesk no resto. Nada de verde, pêssego, Fraunces ou DM Sans.
 
 Ao terminar: atualize o `conteudo/LISTA-CONTEUDO.md` e o `docs/STATUS.md`.

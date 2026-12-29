@@ -1,0 +1,14 @@
+// Exporta os SVG de assinatura/ em PNG transparente e desenha o guia de posicao.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const M=path.join(__dirname,'..'),S=path.join(M,'assinatura');
+const b64=(f,t)=>`data:${t};base64,${fs.readFileSync(f).toString('base64')}`,s=n=>b64(path.join(S,n+'.svg'),'image/svg+xml'),l=n=>b64(path.join(M,'logo',n+'.svg'),'image/svg+xml');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();
+for(const f of fs.readdirSync(S).filter(f=>f.endsWith('.svg'))){const [,w,h]=fs.readFileSync(path.join(S,f),'utf8').match(/width='([\d.]+)' height='([\d.]+)'/).map(Number);await p.setViewportSize({width:w,height:h});await p.setContent(`<body style="margin:0"><img src="${s(f.slice(0,-4))}" style="display:block">`);await p.screenshot({path:path.join(S,f.replace('.svg','.png')),omitBackground:true})}
+const fnt=(n,w,f)=>`@font-face{font-family:${n};font-weight:${w};src:url(${b64(path.join(M,'fontes',f+'.woff2'),'font/woff2')})}`;
+const q=(w,h,bg,dentro,t)=>`<div><div style="position:relative;width:${w}px;height:${h}px;background:${bg};overflow:hidden">${dentro}</div><p>${t}</p></div>`;
+const cam=(n)=>`<img src="${s(n)}" style="position:absolute;inset:0;width:100%;height:100%">`,xic=(n,css)=>`<img src="${l(n)}" style="position:absolute;${css}">`,fr=(t,c,css)=>`<div style="position:absolute;font:${css} Peg;color:${c};line-height:.95">${t}</div>`;
+await p.setViewportSize({width:1640,height:840});await p.setContent(`<style>${fnt('Peg',400,'square-peg-latin-400-normal')}${fnt('H',400,'hanken-grotesk-latin-400-normal')}${fnt('H',500,'hanken-grotesk-latin-500-normal')}body{margin:0;padding:48px;background:#E9E4DA;font:400 19px/1.35 H;color:#4C1B17}p{margin:16px 0 0;max-width:340px}b{font-weight:500}.g{display:flex;gap:40px;align-items:flex-start}</style><div class="g">
+${q(360,450,'#4C1B17',`<div style="position:absolute;left:28px;top:50px;font:62px/.95 Peg;color:#FBFAF7">título<br>do post</div>${cam('camada-4x5-fundo-escuro')}`,'<b>Todas as lâminas:</b> arroba no canto inferior esquerdo.')}
+${q(360,450,'#FBFAF7',`<div style="position:absolute;left:28px;top:50px;font:62px/.95 Peg;color:#4C1B17">última<br>lâmina</div>${xic('xicara-fundo-claro','width:250px;right:-60px;bottom:-60px')}${cam('camada-4x5-fundo-claro')}`,'<b>Primeira ou última lâmina:</b> a marca da xícara também aparece.')}
+${q(338,600,'#4C1B17',`<div style="position:absolute;left:0;right:0;top:210px;text-align:center;font:54px/.95 Peg;color:#FBFAF7">cena do<br>vídeo</div>${cam('camada-9x16-fundo-escuro')}`,'<b>Reels, o vídeo todo:</b> arroba discreto embaixo, à esquerda.')}
+${q(338,600,'#4C1B17',cam('fechamento-9x16-fundo-escuro'),'<b>Reels, no final:</b> logo e arroba no centro.')}</div>`);
+await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:path.join(S,'guia-de-posicao.png')});await b.close()})()

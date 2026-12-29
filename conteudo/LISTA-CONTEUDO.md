@@ -1,4 +1,4 @@
-# Lista de conteúdo e passagem de bastão — sebolinhas
+# Lista de conteúdo e passagem de bastão — Seboreando
 
 Última atualização: **29/12/2026**, por **Claude Code (nuvem)**.
 
@@ -204,7 +204,7 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 
 1. Conferir se o exemplar continua `Disponível` (nunca produzir para livro `Reservado` ou `Vendido`) no dashboard/Supabase e em `conteudo/acervo/inventario-real-2026-12-16.json`.
 2. Evitar os títulos com lombada ou autor pendentes (`L050`, `L056`, `L057`, `L066`, `L072`, `L074`, `L075`, `L076`, `L087`, `L100`, `L101`) até conferência física no estoque.
-3. Seguir a Seção 4 de `conteudo/PIPELINE.md` para vídeos dark narrados: voz oficial **Maven** (ElevenLabs) → legendas **Whisper** + cenas em `9:16` (`1080×1920`, `30 fps`) → render em `-14 LUFS` com foto real da capa (ou, provisoriamente enquanto `tem_foto: false`, capa ilustrada simples/leve/*aesthetic* conforme `conteudo/biblioteca/referencias-capas/`) e cartão final `@sebolinhas_`.
+3. Seguir a Seção 4 de `conteudo/PIPELINE.md` para vídeos dark narrados: voz oficial **Maven** (ElevenLabs) → legendas **Whisper** + cenas em `9:16` (`1080×1920`, `30 fps`) → render em `-14 LUFS` com foto real da capa (ou, provisoriamente enquanto `tem_foto: false`, capa ilustrada simples/leve/*aesthetic* conforme `conteudo/biblioteca/referencias-capas/`) e, no final, logo com `@seboreando` (Regra 12 do `AGENTS.md`). Visual em recortes de papel (Regra 10).
 
 ---
 
@@ -289,3 +289,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 29/12/2026 | Claude Code (nuvem) | **Estilo dos vídeos aprovado pelo Thiago: recortes de papel (versão 4).** Substitui as silhuetas escuras: Regra 10 do `AGENTS.md`, `PIPELINE.md`, `identidade-dark.md` (seção 6) e modelos atualizados. **Todo vídeo novo começa por `conteudo/modelos/video-papel/`.** Vídeos já feitos em outro estilo não mudam. |
 | 29/12/2026 | Claude Code (nuvem) | **Carrossel de apresentação do Seboreando pronto** ("não siga este perfil.", 7 lâminas em recortes de papel), com legenda, bio e textos alternativos em `conteudo/producoes/2026-12-29_apresentacao-seboreando-carrossel/`. Aguardando aprovação do Thiago; sem data. |
 | 29/12/2026 | Claude Code (nuvem) | Carrossel de apresentação, versão 2, a pedido do Thiago: sombra das frases quase removida nas lâminas de fundo claro (3, 4 e 6), para facilitar a leitura. Regra anotada em `identidade-dark.md` (seção 6). Aguardando aprovação. |
+| 29/12/2026 | Claude Code (nuvem) | **Regra nova do Thiago para todo conteúdo (Regra 12 do `AGENTS.md`):** `@seboreando` no canto inferior esquerdo de toda lâmina, xícara na primeira ou na última do carrossel, arroba discreto no Reels e logo com arroba no final. **Recortes de papel passam a valer também para posts e carrosséis (Regra 10).** Peças em `docs/marca-seboreando/assinatura/`; modelo novo em `conteudo/modelos/post-papel/`. O carrossel de apresentação é exceção (sem arroba) e continua aguardando aprovação. |

@@ -1,4 +1,4 @@
-# Pipeline de produção e responsáveis — sebolinhas
+# Pipeline de produção e responsáveis — Seboreando
 
 Este arquivo centraliza **quem faz o quê** em cada vídeo ou postagem e como o trabalho passa de uma etapa para a outra entre **Thiago**, **Antigravity** e **Claude Code** (além das ferramentas externas de vídeo, voz e edição).
 
@@ -12,7 +12,7 @@ Este arquivo centraliza **quem faz o quê** em cada vídeo ou postagem e como o 
 |---|---|---|---|---|
 | **1. Roteiro** | `01-roteiro.md` | *A definir* | *A definir* | Gancho 0–3 s forte, sem spoiler do final, duração estimada definida e checklist anti-spoiler fechado. |
 | **2. Vídeo (cenas e montagem)** | `02-video-e-animacoes.md` + `midia/` | *A definir* | *A definir* | Cenas 9:16 separadas (POV de mãos/livro, B-roll ou prompts de IA), sem rosto, capa real do exemplar no fechamento e corte bruto montado. |
-| **3. Animações (texto e ritmo)** | `02-video-e-animacoes.md` + `midia/` | *A definir* | *A definir* | Legendas dinâmicas aplicadas na paleta da `sebolinhas`, destaques na página e transições calmas sem quique. |
+| **3. Animações (texto e ritmo)** | `02-video-e-animacoes.md` + `midia/` | *A definir* | *A definir* | Legendas dinâmicas aplicadas na paleta do Seboreando, destaques na página e transições calmas sem quique. |
 | **4. Voz e áudio** | `03-voz.md` + `midia/` | *A definir* | *A definir* | Texto limpo sem rubricas gerado em voz natural, pausas respeitadas, trilha ambiente baixa e áudio final mixado (`.wav`/`.mp3`). |
 | **5. Texto da publicação** | `04-publicacao.md` | *A definir* | *A definir* | Texto de capa (thumbnail), legenda principal (Reels), variação curta (TikTok/Shorts), hashtags e link direto do exemplar no site (`/?livro=<id>`). |
 
@@ -52,11 +52,11 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 2. **Voz oficial (narrador de mistério):** ElevenLabs `"Maven - True Crime & Mystery Narrator"` com legendas sincronizadas palavra por palavra via Whisper (nunca clonar vozes de pessoas reais).
 3. **Áudio e trilha:** músicas e efeitos sonoros livres de direitos autorais (ex.: Pixabay), mixados em **-14 LUFS**.
 4. **Fechamento visual e capas (regra atualizada em 17/12/2026):**
-   - **Quando já houver foto oficial (`tem_foto: true`):** usar obrigatoriamente a foto real do exemplar (ou filmagem POV na mesa) + cartão animado `disponível em sebolinhas · SEBO ONLINE · @sebolinhas_` nas cores da marca (`9:16`, `1080×1920`, `30 fps`).
+   - **Quando já houver foto oficial (`tem_foto: true`):** usar obrigatoriamente a foto real do exemplar (ou filmagem POV na mesa) + fechamento com o logo e o `@seboreando` nas cores da marca (Regra 12) (`9:16`, `1080×1920`, `30 fps`).
    - **Regra provisória enquanto não houver fotos oficiais (`tem_foto: false`):** é permitido gerar **capas ilustradas provisórias por IA** em estilo **simples, bonito, leve e *aesthetic*** (seguindo `conteudo/biblioteca/identidade-dark.md` e as 4 referências visuais em `conteudo/biblioteca/referencias-capas/`). Assim que a foto oficial do exemplar for cadastrada, substituir pela foto real.
 5. **Cadência e publicação:** 3 Reels e 1 carrossel por semana, publicados entre `18h` e `21h` com capa no Reels, 3 a 5 hashtags, Colab quando aplicável e repostagem no TikTok.
 6. **Identidade fixa da animação: recortes de papel (regra do Thiago, 29/12/2026; Regra 10 do `AGENTS.md`). Substitui as silhuetas escuras:**
-   - **Começar sempre pelo modelo** `conteudo/modelos/video-papel/` (cena aprovada, renderizador e instruções).
+   - **Começar sempre pelo modelo:** `conteudo/modelos/video-papel/` no Reels e `conteudo/modelos/post-papel/` em post e carrossel (cena, renderizador e instruções).
    - **Recortes de papel em camadas, feitos em código** (Three.js quadro a quadro + FFmpeg): relevo de fibra, corte limpo, sombra larga e afastada, luz saindo do fundo. **Sem imagem gerada por IA** e **sem moldura** em volta da cena.
    - **Exceção só no fechamento (decidida pelo Thiago em 20/12/2026):** a capa provisória por IA do item 4 pode aparecer apenas no fechamento, na revelação do livro, enquanto o exemplar não tiver foto oficial. As cenas animadas da história nunca usam imagem de IA.
    - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca uma pessoa real.
@@ -72,7 +72,7 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
      | **Legenda** | 1270 a 1420 | Faixa fixa logo abaixo dos pés (centro em 1345, ~70% da altura), sobre o chão, nunca sobre um corpo |
      | Área da rede | 1440 a 1920 | Só chão e cenário contínuo: nada de texto, rosto, livro, logo ou CTA |
      | Coluna dos botões | x > 960, de y 900 para baixo | Nada importante |
-     O fechamento (logo, @sebolinhas_, CTA) também fica entre 480 e 1420. Guia: `conteudo/biblioteca/guia-layout-9x16.jpg`. Toda prévia é conferida com o guia por cima antes de ir ao Thiago.
+     O fechamento (logo, `@seboreando`, CTA) também fica entre 480 e 1420. **Única exceção abaixo de 1440:** o `@seboreando` discreto do vídeo todo, em x 64 e y 1466 (`docs/marca-seboreando/assinatura/camada-9x16-*`). Guia: `conteudo/biblioteca/guia-layout-9x16.jpg`. Toda prévia é conferida com o guia por cima antes de ir ao Thiago.
    - **Sugestão antes do render:** qualquer adaptação ou mudança de estilo é proposta ao Thiago e só entra depois do ok dele, antes de renderizar prévias, frames de teste ou o vídeo.
 
 ---
@@ -89,12 +89,13 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 **Como aplicar em cada peça (checklist antes de mandar para aprovação):**
 - O gancho ou a legenda citam uma sensação que o livro provoca?
 - A peça trata a leitura como diversão (e não como dever)?
+- **Assinatura (Regra 12):** `@seboreando` no canto inferior esquerdo de toda lâmina? Xícara na primeira ou na última? No Reels, arroba discreto o vídeo todo e logo com arroba no final?
 - Está na lista como `[~]` "aguardando aprovação do Thiago" (e não `[A]`, que é agendado)?
 
 *Novos pilares sugeridos pelo Thiago entram aqui e na Regra 11 do `AGENTS.md`.*
 
 **Por enquanto, só conteúdo digital (decisão do Thiago em 22/12/2026):** o Thiago ainda não está com os livros. Nenhuma pauta depende de gravar vídeo ou fotografar exemplar; tudo é feito pelos agentes:
 - **Vídeo (Reels/TikTok):** animação de recortes de papel em código (Regra 10), com lombadas e capas desenhadas em código; a capa provisória por IA só no fechamento.
-- **Carrossel e post de citação:** desenhados em código (HTML/SVG exportado em PNG) com a identidade da marca; capas provisórias por IA permitidas pelo item 4 enquanto não houver foto oficial.
+- **Carrossel e post de citação:** recortes de papel em código (Regra 10), a partir de `conteudo/modelos/post-papel/`, com a assinatura da Regra 12; capas provisórias por IA permitidas pelo item 4 enquanto não houver foto oficial.
 - **Stories:** enquetes e caixinhas digitais.
 - **Conteúdo gravado** (ASMR, bastidores, tour real, livro na mão) só quando o Thiago pedir, à parte.
