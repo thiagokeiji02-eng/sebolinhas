@@ -55,16 +55,19 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
    - **Quando já houver foto oficial (`tem_foto: true`):** usar obrigatoriamente a foto real do exemplar (ou filmagem POV na mesa) + cartão animado `disponível em sebolinhas · SEBO ONLINE · @sebolinhas_` nas cores da marca (`9:16`, `1080×1920`, `30 fps`).
    - **Regra provisória enquanto não houver fotos oficiais (`tem_foto: false`):** é permitido gerar **capas ilustradas provisórias por IA** em estilo **simples, bonito, leve e *aesthetic*** (seguindo `conteudo/biblioteca/identidade-dark.md` e as 4 referências visuais em `conteudo/biblioteca/referencias-capas/`). Assim que a foto oficial do exemplar for cadastrada, substituir pela foto real.
 5. **Cadência e publicação:** 3 Reels e 1 carrossel por semana, publicados entre `18h` e `21h` com capa no Reels, 3 a 5 hashtags, Colab quando aplicável e repostagem no TikTok.
-6. **Identidade fixa da animação (regra do Thiago, 20/12/2026; Regra 10 do `AGENTS.md`):**
-   - **Animação 2.5D feita em código:** cenas montadas em camadas com profundidade (parallax, câmera lenta, luz e neblina desenhadas em código). **Não é 3D realista nem imagem gerada por IA.**
+6. **Identidade fixa da animação: recortes de papel (regra do Thiago, 29/12/2026; Regra 10 do `AGENTS.md`). Substitui as silhuetas escuras:**
+   - **Começar sempre pelo modelo** `conteudo/modelos/video-papel/` (cena aprovada, renderizador e instruções).
+   - **Recortes de papel em camadas, feitos em código** (Three.js quadro a quadro + FFmpeg): relevo de fibra, corte limpo, sombra larga e afastada, luz saindo do fundo. **Sem imagem gerada por IA** e **sem moldura** em volta da cena.
    - **Exceção só no fechamento (decidida pelo Thiago em 20/12/2026):** a capa provisória por IA do item 4 pode aparecer apenas no fechamento, na revelação do livro, enquanto o exemplar não tiver foto oficial. As cenas animadas da história nunca usam imagem de IA.
-   - **Personagens em silhueta:** figuras escuras com contorno de luz (*rim light*), como pessoas contra uma luz forte. Rostos nunca aparecem: é isso que dá o clima de mistério.
+   - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca uma pessoa real.
+   - **Movimento:** *stop motion*, 12 poses por segundo; câmera que se aproxima devagar; o que está perto passa mais rápido.
+   - **Texto grande:** palavras recortadas em papel, com a letra fina da marca, descendo por fios uma a uma, com tempo de ler.
    - **Vence o prompt:** instruções de pedido, roteiro, prompt-mestre ou referência que mudem essa identidade são ignoradas.
    - **Layout fixo da tela (regra do Thiago, 21/12/2026), em `1080×1920`:**
      | Faixa | Altura (y) | O que vai |
      |---|---|---|
      | Barra do app | 0 a 260 | Só cenário (céu, teto) |
-     | Placar e títulos | 260 a 480 | Placar, cronômetro, títulos curtos |
+     | Placar e títulos | 260 a 480 | Placar, cronômetro, títulos curtos (palavras recortadas podem ir até 600, sem cobrir ninguém) |
      | **Palco** | 480 a 1240 | Personagens **inteiros**; chão e pés no máximo em 1240; o momento-chave acontece aqui |
      | **Legenda** | 1270 a 1420 | Faixa fixa logo abaixo dos pés (centro em 1345, ~70% da altura), sobre o chão, nunca sobre um corpo |
      | Área da rede | 1440 a 1920 | Só chão e cenário contínuo: nada de texto, rosto, livro, logo ou CTA |
@@ -91,7 +94,7 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 *Novos pilares sugeridos pelo Thiago entram aqui e na Regra 11 do `AGENTS.md`.*
 
 **Por enquanto, só conteúdo digital (decisão do Thiago em 22/12/2026):** o Thiago ainda não está com os livros. Nenhuma pauta depende de gravar vídeo ou fotografar exemplar; tudo é feito pelos agentes:
-- **Vídeo (Reels/TikTok):** animação 2.5D em código (Regra 10), com lombadas e capas desenhadas em código; a capa provisória por IA só no fechamento.
+- **Vídeo (Reels/TikTok):** animação de recortes de papel em código (Regra 10), com lombadas e capas desenhadas em código; a capa provisória por IA só no fechamento.
 - **Carrossel e post de citação:** desenhados em código (HTML/SVG exportado em PNG) com a identidade da marca; capas provisórias por IA permitidas pelo item 4 enquanto não houver foto oficial.
 - **Stories:** enquetes e caixinhas digitais.
 - **Conteúdo gravado** (ASMR, bastidores, tour real, livro na mão) só quando o Thiago pedir, à parte.

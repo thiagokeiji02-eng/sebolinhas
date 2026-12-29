@@ -1,8 +1,8 @@
 # Teste de estilo: animação de recortes de papel
 
-**Estado: aguardando a aprovação do Thiago (28/12/2026, por Claude Code (nuvem), a pedido dele).** Não é peça para publicar.
+**Estado: versão 4 aprovada pelo Thiago em 29/12/2026 como estilo padrão dos vídeos** (por Claude Code (nuvem)). Modelo para os próximos: `conteudo/modelos/video-papel/`. Não é peça para publicar.
 Ele quer que os vídeos tenham sempre este estilo (referência: diorama de papel em camadas, com bonecos articulados por colchetes).
-Se aprovar, a Regra 10 do `AGENTS.md` (silhuetas escuras) precisa ser trocada.
+A Regra 10 do `AGENTS.md` já foi trocada.
 
 Cena de 12 s, 1080×1920, sem som: a leitora não vê o ponto passar, anoitece, e ela só levanta os olhos no "ponto final".
 

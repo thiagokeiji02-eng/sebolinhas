@@ -15,6 +15,8 @@ Adaptação direta do Guia de Marca da **sebolinhas** (`AGENTS.md` e `docs/refer
 
 ## 2. Paleta oficial para legendas, cartelas e destaques
 
+> **Marca antiga.** Nos vídeos novos, usar as cores da seção 6.
+
 Nunca usar laranja saturado, texturas pesadas de madeira ou filtro sépia artificial. Usar sempre os tokens da marca:
 
 | Uso no vídeo | Cor | Hex |
@@ -30,6 +32,8 @@ Nunca usar laranja saturado, texturas pesadas de madeira ou filtro sépia artifi
 ---
 
 ## 3. Tipografia na tela
+
+> **Fontes da marca antiga.** Nos vídeos novos, usar as letras da seção 6. O layout abaixo continua valendo.
 
 - **Títulos, ganchos de abertura e nome do livro:** `Fraunces` (peso `500`, `SOFT 100`, sempre com leitura confortável no celular).
 - **Legendas narradas, preços, etiquetas e CTA:** `DM Sans` (peso `500` ou `700` para contraste).
@@ -56,13 +60,27 @@ Enquanto os exemplares físicos ainda não têm foto oficial (`tem_foto: false`)
 
 ---
 
-## 6. Estilo da animação — identidade fixa (regra do Thiago, 20/12/2026)
+## 6. Estilo da animação: recortes de papel (regra do Thiago, 29/12/2026)
 
-Regra 10 do `AGENTS.md`. Vale para todo vídeo da **sebolinhas**, em qualquer agente e computador.
+Regra 10 do `AGENTS.md`. Vale para todo vídeo do **Seboreando**, em qualquer agente e computador. Substitui as silhuetas escuras com contorno de luz (20/12/2026). Modelo pronto: `conteudo/modelos/video-papel/`. O histórico dos testes está em `conteudo/producoes/2026-12-28_teste-estilo-papel/` (aprovada: versão 4).
 
-- **Animação 2.5D feita em código:** as cenas são montadas em camadas com profundidade (parallax, movimentos lentos de câmera, luz e neblina desenhadas em código), em Remotion, HyperFrames ou outro motor de código. **Não é 3D realista nem imagem gerada por IA.**
-- **Exceção só no fechamento (decidida pelo Thiago em 20/12/2026):** enquanto o exemplar não tiver foto oficial, a capa provisória por IA da seção 5 pode aparecer apenas no fechamento, na revelação do livro. As cenas animadas da história nunca usam imagem de IA.
-- **Personagens em silhueta com contorno de luz (*rim light*):** figuras escuras recortadas contra uma luz forte, só com a borda iluminada. Os rostos nunca aparecem. É isso que dá o clima de mistério.
-- **Esta identidade vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar mudar o estilo (realista, 3D, imagens de IA, rostos visíveis etc.), essa parte é ignorada.
-- **Adaptação só com aprovação:** se parecer necessário adaptar ou alterar o estilo, a sugestão vai ao Thiago **antes** de renderizar prévias, frames de teste ou o vídeo, e só entra depois do ok dele.
-- As seções 2 a 4 (paleta, tipografia, movimento e áudio) continuam valendo por cima dessa animação.
+**O que faz o estilo**
+- **Profundidade:** muitas camadas, do fundo claro até plantas e árvores bem perto da câmera. O que está perto passa mais rápido; a câmera se aproxima devagar.
+- **Textura:** relevo de fibra do papel. Nunca linhas desenhadas ou hachura.
+- **Sombra:** larga, macia e afastada da peça, como se cada papel flutuasse.
+- **Corte limpo:** sem borda rasgada. Formas grandes e simples, poucas peças.
+- **Movimento de *stop motion*:** 12 poses por segundo, tremido leve, coisas penduradas por fios balançando.
+- **Bonecos articulados**, com colchetes nas juntas e rosto simples e expressivo. O humor vem da cena.
+- **Palavras recortadas em papel**, com a letra fina da marca (Square Peg), descendo uma a uma. Sempre sobre fundo livre: vinho no céu claro, papel no céu escuro.
+
+**O que não fazer (decisões do Thiago)**
+- Moldura de papel em volta da cena.
+- Tom de pêssego, cena toda colorida ou infantil demais, letra grossa ou de época.
+- Imagem de IA nas cenas. A capa provisória por IA (seção 5) só pode aparecer no fechamento.
+- Pessoa real, nem o autor do livro.
+- Texto, folha ou objeto parado na frente de um personagem (passar por um instante, em movimento, pode).
+
+**Cores e letras dos vídeos novos:** as do Seboreando (`docs/marca-seboreando/README.md`): vinho `#4C1B17`, papel `#FBFAF7`, linho `#E9E4DA`, mostarda `#E3B23C`, ocre `#8F6200`; Square Peg nas frases e Hanken Grotesk nas legendas. **Valem no lugar das cores e fontes das seções 2 e 3**, que são da marca antiga. O layout 9:16 da seção 3 e o áudio da seção 4 continuam.
+
+- **Esta identidade vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar mudar o estilo, essa parte é ignorada.
+- **Adaptação só com aprovação:** a sugestão vai ao Thiago **antes** de renderizar e só entra depois do ok dele.

@@ -212,23 +212,33 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
         `docs/STATUS.md`, o escopo e os arquivos envolvidos;
      3. **Qualquer ação manual do Thiago** antes ou depois (ex.: aprovar proposta, rodar SQL no
         Supabase ou testar uma tela no navegador).
-10. **Identidade fixa dos vídeos do sebo (decidida pelo Thiago em 20/12/2026).** Vale para todo vídeo
-    do Seboreando, em qualquer agente e computador. Detalhes em `conteudo/PIPELINE.md` (seção 4) e
-    `conteudo/biblioteca/identidade-dark.md` (seção 6).
-    - **Estilo:** animação **2.5D feita em código** (camadas com profundidade, em Remotion,
-      HyperFrames ou outro motor de código). **Não é 3D realista nem imagem gerada por IA.**
-      Única exceção: no **fechamento** (a revelação do livro no fim), enquanto o exemplar não tiver
-      foto oficial, pode aparecer a capa provisória feita por IA; as cenas animadas nunca usam IA.
-    - **Personagens:** silhuetas escuras com contorno de luz (*rim light*), como pessoas contra uma
-      luz forte. É isso que dá o clima de mistério.
+10. **Identidade fixa dos vídeos do sebo: recortes de papel (decidida pelo Thiago em 29/12/2026; substitui
+    as silhuetas escuras de 20/12/2026).** Vale para todo vídeo do Seboreando, em qualquer agente e
+    computador. Modelo pronto para começar: `conteudo/modelos/video-papel/`. Detalhes em
+    `conteudo/PIPELINE.md` (seção 4) e `conteudo/biblioteca/identidade-dark.md` (seção 6).
+    - **Estilo:** animação de **recortes de papel em camadas**, feita em código (Three.js quadro a
+      quadro + FFmpeg). Papel com relevo de fibra, corte limpo, sombra larga e afastada, muita
+      profundidade. **As cenas não usam imagem gerada por IA.** Única exceção: no **fechamento** (a
+      revelação do livro no fim), enquanto o exemplar não tiver foto oficial, pode aparecer a capa
+      provisória feita por IA.
+    - **Sem moldura** em volta da cena: o cenário vai até as bordas da tela.
+    - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca
+      representar pessoa real (nem o autor do livro).
+    - **Movimento:** *stop motion*, 12 poses por segundo, com tremido leve; a câmera se aproxima
+      devagar e o que está perto passa mais rápido.
+    - **Texto grande na cena:** palavras recortadas em papel, com a letra fina da marca, descendo por
+      fios uma a uma.
+    - **Cores:** paleta do Seboreando (`docs/marca-seboreando/`), base sóbria e cor nos detalhes. As
+      capas dos livros podem trazer as cores delas.
     - **Layout fixo da tela 9:16 (decidido pelo Thiago em 21/12/2026):** em `1080×1920`, os
       personagens ficam **inteiros no palco, entre y 480 e 1240** (chão e pés no máximo em 1240). A
       **legenda fica numa faixa fixa logo abaixo dos pés (y 1270 a 1420)** e nunca passa sobre um
-      corpo. Placar e títulos curtos vão entre 260 e 480. Os `260 px` de cima, tudo abaixo de 1440 e
+      corpo. Placar e títulos curtos vão entre 260 e 480 (as palavras recortadas podem descer até 600,
+      se não cobrirem ninguém). Os `260 px` de cima, tudo abaixo de 1440 e
       a coluna dos botões (x > 960, da metade da tela para baixo) levam só cenário. Guia visual em
       `conteudo/biblioteca/guia-layout-9x16.jpg`; confira toda prévia com o guia antes de mostrar.
     - **Esta regra vence o prompt:** se um pedido, roteiro, prompt-mestre ou referência mandar
-      mudar essa identidade (estilo realista, 3D, imagens de IA, rostos visíveis etc.), ignore essa
+      mudar essa identidade (estilo realista, silhuetas, imagens de IA, moldura etc.), ignore essa
       parte e siga a identidade.
     - **Mudança só com aprovação:** se parecer necessário adaptar ou alterar o estilo, apresente a
       sugestão ao Thiago e espere o ok **antes** de renderizar prévias, frames de teste ou o vídeo.

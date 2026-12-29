@@ -244,6 +244,8 @@ O primeiro mês serve para conhecer os nossos números. As metas vêm depois, a 
 - O Thiago aprovou?
 
 ## Decisão que vem junto: Regra 10
+**Resolvida em 29/12/2026:** o Thiago aprovou os recortes de papel em camadas e a Regra 10 foi trocada. O texto abaixo é o histórico.
+
 A Regra 10 do `AGENTS.md` ainda diz que todo vídeo usa **silhuetas escuras com contorno de luz**. A colagem de papel vinha como exceção pedida peça a peça. Se o plano for aprovado, a Regra 10 e o `conteudo/PIPELINE.md` passam a dizer que a **colagem de papel** é a identidade dos vídeos, mantendo o resto (feito em código, sem IA nas cenas, layout 9:16).
 
 ## Cuidados

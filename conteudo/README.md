@@ -63,7 +63,7 @@ Números longos, como um ISBN sem hífen, podem disparar a trava: escreva com h�
 1. **Estoque vivo antes de gravar:** nunca produzir roteiro ou vídeo para livro marcado como `Reservado` ou `Vendido` em `acervo/DISPONIVEIS.md`.
 2. **100% canal dark (sem rosto):** usar narração em off, planos atmosféricos (B-roll/IA), POV de mãos folheando o exemplar ou zoom na página real, encerrando com a capa física do sebo.
 3. **Gancho sem spoiler:** em vídeos de sinopse, curiosidade ou trecho de plot, abrir com o conflito e cortar no auge da tensão (loop aberto) sem entregar o final do livro.
-4. **Identidade da marca:** seguir `biblioteca/identidade-dark.md` — nome sempre `sebolinhas` em minúsculas, tom acolhedor e simples, paleta gelo/tinta/verde/cobre e movimento fluido sem quique.
+4. **Identidade da marca:** seguir `biblioteca/identidade-dark.md` — vídeos em **recortes de papel** (seção 6; modelo em `modelos/video-papel/`), com as cores e letras do Seboreando (`docs/marca-seboreando/`) e tom acolhedor e simples.
 5. **Arquivos pesados ficam locais:** renderizações finais (`.mp4`), áudios (`.mp3`, `.wav`) e arquivos de projeto de edição vão dentro da subpasta `midia/` de cada produção (ignorados pelo `.gitignore` de `conteudo/` para não pesar o Git).
 
 ---
