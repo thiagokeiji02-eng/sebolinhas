@@ -10,7 +10,7 @@ import { abrirCorreio, emailConfigurado, type ResultadoEnvio } from "./enviar";
 import { montarEmail, type Aviso } from "./modelos";
 
 // O mesmo de src/components/Secoes.tsx, que é tela e não entra aqui.
-const INSTAGRAM = "https://www.instagram.com/sebolinhas_/";
+const INSTAGRAM = "https://www.instagram.com/seboreando/";
 
 /** Depois disso não começa outro envio: o resto fica para a próxima chamada. */
 const TEMPO_MS = 20_000;

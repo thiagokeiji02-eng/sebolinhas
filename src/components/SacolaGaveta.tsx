@@ -871,7 +871,7 @@ function SacolaGaveta({
                           rel="noopener noreferrer"
                           className="flex min-h-11 items-center font-semibold underline underline-offset-2"
                         >
-                          Abrir @sebolinhas_
+                          Abrir @seboreando
                           <span className="sr-only"> (abre em nova aba)</span>
                         </a>
                       </>

@@ -210,7 +210,7 @@ export const R = {
     ? `Cada livro é um exemplar único, e pôr na sacola ainda não reserva. Ele fica separado por ${MINUTOS_RESERVA} minutos quando você vai para o pagamento.`
     : `Cada livro é um exemplar único, e pôr na sacola ainda não reserva. Ele fica separado quando a gente confirma o pedido pelo ${CONTATO}.`,
 
-  confianca: `O Seboreando é um sebo online tocado por duas pessoas, com livros usados do acervo pessoal delas. Antes de comprar, você pode conversar com a gente no ${CONTATO}${VAI_ESCRITA ? " ou conhecer o @sebolinhas_ no Instagram" : ", no perfil @sebolinhas_"}. Aqui no chat, nunca pedimos senha, cartão ou CPF.`,
+  confianca: `O Seboreando é um sebo online tocado por duas pessoas, com livros usados do acervo pessoal delas. Antes de comprar, você pode conversar com a gente no ${CONTATO}${VAI_ESCRITA ? " ou conhecer o @seboreando no Instagram" : ", no perfil @seboreando"}. Aqui no chat, nunca pedimos senha, cartão ou CPF.`,
 
   elogio: "Que bom ler isso! Obrigado pelo carinho. Se precisar de mais alguma coisa, é só chamar.",
 

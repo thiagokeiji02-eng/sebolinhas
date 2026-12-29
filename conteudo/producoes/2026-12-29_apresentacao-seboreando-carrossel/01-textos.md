@@ -13,18 +13,13 @@ Aqui você vai:
 • brigar com gente que nem existe
 
 Se mesmo assim quiser ficar: prazer, somos o Seboreando. De sebo + saborear.
+(Antes, sebolinhas. O nome mudou, o vício continua o mesmo.)
 
 Um sebo online de livros usados, guardados há mais de 15 anos e escolhidos um a um, com o aviso que a gente queria ter recebido antes de ler.
 
 Agora é com você: qual livro já fez você passar vergonha em público? 👇
 
 #Seboreando #SeboOnline #LivrosUsados #Leitura #BookstagramBrasil
-```
-
-**Se for publicar no perfil que já existe**, colocar esta linha logo depois da primeira:
-
-```text
-(E sim, a sebolinhas mudou de nome. O vício continua o mesmo.)
 ```
 
 ## Perfil
@@ -44,6 +39,8 @@ Escolha o seu aqui ↓
 ```
 
 **Foto:** `docs/marca-seboreando/favicon/perfil-instagram-1080.png`. **Link:** o endereço do site.
+
+**Já trocados pelo Thiago (29/12/2026):** foto do perfil e arroba, `@seboreando`.
 
 ## Lâminas e texto alternativo
 

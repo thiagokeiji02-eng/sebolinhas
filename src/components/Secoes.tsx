@@ -9,7 +9,7 @@ import type { Livro } from "@/data/livros";
 /* Seções fixas da página inicial — visual oficial Seboreando (docs/marca-seboreando/previas/site.png). */
 
 // Perfil antigo preservado até o novo @ ser definido pelo Thiago.
-export const INSTAGRAM = "https://www.instagram.com/sebolinhas_/";
+export const INSTAGRAM = "https://www.instagram.com/seboreando/";
 
 const CONTEUDO = "mx-auto w-full max-w-[1200px] px-4 md:px-8 lg:px-12";
 
@@ -215,7 +215,7 @@ export function Rodape() {
               className="inline-flex min-h-11 items-center gap-2 font-medium text-papel underline-offset-4 hover:underline"
             >
               <IconeInstagram />
-              @sebolinhas_
+              @seboreando
             </a>
           </li>
           <li>
