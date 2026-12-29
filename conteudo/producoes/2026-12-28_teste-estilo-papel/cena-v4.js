@@ -43,6 +43,8 @@ let PX=0,PY=0;function pinta(cx,cy,kKey,kDome,cKey,cDome,ab,amb,glow,gp){if(!pro
   quad.material=mSoma;mSoma.uniforms.k.value=1/AM;ren.autoClear=false;ren.setRenderTarget(soma);ren.render(quad,tela);ren.autoClear=true});
  ren.setRenderTarget(null);quad.material=mFim;ren.render(quad,tela)}
 
+// queda macia: passa so um pouco do lugar
+const pousa=(t,a,d=1)=>{const x=(t-a)/d;return x<=0?0:x>=2?1:1-Math.exp(-5.2*x)*Math.cos(5*x)*(1-x/2)};
 // papel com relevo: polpa em varias escalas + fibras curtas prensadas
 const T=1024,alt=new Float32Array(T*T);{for(const[n,p]of[[8,.22],[32,.2],[96,.26],[256,.3],[512,.24]]){const a=Float32Array.from({length:n*n},R);for(let y=0;y<T;y++){const w=y/T*n,j=w|0,h=ea(w-j);for(let x=0;x<T;x++){const u=x/T*n,i=u|0,f=ea(u-i),q=(p,o)=>a[(o%n)*n+p%n];alt[y*T+x]+=p*((q(i,j)*(1-f)+q(i+1,j)*f)*(1-h)+(q(i,j+1)*(1-f)+q(i+1,j+1)*f)*h)}}}
 for(let k=0;k<1500;k++){let x=R()*T,y=R()*T,a=R()*6.28;const s=rr(-.07,.09),L=rr(10,34);for(let i=0;i<L;i++){a+=rr(-.16,.16);x+=Math.cos(a);y+=Math.sin(a);const X=(x|0)+T&T-1,Y=(y|0)+T&T-1;alt[Y*T+X]+=s;alt[Y*T+(X+1&T-1)]+=s*.5}}}
@@ -189,10 +191,10 @@ async function monta(logoURL){
   motC.rotation.z=Math.sin(t*1.9)*.04+freia*.05+(susto?.0:0)+j(.006);
   // bilhetes
   const bal=(g,a)=>{if(t<a){g.rotation.z=0;return}g.rotation.z=Math.sin((t-a)*3.2)*.05*Math.exp(-(t-a)*.55)+Math.sin(t*1.4)*.006+j(.003)};
-  const desce=(gs,a,sai)=>gs.forEach((g,i)=>{const t1=a+i*.2;g.position.y=14-(14-g.userData.y)*mola(t,t1,1)+(sai?pv(t,sai+i*.07,sai+.75+i*.07)*10:0);g.rotation.z=t<t1?0:Math.sin((t-t1)*4.2+i*1.7)*.2*Math.exp(-(t-t1)*1.15)+Math.sin(t*1.5+i*2)*.012+j(.004);g.rotation.y=t<t1?0:Math.sin((t-t1)*3+i)*.25*Math.exp(-(t-t1)*1.1)});
+  const desce=(gs,a,sai)=>gs.forEach((g,i)=>{const t1=a+i*.2;g.position.y=14-(14-g.userData.y)*pousa(t,t1)+(sai?pv(t,sai+i*.07,sai+.75+i*.07)*10:0);g.rotation.z=t<t1?0:Math.sin((t-t1)*4.2+i*1.7)*.2*Math.exp(-(t-t1)*1.15)+Math.sin(t*1.5+i*2)*.012+j(.004);g.rotation.y=t<t1?0:Math.sin((t-t1)*3+i)*.25*Math.exp(-(t-t1)*1.1)});
   desce(n1,.15,4.45);desce(n2,9.95);pertos.forEach(g=>{g.position.x=g.userData.x-s*VP;g.visible=Math.abs(g.position.x)<10.5;g.rotation.z=Math.sin(t*1.1)*.004+j(.0015)});
   const ap=cl(t/13.5);PX=-.02+.13*ap;PY=-.75*ap;
-  marca.position.y=-14+10.28*mola(t,11.4,1);marca.rotation.z=-.025+j(.002);
+  marca.position.y=-14+10.28*pousa(t,11.4);marca.rotation.z=-.025+j(.002);
   mInt.emi.set('#F2C24E').multiplyScalar(nt*.42);const mix=(a,b)=>new THREE.Color(a).lerp(new THREE.Color(b),nt);
   pinta(Math.sin(t*.52-.5)*2.1,.4+Math.sin(t*.37)*.5,.74-nt*.27,.3-nt*.08,mix('#FFF3E2','#E6DACE'),mix('#FAF6F2','#D8CDC6'),.16,mix('#5d534a','#33282a'),mix('#FFE9BF','#D9A25E').multiplyScalar(1.75-nt*1.0),new THREE.Vector3(0,3.2,3.2))}
 }
