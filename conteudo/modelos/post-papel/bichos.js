@@ -67,15 +67,17 @@ function cabecaCao(pai,x,y,z,o){const cb=G(pai,x,y,z,o.inc||0);
  // orelhas compridas, com a ponta mais escura
  [-1,1].forEach(k=>{const e=G(cb,k*1.02,.72,.08,k*.1);const f=(a,b,c,d,ba,n,am)=>k<0?pelo(-b,-a,c,-b-.26,-a+.08,ba,n,am):pelo(a,b,c,a-.08,b+.26,ba,n,am);P(e,f(-.18,.16,.04,0,-1.5,3,.14),PO,0,.05);P(e,f(-.18,.14,.1,0,-1.2,3,.12),CR,.08,.05)});
  // olhos
- if(o.olho=='fechado')[-1,1].forEach(k=>olhoFechado(cb,k*.42,.1,.13));
- else[-1,1].forEach(k=>{P(cb,elip(.26,.27,k*.42,.09),PO,.1,.015);const e=G(cb,k*.42+(o.px||0)*.05,.12+(o.py||0)*.05,.13);P(e,circ(.2),ES,0,.03);P(e,circ(.06),BR,.045,.01,-.06,.07,0,0)});
+ if(o.olho=='fechado')[-1,1].forEach(k=>olhoFechado(cb,k*.44,.08,.13,.21));
+ else[-1,1].forEach(k=>{P(cb,elip(.21,.2,k*.41,.05),PO,.1,.015);const e=G(cb,k*.43+(o.px||0)*.05,.17+(o.py||0)*.05,.13);P(e,circ(.195),PR,0,.03);P(e,circ(.05),BR,.045,.01,-.05,.05,0,0)});
  // barba, lingua, bigode e nariz
  P(cb,pelo(-.44,.44,-.45,-.42,.42,-1.18,4,.12),SO,.1,.05);
  P(cb,elip(.3,.16,0,-.68),ES,.17,.02);if(o.lingua!==false)P(cb,fecha(['M',-.15,-.66],['L',.15,-.66],['C',.19,-1.02,-.19,-1.02,-.15,-.66]),'#D98A86',.2,.03);
  [-1,1].forEach(k=>{const f=(a,b,t,ba,bb,bs,n)=>k<0?pelo(-b,-a,t,-bb,-ba,bs,n):pelo(a,b,t,ba,bb,bs,n);P(cb,f(-.04,.44,-.14,.05,.78,-.82,4,.12),BR,.24,.05)});
  P(cb,fecha(['M',-.24,-.16],['C',-.22,0,.22,0,.24,-.16],['C',.24,-.36,.08,-.4,0,-.42],['C',-.08,-.4,-.24,-.36,-.24,-.16]),PR,.36,.06);P(cb,elip(.07,.03,-.07,-.13),'#6b5a55',.44,.01);
- // franja repartida no meio, sem lacinho
- [-1,1].forEach(k=>{P(cb,fecha(['M',0,1.2],['C',k*.6,1.28,k*1.12,.95,k*1.2,.2],['Q',k*1.06,.32,k*.98,.24],['Q',k*.9,.5,k*.74,.42],['Q',k*.6,.62,k*.44,.5],['Q',k*.26,.7,k*.08,.62]),BR,.2,.05);P(cb,fecha(['M',0,1.24],['C',k*.35,1.3,k*.72,1.1,k*.82,.72],['Q',k*.62,.84,k*.52,.74],['Q',k*.32,.92,k*.05,.82]),CR,.27,.04)});
+ // testa lisa numa peca so: desce macia e encosta no alto dos olhos; entre eles, o pelo do focinho
+ P(cb,fecha(['M',0,1.17],['C',.72,1.2,1.12,.72,1.03,.06],['C',.97,-.04,.86,0,.78,.14],['C',.68,.41,.29,.43,.16,.2],['C',.1,.07,-.1,.07,-.16,.2],['C',-.29,.43,-.68,.41,-.78,.14],['C',-.86,0,-.97,-.04,-1.03,.06],['C',-1.12,.72,-.72,1.2,0,1.17]),BR,.19,.03);
+ // cabelo repartido, caindo para as orelhas, sem lacinho
+ [-1,1].forEach(k=>{P(cb,fecha(['M',k*.02,1.2],['C',k*.75,1.42,k*1.42,.95,k*1.42,-.1],['Q',k*1.3,-.22,k*1.24,-.4],['Q',k*1.16,-.2,k*1.02,-.26],['C',k*1.08,.45,k*.72,.95,k*.02,1.2]),CR,.25,.03);P(cb,fecha(['M',k*.05,1.21],['C',k*.6,1.3,k*1.1,1.0,k*1.2,.38],['C',k*.98,.85,k*.55,1.1,k*.05,1.21]),BR,.31,.03)});
  return cb}
 const pataCao=(pai,x,y,z,s=1)=>{const p=G(pai,x,y,z);p.scale.set(s,s,1);P(p,elip(.5,.3),BR);[-.16,.16].forEach(a=>P(p,galho([[a,-.02],[a*1.08,-.23]],.02,.016),PO,.06,.012,0,0,0,0));return p};
 const raboCao=(pai,x,y,z,r=0)=>{const q=G(pai,x,y,z,r);[[-.2,CR,0,.85],[.12,BR,.06,.82]].forEach(([a,c,zz,k])=>{const m=G(q,0,0,zz,a);m.scale.set(k,k,1);P(m,fecha(['M',-.12,0],['C',-.5,.7,-.45,1.5,.2,2.0],['Q',.18,1.75,.4,1.72],['Q',.3,1.5,.5,1.35],['C',.5,.9,.35,.4,.14,0]),c)});return q};
