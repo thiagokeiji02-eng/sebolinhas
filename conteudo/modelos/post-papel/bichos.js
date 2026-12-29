@@ -7,7 +7,9 @@
 export function criaBichos({THREE,peca,F,circ,ret,galho}){
 const BR='#FFFDF6',LA='#DE9148',PR='#2A1D1B',TI='#CC7A34',RO='#DDA494',VE='#B4BC68',CR='#F8F2E7',SO='#EBE1D1',PO='#CBBBA5',ES='#3A2320';
 const G=(pai,x=0,y=0,z=0,r=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=r;pai.add(g);return g};
-const P=(pai,forma,cor,z=0,e=.05,x=0,y=0,r=0,irr=.003)=>{const g=peca(forma,cor,{z,e,irr,reto:e<=.03&&forma.curves.some(c=>!c.isLineCurve)});g.position.x=x;g.position.y=y;g.rotation.z=r;pai.add(g);return g};
+// curva sai redonda mesmo em peca pequena
+const liso=forma=>new THREE.Shape(forma.getPoints(forma.curves.length<3?48:18));
+const P=(pai,forma,cor,z=0,e=.05,x=0,y=0,r=0,irr=.003)=>{const lisa=e<=.03&&forma.curves.some(c=>!c.isLineCurve),g=peca(lisa?liso(forma):forma,cor,{z,e,irr,reto:lisa});g.position.x=x;g.position.y=y;g.rotation.z=r;pai.add(g);return g};
 const elip=(rx,ry,x=0,y=0)=>circ(rx,x,y,ry);
 const fecha=(...c)=>F(s=>{c.forEach(([o,...a])=>s[{M:'moveTo',L:'lineTo',Q:'quadraticCurveTo',C:'bezierCurveTo'}[o]](...a));s.closePath()});
 const curva=(pts)=>new THREE.Shape(new THREE.CatmullRomCurve3(pts.map(([x,y])=>new THREE.Vector3(x,y,0)),true,'catmullrom',.5).getPoints(pts.length*8).map(p=>new THREE.Vector2(p.x,p.y)));
@@ -60,37 +62,56 @@ function gata(pai,x,y,z,s=1,o={}){const g=G(pai,x,y,z);g.scale.set(s,s,1);const 
  return{g,rabo,cb:cabecaGata(g,-1.75,1.12,.24,{olho:'fechado',inc:.3,...o})}}
 
 // ---------------- cachorra Lhasa Apso ----------------
-// pelo comprido: folha com a barra cortada em mechas
-const pelo=(xa,xb,topo,ba,bb,base,n,amp=.18)=>F(s=>{s.moveTo(xa,topo);s.quadraticCurveTo((xa+xb)/2,topo+.12,xb,topo);s.quadraticCurveTo(bb+(bb>0?.1:-.02),(topo+base)/2,bb,base+amp);const w=(bb-ba)/n;for(let i=0;i<n;i++){const x=bb-w*i,d=amp*(.75+.35*Math.sin(i*2.4+n));s.quadraticCurveTo(x-w*.12,base+amp*.1,x-w*.45,base+amp-d-.02);s.quadraticCurveTo(x-w*.7,base+amp*.35,x-w,base+amp)}s.quadraticCurveTo(ba-(ba<0?.1:-.02),(topo+base)/2,xa,topo)});
+// folha lisa, sem picote: a curva sai inteira
+const L=(pai,forma,cor,z=0,e=.05,x=0,y=0,r=0)=>{const g=peca(liso(forma),cor,{z,e,irr:0,reto:true});g.position.x=x;g.position.y=y;g.rotation.z=r;pai.add(g);return g};
+// barra de pelo liso: mechas largas e macias, todas penteadas para o mesmo lado (k)
+const barra=(s,x0,x1,y,n,d,k=1)=>{const w=(x1-x0)/n;for(let i=0;i<n;i++){const a=x0+w*i,b=a+w,m=k*w*.22,h=d*(.75+.5*Math.abs(Math.sin(i*1.9+n)));s.bezierCurveTo(a+w*.12,y-h*.75,a+w*.3+m,y-h,a+w*.5+m,y-h);s.bezierCurveTo(b-w*.12+m*.4,y-h*.9,b-w*.02,y-h*.45,b,y)}};
+// k=-1 espelha: desenha sempre o lado direito de quem ve
+const lado=(pai,k)=>{const g=new THREE.Group();g.scale.x=k;pai.add(g);return g};
 function cabecaCao(pai,x,y,z,o){const cb=G(pai,x,y,z,o.inc||0);
- P(cb,elip(1.12,1.05,0,.05),CR,0,.09);
- // orelhas compridas, com a ponta mais escura
- [-1,1].forEach(k=>{const e=G(cb,k*1.02,.72,.08,k*.1);const f=(a,b,c,d,ba,n,am)=>k<0?pelo(-b,-a,c,-b-.26,-a+.08,ba,n,am):pelo(a,b,c,a-.08,b+.26,ba,n,am);P(e,f(-.18,.16,.04,0,-1.5,3,.14),PO,0,.05);P(e,f(-.18,.14,.1,0,-1.2,3,.12),CR,.08,.05)});
- // olhos
- if(o.olho=='fechado')[-1,1].forEach(k=>olhoFechado(cb,k*.44,.08,.13,.21));
- else[-1,1].forEach(k=>{P(cb,elip(.21,.2,k*.41,.05),PO,.1,.015);const e=G(cb,k*.43+(o.px||0)*.05,.17+(o.py||0)*.05,.13);P(e,circ(.195),PR,0,.03);P(e,circ(.05),BR,.045,.01,-.05,.05,0,0)});
- // barba, lingua, bigode e nariz
- P(cb,pelo(-.44,.44,-.45,-.42,.42,-1.18,4,.12),SO,.1,.05);
- P(cb,elip(.3,.16,0,-.68),ES,.17,.02);if(o.lingua!==false)P(cb,fecha(['M',-.15,-.66],['L',.15,-.66],['C',.19,-1.02,-.19,-1.02,-.15,-.66]),'#D98A86',.2,.03);
- [-1,1].forEach(k=>{const f=(a,b,t,ba,bb,bs,n)=>k<0?pelo(-b,-a,t,-bb,-ba,bs,n):pelo(a,b,t,ba,bb,bs,n);P(cb,f(-.04,.44,-.14,.05,.78,-.82,4,.12),BR,.24,.05)});
- P(cb,fecha(['M',-.24,-.16],['C',-.22,0,.22,0,.24,-.16],['C',.24,-.36,.08,-.4,0,-.42],['C',-.08,-.4,-.24,-.36,-.24,-.16]),PR,.36,.06);P(cb,elip(.07,.03,-.07,-.13),'#6b5a55',.44,.01);
- // testa lisa numa peca so: desce macia e encosta no alto dos olhos; entre eles, o pelo do focinho
- P(cb,fecha(['M',0,1.17],['C',.72,1.2,1.12,.72,1.03,.06],['C',.97,-.04,.86,0,.78,.14],['C',.68,.41,.29,.43,.16,.2],['C',.1,.07,-.1,.07,-.16,.2],['C',-.29,.43,-.68,.41,-.78,.14],['C',-.86,0,-.97,-.04,-1.03,.06],['C',-1.12,.72,-.72,1.2,0,1.17]),BR,.19,.03);
- // cabelo repartido, caindo para as orelhas, sem lacinho
- [-1,1].forEach(k=>{P(cb,fecha(['M',k*.02,1.2],['C',k*.75,1.42,k*1.42,.95,k*1.42,-.1],['Q',k*1.3,-.22,k*1.24,-.4],['Q',k*1.16,-.2,k*1.02,-.26],['C',k*1.08,.45,k*.72,.95,k*.02,1.2]),CR,.25,.03);P(cb,fecha(['M',k*.05,1.21],['C',k*.6,1.3,k*1.1,1.0,k*1.2,.38],['C',k*.98,.85,k*.55,1.1,k*.05,1.21]),BR,.31,.03)});
+ L(cb,elip(1.2,1.12,0,.12),SO,-.02,.09);
+ [-1,1].forEach(k=>{const m=lado(cb,k);
+  // orelha lisa e comprida, na altura do bigode
+  L(m,F(s=>{s.moveTo(.5,1.1);s.bezierCurveTo(1.2,1.15,1.48,.5,1.5,-.84);barra(s,1.5,.72,-.84,4,.15,-1);s.bezierCurveTo(.8,-.3,.8,.5,.5,1.1)}),PO,.06,.05);
+  L(m,F(s=>{s.moveTo(.45,1.16);s.bezierCurveTo(1.1,1.2,1.4,.55,1.42,-.68);barra(s,1.42,.8,-.68,3,.16,-1);s.bezierCurveTo(.92,-.2,.9,.55,.45,1.16)}),CR,.13,.05);
+  // sombreado acinzentado do olho, descendo ao lado do focinho
+  L(m,fecha(['M',.16,.42],['C',.3,.62,.72,.6,.86,.3],['C',.98,.0,1.0,-.35,.9,-.6],['C',.7,-.5,.4,-.1,.2,.12],['C',.12,.2,.1,.32,.16,.42]),'#DCCFBD',.12,.03);
+  L(m,elip(.255,.24,.5,.31),'#A8937F',.17,.012)});
+ // olhos: pequenos e escuros
+ [-1,1].forEach(k=>{if(o.olho=='fechado'){const m=lado(cb,k);L(m,fecha(['M',.29,.3],['Q',.5,.12,.73,.27],['L',.72,.34],['Q',.5,.2,.3,.37]),PR,.21,.02);return}
+  const e=G(cb,k*.5,.29,.2);P(e,circ(.2),PR,0,.02,0,0,0,0);if(o.py>.3)P(e,fecha(['M',-.14,-.07],['Q',0,-.19,.14,-.07],['Q',0,-.12,-.14,-.07]),BR,.035,.01,0,0,0,0);const q=G(e,(o.px||0)*.05,(o.py||0)*.04,.035);P(q,fecha(['M',-.12,-.03],['C',-.1,-.17,.1,-.17,.12,-.03],['Q',0,-.11,-.12,-.03]),'#6B4234',0,.008,0,0,0,0);P(q,circ(.055),BR,.012,.01,-.055,.06,0,0);P(q,circ(.022),BR,.012,.01,.06,-.02,0,0)});
+ // testa lisa, que encosta macia no alto dos olhos
+ L(cb,F(s=>{s.moveTo(0,1.24);[1,-1].forEach(k=>{if(k>0){s.bezierCurveTo(.75,1.26,1.1,.85,1.04,.2);s.bezierCurveTo(1.0,.06,.88,.06,.82,.2);s.bezierCurveTo(.76,.56,.34,.62,.22,.42);s.bezierCurveTo(.15,.34,.08,.32,0,.32)}else{s.bezierCurveTo(-.08,.32,-.15,.34,-.22,.42);s.bezierCurveTo(-.34,.62,-.76,.56,-.82,.2);s.bezierCurveTo(-.88,.06,-1.0,.06,-1.04,.2);s.bezierCurveTo(-1.1,.85,-.75,1.26,0,1.24)}})}),BR,.25,.04);
+ // queixo e boca
+ L(cb,F(s=>{s.moveTo(-.5,-.6);s.lineTo(.5,-.6);s.bezierCurveTo(.6,-.9,.5,-1.12,.42,-1.2);barra(s,.42,-.42,-1.2,3,.12,-1);s.bezierCurveTo(-.5,-1.12,-.6,-.9,-.5,-.6)}),CR,.17,.05);
+ if(o.lingua!==false){L(cb,fecha(['M',-.27,-.72],['L',.27,-.72],['C',.28,-1.08,.13,-1.16,0,-1.16],['C',-.13,-1.16,-.28,-1.08,-.27,-.72]),PR,.24,.02);L(cb,fecha(['M',-.17,-.82],['C',-.1,-.88,.1,-.88,.17,-.82],['C',.17,-1.03,.09,-1.09,0,-1.09],['C',-.09,-1.09,-.17,-1.03,-.17,-.82]),'#D98A86',.27,.02)}
+ // focinho largo: o pelo sobe entre os olhos e o bigode cai arredondado
+ [-1,1].forEach(k=>{const m=lado(cb,k);
+  L(m,F(s=>{s.moveTo(-.02,.37);s.bezierCurveTo(.16,.37,.24,.16,.38,.03);s.bezierCurveTo(.7,-.1,1.02,-.5,1.04,-1.0);barra(s,1.04,.24,-1.0,3,.13,-1);s.bezierCurveTo(.28,-.84,.14,-.76,-.02,-.72)}),CR,.31,.05);
+  L(m,F(s=>{s.moveTo(-.02,.24);s.bezierCurveTo(.12,.24,.18,.06,.31,-.05);s.bezierCurveTo(.58,-.14,.84,-.44,.87,-.86);barra(s,.87,.2,-.86,3,.12,-1);s.bezierCurveTo(.2,-.76,.1,-.7,-.02,-.68)}),BR,.38,.05)});
+ // nariz grande
+ L(cb,fecha(['M',0,-.18],['C',.2,-.17,.29,-.26,.28,-.38],['C',.27,-.52,.12,-.58,.07,-.64],['Q',0,-.68,-.07,-.64],['C',-.12,-.58,-.27,-.52,-.28,-.38],['C',-.29,-.26,-.2,-.17,0,-.18]),PR,.48,.09);
+ [-1,1].forEach(k=>P(cb,elip(.05,.035,k*.12,-.43),'#0f0808',.585,.008,0,0,0,0));P(cb,elip(.09,.026,-.05,-.255),'#75645f',.585,.01,0,0,0,0);
+ // cabelo solto, repartido no meio e caindo para as orelhas, sem lacinho
+ [-1,1].forEach(k=>{const m=lado(cb,k);
+  L(m,F(s=>{s.moveTo(0,1.26);s.bezierCurveTo(.75,1.42,1.38,1.0,1.44,-.2);barra(s,1.44,1.0,-.2,2,.18,-1);s.bezierCurveTo(1.08,.45,.75,.98,0,1.26)}),CR,.31,.04);
+  L(m,F(s=>{s.moveTo(.04,1.27);s.bezierCurveTo(.7,1.36,1.22,1.0,1.28,.16);s.bezierCurveTo(1.25,.06,1.19,.04,1.14,.0);s.bezierCurveTo(1.12,.6,.75,1.05,.04,1.27)}),BR,.37,.04)});
  return cb}
-const pataCao=(pai,x,y,z,s=1)=>{const p=G(pai,x,y,z);p.scale.set(s,s,1);P(p,elip(.5,.3),BR);[-.16,.16].forEach(a=>P(p,galho([[a,-.02],[a*1.08,-.23]],.02,.016),PO,.06,.012,0,0,0,0));return p};
-const raboCao=(pai,x,y,z,r=0)=>{const q=G(pai,x,y,z,r);[[-.2,CR,0,.85],[.12,BR,.06,.82]].forEach(([a,c,zz,k])=>{const m=G(q,0,0,zz,a);m.scale.set(k,k,1);P(m,fecha(['M',-.12,0],['C',-.5,.7,-.45,1.5,.2,2.0],['Q',.18,1.75,.4,1.72],['Q',.3,1.5,.5,1.35],['C',.5,.9,.35,.4,.14,0]),c)});return q};
+const pataCao=(pai,x,y,z,s=1)=>{const p=G(pai,x,y,z);p.scale.set(s,s,1);L(p,elip(.42,.26),BR,0,.07);[-.13,.13].forEach(a=>P(p,galho([[a,-.02],[a*1.06,-.2]],.017,.013),PO,.09,.01,0,0,0,0));return p};
+// rabo em pluma, enrolado
+const raboCao=(pai,x,y,z,r=0)=>{const q=G(pai,x,y,z,r);[[-.16,SO,0,1.02],[.02,CR,.06,.9],[.18,BR,.12,.74]].forEach(([a,c,zz,k])=>{const m=G(q,0,0,zz,a);m.scale.set(k,k,1);L(m,fecha(['M',-.12,0],['C',-.5,.55,-.42,1.25,.12,1.5],['C',.24,1.56,.36,1.5,.34,1.4],['C',.4,1.42,.48,1.32,.42,1.22],['C',.3,.9,.36,.4,.14,0]),c)});return q};
+// folha do corpo: ombros estreitos, barra fofa
+const manto=(a,b,topo,base,n,d)=>F(s=>{s.moveTo(-a,topo);s.quadraticCurveTo(0,topo+.15,a,topo);s.bezierCurveTo(a+(b-a)*.6,topo-(topo-base)*.3,b+.04,base+(topo-base)*.35,b,base);const w=2*b/n;barra(s,b,-b,base,n,d,-1);s.bezierCurveTo(-b-.04,base+(topo-base)*.35,-a-(b-a)*.6,topo-(topo-base)*.3,-a,topo)});
 function cachorra(pai,x,y,z,s=1,o={}){const g=G(pai,x,y,z);g.scale.set(s,s,1);const pose=o.pose||'sentada';
  if(pose=='cabeca')return{g,cb:cabecaCao(g,0,0,0,o)};
- if(pose=='sentada'){const rabo=raboCao(g,1.15,.75,-.3,-.55);
-  P(g,elip(.72,.8,-.82,.76),CR,-.1);P(g,elip(.72,.8,.82,.76),CR,-.1);P(g,pelo(-.7,.7,2.8,-1.12,1.12,.02,7,.1),CR,.0,.08);
-  [-1,1].forEach(k=>{P(g,ret(.66,1.75,.3,k*.44,1.02),BR,.1,.07);pataCao(g,k*.46,.22,.2,.88)});
-  P(g,pelo(-.66,.66,2.75,-.78,.78,1.5,5,.14),BR,.2,.05);
-  return{g,rabo,cb:cabecaCao(g,0,3.15,.36,o)}}
- // deitado de barriga no chao, de frente
- const rabo=raboCao(g,.75,1.45,-.35,-.25);
- P(g,pelo(-1.05,1.05,1.95,-1.62,1.62,.0,9,.1),CR,-.15,.09);P(g,pelo(-.9,.9,1.9,-1.15,1.15,.6,7,.12),BR,.0,.05);
- [-1,1].forEach(k=>{P(g,ret(.74,.85,.32,k*1.08,.5),BR,.14,.07);pataCao(g,k*1.1,.24,.25,.95)});
- return{g,rabo,cb:cabecaCao(g,0,1.72,.34,o)}}
+ if(pose=='sentada'){const rabo=raboCao(g,1.0,.55,-.3,-.45);
+  [-1,1].forEach(k=>L(g,elip(.72,.82,k*.84,.8),CR,-.12,.08));L(g,manto(.74,1.05,2.6,.12,6,.1),SO,0,.07);
+  [-1,1].forEach(k=>{const m=lado(g,k);L(m,F(q=>{q.moveTo(.16,1.7);q.quadraticCurveTo(.45,1.85,.74,1.7);q.bezierCurveTo(.8,1.2,.78,.7,.76,.22);q.lineTo(.14,.22);q.bezierCurveTo(.12,.7,.13,1.2,.16,1.7)}),BR,.12,.07);pataCao(m,.46,.2,.12)});
+  L(g,manto(.72,.98,2.5,1.45,5,.17),BR,.24,.05);
+  return{g,rabo,cb:cabecaCao(g,0,2.95,.36,o)}}
+ // deitada de barriga no chao, de frente
+ const rabo=raboCao(g,.85,1.35,-.35,-.2);
+ L(g,manto(1.05,1.62,1.95,.1,8,.1),SO,-.12,.08);
+ [-1,1].forEach(k=>{const m=lado(g,k);L(m,F(q=>{q.moveTo(.8,.9);q.quadraticCurveTo(1.15,1.05,1.45,.88);q.bezierCurveTo(1.58,.7,1.58,.45,1.54,.22);q.lineTo(.8,.22);q.bezierCurveTo(.76,.5,.76,.7,.8,.9)}),CR,.1,.07);pataCao(m,1.18,.24,.24,1.08)});
+ return{g,rabo,cb:cabecaCao(g,0,1.6,.34,o)}}
 return{gata,cachorra}}
