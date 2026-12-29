@@ -236,6 +236,6 @@ L[8]=svg=>{parede('#5A221D',C.vinho,'#3a1512');frase(['a frase final','do post.'
 // prancha dos bichos, com as poses prontas
 L[9]=()=>{parede('#EBC052',C.mostarda,'#c4952a');mesa(-.55,C.barro,'#A58A76',.0);mesa(-5.0,'#6d4a3e','#A58A76',1.6);
  gata(cena,-2.4,-.5,.75,1.05);cachorra(cena,2.35,-.5,.75,1.1);
- gata(cena,-2.3,-4.85,2.0,.74,{pose:'dormindo'});cachorra(cena,2.75,-4.85,2.0,1,{pose:'deitada'});return luz(.76,.35)};
+ gata(cena,-2.55,-4.85,2.0,.74,{pose:'dormindo'});cachorra(cena,2.75,-4.85,2.0,.82,{pose:'deitada'});return luz(.76,.35)};
 window.pronto=async(n,svg)=>{await Promise.all(['100px Peg','400 40px Hank','500 40px Hank'].map(f=>document.fonts.load(f)));window._p=L[n](svg);return true};
 window.quadro=()=>{window._p();return ren.domElement.toDataURL('image/png')};

@@ -47,7 +47,7 @@ Todo gato é a **gata tricolor** e todo cachorro é a **cachorra Lhasa Apso bran
 
 - `x, y` é o ponto em que o bicho apoia no chão. Opções: `olho:'fechado'`, `px`/`py` (para onde olha), `inc` (inclina a cabeça), `lingua:false`.
 - **O que não pode mudar na gata:** faixa branca no meio do rosto, preto sobre o olho direito de quem vê, alaranjado rajado do outro lado (nunca marrom), mancha preta no focinho, olhos verdes, faixa preta e laranja numa pata da frente.
-- **Na cachorra:** cabelo liso repartido no meio, que cai para as orelhas; orelhas lisas e compridas, na altura do bigode; testa lisa encostando no alto dos olhos; olhos escuros com sombreado bege em volta; focinho largo, com o pelo subindo entre os olhos e o bigode caindo arredondado; nariz grande. Corpo com pouco pelo. Nada de pelo picotado, franja em degraus ou sobrancelha que a deixe brava.
+- **Na cachorra (desenho 6, escolhido pelo usuário em 29/12/2026; poses em `cachorra-poses.jpg`):** olhar para cima com um fio branco embaixo do olho; testa lisa em arco redondo; cabelo repartido no meio; orelhas em mechas largas; focinho redondo em duas folhas, com nariz grande e boca fechada. Corpo com pouco pelo. Opções: `olho:'fechado'`, `lingua:true` (boca aberta), `py:0` (olhar para a frente), `px` (olhar para o lado).
 - As fotos e os vídeos delas são da família e **não vão para o GitHub**.
 
 ## Conferir antes de mandar
