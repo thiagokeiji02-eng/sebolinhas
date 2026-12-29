@@ -1,4 +1,4 @@
--- SUGESTÃO, rodar só se aprovar: Crepúsculo a R$ 90 cada volume (os 5 somam R$ 450).
+-- Aprovado em 29/12/2026: Crepúsculo a R$ 90 cada volume (os 5 somam R$ 450).
 -- Só mexe em preço, estado e conservação (a conservação acompanha o estado no site).
 -- Não toca em livro vendido, reservado ou de pedido. Rodar de novo não muda nada.
 with nova (id, preco, estado) as (values
