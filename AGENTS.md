@@ -226,6 +226,10 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
     - **Sem moldura** em volta da cena: o cenário vai até as bordas da tela.
     - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca
       representar pessoa real (nem o autor do livro).
+    - **Gato e cachorro são sempre as mesmas duas (pedido de 29/12/2026):** todo gato que aparecer é a **gata
+      tricolor** da casa e todo cachorro é a **cachorra Lhasa Apso branca** da casa, sem lacinho. Já
+      estão recortadas em papel, em várias poses, em `conteudo/modelos/post-papel/bichos.js` (prévia em
+      `bichos-previa.jpg`). Não desenhar outro gato ou cachorro.
     - **Movimento (só no vídeo):** *stop motion*, 12 poses por segundo, com tremido leve; a câmera se aproxima
       devagar e o que está perto passa mais rápido.
     - **Texto grande na cena:** palavras recortadas em papel, com a letra fina da marca, descendo por

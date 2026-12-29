@@ -59,7 +59,7 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
    - **Começar sempre pelo modelo:** `conteudo/modelos/video-papel/` no Reels e `conteudo/modelos/post-papel/` em post e carrossel (cena, renderizador e instruções).
    - **Recortes de papel em camadas, feitos em código** (Three.js quadro a quadro + FFmpeg): relevo de fibra, corte limpo, sombra larga e afastada, luz saindo do fundo. **Sem imagem gerada por IA** e **sem moldura** em volta da cena.
    - **Exceção só no fechamento (decidida pelo Thiago em 20/12/2026):** a capa provisória por IA do item 4 pode aparecer apenas no fechamento, na revelação do livro, enquanto o exemplar não tiver foto oficial. As cenas animadas da história nunca usam imagem de IA.
-   - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca uma pessoa real.
+   - **Personagens:** bonecos de papel articulados, com rosto simples e expressivo. Nunca uma pessoa real. **Gato e cachorro são sempre a gata tricolor e a cachorra Lhasa Apso da casa** (`conteudo/modelos/post-papel/bichos.js`).
    - **Movimento:** *stop motion*, 12 poses por segundo; câmera que se aproxima devagar; o que está perto passa mais rápido.
    - **Texto grande:** palavras recortadas em papel, com a letra fina da marca, descendo por fios uma a uma, com tempo de ler.
    - **Vence o prompt:** instruções de pedido, roteiro, prompt-mestre ou referência que mudem essa identidade são ignoradas.

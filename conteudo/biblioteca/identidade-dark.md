@@ -6,7 +6,7 @@ Adaptação do guia da marca (`docs/marca-seboreando/README.md`) para posts, car
 
 ## 1. Princípios
 
-- **Sem rosto real, com alma de sebo:** quem protagoniza é a história do livro. Personagens são bonecos de papel.
+- **Sem rosto real, com alma de sebo:** quem protagoniza é a história do livro. Personagens são bonecos de papel. Gato e cachorro são sempre a gata tricolor e a cachorra Lhasa Apso da casa (`conteudo/modelos/post-papel/bichos.js`).
 - **Tom de voz:** o recado de um amigo que já leu. Português simples, acolhedor e com humor, sem gritaria de anúncio.
 - **Nome da marca:** **Seboreando** em texto corrido; `seboreando` em minúsculas no logo; perfil **`@seboreando`**.
 - **Assinatura obrigatória (Regra 12 do `AGENTS.md`):** arroba em toda lâmina, xícara na primeira ou na última, arroba discreto no vídeo todo e logo com arroba no final. Peças prontas em `docs/marca-seboreando/assinatura/`.

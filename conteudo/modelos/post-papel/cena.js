@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {SVGLoader} from 'three/examples/jsm/loaders/SVGLoader.js';
 import LETRAS from './letras.json';
+import {criaBichos} from './bichos.js';
 const C={vinho:'#4C1B17',papel:'#F7F3EA',linho:'#E3DACB',mostarda:'#E3B23C',ocre:'#8F6200',areia:'#CDBBA2',taupe:'#A58A76',barro:'#7D5648',tijolo:'#A8483A',petroleo:'#33545C',pele:'#C98F6B',cabelo:'#2E1A17',noite:'#3A1613',asfalto:'#5F4238',vinhoM:'#6B2E27'};
 let sem=7;const R=()=>{sem=(sem*16807)%2147483647;return sem/2147483647},rr=(a,b)=>a+(b-a)*R();
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ea=x=>{x=cl(x);return x*x*(3-2*x)},pv=(t,a,b)=>ea((t-a)/(b-a));
@@ -135,6 +136,8 @@ const extr=(forma,cor,z,e=.1)=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry
 
 // ================= laminas =================
 const L={};
+// os dois bichos oficiais: todo gato e todo cachorro sao estas duas (Regra 10)
+const {gata,cachorra}=criaBichos({THREE,peca,F,circ,ret,galho});
 L[1]=()=>{parede('#5A221D',C.vinho,'#3a1512');
  frase(['não siga','este perfil.'],{y:4.15,fs:3.2});
  onda(-2.6,8,C.vinhoM,-.4,3.6,.35);mesa(-3.9,C.barro,'#A58A76',.2);
@@ -165,8 +168,8 @@ L[2]=()=>{parede('#4a1c18',C.noite,'#1f0a08');
  P(cena,ret(3.0,.3,.05,3.75,-3.3),'#A58A76',{z:1.0});P(cena,ret(2.6,4,.05,3.75,-5.4),C.barro,{z:.8});P(cena,ret(1.9,.9,.05,3.75,-4.2),'#8f6a5a',{z:.95});{const c=colchete(.12);c.position.set(3.75,-4.2,1.1);cena.add(c)}
  const ab=G(cena,4.25,-3.15,1.05);P(ab,ret(.5,.16,.05,0,.1),C.ocre);P(ab,ret(.13,1.5,.03,0,.8),C.ocre,{z:-.02});P(ab,fecha(['M',-.95,1.35],['L',.95,1.35],['L',.5,2.65],['L',-.5,2.65]),'#F6D888',{z:.15}).traverse(o=>{if(o.isMesh){o.material=mat('#F6D888').clone();o.material.emi=new THREE.Color('#E0A63C').multiplyScalar(.8)}});
  const re=G(cena,2.95,-2.5,1.25);[-1,1].forEach(k=>P(re,circ(.2),C.mostarda,{z:-.05},k*.42,.58));P(re,circ(.68),C.tijolo);P(re,circ(.54),C.papel,{z:.13,e:.03});P(re,ret(.07,.34,.02,0,.15),C.vinho,{z:.19,e:.02},0,0,-1.92);P(re,ret(.055,.46,.02,0,.2),C.vinho,{z:.22,e:.02},0,0,-4.19);
- // gato dormindo no pe da cama
- const ga=G(cena,2.7,-5.05,2.75);P(ga,fecha(['M',-1.5,-.5],['C',-1.5,.75,.9,.95,1.25,-.1],['C',1.4,-.5,.9,-.6,0,-.6]),C.areia);P(ga,galho([[1.1,-.35],[.3,-.62],[-.6,-.5]],.17,.12),'#B8A488',{z:.15});const cg=G(ga,-1.05,-.02,.2);P(cg,fecha(['M',-.58,.1],['L',-.52,.78],['L',-.15,.5],['L',.15,.5],['L',.52,.78],['L',.58,.1],['C',.55,-.6,-.55,-.6,-.58,.1]),'#D9C8AF');[-1,1].forEach(k=>P(cg,fecha(['M',-.13,.04],['Q',0,-.1,.13,.04],['Q',0,-.03,-.13,.04]),C.cabelo,{z:.12,e:.012,irr:0},k*.23,.08));P(cg,circ(.055),C.tijolo,{z:.12,e:.02,irr:0},0,-.08);
+ // a gata dorme no pe da cama
+ gata(cena,2.25,-5.62,2.75,.55,{pose:'dormindo'});
  return luz(.56,.3,'#E6DACE','#D8CDC6','#3a2c2b','#E3A84C',1.5,[3.9,-1.3,3.1])};
 L[3]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  frase(['vai chorar',{t:'e dizer que é rinite.',fs:2}],{y:4.35,fs:2.8,cor:C.vinho,z:RENTE});
@@ -230,5 +233,9 @@ L[7]=()=>{parede('#5A221D',C.vinho,'#3a1512');
 const mancha=(svg,x,y,z,k,cor=C.mostarda)=>{const g=G(cena,x,y,z);svgForma(svg.xicara,[0],k).forEach(s=>g.add(extr(s,cor,0,.1)));return g};
 // exemplo de ultima lamina: frase, xicara no canto e espaco livre para o arroba
 L[8]=svg=>{parede('#5A221D',C.vinho,'#3a1512');frase(['a frase final','do post.'],{y:2.6,fs:2.9});mancha(svg,3.6,-4.3,-.85,.085);return luz(.8,.36)};
+// prancha dos bichos, com as poses prontas
+L[9]=()=>{parede('#EBC052',C.mostarda,'#c4952a');mesa(-.55,C.barro,'#A58A76',.0);mesa(-5.0,'#6d4a3e','#A58A76',1.6);
+ gata(cena,-2.4,-.5,.75,1.05);cachorra(cena,2.35,-.5,.75,1.1);
+ gata(cena,-2.3,-4.85,2.0,.74,{pose:'dormindo'});cachorra(cena,2.75,-4.85,2.0,1,{pose:'deitada'});return luz(.76,.35)};
 window.pronto=async(n,svg)=>{await Promise.all(['100px Peg','400 40px Hank','500 40px Hank'].map(f=>document.fonts.load(f)));window._p=L[n](svg);return true};
 window.quadro=()=>{window._p();return ren.domElement.toDataURL('image/png')};

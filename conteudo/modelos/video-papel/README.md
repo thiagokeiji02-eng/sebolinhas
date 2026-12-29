@@ -41,6 +41,16 @@ No PowerShell, a variável vai antes, em outra linha: `$env:ABAS=2`. Sem placa d
 | `quadro(t, passo)` | A animação inteira em função do tempo `t`, em segundos |
 | `pinta(...)` | Soma 16 luzes por quadro (sombra macia); `PX` aproxima a câmera |
 
+## Gato e cachorro (Regra 10)
+
+São sempre a gata tricolor e a cachorra Lhasa Apso da casa. Copiar `../post-papel/bichos.js` para a pasta da cena e usar:
+
+    import {criaBichos} from './bichos.js';
+    const {gata, cachorra} = criaBichos({THREE, peca, F, circ, ret, galho});
+    const g = gata(cena, x, y, z, tamanho, {pose:'sentada'});   // animar g.cb (cabeça) e g.rabo
+
+As poses e as opções estão no README do `post-papel`.
+
 ## O que já deu errado
 
 - Palavra que passa do lugar ao cair se esconde atrás do que está perto: usar `pousa`, não `mola`.

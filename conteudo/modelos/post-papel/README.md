@@ -33,9 +33,22 @@ No rascunho, `AM=16` antes do `node` deixa mais rápido (no PowerShell: `$env:AM
 | `parede(claro, meio, escuro)` | Fundo da lâmina, sem moldura |
 | `frase([linhas], {y, fs, cor, z, fios})` | Frase recortada com a letra da marca |
 | `boneco(...)`, `livroCapa(...)` | Personagem articulado e livro |
+| `gata(...)`, `cachorra(...)` | As duas bichinhas da casa |
 | `peca`, `ret`, `circ`, `galho` | Peças de papel e formas prontas |
 | `mancha(...)` | Marca da xícara |
 | `luz(...)` | Luz e sombra da lâmina |
+
+## Gato e cachorro (Regra 10)
+
+Todo gato é a **gata tricolor** e todo cachorro é a **cachorra Lhasa Apso branca**, sem lacinho. Estão prontas em `bichos.js` (veja `bichos-previa.jpg`, que é a lâmina `L[9]`):
+
+    gata(cena, x, y, z, tamanho, {pose:'sentada'})        // 'sentada', 'dormindo' ou 'cabeca'
+    cachorra(cena, x, y, z, tamanho, {pose:'sentada'})    // 'sentada', 'deitada' ou 'cabeca'
+
+- `x, y` é o ponto em que o bicho apoia no chão. Opções: `olho:'fechado'`, `px`/`py` (para onde olha), `inc` (inclina a cabeça), `lingua:false`.
+- **O que não pode mudar na gata:** faixa branca no meio do rosto, preto sobre o olho direito de quem vê, alaranjado rajado do outro lado (nunca marrom), mancha preta no focinho, olhos verdes, faixa preta e laranja numa pata da frente.
+- **Na cachorra:** pelo branco e baixo no corpo, sem exagero (pedido de 29/12), franja repartida, orelhas caídas com a ponta mais escura, bigode e barba curtos.
+- As fotos e os vídeos delas são da família e **não vão para o GitHub**.
 
 ## Conferir antes de mandar
 
