@@ -36,6 +36,17 @@ O Thiago achou que a versão 1 tinha pouca profundidade, textura e sombra, e man
 
 Nesta nuvem, cada quadro levou cerca de 10 segundos.
 
-## Versão 3: sem moldura (28/12/2026) — é a versão atual
+## Versão 3: sem moldura (28/12/2026)
 
 O Thiago **não gostou da moldura de papel** da versão 2: não usar moldura em volta da cena. Em `cena-v3.js` a cena vai até as bordas e a profundidade vem do cenário: céu em ondas de papel, nuvens penduradas em alturas diferentes, duas fileiras de prédios, árvores, ônibus e cinco canteiros que passam mais depressa quanto mais perto. A luz, o relevo do papel e a sombra são os da versão 2. Mesmos comandos, com `cena-v3.js`.
+
+## Versão 4: versão 3 + a aula "The Paper Cutout Look" (29/12/2026) — é a versão atual
+
+O Thiago mandou a [aula do Jake Bartlett](https://www.skillshare.com/en/classes/the-paper-cutout-look-in-adobe-after-effects/239727349) como referência e pediu a versão 3 como base. O site não abre por aqui; a referência vista foi o GIF público da abertura. O que entrou em `cena-v4.js`:
+
+- **Palavras recortadas em papel**, com a letra da marca (Square Peg), descendo uma a uma por um fio e balançando até parar. `letras.json` guarda o contorno das letras usadas; frase nova com letra que não está nele precisa gerar de novo a partir da fonte em `docs/marca-seboreando/fontes/`.
+- **Sombra mais afastada:** luz mais inclinada e concentrada.
+- **Câmera que se aproxima** devagar do começo ao fim.
+- **Árvores grandes perto da câmera**, que passam mais rápido que o resto.
+- Prédios maiores com menos janelas, menos plantas; frases sempre no céu livre.
+- 13,5 s, sem som, 12 poses por segundo: `node render.cjs quadros-v4 1 12 0-13.5`.
