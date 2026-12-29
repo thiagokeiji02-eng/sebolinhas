@@ -156,8 +156,17 @@ L[1]=()=>{parede('#5A221D',C.vinho,'#3a1512');
  // teclado
  P(cena,fecha(['M',-4.15,0],['L',4.15,0],['L',4.7,-.62],['L',-4.7,-.62]),'#466A72',{z:1.5},0,-4.5);P(cena,ret(9.4,.2,.08),C.petroleo,{z:1.55},0,-5.16);P(cena,ret(1.6,.16,.04),'#2a464c',{z:1.62,e:.03},0,-4.86);
  return luz(.8,.36)};
-L[2]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
- frase(['é meu.'],{y:4.0,fs:4.2,cor:C.vinho,z:RENTE});frase(['(tenho provas.)'],{y:2.2,x:.7,fs:1.8,cor:C.tijolo,z:RENTE,fios:false,rot:.02});
+// a foto (window.FOTO) fica fora do repositorio: FOTO=<caminho> node render.cjs ...
+L[2]=()=>{parede('#EBC052',C.mostarda,'#c4952a');
+ frase(['essa sou eu.'],{y:4.75,fs:2.9,cor:C.vinho,z:RENTE});frase(['(a culpada.)'],{y:3.15,x:1.5,fs:1.6,cor:C.tijolo,z:RENTE,fios:false,rot:.02});
+ mesa(-5.2,C.barro,'#A58A76',.0);
+ const g=G(cena,-.15,-1.5,-.35);g.rotation.z=-.035;P(g,ret(6.6,7.15,.05),'#FFFDF6',{irr:.003});
+ const tx=new THREE.CanvasTexture(window.FOTO);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry(6,6.3),new THREE.MeshStandardMaterial({map:tx}));m.material.rel=0;m.position.set(0,.15,.112);g.add(m);
+ P(g,ret(1.9,.5,.02),C.tijolo,{z:.13,e:.02},0,3.68,.04);
+ xicara(cena,3.85,-4.35,1.0,.78,C.vinhoM,C.linho);
+ return luz(.78,.36)};
+L[3]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
+ frase(['e o sebo',{t:'é meu.',fs:3.3}],{y:5.35,fs:2.2,cor:C.vinho,z:RENTE});frase(['(tenho provas.)'],{y:1.85,x:1.0,fs:1.45,cor:C.tijolo,z:RENTE,fios:false,rot:.02});
  mesa(-5.05,C.barro,'#A58A76',.2);
  // livrao com etiqueta de caderno
  const g=G(cena,0,-1.95,.7);g.rotation.z=-.035;
@@ -167,7 +176,7 @@ L[2]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  // lapis na mesa
  const l=G(cena,1.7,-5.35,1.3);l.rotation.z=.06;P(l,ret(4.2,.34,.03),C.mostarda);P(l,ret(4.2,.1,.02),C.ocre,{z:.12,e:.02,irr:0});P(l,fecha(['M',2.1,.17],['L',2.75,0],['L',2.1,-.17]),C.linho);P(l,fecha(['M',2.55,.055],['L',2.8,0],['L',2.55,-.055]),C.cabelo,{z:.1,e:.03,irr:0});P(l,ret(.4,.36,.08,-2.25,0),C.tijolo);
  return luz(.72,.33)};
-L[3]=()=>{parede('#EBC052',C.mostarda,'#c4952a');
+L[4]=()=>{parede('#EBC052',C.mostarda,'#c4952a');
  frase(['mais de 15 anos','guardando livro.',{t:'agora eles querem sair de casa.',fs:1.75}],{y:5.15,fs:2.35,cor:C.vinho,z:RENTE});
  mesa(-4.75,C.barro,'#A58A76',.0);
  // porta aberta
@@ -187,7 +196,7 @@ L[3]=()=>{parede('#EBC052',C.mostarda,'#c4952a');
  anda(1.95,-3.5,.8,.94,C.papel,1.6,2.5,.4,-.12,c=>{P(c,ret(1.0,.12,.02,.1,.6),C.vinho,{z:.12,e:.03,irr:0});P(c,ret(.7,.12,.02,.1,.34),C.vinho,{z:.12,e:.03,irr:0});P(c,gota(.2),C.tijolo,{z:.12,e:.04,irr:0},.1,-.4);braco(c,.65,.2,.9,.85);
   const h=G(c,.0,1.42,.2);P(h,ret(1.7,.16,.06),C.petroleo);P(h,fecha(['M',-.55,.05],['L',-.45,.72],['Q',0,.55,.45,.72],['L',.55,.05]),C.petroleo,{z:-.02});P(h,ret(1.06,.14,.02,0,.17),C.mostarda,{z:.1,e:.02,irr:0})});
  return luz(.72,.32)};
-L[4]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
+L[5]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  frase(['vão com aviso',{t:'de quem já leu.',fs:2.3}],{y:4.7,fs:2.7,cor:C.vinho,z:RENTE});
  cena.add(peca(ret(17,9,.02,0,-9.0),C.barro,{z:-1.18,e:.08}));cena.add(peca(ret(17,.4,.03,0,-4.7),'#A58A76',{z:-1.15,e:1.3}));
  const livro=(x,z,w,h,cor,rot)=>{const g=G(cena,x,-4.5+h/2,z);g.rotation.z=rot;P(g,ret(w,h,.04,.1,.05),C.papel,{z:-.2,e:.16});P(g,ret(w,h,.06),cor);P(g,ret(.24,h,.02,-w/2+.14,0),C.noite,{z:.11,e:.02,irr:0});return g};
@@ -196,7 +205,7 @@ L[4]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  P(a,circ(.5),C.mostarda,{z:.12,e:.05,furos:[circ(.4)]},.1,1.4);P(b,estrela(.5),C.mostarda,{z:.12,e:.05,irr:0},.1,1.75);P(c,gota(.36),C.tijolo,{z:.12,e:.05,irr:0},.1,1.35);
  nota(a,.05,-.55,['não comece','às onze','da noite.'],-.05);nota(b,.05,-.35,['calma:','o cachorro','não morre.'],.04);nota(c,.0,-.6,['leve um lanche.','é difícil','parar.'],-.03);
  return luz(.72,.33)};
-L[5]=svg=>{parede('#5A221D',C.vinho,'#3a1512');
+L[6]=svg=>{parede('#5A221D',C.vinho,'#3a1512');
  frase(['o nome é'],{y:5.0,fs:2.2,cor:C.mostarda});
  const g=G(cena,0,1.75,-.75),k=.043;svgForma(svg.simb,[0],k).forEach(s=>g.add(extr(s,C.mostarda,0,.14)));svgForma(svg.simb,[1],k).forEach(s=>g.add(extr(s,C.papel,.42,.16)));
  const n=logoNome(svg,-4.0,-2.5,-.88,.0275,C.papel,C.mostarda);n.rotation.z=.03;
@@ -205,5 +214,5 @@ L[5]=svg=>{parede('#5A221D',C.vinho,'#3a1512');
  return luz(.8,.36)};
 // marca da xicara recortada em papel: vai na primeira ou na ultima lamina (Regra 12)
 const mancha=(svg,x,y,z,k,cor=C.mostarda)=>{const g=G(cena,x,y,z);svgForma(svg.xicara,[0],k).forEach(s=>g.add(extr(s,cor,0,.1)));return g};
-window.pronto=async(n,svg)=>{await Promise.all(['100px Peg','400 40px Hank','500 40px Hank'].map(f=>document.fonts.load(f)));window._p=L[n](svg);return true};
+window.pronto=async(n,svg)=>{await Promise.all(['100px Peg','400 40px Hank','500 40px Hank'].map(f=>document.fonts.load(f)));if(svg.foto){const i=new Image();i.src=svg.foto;await i.decode();window.FOTO=i}window._p=L[n](svg);return true};
 window.quadro=()=>{window._p();return ren.domElement.toDataURL('image/png')};
