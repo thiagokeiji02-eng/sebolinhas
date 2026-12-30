@@ -1,23 +1,27 @@
 # Você conhece essa saga? · O Guia do Mochileiro das Galáxias
 
-Vídeo animado 9:16 · 50,4 s · Reels e TikTok · 31/12/2026 às 19h · **texto em revisão: vale a narração de `02-narracao-v2.md` e o storyboard em `midia/`, aguardando aprovação e o áudio (`03-voz-elevenlabs.md`)**. Feito por Claude Code (nuvem).
+Vídeo animado 9:16 · 78,3 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **em renderização; depois, aguarda aprovação**. Feito por Claude Code (nuvem).
+
+**Narração:** gravada pelo usuário no ElevenLabs com o texto de `03-voz-elevenlabs.md` e acelerada 25% a pedido (90 s para 72 s, mesmo tom), com um respiro depois de "Tarde demais" e outro na estante, para dar tempo de ler os títulos.
 
 **Pedido (30/12/2026):** no lugar de "Uma saga inteira para começar 2027", perguntar se a pessoa conhece a saga e resumir a história do Mochileiro, para situar o leitor antes de começar. Animação, não carrossel, com as cores próximas da saga.
 
 **Cores:** tiradas das lombadas dos cinco exemplares do acervo: fundo de espaço (azul-noite e violeta) e uma cor por livro, verde-limão (1), azul-céu (2), âmbar (3), rosa (4) e laranja (5). O fechamento volta ao vinho da marca. Estilo de papel da Regra 10.
 
-| Tempo | Cena | Na tela |
+| Tempo | Cena | Falas (texto completo em `02-narracao-v2.md`) |
 |---|---|---|
-| 0 a 3,6 s | Arthur flutua de roupão, pedindo carona; a nave passa direto | você conhece essa saga? |
-| 3,6 a 9,6 s | Ele deitado entre a casa e o trator | era quinta-feira e iam derrubar a casa do arthur. · Ele deitou na frente do trator. De roupão. |
-| 9,6 a 15 s | Os dois amigos no bar | o melhor amigo dele é de outro planeta. · E avisa: a Terra só tem mais alguns minutos. |
-| 15 a 20,4 s | As naves chegam e a Terra vira confete | a terra também vai ser demolida. · Está no caminho de uma via expressa espacial. |
-| 20,4 a 25,2 s | Os dois pendurados na nave pela toalha | os dois fogem de carona. · Numa nave que odeia dar carona. |
-| 25,2 a 30 s | A toalha e o guia | na bagagem: uma toalha e um guia. · (na capa: não entre em pânico) · O melhor conselho já vem na capa. |
-| 30 a 36,6 s | Zaphod, Marvin e Trillian | pelo caminho, a turma só piora. · presidente da galáxia · robô genial e deprimido · a única com juízo |
-| 36,6 a 42 s | O computador pensando | qual é o sentido da vida, do universo e tudo mais? · A resposta está no primeiro livro. |
-| 42 a 47,4 s | Os livros caem na estante, de 1 a 5 | são cinco livros, nesta ordem. · Já leu ou vai começar agora? |
-| 47,4 a 50,4 s | Fechamento | logo e @seboreando |
+| 0 a 4,6 s | Arthur flutua, pedindo carona; a nave passa direto | Você conhece a saga... |
+| 4,6 a 18,9 s | Casa e trator: em pé, deitado, e o amigo chega (uma cena só) | Esse é o Arthur... duas notícias. |
+| 18,9 a 24,4 s | Os dois amigos no bar | A primeira... alguns minutos. |
+| 24,4 a 31,3 s | As naves chegam e a Terra some | E acabou mesmo... um problema. |
+| 31,3 a 35,8 s | Os dois pendurados na nave | Os dois só escaparam... |
+| 35,8 a 40,3 s | Arthur com a toalha e o guia | Agora o Arthur está perdido... |
+| 40,3 a 44,8 s | A capa do guia e o Arthur em pânico | Na capa do guia... Tarde demais. |
+| 44,8 a 55,5 s | Zaphod, Marvin e Trillian | E a companhia não ajuda... Coitada. |
+| 55,5 a 66,9 s | O computador pensa e imprime a resposta | É com essa turma... em nada. |
+| 66,9 a 70,5 s | Os livros caem na estante, de 1 a 5 | São cinco livros, nesta ordem. |
+| 70,5 a 75,3 s | Arthur e quatro naves | E tudo isso começou... a sexta. |
+| 75,3 a 78,3 s | Fechamento | logo e @seboreando |
 
 **Legenda:**
 Derrubaram a casa dele. Depois, o planeta. E era só quinta-feira.
@@ -44,6 +48,7 @@ Você já leu ou vai começar agora? Só não vale contar a resposta nos coment�
 
     npm i --no-save three@0.188.0 esbuild@0.28.2
     npx esbuild cena.js --bundle --format=iife --outfile=pacote.js
-    ABAS=4 node render.cjs quadros 1 12 0-50.4
-    python3 trilha.py trilha.wav
-    ffmpeg -framerate 12 -i quadros/%04d.jpg -i ../../../../docs/marca-seboreando/assinatura/camada-9x16-fundo-escuro.png -i trilha.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,47.4)'[v]" -map "[v]" -map 2:a -af loudnorm=I=-14.6:TP=-1.5,aresample=48000 -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ../midia/mochileiro.mp4
+    AM=10 ABAS=4 node render.cjs quadros 1 12 0-78.33
+    python3 voz.py <gravação do ElevenLabs>.mp3 voz.wav        # a gravação não vai para o Git
+    python3 trilha.py trilha.wav && bash mistura.sh voz.wav trilha.wav som.wav
+    ffmpeg -framerate 12 -i quadros/%04d.jpg -i ../../../../docs/marca-seboreando/assinatura/camada-9x16-fundo-escuro.png -i som.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,75.3)'[v]" -map "[v]" -map 2:a -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ../midia/mochileiro.mp4

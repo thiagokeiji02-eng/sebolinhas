@@ -1,8 +1,8 @@
 # Trilha e efeitos do Reel, sintetizados em código. Melodia própria (não usa a música da série, do filme nem do rádio).
-# Uso: python3 trilha.py saida.wav        1 tempo = 0,6 s; as trocas de cena caem sempre num tempo
+# Uso: python3 trilha.py saida.wav        1 tempo = 0,6 s; as pausas da música caem nas piadas da narração
 import sys, numpy as np, wave
-SR = 48000; SEG = 50.4; N = int(SR * SEG); rng = np.random.default_rng(42); B = .6
-CORTES = [0, 3.6, 9.6, 15, 20.4, 25.2, 30, 36.6, 42, 47.4]
+SR = 48000; SEG = 78.4; N = int(SR * SEG); rng = np.random.default_rng(42); B = .6
+CORTES = [0, 4.65, 18.95, 24.4, 31.3, 35.85, 40.3, 44.85, 55.5, 66.95, 70.55, 75.3]
 seco = np.zeros((N + SR * 5, 2)); molhado = np.zeros_like(seco)
 def poe(som, t, vol=1., pan=0., rev=.25):
     i = max(0, int(t * SR)); s = som[:len(seco) - i] * vol; st = np.stack([s * np.sqrt((1 - pan) / 2), s * np.sqrt((1 + pan) / 2)], 1) * 1.414
@@ -36,12 +36,14 @@ def tum(f=85, d=.25): t = T(d); return np.sin(2 * np.pi * f * t * (1 - .5 * t)) 
 # --- música: sol maior com um fá de "espaço"; 4 tempos por acorde
 AC = {'G': (43, [67, 71, 74, 79]), 'F': (41, [65, 69, 72, 77]), 'C': (36, [64, 67, 72, 76]), 'D': (38, [66, 69, 74, 78]), 'Em': (40, [64, 67, 71, 76]), 'Eb': (39, [63, 67, 70, 75])}
 # tempo inicial, acorde, intensidade (0 = só cordas, 1 = com baixo, 2 = cheio, 3 = suspense)
-SEQ = [(0, 'G', 0), (4, 'F', 0), (6, 'G', 2), (10, 'C', 2), (14, 'D', 2), (16, 'Em', 1), (20, 'C', 1), (23, 'D', 1), (25, 'Eb', 3), (29, 'D', 3), (34, 'G', 2), (38, 'F', 2), (42, 'C', 1), (46, 'G', 1), (50, 'G', 2), (54, 'F', 2), (58, 'C', 2), (61, 'Em', 1), (65, 'F', 1), (68, 'D', 1), (70, 'G', 2), (74, 'C', 2), (77, 'D', 2), (79, 'G', 9)]
+SEQ = [(0, 'G', 0), (4, 'F', 0), (8, 'G', 2), (12, 'C', 2), (16, 'D', 2), (20, 'Em', 2), (25, 'G', 2), (28, 'C', 2), (32, 'Em', 1), (36, 'C', 1), (41, 'Eb', 3), (45, 'D', 3), (50, 'G', 0), (52, 'G', 2), (56, 'F', 2), (60, 'C', 1), (64, 'Em', 1), (68, 'D', 1), (75, 'G', 2), (79, 'F', 2), (83, 'C', 2), (87, 'D', 2), (92, 'Eb', 3), (96, 'Em', 1), (100, 'C', 1), (104, 'D', 1), (112, 'G', 2), (115, 'C', 2), (118, 'G', 1), (122, 'F', 0), (125, 'G', 9)]
+# silêncios (em tempos): "de roupão", a Terra some, "tarde demais", "não ajuda em nada", "imagina a sexta"
+PAUSA = [(22.4, 24.9), (47.9, 49.9), (71.6, 74.9), (108.2, 111.4), (120.9, 125)]
 for i, (a, ac, q) in enumerate(SEQ[:-1]):
     fim = SEQ[i + 1][0]; b, ns = AC[ac]
     for k in range((fim - a) * 2):
         t0 = (a + k / 2 + (.06 if k % 2 else 0)) * B; tempo = a + k / 2
-        if 32.2 <= tempo < 34: continue            # a Terra some: silêncio
+        if any(p <= tempo < z for p, z in PAUSA): continue
         if q == 3:
             if k % 2 == 0: poe(corda(ns[0] - 12, .7, .2), t0, .16, -.2); poe(baixo(b - 0, .5), t0, .2)
             continue
@@ -52,31 +54,34 @@ for i, (a, ac, q) in enumerate(SEQ[:-1]):
             if k % 4 == 0: poe(tambor(), t0, .3, 0, .05)
             if k % 4 == 2: poe(estalo(), t0, .1, .1, .2); [poe(corda(x, .35, .9), t0 + .008 * j, .05, .25) for j, x in enumerate(ns)]
             poe(vassoura(), t0, .035 if k % 2 else .02, .35, .1)
-MEL = [(0, [(74, 1), (79, 1), (77, .5), (74, .5), (72, 1), (74, 1.5), (None, .5)]), (6, [(79, 1.5), (78, .5), (76, 1), (74, 1), (76, 1.5), (72, .5), (74, 2), (None, 2)]),
-       (34, [(79, .5), (83, .5), (81, 1), (79, 1), (74, 1), (77, 1.5), (76, .5), (74, 2)]), (50, [(74, 1), (76, .5), (79, .5), (81, 1), (79, 1), (77, 1), (74, 1), (72, 2), (76, 1), (74, 1), (72, 1)]), (70, [(79, 1), (83, 1), (81, .5), (79, .5), (76, 1), (79, 1), (84, 1), (83, 1), (81, 1), (78, 1), (74, 1)])]
+MEL = [(111.5, [(79, 1), (83, 1), (81, .5), (79, .5), (76, 1), (79, 1), (84, 1), (83, 1)])]
 for a, ns in MEL: poe(voz(ns), a * B, .062, .12, .75)
-for j, m in enumerate((43, 55, 62, 67, 71, 74, 79, 83)): poe(corda(m, 2.6, .4), 47.4 + .1 + j * .055, .17, (j - 4) * .12, .6)
-poe(baixo(31, 1.8), 47.5, .3); poe(voz([(79, 1), (83, 1), (86, 2)]), 47.4 + .2, .05, .1, .9)
+for j, m in enumerate((43, 55, 62, 67, 71, 74, 79, 83)): poe(corda(m, 2.6, .4), 75.4 + j * .055, .17, (j - 4) * .12, .6)
+poe(baixo(31, 1.8), 75.4, .3); poe(voz([(79, 1), (83, 1), (86, 2)]), 75.5, .05, .1, .9)
 # --- efeitos
 for c in CORTES[1:]: poe(sopro(.62, 500, 5200), c - .36, .05, 0, .2); poe(papel(.6, 520), c - .34, .2, .1)
-for c, a in [(3.6, 2.0), (9.6, 2.2), (15, 1.9), (20.4, 1.7), (25.2, 2.6), (36.6, 2.5), (42, 3.0)]: poe(papel(.22, 420), c + a - .02, .2, -.1); poe(tum(150, .12), c + a + .1, .1)
-t = T(2.2); s = filtro(rng.normal(size=len(t)), 300, 2200); poe(s / s.std() * np.sin(np.pi * t / 2.2) ** 3, 1.3, .035, .3)               # nave passa direto
-t = T(2.4); mot = np.sign(np.sin(2 * np.pi * 46 * t + 2 * np.sin(2 * np.pi * 11 * t))) * .5; poe(filtro(mot, 40, 420) * np.minimum(1, t / .3) * np.minimum(1, (2.4 - t) / .5), 3.9, .16, .4, .05)
-for i in range(4): poe(bip(1050, .16), 6.7 + i * .6, .035, .5, .1)                                                       # trator dando ré
-poe(tum(110), 4.75, .22, -.3); poe(pop(500, 260, .12), 11.95, .16, .4)                                                    # deita / susto
-for x in (0, .05): poe(bip(2300 + 900 * x * 10, .25) * np.exp(-T(.25) * 22), 11.98 + x, .05, .1, .5)                       # canecas
-for i in range(4): t = T(1.1); poe(np.sin(2 * np.pi * (110 - 22 * t) * t) * np.sin(np.pi * t / 1.1) ** 2, 15.45 + i * .22, .07, (-.6, .6, .8, -.8)[i], .3)
-poe(tum(130), 18.05, .2, .4)                                                                                         # placa
-Z = 19.35; poe(pop(180, 70, .3), Z, .5, 0, .4); poe(estalo(), Z, .35, 0, .5); poe(papel(1.4, 260), Z + .05, .3, 0, .3); poe(voz([(74, .4), (70, .4), (65, .7)]), Z + .28, .045, 0, .7)  # puf
-poe(sopro(1.2, 300, 2400), 20.7, .035, -.2)
-poe(tum(80, .3), 26.2, .3, .3)
-for i in range(3): poe(pop(420 + 90 * i, 900 + 120 * i), 26.72 + i * .28, .14, .3)
-for i, a in enumerate((.8, 2.3, 3.8)): poe(pop(260, 720, .12), 30 + a, .16, (-.5, 0, .5)[i]); poe(papel(.2, 400), 30.3 + a, .18, (-.5, 0, .5)[i])
-poe(voz([(67, .6), (64, .9)]), 33.05, .05, 0, .3)                                                                      # suspiro do robô
-for i in range(17): poe(bip([880, 1175, 990, 1320, 740][int(rng.integers(5))], .06), 36.95 + i * .15, .02, rng.uniform(-.6, .6), .3)
-for i in range(6): poe(estalo(), 38.2 + i * .165, .08, 0, .1)
-for i in range(3): poe(bip(1480, .07), 38.95 + i * .35, .035)
-for i in range(5): poe(tum(95 + i * 9), 42.72 + i * .42, .3, (-.5, 0, .5, -.25, .25)[i]); poe(pop(500 + 70 * i, 950 + 90 * i), 43.02 + i * .42, .09, (-.5, 0, .5, -.25, .25)[i])
+def legenda(c): poe(papel(.22, 420), c - .1, .18, -.1); poe(tum(150, .12), c + .02, .08)
+for c in (6.2, 13.9, 16.1, 19.3, 21.4, 26, 29.4, 34, 38.4, 40.6, 55.9, 65.6, 70.7): legenda(c)
+t = T(2.2); s = filtro(rng.normal(size=len(t)), 300, 2200); poe(s / s.std() * np.sin(np.pi * t / 2.2) ** 3, 1.3, .03, .3)                # nave passa direto
+t = T(2.6); mot = np.sign(np.sin(2 * np.pi * 46 * t + 2 * np.sin(2 * np.pi * 11 * t))) * .5; poe(filtro(mot, 40, 420) * np.minimum(1, t / .3) * np.minimum(1, (2.6 - t) / .7), 5.6, .14, .4, .05)
+for i in range(3): poe(bip(1050, .14), 9.1 + i * .5, .022, .5, .1)                                                        # trator dando ré
+poe(tum(95, .3), 12.44, .4, -.2); poe(papel(.3, 500), 12.42, .25, -.2)               # deita na frente do trator
+poe(corda(55, .9, .2), 14.75, .16); poe(pop(300, 640, .12), 16.45, .14, -.5)                                               # o amigo chega
+poe(pop(500, 260, .12), 22.86, .16, .4)                                                                                  # susto
+for x in (0, .05): poe(bip(2300 + 900 * x * 10, .25) * np.exp(-T(.25) * 22), 22.9 + x, .04, .1, .5)                        # canecas
+for i in range(4): t = T(1.1); poe(np.sin(2 * np.pi * (110 - 22 * t) * t) * np.sin(np.pi * t / 1.1) ** 2, 24.85 + i * .22, .06, (-.6, .6, .8, -.8)[i], .3)
+poe(tum(130), 27.45, .2, .4)                                                                                             # placa
+Z = 28.75; poe(pop(180, 70, .3), Z, .5, 0, .4); poe(estalo(), Z, .35, 0, .5); poe(papel(1.2, 260), Z + .05, .22, 0, .3)          # a Terra some
+poe(sopro(1.2, 300, 2400), 31.5, .035, -.2); poe(tum(80, .3), 40.75, .25, .3)
+for i, c in enumerate((41.95, 42.2, 42.62)): poe(pop(420 + 90 * i, 900 + 120 * i), c, .11, .3)
+poe(pop(260, 980, .22), 43.12, .16, -.4)                                                                                  # Arthur em pânico
+for i, c in enumerate((46.15, 50.35, 53.5)): poe(pop(260, 720, .12), c, .13, (-.5, 0, .5)[i]); poe(papel(.2, 400), c + .3, .16, (-.5, 0, .5)[i])
+poe(papel(.15, 500), 48.76, .22, -.5); poe(voz([(67, .6), (64, .9)]), 52.0, .035, 0, .3)                                       # etiqueta vira; suspiro do robô
+for i in range(16): poe(bip([880, 1175, 990, 1320, 740][int(rng.integers(5))], .06), 56.1 + i * .19, .012, rng.uniform(-.6, .6), .3)
+for i in range(6): poe(estalo(), 63.1 + i * .165, .08, 0, .1)
+for i in range(3): poe(bip(1480, .07), 64.2 + i * .3, .028)
+for i in range(5): poe(tum(95 + i * 9), 67.35 + i * .26, .26, (-.5, 0, .5, -.25, .25)[i]); poe(pop(500 + 70 * i, 950 + 90 * i), 67.55 + i * .26, .07, (-.5, 0, .5, -.25, .25)[i])
+poe(voz([(74, .5), (70, .5), (67, .9)]), 74.0, .04, 0, .7)                                                                 # "a sexta"
 # reverberação e saída
 ir = rng.normal(size=(int(1.8 * SR), 2)) * np.exp(-np.arange(int(1.8 * SR)) / SR * 3.8)[:, None]; n = len(molhado) + len(ir)
 rev = np.fft.irfft(np.fft.rfft(molhado, n, 0) * np.fft.rfft(ir, n, 0), n, 0)[:len(seco)]; rev = np.stack([filtro(rev[:, k], 250, 6500) for k in (0, 1)], 1)
