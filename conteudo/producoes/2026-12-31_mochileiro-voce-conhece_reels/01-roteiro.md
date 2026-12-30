@@ -1,6 +1,6 @@
 # Você conhece essa saga? · O Guia do Mochileiro das Galáxias
 
-Vídeo animado 9:16 · 50,4 s · Reels e TikTok · 31/12/2026 às 19h · **aguardando aprovação**. Feito por Claude Code (nuvem).
+Vídeo animado 9:16 · 50,4 s · Reels e TikTok · 31/12/2026 às 19h · **texto em revisão: vale a narração de `02-narracao-v2.md`, aguardando aprovação**. Feito por Claude Code (nuvem).
 
 **Pedido (30/12/2026):** no lugar de "Uma saga inteira para começar 2027", perguntar se a pessoa conhece a saga e resumir a história do Mochileiro, para situar o leitor antes de começar. Animação, não carrossel, com as cores próximas da saga.
 
