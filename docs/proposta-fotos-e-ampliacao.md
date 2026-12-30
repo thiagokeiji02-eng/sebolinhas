@@ -1,6 +1,8 @@
 # Proposta: fotos reais dos livros e ampliação na ficha
 
-30/12/2026, por Claude Code (PC Thiago), a pedido do Thiago. **Versão 2, aguardando aprovação. Nada foi alterado no site.**
+30/12/2026, por Claude Code (PC Thiago), a pedido do Thiago. **Versão 3. A versão 2 foi aprovada
+pelo Thiago em 30/12/2026; no mesmo pedido, ele mandou trocar a janela do livro por uma página própria (seção 9).**
+Nada vai ao ar sem um novo ok dele.
 
 Mudou na versão 2, depois da primeira amostra: o alinhamento é feito só pela face da frente (seção 2) e a ficha ganha
 fotos de detalhe das partes gastas (seção 4).
@@ -70,15 +72,16 @@ de baixo gasto` (arquivo e legenda). Assim não é preciso criar coluna nova.
 - Dica discreta sob a foto, até o primeiro uso: "Toque ou segure para ampliar".
 
 **Teclado e leitor de tela**
-- A foto é um botão: "Ampliar a foto de {título}". Enter amplia, setas percorrem, Esc volta (e só depois fecha a ficha).
+- A foto é um botão: "Ampliar a foto de {título}". Enter amplia, setas percorrem, Esc volta.
 - Com movimento reduzido, a ampliação troca sem animação.
 
 **Erros**
 - Se a foto grande não carregar, fica a pequena, sem ampliação e sem mensagem de erro.
-- Trocar de livro ou fechar a ficha desfaz a ampliação.
+- Trocar de foto ou sair da página desfaz a ampliação.
 
 ## 6. Código (depois da aprovação)
-- `LivroAberto.tsx`: sai o modo prévia e o botão; entra a galeria com ampliação em `src/components/GaleriaFotos.tsx`.
+- `LivroAberto.tsx` e `acervo/useFicha.ts` saem. Entram a rota `src/app/livro/[livro]/page.tsx`, a página em
+  `src/components/livro/` e a galeria com ampliação em `src/components/GaleriaFotos.tsx`.
 - Saem `Previa.tsx`, a biblioteca `react-pageflip` e as páginas de exemplo de `public/livros/`.
 - `Capa.tsx`, `src/data/livros.ts` e `src/lib/acervo/adaptador.ts`: escolha entre foto pequena, grande e recortada.
 - `public/livros/<código>/`: os arquivos de cada livro.
@@ -99,3 +102,33 @@ de baixo gasto` (arquivo e legenda). Assim não é preciso criar coluna nova.
 - *A Princesa que Enganou a Morte* tem dois exemplares (L143 e L144) e uma foto só: ela entra no L143.
 - As capas revelam três autores que estão "A definir": L050 (Chas Newkey-Burden), L057 (John Flanagan) e
   L087 (Thomas Bulfinch).
+
+## 9. Cada livro com a sua página (pedido do Thiago em 30/12/2026)
+**O pedido:** ao abrir um livro, abre um endereço novo, só daquele livro, que a pessoa copia e manda para alguém. Quem
+recebe cai direto na página do livro. Acaba a janela por cima da tela.
+
+**Endereço**
+- `/livro/vidas-secas-L069`: título e código do exemplar. Quem encontra o livro é o código, então o link continua valendo
+  se o título for corrigido, e `/livro/L069` também abre.
+- Links antigos (`/?livro=L069` e `/acervo?livro=L069`) levam à página nova, com o mesmo livro.
+
+**A página**
+- Cabeçalho, sacola, chat e rodapé do site, como no acervo.
+- No topo, "Voltar para o acervo": devolve à lista com os filtros e no ponto em que a pessoa estava. Quem chegou por
+  um link vai para o acervo completo. O voltar do navegador e do celular funciona como em qualquer página.
+- Depois, o que a ficha já tinha: fotos (seções 4 e 5), título, autor, preço, estado, editora, ano, botão da sacola,
+  outros volumes da saga e "Você também pode gostar". Cada livro dessas listas é um link para a página dele.
+- **Botão "Compartilhar":** no celular, abre as opções do aparelho (WhatsApp, Instagram, copiar). No computador, copia o
+  link e avisa "Link copiado".
+- **Mandar o link no WhatsApp e nas redes** mostra a foto do livro, o título, o autor e o preço. Livro sem foto mostra a
+  imagem da marca.
+
+**Em volta**
+- Na estante, no acervo, na busca e na sacola, o livro vira link de verdade: dá para abrir em outra aba e copiar o
+  endereço com o botão direito ou segurando o dedo.
+- O chat indica o livro pela página nova.
+
+**Erros**
+- Livro vendido ou código errado: "este livro não está mais na estante", com um botão para o acervo.
+- Acervo fora do ar: o aviso "voltamos já", o mesmo das outras páginas.
+- Se o aparelho não deixar copiar, o endereço aparece selecionado para a pessoa copiar.
