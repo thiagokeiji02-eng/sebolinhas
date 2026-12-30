@@ -1,6 +1,6 @@
-# Preços sugeridos: livros que faltam cadastrar (29/12/2026)
+# Preços e cadastro: livros que faltavam no site (29/12/2026)
 
-Por Claude Code (nuvem). **São sugestões: nenhum preço foi aprovado nem está no site.** A tabela completa está em `precos-sugeridos.csv` (28 linhas; os 3 Harry Potter que completam os 31 já têm R$ 40,00 aprovado).
+Por Claude Code (nuvem). **Os 27 preços foram aprovados pelo usuário, todos em estado Bom.** A tabela completa está em `precos-sugeridos.csv` (28 linhas; os 3 Harry Potter que completam os 31 já têm R$ 40,00 aprovado).
 
 ## Fontes
 - **Usado:** Enjoei, primeira página da busca de cada título, em 29/12. Mediana dos anúncios do mesmo livro, sem kits, boxes, DVDs, quadrinhos nem outros títulos. Sem frete.
@@ -15,5 +15,7 @@ Ajustes feitos à mão (`Ajustado` no CSV): os 2 da saga do Tigre seguem o volum
 ## Achado
 **Caetés não é outro livro:** na foto, a lombada mostra que é o outro lado do São Bernardo (`L077`, edição 2 em 1), já no site por R$ 12,00. Não cadastrar. Ao editar o acervo, o título de `L077` pode virar "S. Bernardo / Caetés".
 
-## Falta
-Estado de cada livro, OK nos preços e confirmação do volume de Os Pensadores e do título do Ursinho. Depois disso, preparar o SQL de cadastro.
+## Cadastro
+`[ ]` `cadastro-30-livros.sql` cria os 27 livros e os Harry Potter 5 a 7 (`L127` a `L156`, soma R$ 665,00). **Ainda não rodado no Supabase.** Testado num banco local: entram 30; rodar de novo não duplica nem altera nada. Ao rodar, os livros aparecem na loja na hora, com capa provisória.
+
+**A conferir com o livro na mão:** título do Ursinho (`L133`) e volume de Os Pensadores (`L152`; na lombada só se lê "DES"). Editora "A confirmar" onde a foto não mostra.
