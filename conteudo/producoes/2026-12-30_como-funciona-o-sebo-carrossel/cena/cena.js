@@ -77,12 +77,14 @@ const fecha=(...c)=>F(s=>{c.forEach(([o,...a])=>s[{M:'moveTo',L:'lineTo',Q:'quad
 const P=(pai,forma,cor,op={},x=0,y=0,rot=0)=>{const g=peca(forma,cor,op);g.position.x=x;g.position.y=y;g.rotation.z=rot;pai.add(g);return g};
 const parede=(a,b,c,cx=.5,cy=.45)=>{const k=document.createElement('canvas');k.width=432;k.height=540;const g=k.getContext('2d'),q=g.createRadialGradient(432*cx,540*cy,20,432*cx,540*cy,430);q.addColorStop(0,a);q.addColorStop(.55,b);q.addColorStop(1,c);g.fillStyle=q;g.fillRect(0,0,432,540);const m=peca(ret(17,20,.02),b,{z:-1.3,e:.1,irr:0});cena.add(m);return m};
 // palavras recortadas; os fios so na primeira linha
+LETRAS[' ']??={a:250,c:[]};
 const palavra=(txt,fs,cor)=>{const g=new THREE.Group(),k=fs/1000;let w=0;for(const c of txt)w+=LETRAS[c].a*k;let px=-w/2,tx=0,ty=-9;const m=mat(cor);for(const c of txt){const sp=new THREE.ShapePath();for(const[o,...a]of LETRAS[c].c){const X=i=>a[i]*k+px,Y=i=>a[i]*k;if(o=='M')sp.moveTo(X(0),Y(1));else if(o=='L')sp.lineTo(X(0),Y(1));else if(o=='Q')sp.quadraticCurveTo(X(0),Y(1),X(2),Y(3))}
  const e=new THREE.Mesh(new THREE.ExtrudeGeometry(sp.toShapes(false),{depth:.075,bevelEnabled:true,bevelSize:.012,bevelThickness:.006,bevelSegments:1,curveSegments:8}),m);e.castShadow=e.receiveShadow=true;g.add(e);const p=e.geometry.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i)-Math.abs(X)*.6;if(Y>ty){ty=Y;tx=X}}px+=LETRAS[c].a*k}g.userData={w,tx,ty:ty+Math.abs(tx)*.6};return g};
 const perfil=(gs)=>{const o={};gs.forEach(g=>g.children.forEach(e=>{const p=e.geometry.attributes.position;if(e.geometry.type!='ExtrudeGeometry')return;for(let i=0;i<p.count;i++){const b=Math.round((p.getX(i)+g.position.x)/.12),y=p.getY(i);for(let q=b-1;q<=b+1;q++){const v=o[q]??=[9,-9];v[0]=Math.min(v[0],y);v[1]=Math.max(v[1],y)}}}));return o};
+const semSombra=g=>{g.traverse(o=>{if(o.isMesh)o.castShadow=false});return g};
 const frase=(linhas,{y=5,fs=2,lh=.6,cor=C.papel,z=-.92,x=0,rot=-.025,fios=true,pai=cena,max=9,folga=.1}={})=>{const G0=G(pai,x,y,z);G0.rotation.z=rot;let Y=0,ant=null;linhas.forEach((l,n)=>{const t=(l.t||l).split(' ');let f=l.fs||fs,gs,tot;for(let v=0;v<2;v++){gs=t.map(p=>palavra(p,f,l.cor||cor));tot=gs.reduce((a,g)=>a+g.userData.w,0)+.25*f*(t.length-1);if(tot<=max)break;f*=max/tot}
  let X=-tot/2+(l.x||0);gs.forEach(g=>{g.position.x=X+g.userData.w/2;X+=g.userData.w+.25*f});const pf=perfil(gs);if(ant){Y-=lh*f;for(const b in pf)if(ant[b])Y=Math.min(Y,ant[b][0]-pf[b][1]-folga)}
- gs.forEach((g,i)=>{g.position.y=Y;g.position.z=z<-1?0:(i%2)*.05;if(fios&&n==0)g.add(fio(g.userData.tx,g.userData.ty-.05));G0.add(g)});ant={...(ant||{})};for(const b in pf)ant[b]=[pf[b][0]+Y,0]});return G0};
+ gs.forEach((g,i)=>{g.position.y=Y;g.position.z=z<-1?0:(i%2)*.05;if(fios&&n==0)g.add(fio(g.userData.tx,g.userData.ty-.05));G0.add(g)});ant={...(ant||{})};for(const b in pf)ant[b]=[pf[b][0]+Y,0]});return semSombra(G0)};
 // em fundo claro as palavras ficam rentes a parede: sombra curta, para nao atrapalhar a leitura
 const RENTE=-1.165;
 // texto pequeno impresso (Hanken)
@@ -141,31 +143,51 @@ const {gata,cachorra}=criaBichos({THREE,peca,F,circ,ret,galho});
 // marca da xicara recortada em papel: vai na primeira ou na ultima lamina (Regra 12)
 const mancha=(svg,x,y,z,k,cor=C.mostarda)=>{const g=G(cena,x,y,z);svgForma(svg.xicara,[0],k).forEach(s=>g.add(extr(s,cor,0,.1)));return g};
 // ================= "o que e um sebo?" =================
-const faixa=(ls,{x=0,y=-4.55,w=8.6,fs=.44,cor=C.papel,ct=C.vinho,z=2.3,rot=-.008,peso=500}={})=>{const h=.55+ls.length*fs*1.34,g=G(cena,x,y,z);g.rotation.z=rot;P(g,ret(w,h,.05),cor,{irr:.004});letra(ls,w-.1,h,fs,ct,{pai:g,peso,lh:1.34});return g};
+const faixa=(ls,{x=0,y=-4.55,w=8.6,fs=.44,cor=C.papel,ct=C.vinho,z=2.3,rot=-.008,peso=500}={})=>{const h=.55+ls.length*fs*1.34,g=G(cena,x,y,z);g.rotation.z=rot;P(g,ret(w,h,.05),cor,{irr:.004});letra(ls,w-.1,h,fs,ct,{pai:g,peso,lh:1.34});return semSombra(g)};
 const livroDeitado=(pai,x,y,z,w,h,c,d)=>{const g=G(pai,x,y,z);P(g,ret(w,h,.06,0,h/2),c,{e:.4});P(g,ret(w-.35,h*.62,.02,.1,h/2),C.papel,{z:-.12,e:.1});[-.32,.32].forEach(q=>P(g,ret(.09,h*.96,.01,w*q,h/2),d,{z:.42,e:.02,irr:0}));return g};
 const lombada=(x,y,w,h,c,d,z=-.8,rot=0)=>{const g=G(cena,x,y,z);g.rotation.z=rot;P(g,ret(w,h,.05,0,h/2),c,{e:.3});[h-.3,h-.46,.3].forEach(q=>P(g,ret(w*.98,.07,.01,0,q),d,{z:.31,e:.02,irr:0}));return g};
-L[1]=svg=>{parede('#5A221D',C.vinho,'#3a1512');
- frase([{t:'o que é um sebo',fs:2.75},{t:'e como o nosso',cor:C.mostarda,fs:2.45},{t:'funciona',cor:C.mostarda,fs:2.45}],{y:5.15,fs:2.75,max:8.8});
- onda(-2.2,8,C.vinhoM,-.6,3.8,.4);mesa(-4.35,C.barro,'#A58A76',.0);
- [[3.7,.62,C.petroleo,C.mostarda],[3.3,.5,C.papel,C.tijolo],[3.5,.6,C.tijolo,C.mostarda]].reduce((y,[w,h,c,d],i)=>{livroDeitado(cena,-2.35+(i%2)*.14,y,.35,w,h,c,d);return y+h+.03},-4.28);
- gata(cena,-2.4,-2.48,.75,.74,{px:.5});cachorra(cena,2.35,-4.28,.8,.98,{px:-.3});
- faixa(['guia rápido (nada a ver com pele oleosa)'],{y:-5.0,w:8.4,x:.0,fs:.42});
- return luz(.8,.36)};
+// palavra recortada que se ajusta sozinha a um espaco w x h, centrada
+const cabe=(pai,txt,cor,w,h,x=0,y=0,z=.12)=>{const f0=2,m=palavra(txt,f0,cor),b=new THREE.Box3().setFromObject(m),k=Math.min(w/(b.max.x-b.min.x),h/(b.max.y-b.min.y));const q=palavra(txt,f0*k,cor);q.position.set(x-(b.min.x+b.max.x)/2*k,y-(b.min.y+b.max.y)/2*k,z);pai.add(semSombra(q));return q};
+// CAPA A: a pilha de livros e o titulo (uma palavra por lombada)
+L[1]=svg=>{parede('#5A221D',C.vinho,'#3a1512');onda(-3.4,8,C.vinhoM,-.7,3.8,.4);mesa(-5.2,C.barro,'#A58A76',.0);
+ let y=-5.12;[['funciona',9.0,1.85,C.petroleo,C.papel,C.mostarda,.1,.006],['e como o nosso',8.5,1.6,C.papel,C.vinho,C.tijolo,-.22,-.008],['sebo',9.5,4.75,C.mostarda,C.vinho,C.vinho,.05,.004],['o que é um',8.3,1.75,C.tijolo,C.papel,C.mostarda,-.15,-.012]].forEach(([s,w,h,c,ct,cd,x,ro],i)=>{const g=G(cena,x,y+h/2,.35);g.rotation.z=ro;P(g,ret(w,h,.16),c,{e:.5});[-1,1].forEach(k=>[0,1].forEach(q=>P(g,ret(q?.08:.2,h*.985,.01),cd,{z:.52,e:.03,irr:0},k*(w/2-.42-q*.24))));cabe(g,s,ct,w-1.75,h-.4,0,0,.53);y+=h+.04});
+ gata(cena,1.9,y-.02,.6,.4,{pose:'dormindo'});
+ return luz(.8,.38)};
+// CAPA B: cada livro da estante e uma letra
+L[11]=svg=>{parede('#EBC052',C.mostarda,'#c4952a');
+ frase(['o que é um'],{y:4.75,fs:2.9,cor:C.vinho,z:RENTE});
+ cena.add(semSombra(peca(ret(17,.42,.03,0,-1.75),C.barro,{z:-1.15,e:1.5})));cena.add(peca(ret(17,9,.02,0,-6.4),C.vinho,{z:-1.17,e:.1}));
+ [['s',-3.6,2.3,4.6,C.tijolo,C.papel,0],['e',-1.23,2.2,4.1,C.papel,C.vinho,0],['b',1.12,2.3,4.9,C.petroleo,C.papel,0],['o',3.72,2.3,4.3,C.vinho,C.mostarda,-.07]].forEach(([s,x,w,h,c,ct,ro])=>{const g=G(cena,x,-1.5+h/2,-.6);g.rotation.z=ro;P(g,ret(w,h,.04,.1,-.05),C.papel,{z:-.2,e:.18});P(g,ret(w,h,.07),c,{e:.12});P(g,ret(.16,h,.02),c==C.papel?C.linho:C.vinhoM,{z:.13,e:.03},-w/2+.2);cabe(g,s,ct,w-.75,h-1.2,.1,0,.14)});
+ frase(['e como o nosso funciona'],{y:-3.6,fs:2.6,cor:C.mostarda,z:-1.0,fios:false,max:9.1});
+ faixa(['guia rápido'],{y:-4.95,w:2.9,fs:.42});
+ gata(cena,-1.35,2.6,-.4,.34,{pose:'dormindo'});
+ return luz(.74,.34)};
+// CAPA C: verbete de dicionario corrigido a mao
+L[12]=svg=>{parede('#5A221D',C.vinho,'#3a1512');
+ const g=G(cena,0,.55,-.7);g.rotation.z=-.018;P(g,ret(9.5,11.2,.06,.12,-.1),C.linho,{z:-.15,e:.1});P(g,ret(9.5,11.2,.06),C.papel);
+ cabe(g,'o que é um',C.vinho,4.3,1.35,-2.1,4.6);cabe(g,'sebo',C.tijolo,8.3,4.3,.35,2.25);
+ letra(['substantivo masculino'],8.4,.6,.38,'#8a7468',{pai:g,y:-.35,al:'left',z:.12});
+ letra(['1. gordura.'],8.4,.7,.54,C.vinho,{pai:g,y:-1.2,al:'left',z:.12,peso:500});letra(['2. loja de livros usados.'],8.4,.7,.54,C.vinho,{pai:g,y:-2.25,al:'left',z:.12,peso:500});
+ semSombra(P(g,galho([[-4.35,-1.28],[-3.2,-1.1],[-2.3,-1.3],[-1.2,-1.08]],.07,.05),C.tijolo,{z:.14,e:.03}));
+ semSombra(P(g,galho([[-3.75,-2.72],[-1.5,-2.62],[.6,-2.76],[2.35,-2.6]],.09,.05),C.mostarda,{z:.13,e:.03}));
+ cabe(g,'e como o nosso funciona',C.vinho,8.3,1.7,0,-4.1);
+ {const l=G(cena,3.45,-1.0,.5);l.rotation.z=-.7;P(l,ret(.5,3.0,.03),C.mostarda,{e:.2});P(l,ret(.5,.35,.03),C.areia,{z:.02,e:.2},0,1.6);P(l,ret(.5,.4,.1),C.tijolo,{z:.02,e:.2},0,1.95);P(l,fecha(['M',-.25,-1.5],['L',.25,-1.5],['L',0,-2.15]),C.linho,{e:.2});P(l,fecha(['M',-.08,-1.92],['L',.08,-1.92],['L',0,-2.15]),C.vinho,{z:.03,e:.2});semSombra(l)}
+ return luz(.8,.38)};
 L[2]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  frase(['é onde o livro',{t:'ganha outra casa.'}],{y:4.75,fs:2.45,cor:C.vinho,z:RENTE});
- onda(-2.6,9,'#D3C3AB',-.7,4.1,.45);
+
  // de uma mao para a outra
  const braco=(k,cor,pun,pele,y,z,r)=>{const g=G(cena,k*5.9,y,z);g.scale.x=-k;g.rotation.z=r*-k;P(g,ret(4.2,1.65,.12,1.1,0),cor,{e:.12});P(g,ret(.5,1.78,.1,3.25,0),pun,{z:.12});P(g,fecha(['M',3.3,-.62],['C',4.0,-.8,4.6,-.75,4.95,-.62],['C',5.15,-.5,5.1,-.25,4.8,-.25],['L',4.35,-.22],['C',4.7,.0,4.6,.62,4.0,.66],['L',3.3,.6]),pele,{z:-.05});return g};
- braco(-1,C.petroleo,C.mostarda,PELE[3][0],-1.35,.35,.06);braco(1,C.vinhoM,C.papel,PELE[2][0],-1.75,.3,.04);
- {const g=G(cena,0,-.75,.75);g.rotation.z=.07;P(g,ret(2.7,3.5,.05,.12,-.08),C.papel,{z:-.2,e:.18});P(g,ret(2.75,3.55,.07),C.tijolo);P(g,ret(.24,3.55,.03,-1.24,0),'#8a3328',{z:.1,e:.04});P(g,circ(.62),C.mostarda,{z:.1},.12,.35);P(g,fecha(['M',0,-.36],['C',-.8,.1,-.32,.62,0,.24],['C',.32,.62,.8,.1,0,-.36]),C.tijolo,{z:.2,e:.04},.12,.32);[0,1].forEach(i=>P(g,ret(i?.9:1.5,.1,.03),C.papel,{z:.1,e:.02,irr:0},.12,-.75-i*.28))}
+ braco(-1,C.petroleo,C.mostarda,PELE[3][0],-1.35,-.55,.06);braco(1,C.vinhoM,C.papel,PELE[2][0],-1.75,-.58,.04);
+ {const g=G(cena,0,-.75,-.22);g.rotation.z=.07;P(g,ret(2.7,3.5,.05,.12,-.08),C.papel,{z:-.2,e:.18});P(g,ret(2.75,3.55,.07),C.tijolo);P(g,ret(.24,3.55,.03,-1.24,0),'#8a3328',{z:.1,e:.04});P(g,circ(.62),C.mostarda,{z:.1},.12,.35);P(g,fecha(['M',0,-.36],['C',-.8,.1,-.32,.62,0,.24],['C',.32,.62,.8,.1,0,-.36]),C.tijolo,{z:.2,e:.04},.12,.32);[0,1].forEach(i=>P(g,ret(i?.9:1.5,.1,.03),C.papel,{z:.1,e:.02,irr:0},.12,-.75-i*.28))}
  // polegares por cima do livro
- [[-1,PELE[3][0],-1.12],[1,PELE[2][0],-1.55]].forEach(([k,c,y])=>P(cena,ret(1.15,.42,.2),c,{z:1.0},k*1.25,y,k*-.18));
+ [[-1,PELE[3][0],-1.12],[1,PELE[2][0],-1.55]].forEach(([k,c,y])=>P(cena,ret(1.15,.42,.2),c,{z:.06},k*1.25,y,k*-.18));
  faixa(['Sebo é uma loja de livros usados. Eles já foram','lidos e agora procuram a próxima estante.'],{y:-4.45,w:9.3,fs:.4,cor:C.vinho,ct:C.papel,z:1.6});
  return luz(.72,.33)};
 L[3]=()=>{parede('#5A221D',C.vinho,'#3a1512');
  frase(['aqui no nosso',{t:'tem de tudo um pouco.',cor:C.mostarda,fs:2}],{y:5.25,fs:2.3});
  const prat=y=>cena.add(peca(ret(17,.36,.03,0,y),C.barro,{z:-1.15,e:1.25}));prat(-.75);prat(-4.6);
- const tag=(x,y,ls,w=2.6)=>{const h=ls.length>1?1.12:.72,g=G(cena,x,y-h/2-.22,.2);g.rotation.z=((x*7)%3-1)*.012;P(g,ret(w,h,.05),C.papel,{irr:.003});letra(ls,w-.05,h,.38,C.vinho,{pai:g,peso:500,lh:1.2})};
+ const tag=(x,y,ls,w=2.6)=>{const h=ls.length>1?1.12:.72,g=G(cena,x,y-h/2-.22,.2);g.rotation.z=((x*7)%3-1)*.012;P(g,ret(w,h,.05),C.papel,{irr:.003});letra(ls,w-.05,h,.38,C.vinho,{pai:g,peso:500,lh:1.2});semSombra(g)};
  // usados
  [[-4.3,.5,1.9,C.petroleo,C.mostarda],[-3.75,.42,1.65,C.papel,C.tijolo],[-3.22,.55,2.05,C.mostarda,C.vinho],[-2.66,.44,1.75,'#A58A76',C.vinho]].forEach(([x,w,h,c,d])=>lombada(x,-.55,w,h,c,d));lombada(-1.93,-.5,.46,1.85,C.tijolo,C.mostarda,-.75,.2);
  // box
@@ -202,21 +224,26 @@ L[5]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  return luz(.72,.33)};
 L[6]=()=>{parede('#5A221D',C.vinho,'#3a1512');
  frase(['não achou o seu?',{t:'a gente procura.',cor:C.mostarda}],{y:5.1,fs:2.35});
- onda(-2.4,8,C.vinhoM,-.7,3.8,.4);mesa(-4.3,C.barro,'#A58A76',.0);
- {const g=G(cena,-2.35,-1.15,.7);g.rotation.z=.03;P(g,ret(4.3,6.1,.45),C.noite,{e:.18});P(g,ret(3.95,5.7,.32),C.papel,{z:.2,e:.02});
+ onda(-2.4,8,C.vinhoM,-.9,3.8,.4);mesa(-4.3,C.barro,'#A58A76',1.1);
+ {const g=G(cena,-2.35,-1.15,1.4);g.rotation.z=.03;P(g,ret(4.3,6.1,.45),C.noite,{e:.18});P(g,ret(3.95,5.7,.32),C.papel,{z:.2,e:.02});
   letra(['procurando um livro?','conta pra gente.'],3.9,1.5,.62,C.vinho,{pai:g,y:1.95,z:.25,fonte:'Peg',lh:.86});
   const campo=(y,r,v)=>{letra([r],3.4,.4,.28,C.vinho,{pai:g,y:y+.55,z:.25,peso:500});P(g,ret(3.4,.72,.12),'#FFFDF6',{z:.22,e:.05},0,y);letra([v],3.3,.6,.27,'#8a7468',{pai:g,y,z:.3})};
   campo(.25,'Qual livro?','o que você tanto quer');campo(-1.15,'Seu WhatsApp','(00) 00000-0000');P(g,ret(3.4,.78,.35),C.mostarda,{z:.22,e:.08},0,-2.2);letra(['Me avise quando chegar'],3.3,.6,.27,C.vinho,{pai:g,y:-2.2,z:.34,peso:500})}
- cachorra(cena,2.7,-4.24,.8,.95,{px:-.2});
- {const g=G(cena,2.55,.95,1.1);P(g,fecha(['M',-.2,-.75],['L',.15,-1.35],['L',.55,-.72],['L',1.6,-.7],['Q',2.05,-.68,2.05,-.2],['L',2.05,.35],['Q',2.05,.8,1.6,.8],['L',-1.6,.8],['Q',-2.05,.8,-2.05,.35],['L',-2.05,-.2],['Q',-2.05,-.7,-1.6,-.72]),C.papel);letra(['seu livro chegou!'],4,1,.72,C.vinho,{pai:g,y:.02,fonte:'Peg'})}
+ {const b=boneco(cena,2.1,-2.75,-.3,.95,{pele:PELE[3][0],sombra:PELE[3][1],cabelo:C.cabelo,pent:'cachos',roupa:C.mostarda,gola:C.papel,olho:'aberto',or:.27,px:-.45,py:.2,sy:.46,sr:-.12,boca:'',rosto:'#C4633F',rb:.19,inc:.06,bracos:[[-1.05,-.5,-3.6,-.9,.5,.85,.8],[1.05,-.5,.5,1.05,.5,.85,.8]]});
+  P(b.cb,fecha(['M',-.36,.1],['Q',0,.02,.36,.1],['C',.32,-.42,-.32,-.42,-.36,.1]),C.vinho,{z:.2,e:.02,irr:0},0,-.52);P(b.cb,fecha(['M',-.27,.07],['Q',0,.0,.27,.07],['L',.23,-.05],['Q',0,-.1,-.23,-.05]),'#FFFDF6',{z:.235,e:.012,irr:0},0,-.52)}
+ {const g=G(cena,2.6,1.35,1.6);P(g,fecha(['M',-2.0,-.15],['L',-2.75,-.55],['L',-1.85,-.62],['Q',-1.75,-.72,-1.6,-.72],['L',1.6,-.72],['Q',2.05,-.7,2.05,-.2],['L',2.05,.35],['Q',2.05,.8,1.6,.8],['L',-1.6,.8],['Q',-2.0,.8,-2.0,.35]),C.papel);letra(['seu livro chegou!'],4,1,.72,C.vinho,{pai:g,y:.04,fonte:'Peg'});semSombra(g)}
+ cachorra(cena,4.4,-4.24,1.5,.42,{px:-.3});
  faixa(['Escreva no site o livro e o seu WhatsApp. Se ele','chegar, a gente te avisa. Sem compromisso.'],{y:-4.8,w:9.5,fs:.37});
  return luz(.8,.37)};
 L[7]=svg=>{parede('#F0E9DD',C.linho,'#cbbfac');
- frase(['qual livro você','está procurando?'],{y:4.35,fs:2.6,cor:C.vinho,z:RENTE});
- mancha(svg,2.95,-.15,-1.1,.056,C.mostarda);
- mesa(-3.6,'#A58A76',C.barro,.0);
- [[4.4,.58,C.vinho,C.mostarda],[4.0,.5,C.petroleo,C.papel]].reduce((y,[w,h,c,d],i)=>{livroDeitado(cena,-1.9+(i%2)*.14,y,.35,w,h,c,d);return y+h+.03},-3.53);
- gata(cena,-2.25,-2.37,.8,.7,{pose:'dormindo'});
+ frase(['qual livro você','está procurando?'],{y:4.45,fs:2.6,cor:C.vinho,z:RENTE,folga:.24});
+ mancha(svg,3.2,.4,-1.1,.042,C.mostarda);
+ mesa(-3.6,'#A58A76',C.barro,.6);
+ boneco(cena,-1.75,-1.95,-.75,1.08,{pele:PELE[0][0],sombra:PELE[0][1],cabelo:C.cabelo,pent:'coque',oculos:1,roupa:C.petroleo,gola:C.papel,olho:'aberto',or:.25,px:.4,py:-.5,sy:.42,sr:-.1,boca:'reta',inc:-.07});
+ {let x=-5.6;[[.62,2.0,C.petroleo,C.mostarda],[.5,1.75,C.papel,C.tijolo],[.7,2.15,C.vinho,C.mostarda],[.55,1.8,C.mostarda,C.vinho],[.62,1.95,C.tijolo,C.papel],[.5,1.7,'#8f6a5a',C.papel],[.7,1.9,C.petroleo,C.papel],[.52,1.75,C.papel,C.vinho],[.64,2.1,C.vinhoM,C.mostarda],[.55,1.85,C.mostarda,C.tijolo],[.6,2.0,C.vinho,C.papel]].forEach(([w,h,c,d],i)=>{lombada(x+w/2,-3.5,w,h,c,d,.05+(i%2)*.1);x+=w+.05});lombada(x+.42,-3.47,.55,1.9,C.tijolo,C.mostarda,.1,.17)}
+ [-2.75,-.78].forEach((x,i)=>P(cena,ret(.5,.42,.18),PELE[0][0],{z:.5},x,-1.58+i*.0));
+ [[2.9,.5,C.petroleo,C.mostarda],[2.6,.44,C.papel,C.tijolo]].reduce((y,[w,h,c,d],i)=>{livroDeitado(cena,3.55+(i%2)*.1,y,.1,w,h,c,d);return y+h+.03},-3.5);
+ gata(cena,3.45,-2.5,.35,.42,{pose:'dormindo'});
  faixa(['Conta nos comentários ou procura no site:','o link está na bio.'],{y:-4.7,w:8.8,fs:.42,cor:C.vinho,ct:C.papel,z:1.6});
  return luz(.72,.33)};
 window.pronto=async(n,svg)=>{await Promise.all(['100px Peg','400 40px Hank','500 40px Hank'].map(f=>document.fonts.load(f)));window._p=L[n](svg);return true};
