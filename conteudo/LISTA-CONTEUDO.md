@@ -39,7 +39,7 @@
 | `p-2026-12-27-carrossel-praia` | Parece drama. É comédia. (Marian Keyes) — `[~]` **Reel animado, versão 3 pronta; a voz será trocada (Thiago grava no ElevenLabs e envia os áudios)**, para 27/12 às 19h (sai o `L071`, que é de outro autor) | `L004`, `L005`, `L088`, `L081` | Claude Code (nuvem) | `conteudo/producoes/2026-12-27_marian-keyes_reels/` (carrossel de base em `2026-12-27_marian-keyes-carrossel/`) |
 | *(sem ID no Dashboard)* | Apresentação do Seboreando: "não siga este perfil." (carrossel, 7 lâminas) — `[A]` **aprovado pelo Thiago, publicar hoje, 29/12, às 19h**; legenda pronta; o Thiago publica | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-29_apresentacao-seboreando-carrossel/` | 29/12/2026 |
 | *(sem ID no Dashboard)* | "abri um sebo." (carrossel de 6 lâminas para o **perfil pessoal** da dona do sebo) — `[~]` **pronto, aguardando aprovação**; legenda junto | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-29_perfil-pessoal-abri-um-sebo/` | 29/12/2026 |
-| `p-2026-12-31-saga-2027` | "você conhece essa saga?": O Guia do Mochileiro das Galáxias, resumo para se situar antes de ler (carrossel de papel) — `[~]` **em produção**, para 31/12 às 19h; pedido de 30/12 (sai Jogos Vorazes) | `L061`–`L065` | Claude Code (nuvem) | `conteudo/producoes/2026-12-31_mochileiro-voce-conhece-carrossel/` | 30/12/2026 |
+| `p-2026-12-31-saga-2027` | "você conhece essa saga?": O Guia do Mochileiro das Galáxias, resumo para se situar antes de ler (**vídeo animado** em papel, 50 s, cores das lombadas da saga; troca de carrossel para animação pedida em 30/12) — `[~]` **em produção**, para 31/12 às 19h | `L061`–`L065` | Claude Code (nuvem) | `conteudo/producoes/2026-12-31_mochileiro-voce-conhece_reels/` | 30/12/2026 |
 
 ---
 
