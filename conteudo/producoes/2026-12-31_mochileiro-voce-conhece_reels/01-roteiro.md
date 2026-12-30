@@ -1,8 +1,8 @@
 # Você conhece essa saga? · O Guia do Mochileiro das Galáxias
 
-Vídeo animado 9:16 · 78,3 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **aguardando a escolha da velocidade da voz; a animação vem depois**. Feito por Claude Code (nuvem).
+Vídeo animado 9:16 · 84 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **voz aprovada; animação em renderização, depois aguarda aprovação**. Feito por Claude Code (nuvem).
 
-**Narração:** gravada pelo usuário no ElevenLabs com o texto de `03-voz-elevenlabs.md`. A primeira versão acelerada (25%) ficou robotizada; agora a aceleração é leve e por igual (`cena/voz.py`), **sem cortar nenhuma pausa**, para não perder a entonação (pedido de 30/12/2026). Os tempos da tabela abaixo serão refeitos com a voz escolhida.
+**Narração:** gravada pelo usuário no ElevenLabs com o texto de `03-voz-elevenlabs.md`. A primeira versão acelerada (25%) ficou robotizada; agora a aceleração é leve e por igual (`cena/voz.py`), **sem cortar nenhuma pausa**, para não perder a entonação (pedido de 30/12/2026). Voz escolhida: 15% mais rápida (78 s).
 
 **Pedido (30/12/2026):** no lugar de "Uma saga inteira para começar 2027", perguntar se a pessoa conhece a saga e resumir a história do Mochileiro, para situar o leitor antes de começar. Animação, não carrossel, com as cores próximas da saga.
 
@@ -10,18 +10,18 @@ Vídeo animado 9:16 · 78,3 s · com narração · Reels e TikTok · 31/12/2026 
 
 | Tempo | Cena | Falas (texto completo em `02-narracao-v2.md`) |
 |---|---|---|
-| 0 a 4,6 s | Arthur flutua, pedindo carona; a nave passa direto | Você conhece a saga... |
-| 4,6 a 18,9 s | Casa e trator: em pé, deitado, e o amigo chega (uma cena só) | Esse é o Arthur... duas notícias. |
-| 18,9 a 24,4 s | Os dois amigos no bar | A primeira... alguns minutos. |
-| 24,4 a 31,3 s | As naves chegam e a Terra some | E acabou mesmo... um problema. |
-| 31,3 a 35,8 s | Os dois pendurados na nave | Os dois só escaparam... |
-| 35,8 a 40,3 s | Arthur com a toalha e o guia | Agora o Arthur está perdido... |
-| 40,3 a 44,8 s | A capa do guia e o Arthur em pânico | Na capa do guia... Tarde demais. |
-| 44,8 a 55,5 s | Zaphod, Marvin e Trillian | E a companhia não ajuda... Coitada. |
-| 55,5 a 66,9 s | O computador pensa e imprime a resposta | É com essa turma... em nada. |
-| 66,9 a 70,5 s | Os livros caem na estante, de 1 a 5 | São cinco livros, nesta ordem. |
-| 70,5 a 75,3 s | Arthur e quatro naves | E tudo isso começou... a sexta. |
-| 75,3 a 78,3 s | Fechamento | logo e @seboreando |
+| 0 a 5 s | Arthur flutua, pedindo carona; a nave passa direto | Você conhece a saga... |
+| 5 a 20,6 s | Casa e trator: em pé, deitado, e o amigo chega (uma cena só) | Esse é o Arthur... duas notícias. |
+| 20,6 a 26,5 s | Os dois amigos no bar | A primeira... alguns minutos. |
+| 26,5 a 34 s | As naves chegam e a Terra some | E acabou mesmo... um problema. |
+| 34 a 38,9 s | Os dois pendurados na nave | Os dois só escaparam... |
+| 38,9 a 43,8 s | Arthur com a toalha e o guia | Agora o Arthur está perdido... |
+| 43,8 a 48,4 s | A capa do guia e o Arthur em pânico | Na capa do guia... Tarde demais. |
+| 48,4 a 59,6 s | Zaphod, Marvin e Trillian | E a companhia não ajuda... Coitada. |
+| 59,6 a 72,2 s | O computador pensa e imprime a resposta | É com essa turma... em nada. |
+| 72,2 a 77,1 s | Os livros caem na estante, de 1 a 5 | São cinco livros... numa quinta-feira. |
+| 77,1 a 81 s | Arthur e quatro naves | Imagina a sexta. (na tela: Já leu ou vai começar agora?) |
+| 81 a 84 s | Fechamento | logo e @seboreando |
 
 **Legenda:**
 Derrubaram a casa dele. Depois, o planeta. E era só quinta-feira.
@@ -48,7 +48,7 @@ Você já leu ou vai começar agora? Só não vale contar a resposta nos coment�
 
     npm i --no-save three@0.188.0 esbuild@0.28.2
     npx esbuild cena.js --bundle --format=iife --outfile=pacote.js
-    AM=10 ABAS=4 node render.cjs quadros 1 12 0-78.33
-    python3 voz.py <gravação do ElevenLabs>.mp3 <ritmo> voz.wav        # a gravação não vai para o Git
+    AM=10 ABAS=4 node render.cjs quadros 1 12 0-84
+    python3 voz.py <gravação do ElevenLabs>.mp3 1.15 voz.wav  # pip install praat-parselmouth        # a gravação não vai para o Git
     python3 trilha.py trilha.wav && bash mistura.sh voz.wav trilha.wav som.wav
-    ffmpeg -framerate 12 -i quadros/%04d.jpg -i ../../../../docs/marca-seboreando/assinatura/camada-9x16-fundo-escuro.png -i som.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,75.3)'[v]" -map "[v]" -map 2:a -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ../midia/mochileiro.mp4
+    ffmpeg -framerate 12 -i quadros/%04d.jpg -i ../../../../docs/marca-seboreando/assinatura/camada-9x16-fundo-escuro.png -i som.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,81)'[v]" -map "[v]" -map 2:a -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ../midia/mochileiro.mp4

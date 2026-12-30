@@ -166,8 +166,8 @@ const cabeca=(b,r,x=0,y=0)=>{b.cb.rotation.z=b.inc+r+tr(7,.01);b.cb.position.x=(
 const sobr=(b,d)=>b.g.sb.forEach(([m,y])=>m.position.y=y+d);
 
 
-// ---- tempo da voz: V(o,v) leva o segundo da gravação para o segundo dentro da cena
-const TW=v=>v+.3+(v>43.9?.6:0)+(v>68.4?1.2:0),V=(o,v)=>TW(v)-o.ini;
+// ---- tempo da voz: V(o,v) leva o segundo da primeira marcação (gravação a 1,25x) para o segundo dentro da cena
+const TW=v=>v*1.25/1.15+.3,V=(o,v)=>TW(v)-o.ini;
 // títulos: [[segundos da voz de cada palavra], linhas, segundo da voz em que sobe]
 const tits=(o,op)=>{const q=o.tits.map(([ts,ls,z])=>({ws:titulo(ls,op),ts,z}));return t=>q.forEach(({ws,ts,z})=>ws.forEach((g,i)=>{const a=ts[i]??ts[ts.length-1]+(i-ts.length+1)*.16;desce([g],t,V(o,a)-.3);if(z!=null){const k=pv(t,V(o,z)+i*.03,V(o,z)+.42+i*.03);g.position.y+=10*k*k;g.visible=k<1}}))};
 // legendas: [segundo da voz, linhas, segundo da voz em que sai (opcional)]
@@ -220,7 +220,7 @@ const c4=(o={})=>{const ce=espaco(40,23),ws=tits(o,{fs:2.35,y:5.75});const lg=le
  const nv=[[-3.2,2.15,1.0,.55],[3.2,2.3,1.1,.56],[4.35,.55,.6,.34],[-4.4,.3,.6,.32]].map(([x,y,z,s],i)=>[nave(cena,x,y,z,s),x,y,i]);
  const pl=G(cena,2.95,-1.75,.62);P(pl,ret(.18,1.0,.02),N.claro,{z:-.08},0,-.9);P(pl,ret(2.7,1.3,.08),N.ambar);P(pl,ret(2.5,1.1,.05),N.noite,{z:.09,e:.02});letra(['em obras'],2.5,1.1,.98,N.ambar,{pai:pl,fonte:'Peg',z:.14});
  sem=99;const cf=[...Array(34)].map((_,i)=>[P(cena,i%3?ret(rr(.2,.45),rr(.16,.34),.03):circ(rr(.1,.2)),[N.ceu,K,N.ceu,N.lua,N.laranja][i%5],{z:.4+i*.03,e:.05}),i/34*6.283+rr(-.1,.1),rr(3,6.6),rr(-4,4)]);
- const po=P(cena,estrela(2.9,14,.62),N.lua,{z:.3,e:.06}),B=28.75-o.ini;return t=>{po.visible=t>=B&&t<B+.25;{const s=t<B+.09?.75:t<B+.17?1.05:.6;po.scale.set(s,s,1);po.position.y=-.05}ce(t);ws(t);lg(t);nv.forEach(([n,x,y,i])=>{const k=pousa(t,.5+i*.22,.9);n.position.set(x+.06*Math.sin(t*2+i),y+(1-k)*8+.08*Math.sin(t*1.7+i*2),n.position.z);n.rotation.z=.02*Math.sin(t*2+i)});
+ const po=P(cena,estrela(2.9,14,.62),N.lua,{z:.3,e:.06}),B=V(o,28.5);return t=>{po.visible=t>=B&&t<B+.25;{const s=t<B+.09?.75:t<B+.17?1.05:.6;po.scale.set(s,s,1);po.position.y=-.05}ce(t);ws(t);lg(t);nv.forEach(([n,x,y,i])=>{const k=pousa(t,.5+i*.22,.9);n.position.set(x+.06*Math.sin(t*2+i),y+(1-k)*8+.08*Math.sin(t*1.7+i*2),n.position.z);n.rotation.z=.02*Math.sin(t*2+i)});
   const med=pv(t,1.2,1.8),b=t>=B;g.visible=t<B+.02;const ch=t>B-.35?.96-.14*pv(t,B-.35,B):.96;g.scale.set(ch,ch,1);g.position.x=med*tr(1,.09);g.position.y=-.05+med*tr(2,.06);g.rotation.z=.04*Math.sin(t*1.5);ol.forEach(o=>{o.position.x=.02+.2*Math.sin(t*2.4)*med;o.position.y=.17*med});go.position.y=.75-((t*1.1)%1)*1.1;go.visible=t>1.4;
   cf.forEach(([o,a,v,w])=>{const u=Math.max(0,t-B),r=2.0*Math.min(1,u*14)+v*(1-Math.exp(-u*2.2))*.62;o.visible=b&&(-.05+Math.sin(a)*r-u*u*1.3)>-2.7;o.position.x=Math.cos(a)*r;o.position.y=-.05+Math.sin(a)*r-u*u*1.3;o.rotation.set(w*u*.6,w*u*.4,w*u)});
   const k=pousa(t,2.7,.7);pl.position.y=-1.6-(1-k)*12;pl.rotation.z=.06+(t>B?.35*Math.sin((t-B)*9)*Math.exp(-(t-B)*2):0)+tr(6,.01)}};
@@ -269,7 +269,7 @@ const c9=(o={})=>{parede('#1E2658',N.azul,N.noite,.5,.42);const ws=tits(o,{fs:2.
  const T=[['O Guia do','Mochileiro das','Galáxias'],['O Restaurante','no Fim do','Universo'],['A Vida, o','Universo e','Tudo Mais'],['Até Mais, e','Obrigado pelos','Peixes!'],['Praticamente','Inofensiva']],K=[N.limao,N.cian,N.ambar,N.rosa,N.laranja],BG=[N.noite,'#27408A','#343A82','#141838','#262C66'];
  const D=[(g,c)=>{P(g,ret(.2,.5,.08,0,.3),c);P(g,ret(.62,.5,.16),c,{z:.02},.08,-.08);P(g,ret(.4,.42,.03),N.lua,{z:-.02},.08,-.46)},(g,c)=>{P(g,F(q=>q.absellipse(0,0,.66,.17,0,Math.PI*2)),N.lua,{},0,-.35);P(g,F(q=>{q.absellipse(0,-.3,.5,.5,0,Math.PI);q.closePath()}),c,{z:.08});P(g,circ(.09),N.lua,{z:.08},0,.28)},(g,c)=>{P(g,circ(.42),c);P(g,F(q=>q.absellipse(0,0,.75,.17,0,Math.PI*2)),N.lua,{z:.05,e:.03,furos:[F(q=>q.absellipse(0,0,.58,.09,0,Math.PI*2))]},0,0,-.3)},(g,c)=>{P(g,fecha(['M',-.65,0],['C',-.3,.42,.25,.35,.45,0],['L',.75,.3],['L',.75,-.3],['L',.45,0],['C',.25,-.35,-.3,-.42,-.65,0]),c);P(g,circ(.05),N.noite,{z:.1,e:.02,irr:0},-.32,.08)},(g,c)=>{P(g,circ(.45),N.cian);P(g,fecha(['M',-.3,.2],['C',-.05,.42,.2,.2,.05,0],['C',-.1,-.25,-.3,-.1,-.3,.2]),'#7FA65A',{z:.09,e:.03});P(g,ret(1.15,.1,.02),c,{z:.14,e:.04},0,0,.75);P(g,ret(1.15,.1,.02),c,{z:.14,e:.04},0,0,-.75)}];
  const w=2.62,h=2.92,X=[-3.15,0,3.15,-1.65,1.65],Y=[.29,.29,.29,-2.98,-2.98];const lv=T.map((t,i)=>{const g=G(cena,X[i],Y[i],-.6);const c=K[i];P(g,ret(w,h,.04,.08,h/2),N.lua,{z:-.14,e:.12});P(g,ret(w,h,.05,0,h/2),BG[i],{z:0});sem=100+i;for(let s=0;s<9;s++)P(g,circ(rr(.018,.035)),N.lua,{z:.09,e:.015,irr:0},rr(.45,1.15)*(s%2?1:-1),rr(.15,1.5));letra(['DOUGLAS ADAMS'],w,.35,.22,c,{pai:g,y:h-.27,peso:500});letra(t,w,1.2,.32,N.lua,{pai:g,y:h-.45-t.length*.18,peso:500,lh:1.12});const q=G(g,0,.98,.11);q.scale.set(.72,.72,1);D[i](q,c);const d=G(g,0,.32,.12);P(d,circ(.25),c);letra([''+(i+1)],.6,.6,.36,N.noite,{pai:d,peso:500});return[g,d,q,i]});
- return t=>{ws(t);lg(t);lv.forEach(([g,d,q,i])=>{const a=.12+i*.26,k=pousa(t,a,.6);g.position.y=Y[i]+(1-k)*15;g.rotation.z=t<a?.1:.05*Math.sin((t-a)*9)*Math.exp(-(t-a)*3)*(i%2?1:-1);const s=some(t,a+.45,.45)*(t>2.2+i*.16&&t<2.45+i*.16?1.25:1);S(d,s);q.rotation.z=.07*Math.sin(t*2.4+i)})}};
+ return t=>{ws(t);lg(t);lv.forEach(([g,d,q,i])=>{const a=.2+i*.36,k=pousa(t,a,.6);g.position.y=Y[i]+(1-k)*15;g.rotation.z=t<a?.1:.05*Math.sin((t-a)*9)*Math.exp(-(t-a)*3)*(i%2?1:-1);const s=some(t,a+.45,.45)*(t>2.2+i*.16&&t<2.45+i*.16?1.25:1);S(d,s);q.rotation.z=.07*Math.sin(t*2.4+i)})}};
 // 10 · assinatura
 let SVGS;const c10=(o={})=>{parede('#5A221D',C.vinho,'#3a1512',.5,.45);const g=G(cena,0,1.7,-.7),k=.058,a=G(g),b=G(g);svgForma(SVGS.simb,[0],k).forEach(s=>a.add(extr(s,C.mostarda,0,.14)));svgForma(SVGS.simb,[1],k).forEach(s=>b.add(extr(s,C.papel,.42,.16)));
  const n=G(cena,-4.35,-2.25,-.8);n.rotation.z=.035;const q=.03;const D=new SVGLoader().parse(SVGS.nome);D.paths.forEach((p,i)=>SVGLoader.createShapes(p).forEach(s=>{const e=s.extractPoints(8),f=v=>new THREE.Vector2(v.x*q,-v.y*q),o=new THREE.Shape(e.shape.map(f));e.holes.forEach(h=>o.holes.push(new THREE.Path(h.map(f))));n.add(extr(o,i==D.paths.length-1?C.mostarda:C.papel,0,.08))}));
@@ -277,19 +277,19 @@ let SVGS;const c10=(o={})=>{parede('#5A221D',C.vinho,'#3a1512',.5,.45);const g=G
  return t=>{const s=some(t,.15,.7);S(g,s);a.rotation.z=(1-pousa(t,.15,1.1))*-1.6;const u=pousa(t,.55,.8);n.position.y=-2.25-(1-u)*11;ar.position.y=-3.6-(1-pousa(t,.9,.7))*9;g.rotation.z=.02*Math.sin(t*2)}};
 
 const X=(ini,fim,f,o={})=>cenaN(ini,fim,()=>f({ini,tit:1,leg:1,...o}));
-X(0,4.65,c1,{tits:[[[-2,-1.9,-1.8,-1.7],['a pior quinta-feira',{t:'do universo.',cor:N.limao}]]],legs:[[-3,['Você conhece a saga do homem que','teve a pior quinta-feira do universo?']]]});
-X(4.65,18.95,c2,{tits:[[[4.58,4.8,4.95,5.1],['esse é o arthur.'],9.15],[[9.7,9.9,10.1,10.25,10.4,10.7,11.05],['ele fez o que qualquer','adulto faria.'],14.2],[[14.58,14.9,15.15,15.35],['estava até','dando certo.']]],
+X(0,5.03,c1,{tits:[[[-2,-1.9,-1.8,-1.7],['a pior quinta-feira',{t:'do universo.',cor:N.limao}]]],legs:[[-3,['Você conhece a saga do homem que','teve a pior quinta-feira do universo?']]]});
+X(5.03,20.57,c2,{tits:[[[4.58,4.8,4.95,5.1],['esse é o arthur.'],9.15],[[9.7,9.9,10.1,10.25,10.4,10.7,11.05],['ele fez o que qualquer','adulto faria.'],14.2],[[14.58,14.9,15.15,15.35],['estava até','dando certo.']]],
  legs:[[5.74,['Ele acordou com um trator na porta,','pronto para derrubar a casa dele.'],9.15],[11.72,['Deitou na frente do trator.']],[13.46,['De roupão.'],14.25],[15.68,['Quando o melhor amigo dele','chegou com duas notícias.']]]});
-X(18.95,24.4,c3,{tits:[[[18.95,19.6,19.74,19.86,20,20.18,21.1,21.8,21.95,22.4,22.6],['1. ele é de outro planeta.',{t:'2. o nosso vai acabar.',cor:N.ambar}]]],legs:[[18.9,['A primeira: ele é','de outro planeta.']],[20.98,['A segunda: o nosso acaba','em alguns minutos.']]]});
-X(24.4,31.3,c4,{tits:[[[24.3,24.46,24.76],['e acabou mesmo.'],28.35],[[28.95,29.2,29.46],['menos um problema.']]],legs:[[25.56,['Demoliram a Terra para passar','uma via expressa espacial.'],28.4],[28.95,['Pelo menos a casa','deixou de ser um problema.']]]});
-X(31.3,35.85,c5,{tits:[[[31.54,31.82,32.7,32.9],['só escaparam',{t:'de carona.',cor:N.rosa}]]],legs:[[33.52,['Numa nave que odeia dar carona.']]]});
-X(35.85,40.3,c1,{guia:1,tits:[[[36.66,37.12,37.28],['perdido no espaço.']]],legs:[[37.9,['Só com uma toalha','e um guia de viagem.']]]});
-X(40.3,44.85,c6,{panico:1,tits:[[[43.02,43.22],['tarde demais.']]],legs:[[40.18,['Na capa do guia está escrito:','não entre em pânico.']]]});
-X(44.85,55.5,c7,{tits:[[[44.1,44.16,44.22,44.62,44.82],['e a companhia',{t:'não ajuda.',cor:N.cian}],51.6],[[51.95,52.08,52.28,52.45,53.8],['a única com juízo.',{t:'coitada.',cor:N.cian}]]]});
-X(55.5,66.95,c8,{tits:[[[58.12,58.4,58.56,58.72,59.1,59.36,59.94,60.16,60.68,61.2,61.36],['qual é o sentido da vida,',{t:'do universo e tudo mais?',cor:N.ambar}],61.8],[[62.2,62.36,62.68,63.56,63.76,63.88,64.2],['a resposta existe.',{t:'está no primeiro livro.',cor:N.ambar}]]],legs:[[54.88,['É com essa turma que ele esbarra','na maior pergunta de todas.'],58],[64.6,['E não ajuda em nada.']]]});
-X(66.95,70.55,c9,{tits:[[[66.3,66.5,66.8,67.3,67.7],['são cinco livros,',{t:'nesta ordem.',cor:N.limao}]]],legs:[[68.35,['Já leu ou vai começar agora?']]]});
-X(70.55,75.3,c1,{sexta:1,tits:[[[70.9,71.4,71.55],['imagina',{t:'a sexta.',cor:N.limao}]]],legs:[[68.6,['E tudo isso começou','numa quinta-feira.']]]});
-X(75.3,78.3,c10);
+X(20.57,26.5,c3,{tits:[[[18.95,19.6,19.74,19.86,20,20.18,21.1,21.8,21.95,22.4,22.6],['1. ele é de outro planeta.',{t:'2. o nosso vai acabar.',cor:N.ambar}]]],legs:[[18.9,['A primeira: ele é','de outro planeta.']],[20.98,['A segunda: o nosso acaba','em alguns minutos.']]]});
+X(26.5,34.0,c4,{tits:[[[24.3,24.46,24.76],['e acabou mesmo.'],28.35],[[28.95,29.2,29.46],['menos um problema.']]],legs:[[25.56,['Demoliram a Terra para passar','uma via expressa espacial.'],28.4],[28.95,['Pelo menos a casa','deixou de ser um problema.']]]});
+X(34.0,38.94,c5,{tits:[[[31.54,31.82,32.7,32.9],['só escaparam',{t:'de carona.',cor:N.rosa}]]],legs:[[33.52,['Numa nave que odeia dar carona.']]]});
+X(38.94,43.78,c1,{guia:1,tits:[[[36.66,37.12,37.28],['perdido no espaço.']]],legs:[[37.9,['Só com uma toalha','e um guia de viagem.']]]});
+X(43.78,48.4,c6,{panico:1,tits:[[[43.02,43.22],['tarde demais.']]],legs:[[40.18,['Na capa do guia está escrito:','não entre em pânico.']]]});
+X(48.4,59.65,c7,{tits:[[[44.1,44.16,44.22,44.62,44.82],['e a companhia',{t:'não ajuda.',cor:N.cian}],51.15],[[51.95,52.08,52.28,52.45,53.8],['a única com juízo.',{t:'coitada.',cor:N.cian}]]]});
+X(59.65,72.2,c8,{tits:[[[58.12,58.4,58.56,58.72,59.1,59.36,59.94,60.16,60.68,61.2,61.36],['qual é o sentido da vida,',{t:'do universo e tudo mais?',cor:N.ambar}],61.8],[[62.2,62.36,62.68,63.56,63.76,63.88,64.2],['a resposta existe.',{t:'está no primeiro livro.',cor:N.ambar}]]],legs:[[54.88,['É com essa turma que ele esbarra','na maior pergunta de todas.'],58],[64.6,['E não ajuda em nada.']]]});
+X(72.2,77.1,c9,{tits:[[[66.3,66.5,66.8,67.3,67.7],['são cinco livros,',{t:'nesta ordem.',cor:N.limao}]]],legs:[[68.6,['E tudo isso começou numa quinta-feira.']]]});
+X(77.1,81,c1,{sexta:1,tits:[[[71.0,71.4,71.55],['imagina',{t:'a sexta.',cor:N.limao}]]],legs:[[72.45,['Já leu ou vai começar agora?']]]});
+X(81,84,c10);
 // folha de papel que varre a tela na troca de cena
 let folha;const montaFolha=()=>{folha=G(cena,0,0,3.35);const borda=(x,s)=>F(q=>{sem=s;q.moveTo(-x,-12);for(let y=-12;y<12;y+=2)q.quadraticCurveTo(-x-rr(.35,.8),y+1,-x,y+2);q.lineTo(7.4,12);for(let y=12;y>-12;y-=2)q.quadraticCurveTo(7.4+rr(.35,.8),y-1,7.4,y-2);q.closePath()});P(folha,borda(8.2,5),N.lua,{z:0,irr:0});P(folha,borda(7.3,9),N.viol,{z:.2,irr:0},-.2)};
 window.pronto=async svg=>{SVGS=svg;await Promise.all(['100px Peg','400 40px Hank','500 40px Hank'].map(f=>document.fonts.load(f)));CN.forEach((c,i)=>{sem=7+i*31;cena=G(mundo);c.g=cena;c.anda=c.f();cena=mundo});montaFolha();return true};
