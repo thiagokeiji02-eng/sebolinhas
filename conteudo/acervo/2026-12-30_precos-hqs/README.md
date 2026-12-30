@@ -1,6 +1,6 @@
 # Preços sugeridos para as 119 HQs (30/12/2026, Claude Code (nuvem))
 
-**Situação:** preços e estados **aprovados em 30/12/2026** (Bom em todas; Regular em `HQ094`, `HQ114` e `HQ119`, com rasgo na lombada). Falta rodar `cadastro-119-hqs.sql` no SQL Editor do Supabase; deve responder `119` e `1625`. Testado num banco local: 119 na primeira vez, 0 na segunda, sem mexer em livro já cadastrado.
+**Situação:** preços e estados **aprovados em 30/12/2026** (Bom em todas; Regular em `HQ094`, `HQ114` e `HQ119`, com rasgo na lombada). `cadastro-119-hqs.sql` **rodado pelo usuário em 30/12 e conferido no site: 119 HQs certas, 275 itens no total.** Testado num banco local: 119 na primeira vez, 0 na segunda, sem mexer em livro já cadastrado.
 
 - `precos-sugeridos.csv`: preço, as duas referências e o motivo de cada HQ. Soma: R$ 1.625 (de R$ 10 a R$ 50).
 
