@@ -145,11 +145,11 @@ const faixa=(ls,{x=0,y=-4.55,w=8.6,fs=.44,cor=C.papel,ct=C.vinho,z=2.3,rot=-.008
 const livroDeitado=(pai,x,y,z,w,h,c,d)=>{const g=G(pai,x,y,z);P(g,ret(w,h,.06,0,h/2),c,{e:.4});P(g,ret(w-.35,h*.62,.02,.1,h/2),C.papel,{z:-.12,e:.1});[-.32,.32].forEach(q=>P(g,ret(.09,h*.96,.01,w*q,h/2),d,{z:.42,e:.02,irr:0}));return g};
 const lombada=(x,y,w,h,c,d,z=-.8,rot=0)=>{const g=G(cena,x,y,z);g.rotation.z=rot;P(g,ret(w,h,.05,0,h/2),c,{e:.3});[h-.3,h-.46,.3].forEach(q=>P(g,ret(w*.98,.07,.01,0,q),d,{z:.31,e:.02,irr:0}));return g};
 L[1]=svg=>{parede('#5A221D',C.vinho,'#3a1512');
- frase(['o que é',{t:'um sebo?',cor:C.mostarda}],{y:4.75,fs:3.3});
+ frase([{t:'o que é um sebo',fs:2.75},{t:'e como o nosso',cor:C.mostarda,fs:2.45},{t:'funciona',cor:C.mostarda,fs:2.45}],{y:5.15,fs:2.75,max:8.8});
  onda(-2.2,8,C.vinhoM,-.6,3.8,.4);mesa(-4.35,C.barro,'#A58A76',.0);
  [[3.7,.62,C.petroleo,C.mostarda],[3.3,.5,C.papel,C.tijolo],[3.5,.6,C.tijolo,C.mostarda]].reduce((y,[w,h,c,d],i)=>{livroDeitado(cena,-2.35+(i%2)*.14,y,.35,w,h,c,d);return y+h+.03},-4.28);
  gata(cena,-2.4,-2.48,.75,.74,{px:.5});cachorra(cena,2.35,-4.28,.8,.98,{px:-.3});
- faixa(['(calma: nada a ver com pele oleosa)'],{y:-5.0,w:7.4,x:.0,fs:.42});
+ faixa(['guia rápido (nada a ver com pele oleosa)'],{y:-5.0,w:8.4,x:.0,fs:.42});
  return luz(.8,.36)};
 L[2]=()=>{parede('#F0E9DD',C.linho,'#cbbfac');
  frase(['é onde o livro',{t:'ganha outra casa.'}],{y:4.75,fs:2.45,cor:C.vinho,z:RENTE});
