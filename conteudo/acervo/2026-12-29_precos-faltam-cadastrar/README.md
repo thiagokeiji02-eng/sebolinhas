@@ -16,6 +16,6 @@ Ajustes feitos à mão (`Ajustado` no CSV): os 2 da saga do Tigre seguem o volum
 **Caetés não é outro livro:** na foto, a lombada mostra que é o outro lado do São Bernardo (`L077`, edição 2 em 1), já no site por R$ 12,00. Não cadastrar. Ao editar o acervo, o título de `L077` pode virar "S. Bernardo / Caetés".
 
 ## Cadastro
-`[ ]` `cadastro-30-livros.sql` cria os 27 livros e os Harry Potter 5 a 7 (`L127` a `L156`, soma R$ 665,00). **Ainda não rodado no Supabase.** Testado num banco local: entram 30; rodar de novo não duplica nem altera nada. Ao rodar, os livros aparecem na loja na hora, com capa provisória.
+`[x]` `cadastro-30-livros.sql` cria os 27 livros e os Harry Potter 5 a 7 (`L127` a `L156`, soma R$ 665,00). **Rodado pelo usuário em 30/12 e conferido no site: 30 livros certos, 156 no total.** Testado num banco local: entram 30; rodar de novo não duplica nem altera nada. Ao rodar, os livros aparecem na loja na hora, com capa provisória.
 
 **A conferir com o livro na mão:** título do Ursinho (`L133`) e volume de Os Pensadores (`L152`; na lombada só se lê "DES"). Editora "A confirmar" onde a foto não mostra.
