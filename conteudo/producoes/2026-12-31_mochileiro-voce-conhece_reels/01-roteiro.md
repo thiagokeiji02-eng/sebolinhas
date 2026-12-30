@@ -1,8 +1,8 @@
 # Você conhece essa saga? · O Guia do Mochileiro das Galáxias
 
-Vídeo animado 9:16 · 78,3 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **em renderização; depois, aguarda aprovação**. Feito por Claude Code (nuvem).
+Vídeo animado 9:16 · 78,3 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **aguardando a escolha da velocidade da voz; a animação vem depois**. Feito por Claude Code (nuvem).
 
-**Narração:** gravada pelo usuário no ElevenLabs com o texto de `03-voz-elevenlabs.md` e acelerada 25% a pedido (90 s para 72 s, mesmo tom), com um respiro depois de "Tarde demais" e outro na estante, para dar tempo de ler os títulos.
+**Narração:** gravada pelo usuário no ElevenLabs com o texto de `03-voz-elevenlabs.md`. A primeira versão acelerada (25%) ficou robotizada; agora a aceleração é leve e por igual (`cena/voz.py`), **sem cortar nenhuma pausa**, para não perder a entonação (pedido de 30/12/2026). Os tempos da tabela abaixo serão refeitos com a voz escolhida.
 
 **Pedido (30/12/2026):** no lugar de "Uma saga inteira para começar 2027", perguntar se a pessoa conhece a saga e resumir a história do Mochileiro, para situar o leitor antes de começar. Animação, não carrossel, com as cores próximas da saga.
 
@@ -49,6 +49,6 @@ Você já leu ou vai começar agora? Só não vale contar a resposta nos coment�
     npm i --no-save three@0.188.0 esbuild@0.28.2
     npx esbuild cena.js --bundle --format=iife --outfile=pacote.js
     AM=10 ABAS=4 node render.cjs quadros 1 12 0-78.33
-    python3 voz.py <gravação do ElevenLabs>.mp3 voz.wav        # a gravação não vai para o Git
+    python3 voz.py <gravação do ElevenLabs>.mp3 <ritmo> voz.wav        # a gravação não vai para o Git
     python3 trilha.py trilha.wav && bash mistura.sh voz.wav trilha.wav som.wav
     ffmpeg -framerate 12 -i quadros/%04d.jpg -i ../../../../docs/marca-seboreando/assinatura/camada-9x16-fundo-escuro.png -i som.wav -filter_complex "[0][1]overlay=0:0:enable='lt(t,75.3)'[v]" -map "[v]" -map 2:a -r 24 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ../midia/mochileiro.mp4
