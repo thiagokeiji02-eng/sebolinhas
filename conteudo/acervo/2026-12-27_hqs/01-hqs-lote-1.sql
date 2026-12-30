@@ -1,3 +1,4 @@
+-- NÃO RODAR: substituído em 30/12/2026 por ../2026-12-30_precos-hqs/cadastro-119-hqs.sql (preços e estados aprovados).
 -- Cadastra as 90 HQs do lote 1 (20 fotos do Thiago, 27/12/2026).
 -- Colar no SQL Editor do Supabase e clicar em Run. Deve devolver 90 linhas.
 -- Pode rodar de novo sem duplicar: código que já existe é ignorado e nada é alterado.
