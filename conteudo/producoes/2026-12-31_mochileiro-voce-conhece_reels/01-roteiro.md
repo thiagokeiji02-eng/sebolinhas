@@ -1,6 +1,6 @@
 # Você conhece essa saga? · O Guia do Mochileiro das Galáxias
 
-Vídeo animado 9:16 · 84 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **voz aprovada; animação em renderização, depois aguarda aprovação**. Feito por Claude Code (nuvem).
+Vídeo animado 9:16 · 84 s · com narração · Reels e TikTok · 31/12/2026 às 19h · **vídeo pronto (84 s), aguardando aprovação do Thiago**. Feito por Claude Code (nuvem).
 
 **Narração:** gravada pelo usuário no ElevenLabs com o texto de `03-voz-elevenlabs.md`. A primeira versão acelerada (25%) ficou robotizada; agora a aceleração é leve e por igual (`cena/voz.py`), **sem cortar nenhuma pausa**, para não perder a entonação (pedido de 30/12/2026). Voz escolhida: 15% mais rápida (78 s).
 
