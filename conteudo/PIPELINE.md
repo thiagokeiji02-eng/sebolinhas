@@ -48,7 +48,7 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 
 ## 4. Regras oficiais de vídeo aprovadas (Registro de 14 a 16/12/2026)
 
-1. **Ordem obrigatória de produção:** gerar e aprovar **1) voz** → **2) roteiro detalhado e frames de teste** → **3) render final**.
+1. **Ordem obrigatória de produção (atualizada em 30/12/2026):** **1) roteiro com storyboard ou prévia**, aprovado → **2) voz** gravada com esse roteiro → **3) animação e render final** em cima da voz. Nunca renderizar o vídeo inteiro antes da aprovação do roteiro. O roteiro é uma narração contínua, com começo, meio e fim.
 2. **Voz oficial (narrador de mistério):** ElevenLabs `"Maven - True Crime & Mystery Narrator"` com legendas sincronizadas palavra por palavra via Whisper (nunca clonar vozes de pessoas reais).
 3. **Áudio e trilha:** músicas e efeitos sonoros livres de direitos autorais (ex.: Pixabay), mixados em **-14 LUFS**.
 4. **Fechamento visual e capas (regra atualizada em 17/12/2026):**

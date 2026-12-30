@@ -256,6 +256,10 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
       antes de ser publicado no site ou nas redes. Em `conteudo/LISTA-CONTEUDO.md`, a peça pronta
       fica `[~]` com a nota "aguardando aprovação do Thiago" e só passa a `[A]` (agendado) depois
       do ok dele.
+    - **Ordem de criação de todo vídeo (pedido de 30/12/2026):** 1) roteiro com storyboard ou prévia, para
+      aprovar; 2) voz gravada com o roteiro; 3) animação em cima da voz. **Nunca renderizar o vídeo inteiro antes
+      de o roteiro ser aprovado.** O roteiro é uma narração contínua, com começo, meio e fim, em que cada frase
+      puxa a próxima, e não cenas soltas.
     - **Pilares que todo conteúdo incorpora:**
       1. **A intenção do livro para o leitor:** despertar sentimentos e sensações. O conteúdo mostra
          o que o livro faz a pessoa sentir (medo, saudade, riso, frio na barriga), não só a história.
