@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — Seboreando
 
-Última atualização: **29/12/2026**, por **Claude Code (nuvem)**.
+Última atualização: **30/12/2026**, por **Claude Code (nuvem)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -301,3 +301,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 29/12/2026 | Claude Code (nuvem) | Seis variações da cachorra para escolha em `conteudo/modelos/post-papel/estudos-cachorra/`. O desenho atual **não foi aprovado**; não usar a cachorra em peça nova até a escolha. |
 | 29/12/2026 | Claude Code (nuvem) | Cachorra: a 4 e a 6 foram as preferidas; feitas de frente e na mesma posição (`4-e-6-de-frente.jpg`). Aguardando a escolha final. |
 | 29/12/2026 | Claude Code (nuvem) | Cachorra **escolhida: a versão 6**. Já está no `conteudo/modelos/post-papel/bichos.js` (sentada, deitada, cabeça, olho fechado e com língua). Liberada para uso nas peças. |
+| 30/12/2026 | Claude Code (nuvem) | **Postagens com o nome antigo (sebolinhas) retiradas do Instagram**, informado pelo usuário. Os `[x]` anteriores contam como "já publicado e depois retirado". **Não republicar nenhuma peça com o nome, o `@` ou o logo antigo**; aguardando a escolha de quais voltam com a marca nova. |
