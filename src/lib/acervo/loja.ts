@@ -390,12 +390,7 @@ export function montarRegistro(dados: DadosFormularioLivro): RegistroLivroBanco 
     situacao: dados.situacao,
     entrada: dados.entrada || HOJE,
     capa_url: dados.capa_url?.trim() || null,
-    paginas: [
-      "/livros/paginas-exemplo/esquerda.webp",
-      "/livros/paginas-exemplo/direita.webp",
-      "/livros/paginas-exemplo/esquerda.webp",
-      "/livros/paginas-exemplo/direita.webp",
-    ],
+    paginas: [],
     tem_foto: dados.tem_foto,
     altura: 0.92,
     reserva_ate: dados.situacao === "Reservado" ? dados.reserva_ate || null : null,

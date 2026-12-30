@@ -1,47 +1,44 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "motion/react";
 import type { Livro } from "@/data/livros";
-import { VOO_CAPA } from "./movimento";
+import { imagemPronta, recorteDaCapa } from "@/lib/fotos";
 
 /**
- * A capa do livro. O mesmo `layoutId` aparece na estante e na ficha aberta,
- * então o Motion faz o livro "voar" de um lugar para o outro.
- * Com voar={false} a capa não participa do voo (ex.: um livro aberto pelas
- * sugestões, que não tem de onde voar).
+ * A capa do livro, do tamanho do espaço que `className` der. Com `solta`, o livro fotografado aparece
+ * recortado, em pé na base e sem o fundo da foto (estante); sem foto, vale a capa comum.
  */
 export function Capa({
   livro,
   className = "",
-  raio = 10,
-  voar = true,
+  solta = false,
+  imediata = false,
   tamanhos = "420px",
 }: {
   livro: Livro;
   className?: string;
-  raio?: number;
-  voar?: boolean;
+  solta?: boolean;
+  /** Aparece sem rolar: carrega junto com a página. */
+  imediata?: boolean;
   /** Atributo sizes da imagem. */
   tamanhos?: string;
 }) {
+  const recorte = solta ? recorteDaCapa(livro) : null;
+  const src = recorte ?? livro.capa;
   return (
-    <motion.div
-      layoutId={voar ? `capa-${livro.id}` : undefined}
-      transition={VOO_CAPA}
-      // borderRadius no style para o Motion corrigir o canto durante o voo (sem distorcer).
-      style={{ borderRadius: raio }}
-      className={`relative overflow-hidden bg-superficie-2 shadow-1 ${className}`}
-    >
+    <span className={`relative block ${recorte ? "" : "overflow-hidden rounded-p bg-superficie-2 shadow-1"} ${className}`}>
       <Image
-        src={livro.capa}
+        src={src}
         alt=""
         fill
         sizes={tamanhos}
-        unoptimized={livro.capa.startsWith("/api/capa")}
+        unoptimized={imagemPronta(src)}
+        loading={imediata ? "eager" : undefined}
         draggable={false}
-        className="object-cover select-none"
+        className={`select-none ${
+          recorte
+            ? "object-contain object-bottom drop-shadow-[0_2px_3px_color-mix(in_srgb,var(--color-tinta)_28%,transparent)]"
+            : "object-cover"
+        }`}
       />
-    </motion.div>
+    </span>
   );
 }

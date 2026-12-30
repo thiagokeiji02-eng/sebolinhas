@@ -170,15 +170,15 @@ export const R = {
   defeito: `Sinto muito pelo problema com o livro. Para a gente ver isso com você, chame no ${CONTATO}.`,
   troca: `Em compra pela internet, você pode desistir em até 7 dias depois de receber o livro. Para combinar uma troca ou devolução, fale com a gente no ${CONTATO}.`,
 
-  estado: `São livros usados, e o estado de cada um está na ficha dele. Enquanto o exemplar não tem foto, a capa do site é só uma ilustração. Quer saber mais sobre algum? Pergunte para a gente no ${CONTATO}.`,
+  estado: `São livros usados, e o estado de cada um está na página dele. Enquanto o exemplar não tem foto, a capa do site é só uma ilustração. Quer saber mais sobre algum? Pergunte para a gente no ${CONTATO}.`,
 
   livroPergunta: "Me diz o título, o autor, a saga ou o tipo de livro que você procura.",
   livroAchei: (quantos: number) => (quantos === 1 ? "Achei este no acervo:" : "Achei estes no acervo:"),
   livroReservado: (quantos: number) =>
     quantos === 1 ? "Achei, mas está reservado por enquanto:" : "Achei, mas estão reservados por enquanto:",
   livroParecidos: (nome: string) => `Não achei “${nome}”. Estes são os mais parecidos que temos:`,
-  usado: "Sim. Todos os livros do Seboreando são usados, e cada exemplar é único. O estado de cada um vem escrito na ficha do livro.",
-  fotos: "Ainda não temos fotos dos exemplares. A capa que aparece no site é uma ilustração provisória, e as páginas da prévia são de exemplo. O estado de cada livro vem escrito na ficha dele.",
+  usado: "Sim. Todos os livros do Seboreando são usados, e cada exemplar é único. O estado de cada um vem escrito na página do livro.",
+  fotos: "Parte dos livros já tem fotos do próprio exemplar na página dele, e dá para ampliar. Nos outros, a capa é uma ilustração provisória até a foto chegar. O estado de cada livro vem escrito na página dele.",
   preco: `“A combinar” quer dizer que o preço desse livro ainda não foi definido. Para saber, pergunte para a gente no ${CONTATO}.`,
   livroNaoAchei: (nome: string) => `Não achei “${nome}” no acervo agora. Quer que a gente te avise pelo WhatsApp se chegar?`,
   avisarParecidos: (nome: string) => `Se não for nenhum destes, quer que a gente te avise pelo WhatsApp se chegar “${nome}”?`,

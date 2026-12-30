@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Hanken_Grotesk, Square_Peg } from "next/font/google";
 import "./globals.css";
 import { AtendimentoSite } from "@/components/sac/AtendimentoSite";
+import { enderecoDoSite } from "@/lib/enderecoDoSite";
 
 // Square Peg: títulos grandes e em minúsculas no site (nunca em texto corrido nem no Dashboard).
 const squarePeg = Square_Peg({
@@ -21,6 +22,8 @@ const hankenGrotesk = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
+  // Base dos endereços que saem do site (canonical e imagem dos links compartilhados).
+  metadataBase: new URL(enderecoDoSite()),
   title: "Seboreando",
   description:
     "O Seboreando é um sebo online de livros usados do nosso acervo pessoal, com o estado de cada exemplar descrito, preço justo e entrega em casa.",
@@ -31,8 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${hankenGrotesk.variable} ${squarePeg.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {children}
-        {/* Chat de atendimento (SAC). Some sozinho no /dashboard e com a ficha de um livro aberta. */}
-        {/* Suspense: o chat lê o endereço (usePathname), o que nas rotas dinâmicas (/pedido/[codigo]) só existe na hora. */}
+        {/* Chat de atendimento (SAC). Some sozinho no /dashboard e com a sacola aberta. */}
+        {/* Suspense: o chat lê o endereço (usePathname), o que nas rotas dinâmicas (/livro/[livro], /pedido/[codigo]) só existe na hora. */}
         <Suspense fallback={null}>
           <AtendimentoSite />
         </Suspense>

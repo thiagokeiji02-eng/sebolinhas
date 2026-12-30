@@ -1,0 +1,277 @@
+/*
+  Galeria de fotos da página do livro (GaleriaFotos.tsx), com prefixo gal-.
+  O padrão é o toque: pontinhos, contador e dica. Com mouse entram as setas e as miniaturas.
+  O que decide é o jeito de apontar, não a largura: numa janela estreita, quem usa mouse ainda precisa
+  das setas, porque não tem como passar o dedo.
+*/
+.gal {
+  width: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* A moldura não corta nada, para o anel de foco aparecer inteiro; quem corta é a janela. */
+.gal-moldura {
+  position: relative;
+  aspect-ratio: 1400 / 2029;
+  border-radius: var(--raio-m);
+  box-shadow: var(--sombra-1);
+}
+.gal-janela {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  /* Quase a cor do tecido das fotos: a espera e a borda da ampliação não destoam. */
+  background: var(--linho);
+}
+.gal-trilho {
+  display: flex;
+  height: 100%;
+}
+.gal-quadro {
+  position: relative;
+  flex: 0 0 100%;
+  overflow: hidden;
+  background-size: cover;
+}
+/* A foto grande chegou: a pequena sai de trás dela. */
+.gal-quadro[data-pronta] {
+  background-image: none !important;
+}
+
+/* A ampliação escreve o transform direto na imagem (criarLupa), a partir do canto de cima. */
+.gal-imagem {
+  object-fit: cover;
+  transform-origin: 0 0;
+}
+.gal-imagem[data-sumida] {
+  opacity: 0;
+}
+
+/* Detalhe: aparece quando termina de baixar. A foto principal não espera nada, nem o JavaScript. */
+.gal-quadro[data-detalhe] .gal-imagem {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-marca);
+}
+.gal-quadro[data-detalhe][data-pronta] .gal-imagem {
+  opacity: 1;
+}
+.gal-quadro[data-detalhe]:not([data-pronta])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--papel);
+  animation: gal-espera 1.6s ease-in-out infinite alternate;
+}
+@keyframes gal-espera {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* Camada dos gestos. A rolagem vertical e a pinça continuam com o navegador; o lado é da galeria. */
+.gal-toque {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  touch-action: pan-y pinch-zoom;
+}
+.gal-toque[data-ampliada] {
+  touch-action: none;
+}
+/* Página já ampliada com a pinça: o dedo volta a mover a página para todos os lados. */
+.gal-toque[data-livre] {
+  touch-action: auto;
+}
+.gal-foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Todas as legendas ocupam o mesmo lugar: a linha tem sempre a altura da maior e nada pula na troca. */
+.gal-legendas {
+  display: grid;
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--texto-2);
+}
+.gal-legendas > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 150ms var(--ease-marca),
+    visibility 0s 150ms;
+}
+.gal-legendas > [data-visivel] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 200ms var(--ease-marca);
+}
+
+/* No toque, a legenda dá lugar ao jeito de voltar da ampliação. */
+@media (hover: none), (pointer: coarse) {
+  .gal-legendas[data-ampliada] > [data-visivel]:not(.gal-dica) {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.gal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--vinho);
+  box-shadow: var(--sombra-2);
+}
+
+.gal-passos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  font-size: 14px;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+.gal-pontos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 4px;
+}
+.gal-pontos > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--vinho);
+  opacity: 0.25;
+  transition: opacity 200ms var(--ease-marca);
+}
+.gal-pontos > [data-ativo] {
+  opacity: 1;
+}
+.gal-passo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--vinho);
+  -webkit-tap-highlight-color: transparent;
+}
+.gal-passo[aria-disabled="true"] {
+  opacity: 0.3;
+}
+
+.gal-seta,
+.gal-miniaturas {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gal-passos,
+  .gal-dica {
+    display: none;
+  }
+  /* Uma foto só: sem dica e sem legenda, a linha some. */
+  .gal-legendas[data-vazia] {
+    display: none;
+  }
+
+  .gal-seta {
+    position: absolute;
+    top: calc(50% - 22px);
+    left: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--papel);
+    color: var(--vinho);
+    box-shadow: var(--sombra-2);
+  }
+  .gal-seta[data-lado="direita"] {
+    right: 12px;
+    left: auto;
+  }
+  .gal-seta:hover {
+    background: var(--linho);
+  }
+  .gal-seta[aria-disabled="true"] {
+    background: var(--papel);
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .gal-miniaturas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .gal-miniatura {
+    display: block;
+    width: 56px;
+    height: 81px;
+    overflow: hidden;
+    border-radius: var(--raio-p);
+    background: var(--linho);
+    opacity: 0.7;
+    transition: opacity 150ms var(--ease-marca);
+  }
+  .gal-miniatura:hover,
+  .gal-miniatura[aria-current="true"] {
+    opacity: 1;
+  }
+  .gal-miniatura[aria-current="true"] {
+    box-shadow:
+      0 0 0 2px var(--papel),
+      0 0 0 4px var(--vinho);
+  }
+  .gal-miniatura:focus-visible {
+    outline-offset: 6px;
+  }
+  .gal-miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-quadro[data-detalhe] .gal-imagem,
+  .gal-legendas > *,
+  .gal-legendas > [data-visivel],
+  .gal-pontos > span {
+    transition: none;
+  }
+  .gal-quadro[data-detalhe]:not([data-pronta])::before {
+    animation: none;
+  }
+}

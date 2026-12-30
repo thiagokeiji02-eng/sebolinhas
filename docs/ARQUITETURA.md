@@ -33,12 +33,17 @@ Navegador ──► Next.js (src/app)
   `/livros/` (`ehFotoPermitida`, `lib/acervo/adaptador.ts`; é o único caminho de capa liberado em
   `images.localPatterns`). Fora disso, fica a capa provisória de `/api/capa`, com o selo "Capa ilustrativa". Para
   usar fotos do Supabase Storage, é preciso liberar o domínio em `images.remotePatterns` e mudar essa função.
+- **Fotos do exemplar:** cada livro tem uma pasta em `public/livros/<código>/`: `capa.webp` (1400 px, para ampliar), `capa-p.webp`
+  (celular e miniaturas), `recorte.webp` (só o livro, para a estante e as listas), `compartilhar.jpg` (redes) e
+  `detalhe-N.webp`. Os nomes e medidas ficam em `src/lib/fotos.ts`. A coluna `livros.paginas` guarda os detalhes, um
+  por item, no formato `endereço#legenda`.
 
 ## Rotas
 | Rota | O que é |
 |---|---|
 | `/` | Home: abertura, estante de novidades, categorias, seções institucionais. |
-| `/acervo` | Acervo completo em grade. Filtros e busca na URL (`?genero=`, `?idade=`, `?q=`…); `?livro=<id>` abre a ficha. |
+| `/acervo` | Acervo completo em grade. Filtros e busca na URL (`?genero=`, `?idade=`, `?q=`…). |
+| `/livro/<título>-<código>` | Página de um livro (ex.: `/livro/vidas-secas-L069`), com galeria, dados, saga e botão de compartilhar. Só o código no fim conta (`acharLivro`, `lib/linkLivro.ts`); os links antigos `/?livro=<id>` e `/acervo?livro=<id>` são levados para cá por `src/proxy.ts` (308). A prévia para redes usa `compartilhar.jpg` (1200×630). |
 | `/pedido/[codigo]` | Situação de um pedido pago pelo site. |
 | `/entrar`, `/auth/confirmar`, `/auth/redefinir`, `/auth/sair` | Login da equipe e redefinição de senha. |
 | `/dashboard` | Visão geral (dados de exemplo, menos o cartão de pedidos). |
@@ -121,7 +126,7 @@ ela. Se a de 20/12 ou a de 21/12 for rodada de novo, rode esta logo em seguida.
 ## Modelo de dados
 | Tipo | Arquivo | Campos principais |
 |---|---|---|
-| `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, **ano (`null` = não conferido; a loja esconde)**, estado, conservacao, genero, idade, chegouEm, **preco (0 = "A combinar", via `formatarPrecoLivro`)**, **reservado**, capa + **capaReal**, paginas[4] + **paginasReais**, novidade (até 15 dias), saga |
+| `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, **ano (`null` = não conferido; a loja esconde)**, estado, conservacao, genero, idade, chegouEm, **preco (0 = "A combinar", via `formatarPrecoLivro`)**, **reservado**, capa + **capaReal**, **fotos** (`FotoLivro`: src, largura, altura, legenda; vazio = sem foto do exemplar), novidade (até 15 dias), saga |
 | `Genero`, `Idade` | `src/data/categorias.ts` | gêneros e faixas de idade; `linkAcervo()` monta os links filtrados |
 | `Procurado` | `src/data/procurados.ts` | atalhos de "Procurados agora"; os que não trazem livro somem sozinhos |
 | `Livro`, `Pedido` (gestão) | `src/data/dashboard.ts` | acervo do painel (ano também pode ser `null`) e pedidos de exemplo |
@@ -165,7 +170,7 @@ Tabelas do Supabase: `livros` (com `situacao` Disponível / Reservado / Vendido 
   isso, evite `id` fixo em componentes que aparecem em várias telas do painel.
 - **CSS:** Tailwind 4 com tokens em `globals.css`. A regra de turbopack em `next.config.ts` processa todo
   `*.css` como CSS global, por isso **CSS Modules não funcionam**: use prefixos de classe.
-- **Animações:** motion (`layoutId` para a capa voar até a ficha e dentro dos filtros, springs sem quique) e
+- **Animações:** motion (`layoutId` dentro dos filtros, springs sem quique) e
   CSS para entradas. Só `transform`, `opacity`, `clip-path` e traço de SVG.
 - **Rolagem:** Lenis no site, desligado com `prefers-reduced-motion` e em telas de toque.
 - **Repositório público:** `scripts/sincronizar-dashboard-conteudo.mjs` copia para `conteudo/` só uma lista

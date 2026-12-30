@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, type ReactNode } from "react";
-import { AnimatePresence, MotionConfig } from "motion/react";
-import { livrosDaEstante, livrosDaSaga, parecidos, type Livro } from "@/data/livros";
+import { useMemo, useRef, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
+import { livrosDaEstante, type Livro } from "@/data/livros";
 import { useSacola } from "@/lib/sacola";
-import { useFicha } from "./acervo/useFicha";
+import { useLugarNaLista } from "./acervo/useLugarNaLista";
 import { Cabecalho } from "./Cabecalho";
 import { Estante } from "./Estante";
 import { IconeSeta } from "./Icones";
-import { LivroAberto } from "./LivroAberto";
 import { Revelar } from "./Revelar";
 import { RolagemSuave } from "./RolagemSuave";
 import { ProvedorSacola, useSacolaUi } from "./SacolaGaveta";
@@ -32,53 +31,29 @@ type Props = {
 };
 
 /**
- * A loja: guarda o estado compartilhado (livro aberto e sacola) e monta a página.
+ * A loja: guarda o estado compartilhado (a sacola) e monta a página.
  * A sacola fica no localStorage (lib/sacola), igual no acervo.
  * MotionConfig reducedMotion="user": com prefers-reduced-motion, o Motion tira
  * deslocamentos e escalas e mantém só os fades.
  */
-export function Vitrine({ livros, abertura, children, rodape }: Props) {
-  const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha(livros ?? SEM_LIVROS);
-
+export function Vitrine(props: Props) {
   return (
     <MotionConfig reducedMotion="user">
       {/* Sem o acervo, a sacola não recebe lista nenhuma: assim ela não tira o que a pessoa separou. */}
-      <ProvedorSacola pagina="inicio" livros={livros ?? undefined} onAbrirLivro={(l) => abrir(l, null, null)}>
-        <VitrineConteudo
-          livros={livros}
-          abertura={abertura}
-          rodape={rodape}
-          ficha={ficha}
-          abrir={abrir}
-          trocar={trocar}
-          fechar={fechar}
-          abertoId={abertoId}
-          voar={voar}
-        >
-          {children}
-        </VitrineConteudo>
+      <ProvedorSacola pagina="inicio" livros={props.livros ?? undefined}>
+        <VitrineConteudo {...props} />
       </ProvedorSacola>
     </MotionConfig>
   );
 }
 
-function VitrineConteudo({
-  livros,
-  abertura,
-  children,
-  rodape,
-  ficha,
-  abrir,
-  trocar,
-  fechar,
-  abertoId,
-  voar,
-}: Props & ReturnType<typeof useFicha>) {
-  const { ids: sacola, adicionar, remover } = useSacola();
+function VitrineConteudo({ livros, abertura, children, rodape }: Props) {
+  const { ids: sacola } = useSacola();
   const { aberta: sacolaAberta, abrirSacola } = useSacolaUi();
   const acervo = livros ?? SEM_LIVROS;
   const estante = useMemo(() => livrosDaEstante(acervo), [acervo]);
-  const aberto = ficha?.livro ?? null;
+  const raiz = useRef<HTMLElement>(null);
+  useLugarNaLista({ raiz, caminho: "/" });
 
   return (
     <>
@@ -95,10 +70,9 @@ function VitrineConteudo({
         sacolaAberta={sacolaAberta}
         onAbrirSacola={abrirSacola}
         livros={acervo}
-        onAbrirLivro={(l, campo) => abrir(l, null, campo)}
       />
 
-      <main id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
+      <main ref={raiz} id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
         {abertura}
 
         {/* 3. Chegaram agora: só as novidades, na estante com lupa. */}
@@ -128,12 +102,7 @@ function VitrineConteudo({
               </Revelar>
 
               <Revelar className="mt-8 overflow-hidden rounded-g border border-borda bg-superficie px-6 pt-8 pb-4 shadow-1 md:pt-6">
-                <Estante
-                  livros={estante}
-                  abertoId={abertoId}
-                  onAbrir={abrir}
-                  fim={{ href: "/acervo", total: acervo.length }}
-                />
+                <Estante livros={estante} fim={{ href: "/acervo", total: acervo.length }} />
               </Revelar>
 
               <Revelar className="mt-8 flex justify-center">
@@ -153,29 +122,6 @@ function VitrineConteudo({
       </main>
 
       {rodape}
-
-      <AnimatePresence>
-        {aberto && ficha && (
-          <LivroAberto
-            key={ficha.chave}
-            livro={aberto}
-            voar={voar}
-            naSacola={sacola.includes(aberto.id)}
-            onAdicionar={() => adicionar(aberto.id)}
-            onRemover={() => remover(aberto.id)}
-            onVerSacola={() => {
-              fechar();
-              window.setTimeout(() => abrirSacola(), 60);
-            }}
-            onFechar={fechar}
-            sugestoes={parecidos(aberto, acervo)}
-            onEscolherSugestao={trocar}
-            volumesSaga={livrosDaSaga(aberto, acervo)}
-            idsSacola={sacola}
-            onAdicionarVarios={(ids) => ids.forEach((id) => adicionar(id))}
-          />
-        )}
-      </AnimatePresence>
     </>
   );
 }

@@ -12,9 +12,11 @@ import {
   diasDesde,
   livros as livrosExemploSite,
   type Conservacao,
+  type FotoLivro,
   type Livro as LivroSite,
 } from "@/data/livros";
 import { AUTOR_A_DEFINIR, autorConhecido } from "@/lib/autor";
+import { ALTURA_DETALHE, ALTURA_FOTO, LARGURA_DETALHE, LARGURA_FOTO, fotoGrande, fotoPequena } from "@/lib/fotos";
 
 export type RegistroLivroBanco = {
   id: string;
@@ -31,6 +33,7 @@ export type RegistroLivroBanco = {
   situacao: SituacaoLivro;
   entrada: string;
   capa_url: string | null;
+  /** Fotos de detalhe, no formato "/livros/L069/detalhe-1.webp#Canto de baixo gasto". */
   paginas: string[];
   tem_foto: boolean;
   altura: number;
@@ -39,13 +42,6 @@ export type RegistroLivroBanco = {
   observacoes: string | null;
   atualizado_em?: string;
 };
-
-const PAGINAS_EXEMPLO: LivroSite["paginas"] = [
-  "/livros/paginas-exemplo/esquerda.webp",
-  "/livros/paginas-exemplo/direita.webp",
-  "/livros/paginas-exemplo/esquerda.webp",
-  "/livros/paginas-exemplo/direita.webp",
-];
 
 const SLUGS_GENERO = new Set<string>(GENEROS.map((g) => g.slug));
 
@@ -158,9 +154,18 @@ export function ehFotoPermitida(url: string | null | undefined): url is string {
   return !!url && url.startsWith("/livros/") && !url.includes("..") && !/[\s\\?#]/.test(url);
 }
 
-/** Página de exemplo, igual em todos os livros (e não uma foto deste exemplar). */
-export function ehPaginaExemplo(url: string): boolean {
-  return url.startsWith("/livros/paginas-exemplo/");
+/**
+ * As fotos da página do livro: a principal e os detalhes guardados em `paginas`. Só entram arquivos da
+ * pasta do próprio livro, então as antigas páginas de exemplo, ainda gravadas no banco, ficam de fora.
+ */
+function fotosDoBanco(r: RegistroLivroBanco): FotoLivro[] {
+  const principal = { src: r.capa_url!, largura: LARGURA_FOTO, altura: ALTURA_FOTO, legenda: "" };
+  const detalhes = (Array.isArray(r.paginas) ? r.paginas : []).flatMap((p) => {
+    const [src, ...legenda] = String(p ?? "").split("#");
+    if (!src.startsWith(`/livros/${r.id}/detalhe-`) || !ehFotoPermitida(src)) return [];
+    return [{ src, largura: LARGURA_DETALHE, altura: ALTURA_DETALHE, legenda: legenda.join("#").trim() }];
+  });
+  return [principal, ...detalhes];
 }
 
 /** Extrai "Saga: <Nome>" ou "Coleção <Nome>" do campo observacoes (antes do primeiro "·"). */
@@ -208,17 +213,12 @@ export function capaFallbackPorId(id: string, indice = 0): string {
 }
 
 export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE_LOJA): LivroSite {
-  const paginasBanco = Array.isArray(r.paginas) ? r.paginas.filter(Boolean) : [];
-  const paginas: LivroSite["paginas"] = [
-    paginasBanco[0] || PAGINAS_EXEMPLO[0],
-    paginasBanco[1] || PAGINAS_EXEMPLO[1],
-    paginasBanco[2] || PAGINAS_EXEMPLO[2],
-    paginasBanco[3] || PAGINAS_EXEMPLO[3],
-  ];
   const dias = diasDesde(r.entrada, hojeRef);
   const capaReal = r.tem_foto && !ehCapaPlaceholder(r.capa_url) && ehFotoPermitida(r.capa_url);
   const capa = capaReal
-    ? r.capa_url!
+    ? r.capa_url === fotoGrande(r.id)
+      ? fotoPequena(r.id)
+      : r.capa_url!
     : urlCapaGenerica({ id: r.id, titulo: r.titulo, autor: r.autor, categoria: r.categoria });
 
   return {
@@ -236,8 +236,7 @@ export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE
     reservado: r.situacao === "Reservado",
     capa,
     capaReal,
-    paginas,
-    paginasReais: !paginas.some(ehPaginaExemplo),
+    fotos: capaReal ? fotosDoBanco(r) : [],
     proporcao: 472 / 684,
     altura: Number(r.altura) || 0.94,
     novidade: dias >= 0 && dias <= DIAS_NOVIDADE,
@@ -289,7 +288,7 @@ export function registrosExemploBanco(): RegistroLivroBanco[] {
       situacao: l.situacao,
       entrada: l.entrada,
       capa_url: capaFallbackPorId(l.id, idx),
-      paginas: PAGINAS_EXEMPLO,
+      paginas: [],
       tem_foto: l.foto,
       altura: correspondente?.altura ?? 0.92,
       reserva_ate: l.reservaAte ?? null,
@@ -316,7 +315,7 @@ export function registrosExemploBanco(): RegistroLivroBanco[] {
       situacao: "Disponível",
       entrada: s.chegouEm,
       capa_url: s.capa,
-      paginas: s.paginas,
+      paginas: [],
       tem_foto: true,
       altura: s.altura,
       reserva_ate: null,

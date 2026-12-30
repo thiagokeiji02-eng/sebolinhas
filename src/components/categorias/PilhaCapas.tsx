@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { imagemPronta } from "@/lib/fotos";
 import "./categorias.css";
 
 /**
@@ -19,7 +20,7 @@ export function PilhaCapas({ capas, tamanhos }: { capas: string[]; tamanhos: str
               alt=""
               fill
               sizes={tamanhos}
-              unoptimized={capa.startsWith("/api/capa")}
+              unoptimized={imagemPronta(capa)}
               draggable={false}
               className="object-cover select-none"
             />

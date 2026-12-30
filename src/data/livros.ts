@@ -10,6 +10,16 @@ export const CONSERVACOES: { slug: Conservacao; nome: string }[] = [
   { slug: "regular", nome: "Regular" },
 ];
 
+/** Uma foto do exemplar na página do livro. */
+export type FotoLivro = {
+  src: string;
+  /** Tamanho do arquivo, em pixels. */
+  largura: number;
+  altura: number;
+  /** O que a foto mostra ("Vinco no canto de baixo"). Vazia na foto principal. */
+  legenda: string;
+};
+
 export type Livro = {
   id: string;
   titulo: string;
@@ -29,14 +39,15 @@ export type Livro = {
   preco: number;
   /** Reservado para outra pessoa: aparece com o selo "Reservado" e não dá para pôr na sacola. */
   reservado: boolean;
-  /** Capa de frente: a foto do exemplar ou, sem foto, uma capa provisória. */
+  /**
+   * Capa para listas: a foto do exemplar em tamanho pequeno ou, sem foto, uma capa provisória.
+   * Em miniatura ou na estante, use capaRecortada() (src/lib/fotos.ts), sem o fundo de tecido.
+   */
   capa: string;
   /** A capa é foto deste exemplar? `false` = provisória (a loja avisa que é ilustrativa). */
   capaReal: boolean;
-  /** As quatro primeiras páginas, na ordem. */
-  paginas: [string, string, string, string];
-  /** As quatro páginas são deste exemplar? `false` = há páginas de exemplo, iguais em todos os livros. */
-  paginasReais: boolean;
+  /** Fotos da página do livro: a principal e, depois, os detalhes das partes gastas. Vazia = sem foto. */
+  fotos: FotoLivro[];
   /** Largura ÷ altura da capa. */
   proporcao: number;
   /** Altura em relação ao livro mais alto da estante (0 a 1). */
@@ -74,18 +85,11 @@ export function ehNovidade(chegouEm: string) {
   return dias >= 0 && dias <= DIAS_NOVIDADE;
 }
 
-// Enquanto só existe um livro fotografado, o acervo usa variações de cor da mesma
-// capa (10 arquivos em /public/livros). Troque pelas fotos reais no cadastro.
-const PAGINAS_EXEMPLO: Livro["paginas"] = [
-  "/livros/paginas-exemplo/esquerda.webp",
-  "/livros/paginas-exemplo/direita.webp",
-  "/livros/paginas-exemplo/esquerda.webp",
-  "/livros/paginas-exemplo/direita.webp",
-];
-
+// Os livros de exemplo (só no desenvolvimento, sem banco) usam variações de cor da
+// mesma capa: 10 arquivos em /public/livros.
 type Cadastro = Omit<
   Livro,
-  "capa" | "capaReal" | "paginas" | "paginasReais" | "proporcao" | "novidade" | "conservacao" | "altura" | "reservado"
+  "capa" | "capaReal" | "fotos" | "proporcao" | "novidade" | "conservacao" | "altura" | "reservado"
 > & {
   altura?: number;
 };
@@ -149,8 +153,7 @@ export const livros: Livro[] = CADASTRO.map((c, i) => {
     reservado: false,
     capa: `/livros/exemplo-${n}/capa.webp`,
     capaReal: false,
-    paginas: PAGINAS_EXEMPLO,
-    paginasReais: false,
+    fotos: [],
     proporcao: 472 / 684,
     altura: c.altura ?? ALTURAS[i % ALTURAS.length],
     novidade: ehNovidade(c.chegouEm),

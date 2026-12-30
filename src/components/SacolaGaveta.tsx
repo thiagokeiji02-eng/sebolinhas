@@ -9,6 +9,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -30,7 +31,10 @@ import {
   type PedidoAberto,
 } from "@/lib/sacola";
 import { formatarPreco, formatarPrecoLivro } from "@/data/livros";
+import { capaRecortada, imagemPronta } from "@/lib/fotos";
+import { linkLivro } from "@/lib/linkLivro";
 import { useModal } from "@/lib/useModal";
+import type { Pagina } from "./Cabecalho";
 import { IconeCheck, IconeFechar, IconeSacola, IconeSeta } from "./Icones";
 import { EtapaPagamento } from "./sacola/EtapaPagamento";
 import { INSTAGRAM } from "./Secoes";
@@ -51,7 +55,8 @@ type ContextoSacolaUi = {
   aberta: boolean;
   abrirSacola: (origem?: HTMLElement | null) => void;
   fecharSacola: (devolverFoco?: boolean) => void;
-  registrarCatalogo: (livros: Livro[], abrirLivro: (livro: Livro) => void) => void;
+  /** O acervo INTEIRO desta página: é por ele que a sacola sabe o que ainda está à venda. */
+  registrarCatalogo: (livros: Livro[]) => void;
 };
 
 const SacolaUiContext = createContext<ContextoSacolaUi>({
@@ -68,16 +73,15 @@ export function useSacolaUi() {
 export function ProvedorSacola({
   pagina,
   livros: livrosProp,
-  onAbrirLivro,
   children,
 }: {
-  pagina: "inicio" | "acervo";
+  pagina: Pagina;
   livros?: Livro[];
-  onAbrirLivro?: (livro: Livro) => void;
   children: ReactNode;
 }) {
   const { ids, remover, restaurar, limpar, sincronizarDisponiveis } = useSacola();
   const [aberta, setAberta] = useState(false);
+  const [visita, setVisita] = useState(0);
   // null: o catálogo ainda não chegou. Lista vazia: chegou, mas não há livro à venda.
   const [catalogoExtra, setCatalogoExtra] = useState<Livro[] | null>(null);
   const [retiradosAviso, setRetiradosAviso] = useState(0);
@@ -85,12 +89,16 @@ export function ProvedorSacola({
   const router = useRouter();
   const origemFocoRef = useRef<HTMLElement | null>(null);
   const devolverFocoRef = useRef(true);
-  const abrirExtraRef = useRef<((livro: Livro) => void) | undefined>(undefined);
-  const abrirPropRef = useRef(onAbrirLivro);
 
-  useEffect(() => {
-    abrirPropRef.current = onAbrirLivro;
-  }, [onAbrirLivro]);
+  // Ao trocar de página, o Next guarda esta escondida. A gaveta sai junto, sem esperar a animação, para a
+  // página voltar com ela fechada.
+  useLayoutEffect(
+    () => () => {
+      setAberta(false);
+      setVisita((n) => n + 1);
+    },
+    [],
+  );
 
   // Último catálogo lido da vitrine. Se uma nova leitura falhar (livros nulo), a sacola segue com ele.
   const [catalogoGuardado, setCatalogoGuardado] = useState(livrosProp);
@@ -103,8 +111,7 @@ export function ProvedorSacola({
   const pedidoNaAberturaRef = useRef<string | null>(null);
   const pedidoVistoRef = useRef<{ codigo: string; catalogo: Livro[] | null } | null>(null);
 
-  const registrarCatalogo = useCallback((lista: Livro[], abrirLivro: (livro: Livro) => void) => {
-    abrirExtraRef.current = abrirLivro;
+  const registrarCatalogo = useCallback((lista: Livro[]) => {
     setCatalogoExtra((atual) => (atual === lista ? atual : lista));
   }, []);
 
@@ -200,11 +207,6 @@ export function ProvedorSacola({
     setRetiradosAviso(0);
   }, []);
 
-  const abrirLivro = useCallback((livro: Livro) => {
-    const fn = abrirPropRef.current ?? abrirExtraRef.current;
-    fn?.(livro);
-  }, []);
-
   const aoSairCompletamente = useCallback(() => {
     if (!devolverFocoRef.current) return;
     const alvo = origemFocoRef.current;
@@ -221,7 +223,7 @@ export function ProvedorSacola({
   return (
     <SacolaUiContext.Provider value={valor}>
       {children}
-      <AnimatePresence>
+      <AnimatePresence key={visita}>
         {aberta && (
           <SacolaGaveta
             key="gaveta-sacola"
@@ -241,7 +243,6 @@ export function ProvedorSacola({
             onRemover={remover}
             onRestaurar={restaurar}
             onLimpar={limpar}
-            onAbrirLivro={abrirLivro}
             aoSairCompletamente={aoSairCompletamente}
           />
         )}
@@ -250,7 +251,7 @@ export function ProvedorSacola({
   );
 }
 
-async function copiarTexto(texto: string): Promise<boolean> {
+export async function copiarTexto(texto: string): Promise<boolean> {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(texto);
@@ -266,10 +267,12 @@ async function copiarTexto(texto: string): Promise<boolean> {
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.opacity = "0";
+    const foco = document.activeElement;
     document.body.appendChild(ta);
     ta.select();
     const ok = document.execCommand("copy");
     document.body.removeChild(ta);
+    if (foco instanceof HTMLElement) foco.focus({ preventScroll: true });
     return ok;
   } catch {
     return false;
@@ -290,10 +293,9 @@ function SacolaGaveta({
   onRemover,
   onRestaurar,
   onLimpar,
-  onAbrirLivro,
   aoSairCompletamente,
 }: {
-  pagina: "inicio" | "acervo";
+  pagina: Pagina;
   ids: string[];
   catalogo: Livro[];
   /** O acervo abriu, mas sem nenhum livro à venda. */
@@ -308,7 +310,6 @@ function SacolaGaveta({
   onRemover: (id: string) => void;
   onRestaurar: (id: string, indice?: number) => void;
   onLimpar: () => void;
-  onAbrirLivro: (livro: Livro) => void;
   aoSairCompletamente: () => void;
 }) {
   const router = useRouter();
@@ -474,17 +475,12 @@ function SacolaGaveta({
     timerCopiaRef.current = window.setTimeout(() => setAvisoCopia(null), 4500);
   };
 
-  const handleVerLivro = (livro: Livro) => {
-    onFechar(false);
-    window.setTimeout(() => onAbrirLivro(livro), 40);
-  };
-
   const handleExplorar = () => {
-    if (pagina === "inicio") {
+    if (pagina === "acervo") {
+      onFechar(true);
+    } else {
       onFechar(false);
       router.push("/acervo");
-    } else {
-      onFechar(true);
     }
   };
 
@@ -496,7 +492,7 @@ function SacolaGaveta({
       role="dialog"
       aria-modal="true"
       aria-labelledby={presente ? idTitulo : undefined}
-      aria-hidden={presente ? undefined : true}
+      inert={!presente}
       data-lenis-prevent
       className={`fixed inset-0 z-50 ${presente ? "" : "pointer-events-none"}`}
     >
@@ -700,30 +696,30 @@ function SacolaGaveta({
                 const { categoria } = separarEstado(livro.estado);
                 return (
                   <li key={livro.id} className="flex items-start gap-3.5 py-3.5 first:pt-1 last:pb-1">
-                    <button
-                      type="button"
-                      onClick={() => handleVerLivro(livro)}
-                      aria-label={`Abrir detalhes de ${livro.titulo}`}
+                    <Link
+                      href={linkLivro(livro)}
+                      onNavigate={() => onFechar(window.location.pathname === linkLivro(livro))}
+                      aria-label={`Abrir a página de ${livro.titulo}`}
                       className="relative aspect-[472/684] w-14 shrink-0 overflow-hidden rounded-p bg-superficie-2 shadow-1"
                     >
                       <Image
-                        src={livro.capa}
+                        src={capaRecortada(livro)}
                         alt=""
                         fill
                         sizes="64px"
-                        unoptimized={livro.capa.startsWith("/api/capa")}
+                        unoptimized={imagemPronta(capaRecortada(livro))}
                         className="object-cover"
                       />
-                    </button>
+                    </Link>
 
                     <div className="min-w-0 flex-1">
-                      <button
-                        type="button"
-                        onClick={() => handleVerLivro(livro)}
+                      <Link
+                        href={linkLivro(livro)}
+                        onNavigate={() => onFechar(window.location.pathname === linkLivro(livro))}
                         className="-my-3 inline-flex min-h-11 items-center text-left font-medium leading-5 text-texto hover:underline"
                       >
                         <span className="line-clamp-2">{livro.titulo}</span>
-                      </button>
+                      </Link>
                       <p className="mt-0.5 truncate text-sm text-texto-2">{livro.autor}</p>
                       <p className="mt-1 text-xs text-texto-3 tabular-nums">
                         {livro.id} · {categoria}

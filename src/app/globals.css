@@ -176,7 +176,7 @@ body {
   transition-property: background-color, border-color, color, transform;
   transition-duration: 150ms;
   transition-timing-function: var(--ease-marca);
-  /* aria-disabled (pontas da prévia): continua no Tab, mas não "afunda" ao clicar. */
+  /* aria-disabled: continua no Tab, mas não "afunda" ao clicar. */
   &:active:not([aria-disabled="true"]) {
     transform: scale(0.97);
   }
@@ -310,8 +310,7 @@ html {
 /*
   Acervo: ao passar o mouse (só no computador), a capa sobe 4 px e ganha uma sombra
   leve. A sombra fica numa camada própria e só a opacidade dela muda. Com "reduzir
-  movimento", só a sombra aparece. A capa em si (Capa.tsx) tem layoutId para o voo:
-  o deslocamento vai num invólucro, para não brigar com o transform do Motion.
+  movimento", só a sombra aparece.
 */
 .capa-grade {
   position: relative;

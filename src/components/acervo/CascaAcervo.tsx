@@ -3,25 +3,33 @@
 import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { useSacola } from "@/lib/sacola";
-import { Cabecalho } from "../Cabecalho";
+import { Cabecalho, type Pagina } from "../Cabecalho";
 import { RolagemSuave } from "../RolagemSuave";
 import { ProvedorSacola, useSacolaUi } from "../SacolaGaveta";
 
+type Props = {
+  children: ReactNode;
+  rodape: ReactNode;
+  pagina?: Exclude<Pagina, "inicio">;
+};
+
 /**
- * Moldura da página do acervo: rolagem suave, cabeçalho (com a sacola compartilhada)
- * e o rodapé. Fica fora do Suspense da grade, então aparece já no primeiro HTML.
+ * Moldura do acervo e da página do livro: rolagem suave, cabeçalho (com a sacola compartilhada)
+ * e o rodapé. Fica fora do Suspense do conteúdo, então aparece já no primeiro HTML.
  */
-export function CascaAcervo({ children, rodape }: { children: ReactNode; rodape: ReactNode }) {
+export function CascaAcervo({ children, rodape, pagina = "acervo" }: Props) {
   return (
     <MotionConfig reducedMotion="user">
-      <ProvedorSacola pagina="acervo">
-        <CascaConteudo rodape={rodape}>{children}</CascaConteudo>
+      <ProvedorSacola pagina={pagina}>
+        <CascaConteudo rodape={rodape} pagina={pagina}>
+          {children}
+        </CascaConteudo>
       </ProvedorSacola>
     </MotionConfig>
   );
 }
 
-function CascaConteudo({ children, rodape }: { children: ReactNode; rodape: ReactNode }) {
+function CascaConteudo({ children, rodape, pagina }: Required<Props>) {
   const { ids } = useSacola();
   const { aberta: sacolaAberta, abrirSacola } = useSacolaUi();
   return (
@@ -33,7 +41,7 @@ function CascaConteudo({ children, rodape }: { children: ReactNode; rodape: Reac
       >
         Pular para o conteúdo
       </a>
-      <Cabecalho pagina="acervo" itensNaSacola={ids.length} sacolaAberta={sacolaAberta} onAbrirSacola={abrirSacola} />
+      <Cabecalho pagina={pagina} itensNaSacola={ids.length} sacolaAberta={sacolaAberta} onAbrirSacola={abrirSacola} />
       <main id="conteudo-principal" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>

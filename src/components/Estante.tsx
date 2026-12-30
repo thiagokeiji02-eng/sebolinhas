@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { formatarPrecoLivro, type Livro } from "@/data/livros";
+import { linkLivro } from "@/lib/linkLivro";
 import { Capa } from "./Capa";
 import { SeloEstado, SeloNovidade, SeloReservado } from "./SeloEstado";
 import { IconeSeta } from "./Icones";
@@ -103,13 +104,11 @@ function lupa(x: number, k: number, g: Geometria, i: number) {
 
 type Props = {
   livros: Livro[];
-  abertoId: string | null;
-  onAbrir: (livro: Livro, origem: HTMLButtonElement) => void;
   /** Último "livro" da prateleira: um cartão que leva ao acervo completo. */
   fim?: { href: string; total: number };
 };
 
-export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
+export function Estante({ livros, fim }: Props) {
   const toque = useToque();
   const reduzir = useReduzirMovimento();
   const [destaque, setDestaque] = useState<Destaque>(null);
@@ -255,8 +254,6 @@ export function Estante({ livros, abertoId, onAbrir, fim }: Props) {
               toque={toque}
               reduzir={reduzir}
               lupaAtiva={lupaAtiva}
-              oculto={abertoId === livro.id}
-              onAbrir={onAbrir}
               onDestaque={setDestaque}
               onFoco={() => lupaAtiva && mirar(geometria.centros[i])}
               onSaida={() => intensidadeAlvo.set(0)}
@@ -342,24 +339,19 @@ function useVolume(
 
 type ItemProps = Transformacao & {
   livro: Livro;
-  oculto: boolean;
-  onAbrir: Props["onAbrir"];
   onDestaque: (livro: Livro) => void;
   onFoco: () => void;
   onSaida: () => void;
 };
 
-function LivroNaEstante({ livro, oculto, onAbrir, onDestaque, onFoco, onSaida, ...volume }: ItemProps) {
-  const ref = useRef<HTMLButtonElement>(null);
+function LivroNaEstante({ livro, onDestaque, onFoco, onSaida, ...volume }: ItemProps) {
   const estilo = useVolume(volume, livro);
 
   return (
-    <motion.button
-      ref={ref}
-      type="button"
+    <LinkMovel
+      href={linkLivro(livro)}
       data-livro={livro.id}
       aria-label={`${livro.titulo}, ${livro.autor}, ${formatarPrecoLivro(livro.preco)}${livro.novidade ? ", chegou agora" : ""}${livro.reservado ? ", reservado" : ""}`}
-      onClick={() => ref.current && onAbrir(livro, ref.current)}
       onMouseEnter={() => onDestaque(livro)}
       onFocus={() => {
         onDestaque(livro);
@@ -367,18 +359,14 @@ function LivroNaEstante({ livro, oculto, onAbrir, onDestaque, onFoco, onSaida, .
       }}
       onBlur={onSaida}
       style={estilo}
-      className={`relative shrink-0 cursor-pointer rounded-p will-change-transform ${volume.toque ? "snap-center" : ""}`}
+      className={`relative block shrink-0 rounded-p will-change-transform ${volume.toque ? "snap-center" : ""}`}
     >
-      {oculto ? (
-        <span aria-hidden className="block h-full w-full rounded-p border border-dashed border-borda-campo bg-superficie-2" />
-      ) : (
-        <Capa livro={livro} raio={6} className="h-full w-full" />
-      )}
+      <Capa livro={livro} solta className="h-full w-full" />
       {/* Recém-chegado: um ponto cobre acima da capa (só gráfico; o texto vem na etiqueta). */}
-      {livro.novidade && !oculto && (
+      {livro.novidade && (
         <span aria-hidden className="absolute -top-3 left-1/2 size-1.5 -translate-x-1/2 rounded-pilula bg-cobre" />
       )}
-    </motion.button>
+    </LinkMovel>
   );
 }
 

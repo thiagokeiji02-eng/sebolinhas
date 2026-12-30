@@ -1,10 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useDeferredValue, useId, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { formatarPrecoLivro, type Livro } from "@/data/livros";
 import { sugerir, type CategoriaSugerida } from "@/lib/busca";
+import { capaRecortada, imagemPronta } from "@/lib/fotos";
+import { linkLivro } from "@/lib/linkLivro";
 import { IconeLupa } from "../Icones";
 import { SeloReservado } from "../SeloEstado";
 import { EASE_MARCA } from "../movimento";
@@ -20,7 +24,8 @@ type Props = {
   onValor: (texto: string) => void;
   /** Enter sem sugestão escolhida. */
   onEnviar: (texto: string) => void;
-  onEscolherLivro: (livro: Livro) => void;
+  /** Logo antes de ir para a página do livro escolhido. */
+  onEscolherLivro?: () => void;
   onEscolherAutor: (autor: string) => void;
   onEscolherCategoria: (categoria: CategoriaSugerida) => void;
   rotulo?: string;
@@ -30,7 +35,8 @@ type Props = {
 
 /**
  * Campo de busca com sugestões enquanto digita (a partir da 2ª letra): até 3 livros,
- * 2 autores e 2 categorias, ignorando acentos. Combobox acessível: setas, Enter e Esc.
+ * 2 autores e 2 categorias, ignorando acentos. Combobox acessível: setas, Enter e Esc. Cada livro é um link
+ * para a página dele.
  * Usado no cabeçalho da página inicial e no topo do acervo.
  */
 export function CampoBusca({
@@ -45,6 +51,7 @@ export function CampoBusca({
   placeholder = "Título, autor ou editora",
   className = "",
 }: Props) {
+  const router = useRouter();
   const id = useId();
   const idLista = `${id}-lista`;
   const [focado, setFocado] = useState(false);
@@ -65,11 +72,16 @@ export function CampoBusca({
   const aberto = focado && !fechado && opcoes.length > 0;
   const indiceAtivo = aberto && ativo < opcoes.length ? ativo : -1;
 
-  const escolher = (o: Opcao) => {
+  const fechar = () => {
     setFechado(true);
     setAtivo(-1);
-    if (o.tipo === "livro") onEscolherLivro(o.livro);
-    else if (o.tipo === "autor") onEscolherAutor(o.autor);
+  };
+  const escolher = (o: Opcao) => {
+    fechar();
+    if (o.tipo === "livro") {
+      onEscolherLivro?.();
+      router.push(linkLivro(o.livro));
+    } else if (o.tipo === "autor") onEscolherAutor(o.autor);
     else onEscolherCategoria(o.categoria);
   };
 
@@ -86,21 +98,42 @@ export function CampoBusca({
   const item = (o: Opcao, conteudo: ReactNode) => {
     contador += 1;
     const i = contador;
+    const comum = {
+      id: idOpcao(i),
+      role: "option",
+      "aria-selected": i === indiceAtivo,
+      onMouseMove: () => setAtivo(i),
+      className: `flex min-h-11 cursor-pointer items-center gap-3 rounded-p px-3 py-1.5 ${
+        i === indiceAtivo ? "bg-superficie-2" : ""
+      }`,
+    };
+    if (o.tipo === "livro") {
+      return (
+        <Link
+          key={comum.id}
+          {...comum}
+          href={linkLivro(o.livro)}
+          tabIndex={-1}
+          // Sem isso o campo perderia o foco e a lista sumiria antes do clique.
+          onMouseDown={(e) => e.preventDefault()}
+          onNavigate={() => {
+            fechar();
+            onEscolherLivro?.();
+          }}
+        >
+          {conteudo}
+        </Link>
+      );
+    }
     return (
       <div
-        key={idOpcao(i)}
-        id={idOpcao(i)}
-        role="option"
-        aria-selected={i === indiceAtivo}
+        key={comum.id}
+        {...comum}
         // mousedown: escolhe antes de o campo perder o foco.
         onMouseDown={(e) => {
           e.preventDefault();
           escolher(o);
         }}
-        onMouseMove={() => setAtivo(i)}
-        className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-p px-3 py-1.5 ${
-          i === indiceAtivo ? "bg-superficie-2" : ""
-        }`}
       >
         {conteudo}
       </div>
@@ -196,11 +229,11 @@ export function CampoBusca({
                     <>
                       <span className="relative h-[46px] w-8 shrink-0 overflow-hidden rounded-p bg-superficie-2">
                         <Image
-                          src={livro.capa}
+                          src={capaRecortada(livro)}
                           alt=""
                           fill
                           sizes="32px"
-                          unoptimized={livro.capa.startsWith("/api/capa")}
+                          unoptimized={imagemPronta(capaRecortada(livro))}
                           className="object-cover"
                         />
                       </span>

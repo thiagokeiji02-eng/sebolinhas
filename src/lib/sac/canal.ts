@@ -40,7 +40,9 @@ function criarCanalLocal(chave: string, nome: string): CanalAtendimento {
     if (typeof window === "undefined") return [];
     try {
       const lido = JSON.parse(localStorage.getItem(chave) ?? "[]");
-      return Array.isArray(lido) ? (lido as Conversa[]) : [];
+      return Array.isArray(lido)
+        ? lido.filter((c): c is Conversa => typeof c?.id === "string" && Array.isArray(c.mensagens))
+        : [];
     } catch {
       return [];
     }

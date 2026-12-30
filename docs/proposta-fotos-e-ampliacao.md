@@ -65,7 +65,7 @@ de baixo gasto` (arquivo e legenda). Assim não é preciso criar coluna nova.
 - O cursor vira uma lupa. O texto da ficha não é coberto.
 
 **Celular**
-- Segurar o dedo na foto por um instante (cerca de 0,2 s) amplia; arrastando, a pessoa percorre a capa; ao
+- Segurar o dedo na foto por um instante (cerca de 0,35 s; eram 0,2 s, mas nos testes isso prendia a rolagem de quem arrasta devagar) amplia; arrastando, a pessoa percorre a capa; ao
   soltar, volta. O ponto ampliado aparece um pouco acima do dedo, para a mão não tapar.
 - Passar o dedo rápido continua rolando a página. Sem essa espera, a ficha travaria a rolagem em cima da foto.
 - Um toque simples também amplia e deixa ampliado; outro toque volta.

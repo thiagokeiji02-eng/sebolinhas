@@ -5,6 +5,7 @@
 
 import { concluirAviso, pegarAvisos } from "@/lib/pedidos/servidor";
 import { emailValido } from "@/lib/email";
+import { enderecoDoSite } from "@/lib/enderecoDoSite";
 import { linkWhatsappLoja } from "@/lib/whatsapp";
 import { abrirCorreio, emailConfigurado, type ResultadoEnvio } from "./enviar";
 import { montarEmail, type Aviso } from "./modelos";
@@ -14,14 +15,6 @@ const INSTAGRAM = "https://www.instagram.com/seboreando/";
 
 /** Depois disso não começa outro envio: o resto fica para a próxima chamada. */
 const TEMPO_MS = 20_000;
-
-/** Endereço público do site: SITE_URL, ou o de produção que a Vercel informa. */
-export function enderecoDoSite(): string {
-  const escolhido = process.env.SITE_URL?.trim().replace(/\/+$/, "");
-  if (escolhido) return escolhido;
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  return vercel ? `https://${vercel}` : "http://localhost:3000";
-}
 
 /** Quem recebe os avisos da equipe. Sem AVISO_EMAILS, vai para o próprio e-mail da loja. */
 function emailsDaEquipe(): string[] {

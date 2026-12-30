@@ -70,7 +70,7 @@ export function Logo({
         src={arquivoLogo(versao, pequeno)}
         alt=""
         aria-hidden="true"
-        className="block h-full w-auto"
+        className="block h-full w-auto min-w-0 object-contain object-left"
       />
       <span className="sr-only">Seboreando</span>
     </span>

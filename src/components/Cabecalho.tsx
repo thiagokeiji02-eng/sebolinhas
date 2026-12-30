@@ -13,22 +13,19 @@ import { ABRIR, EASE_MARCA } from "./movimento";
 import { ouvirLenis } from "./RolagemSuave";
 import { ouvirTrava, rolagemTravada } from "@/lib/travaRolagem";
 
+export type Pagina = "inicio" | "acervo" | "livro";
+
 type Props = {
   itensNaSacola: number;
   sacolaAberta?: boolean;
   onAbrirSacola?: (botao: HTMLElement | null) => void;
   /** Em qual página o cabeçalho está: muda os links e mostra (ou não) a busca. */
-  pagina: "inicio" | "acervo";
+  pagina: Pagina;
   /** Livros para as sugestões da busca (só na página inicial). */
   livros?: Livro[];
-  /**
-   * Escolher um livro nas sugestões abre a ficha dele. `campo` é o campo de busca,
-   * que recebe o foco de volta quando a ficha fecha.
-   */
-  onAbrirLivro?: (livro: Livro, campo: HTMLElement | null) => void;
 };
 
-function linksDa(pagina: Props["pagina"]) {
+function linksDa(pagina: Pagina) {
   return [
     { href: "/acervo", rotulo: "Acervo", atual: pagina === "acervo" },
     { href: pagina === "inicio" ? "#sobre" : "/#sobre", rotulo: "Sobre", atual: false },
@@ -44,7 +41,8 @@ const MOSTRAR_SACOLA_MS = 1500;
 
 /**
  * Cabeçalho do site: logo, busca no centro, Acervo e Sobre, sacola com contador.
- * No acervo a busca fica no topo da própria página, então o cabeçalho não repete o campo.
+ * No acervo a busca fica no topo da própria página, então o cabeçalho não repete o campo. A página do livro usa
+ * o mesmo cabeçalho.
  */
 export function Cabecalho({
   itensNaSacola,
@@ -52,7 +50,6 @@ export function Cabecalho({
   onAbrirSacola,
   pagina,
   livros = [],
-  onAbrirLivro,
 }: Props) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [busca, setBusca] = useState("");
@@ -63,7 +60,6 @@ export function Cabecalho({
   const comBusca = pagina === "inicio";
   const botaoMenu = useRef<HTMLButtonElement>(null);
   const gaveta = useRef<HTMLDivElement>(null);
-  const caixaBusca = useRef<HTMLDivElement>(null);
 
   // Esc ou clique fora fecha a gaveta; Esc devolve o foco ao botão do menu (senão ele cairia no <body>).
   useEffect(() => {
@@ -93,7 +89,7 @@ export function Cabecalho({
       className={`cabecalho-loja ${comBusca ? "fundo-escuro bg-vinho text-papel" : "bg-fundo text-texto"}`}
     >
       <div
-        className={`mx-auto grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:gap-x-8 md:px-8 md:py-4 lg:px-12 ${
+        className={`mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:gap-x-8 md:px-8 md:py-4 lg:px-12 ${
           comBusca ? "max-w-[1200px] md:grid-cols-[auto_minmax(0,1fr)_auto]" : "max-w-[1400px]"
         }`}
       >
@@ -102,11 +98,11 @@ export function Cabecalho({
           className="-mx-1 inline-flex min-h-11 items-center rounded-p px-1"
           aria-label="Seboreando, início"
         >
-          <Logo versao={comBusca ? "negativo" : "cor"} pequeno className="h-9 md:h-11" />
+          <Logo versao={comBusca ? "negativo" : "cor"} pequeno className="h-9 max-w-full md:h-11" />
         </Link>
 
         {comBusca && (
-          <div ref={caixaBusca} className="order-last col-span-2 text-texto md:order-none md:col-span-1">
+          <div className="order-last col-span-2 text-texto md:order-none md:col-span-1">
             <CampoBusca
               className="mx-auto max-w-[520px]"
               livros={livros}
@@ -117,10 +113,7 @@ export function Cabecalho({
                 const t = texto.trim();
                 router.push(t ? `/acervo?q=${encodeURIComponent(t)}` : "/acervo");
               }}
-              onEscolherLivro={(livro) => {
-                setBusca("");
-                onAbrirLivro?.(livro, caixaBusca.current?.querySelector("input") ?? null);
-              }}
+              onEscolherLivro={() => setBusca("")}
               onEscolherAutor={(autor) => router.push(`/acervo?q=${encodeURIComponent(autor)}`)}
               onEscolherCategoria={(c) =>
                 router.push(c.tipo === "genero" ? linkAcervo({ genero: c.slug }) : linkAcervo({ idade: c.slug }))
@@ -237,7 +230,8 @@ function useAutoEsconder({
     let altura = el.offsetHeight;
     let ultimoY = window.scrollY;
     let acumulado = 0; // positivo descendo, negativo subindo
-    let escondido = false;
+    // O Next guarda a página escondida e a mostra de novo: o cabeçalho volta como estava.
+    let escondido = el.dataset.escondido === "true";
     let noTopo: boolean | null = null;
     let fixadoAte = 0;
 
@@ -267,7 +261,7 @@ function useAutoEsconder({
       return true;
     };
 
-    // Modal aberto (ficha, folha de filtros…): mantém o estado como está.
+    // Modal aberto (sacola, folha de filtros…): mantém o estado como está.
     const modalAberto = rolagemTravada;
 
     const aoRolar = (y: number) => {
@@ -325,7 +319,7 @@ function useAutoEsconder({
     definirTopo(window.scrollY <= 1);
 
     // Abriu ou fechou um modal: zera o acumulado, para o cabeçalho não sumir sozinho
-    // com o primeiro pixel rolado depois de fechar a ficha.
+    // com o primeiro pixel rolado depois de fechar.
     const pararTrava = ouvirTrava(() => {
       acumulado = 0;
     });

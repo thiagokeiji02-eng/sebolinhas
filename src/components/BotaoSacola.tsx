@@ -8,7 +8,7 @@ import { EASE_MARCA } from "./movimento";
 const TROCA = { duration: 0.18, ease: EASE_MARCA };
 
 /**
- * Botão principal da ficha e da prévia. Cada exemplar é único: sem quantidade.
+ * Botão principal da página do livro. Cada exemplar é único: sem quantidade.
  * Depois de "Adicionar à sacola" o botão vira o selo "Na sua sacola" acompanhado
  * de atalhos rápidos para abrir a sacola ou tirar o livro dela.
  * Livro reservado: no lugar do botão fica "Reservado", desligado (aria-disabled, então
@@ -17,15 +17,12 @@ const TROCA = { duration: 0.18, ease: EASE_MARCA };
 export function BotaoSacola({
   naSacola,
   reservado = false,
-  compacto = false,
   onAdicionar,
   onRemover,
   onVerSacola,
 }: {
   naSacola: boolean;
   reservado?: boolean;
-  /** Na prévia não há espaço: o porquê da reserva fica só para o leitor de tela. */
-  compacto?: boolean;
   onAdicionar: () => void;
   onRemover?: () => void;
   onVerSacola?: () => void;
@@ -53,9 +50,9 @@ export function BotaoSacola({
   return (
     <div
       className={
-        reservado && !compacto
+        reservado
           ? "flex w-full flex-wrap items-center gap-x-4 gap-y-3"
-          : "inline-flex flex-wrap items-center gap-2"
+          : "flex w-full flex-wrap items-center gap-2 sm:w-auto"
       }
     >
       {reservado ? (
@@ -69,14 +66,14 @@ export function BotaoSacola({
           >
             Reservado
           </button>
-          <p id={idMotivo} className={compacto ? "sr-only" : "min-w-[14rem] flex-1 text-sm leading-5 text-texto-2"}>
+          <p id={idMotivo} className="min-w-[14rem] flex-1 text-sm leading-5 text-texto-2">
             {naSacola ? "Está na sua sacola, mas foi separado para outra pessoa." : "Separado para outra pessoa."} Se a
             reserva não se confirmar, ele volta para a vitrine.
           </p>
         </>
       ) : (
         <div
-          className={`relative inline-flex rounded-m transition-colors duration-[180ms] ease-marca ${
+          className={`relative flex flex-1 rounded-m transition-colors duration-[180ms] ease-marca sm:flex-none ${
             naSacola ? "bg-verde-suave text-verde-acao" : "bg-verde-acao text-superficie"
           }`}
         >
@@ -90,7 +87,7 @@ export function BotaoSacola({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={TROCA}
-                className="inline-flex h-12 items-center gap-2 rounded-m px-5 font-semibold whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-m px-3 font-semibold whitespace-nowrap outline-none sm:px-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
               >
                 <IconeCheck />
                 Na sua sacola
@@ -108,7 +105,7 @@ export function BotaoSacola({
                   acabouDeAdicionar.current = true;
                   onAdicionar();
                 }}
-                className="pressionavel inline-flex h-12 items-center gap-2 rounded-m px-5 font-semibold whitespace-nowrap hover:bg-verde-acao-hover active:bg-verde-acao-hover"
+                className="pressionavel flex h-12 flex-1 items-center justify-center gap-2 rounded-m px-5 font-semibold whitespace-nowrap hover:bg-verde-acao-hover active:bg-verde-acao-hover"
               >
                 <IconeSacola />
                 Adicionar à sacola

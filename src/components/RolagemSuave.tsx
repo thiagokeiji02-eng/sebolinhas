@@ -29,7 +29,7 @@ export function ouvirLenis(ouvir: (lenis: Lenis | null) => void) {
 /**
  * Rolagem suave da loja com Lenis. Desligada para quem pede menos movimento
  * (prefers-reduced-motion) e em telas de toque, onde a rolagem nativa já é a melhor.
- * Áreas com data-lenis-prevent (o modal do livro) rolam do jeito nativo.
+ * Áreas com data-lenis-prevent (a gaveta da sacola) rolam do jeito nativo.
  * As âncoras param abaixo do cabeçalho fixo: o Lenis lê o scroll-padding-top do
  * <html> (globals.css), o mesmo que a rolagem nativa usa.
  */

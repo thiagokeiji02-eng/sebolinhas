@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Página não encontrada · Seboreando",
 };
 
-/** 404 do site: endereço que não existe (ou livro que saiu do acervo). */
+/** 404 do site: endereço que não existe. O livro que saiu do acervo tem o aviso dele em livro/[livro]. */
 export default function NaoEncontrada() {
   return (
     <>

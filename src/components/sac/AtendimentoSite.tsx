@@ -45,8 +45,8 @@ const CHAVE_VISTOS_ANTIGA = "sebolinhas:sac:vistos";
 /** A partir daqui o campo mostra quantos caracteres faltam. */
 const AVISO_LIMITE = LIMITE_MENSAGEM - 150;
 const CHAVE_LIDAS = "sebolinhas:sac:lidas:v2";
-/** id do título na ficha do livro (src/components/LivroAberto.tsx, aria-labelledby). */
-const ID_TITULO_FICHA = "titulo-livro";
+/** O Next guarda as últimas páginas visitadas escondidas no documento: o que está nelas não conta. */
+const naTela = (el: Element) => el.getClientRects().length > 0;
 
 /** Chat de atendimento do site. Não aparece no dashboard nem nas telas de login. */
 export function AtendimentoSite() {
@@ -62,6 +62,15 @@ const ler = (k: string, sessao = false) => {
     return (sessao ? sessionStorage : localStorage).getItem(k);
   } catch {
     return null;
+  }
+};
+/** Livros vistos antes de a conversa começar. Dado estragado no navegador vale como lista vazia. */
+const lerVistosDaVisita = (): string[] => {
+  try {
+    const lido: unknown = JSON.parse(ler(CHAVE_VISTOS_VISITA, true) ?? "[]");
+    return Array.isArray(lido) ? lido.filter((t) => typeof t === "string") : [];
+  } catch {
+    return [];
   }
 };
 const guardar = (k: string, v: string, sessao = false) => {
@@ -81,7 +90,7 @@ function Chat({ caminho }: { caminho: string }) {
   const [rotulo, setRotulo] = useState(false);
   const [oculto, setOculto] = useState(false);
   const [desvio, setDesvio] = useState(0);
-  /** O botão está por cima de algo marcado com data-sac-livre (valores e contato da página do pedido). */
+  /** O botão está por cima de algo marcado com data-sac-livre (a compra do livro, os valores do pedido). */
   const [encoberto, setEncoberto] = useState(false);
   const [lidas, setLidas] = useState(0);
   const [noHorario, setNoHorario] = useState(true);
@@ -157,7 +166,7 @@ function Chat({ caminho }: { caminho: string }) {
     }
   }, [minhaId, conversas.length, conversa]);
 
-  /* ---------- Ficha do livro aberta, barras embaixo e livros vistos ---------- */
+  /* ---------- Modal aberto, barras embaixo e livros vistos ---------- */
 
   // "Livros que viu" é da conversa: com uma conversa aberta, vai direto para ela; antes disso,
   // fica só nesta visita (sessionStorage) e entra na conversa que for criada.
@@ -169,7 +178,7 @@ function Chat({ caminho }: { caminho: string }) {
         registrarLivroVisto(minhaId, titulo);
         return;
       }
-      const lista: string[] = JSON.parse(ler(CHAVE_VISTOS_VISITA, true) ?? "[]");
+      const lista = lerVistosDaVisita();
       if (!lista.includes(titulo)) guardar(CHAVE_VISTOS_VISITA, JSON.stringify([...lista, titulo].slice(-12)), true);
     },
     [minhaId],
@@ -179,32 +188,17 @@ function Chat({ caminho }: { caminho: string }) {
     let quadro = 0;
     const verificar = () => {
       quadro = 0;
-      // Um diálogo modal que não é o nosso (a ficha do livro, a gaveta do menu) ou a página travada.
+      // Um diálogo modal que não é o nosso (a sacola, os filtros) ou a página travada.
       const dialogo = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]')).find(
-        (el) => !el.closest("[data-sac]"),
+        (el) => !el.closest("[data-sac]") && naTela(el),
       );
       // Rolagem travada por outro (trava com contador em travaRolagem.ts), sem contar a do próprio chat.
       setOculto(!!dialogo || (rolagemTravada() && !minhaTrava.current));
-      // Só a ficha do livro (LivroAberto) conta como "livro visto"; outros diálogos só escondem o botão.
-      let titulo: string | undefined;
-      if (dialogo && !dialogo.hasAttribute("data-saindo")) {
-        const elTitulo = dialogo.hasAttribute("data-livro-titulo")
-          ? dialogo
-          : dialogo.querySelector<HTMLElement>("[data-livro-titulo]");
-        if (elTitulo) {
-          const attr = elTitulo.getAttribute("data-livro-titulo")?.trim();
-          titulo = attr || (elTitulo.getAttribute("data-vista") !== "previa" ? elTitulo.textContent?.trim() : undefined);
-        } else if (dialogo.getAttribute("aria-labelledby") === ID_TITULO_FICHA) {
-          const h = dialogo.querySelector<HTMLElement>(`#${ID_TITULO_FICHA}`) ?? document.getElementById(ID_TITULO_FICHA);
-          if (h && h.getAttribute("data-vista") !== "previa") {
-            const textoTitulo = h.textContent?.trim();
-            if (textoTitulo && (h.hasAttribute("data-vista") || !textoTitulo.startsWith("Prévia de "))) {
-              titulo = textoTitulo;
-            }
-          }
-        }
+      // Livro visto: a página de livro que está na tela (PaginaLivro).
+      if (caminho.startsWith("/livro/")) {
+        const pagina = Array.from(document.querySelectorAll<HTMLElement>("[data-livro-titulo]")).find(naTela);
+        if (pagina?.dataset.livroTitulo) anotarVisto(pagina.dataset.livroTitulo);
       }
-      if (titulo) anotarVisto(titulo);
       // Barras fixas no pé da tela (marcadas com data-sac-desviar) empurram o botão para cima.
       let maior = 0;
       document.querySelectorAll<HTMLElement>("[data-sac-desviar]").forEach((el) => {
@@ -227,7 +221,7 @@ function Chat({ caminho }: { caminho: string }) {
       window.removeEventListener("resize", agendar);
       cancelAnimationFrame(quadro);
     };
-  }, [anotarVisto]);
+  }, [anotarVisto, caminho]);
 
   // Rolando a página, o botão some enquanto estaria por cima do que está marcado com data-sac-livre.
   useEffect(() => {
@@ -264,7 +258,7 @@ function Chat({ caminho }: { caminho: string }) {
   const abrir = () => {
     let id = minhaId;
     if (!id || !canalSite.obter(id)) {
-      const vistos: string[] = JSON.parse(ler(CHAVE_VISTOS_VISITA, true) ?? "[]");
+      const vistos = lerVistosDaVisita();
       const nova = novaConversa(caminho, vistos);
       try {
         sessionStorage.removeItem(CHAVE_VISTOS_VISITA);
@@ -572,6 +566,10 @@ function Chat({ caminho }: { caminho: string }) {
               aria-labelledby="sac-titulo"
               tabIndex={-1}
               onKeyDown={teclas}
+              // No celular o chat cobre a tela: ao abrir um livro por aqui, ele sai da frente.
+              onClick={(e) => {
+                if (celular && (e.target as Element).closest('a[href^="/"]')) setAberto(false);
+              }}
               data-lenis-prevent
               initial={celular ? { opacity: 0, y: 16 } : { opacity: 0, scale: 0.96, y: 12 }}
               animate={

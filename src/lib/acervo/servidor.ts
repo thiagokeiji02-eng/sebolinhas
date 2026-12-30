@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { after, connection } from "next/server";
 import { livros as livrosExemploSite, type Livro as LivroSite } from "@/data/livros";
 import { liberarReservasVencidas } from "@/lib/pedidos/servidor";
@@ -13,8 +14,10 @@ let ultimaLiberacao = 0;
  * Devolve `null` quando não dá para ler o acervo: a página mostra o aviso de "voltamos já". A loja
  * publicada nunca põe livros de exemplo à venda; eles só aparecem no desenvolvimento sem Supabase
  * configurado. Lista vazia é outra coisa: o acervo real está vazio (tudo vendido).
+ *
+ * cache(): quem chama duas vezes no mesmo pedido (a página do livro e os metadados dela) lê o banco uma vez.
  */
-export async function carregarLivrosSiteServidor(): Promise<LivroSite[] | null> {
+export const carregarLivrosSiteServidor = cache(async (): Promise<LivroSite[] | null> => {
   // O cliente do Supabase lê Date.now() (validade da sessão) antes de qualquer fetch, e o
   // "hoje" da novidade usa new Date(). Com cacheComponents, isso precisa rodar só no pedido:
   // connection() para a pré-renderização aqui (aviso "Date.now() while prerendering").
@@ -59,4 +62,4 @@ export async function carregarLivrosSiteServidor(): Promise<LivroSite[] | null> 
     console.error("[vitrine] falha ao ler o acervo:", String(e).slice(0, 200));
     return null;
   }
-}
+});

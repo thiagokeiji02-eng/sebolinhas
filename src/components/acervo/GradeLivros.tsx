@@ -1,16 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { formatarPrecoLivro, slugSaga, type Livro } from "@/data/livros";
+import { linkLivro } from "@/lib/linkLivro";
 import { Capa } from "../Capa";
 import { SeloEstado, SeloReservado } from "../SeloEstado";
 import { EASE_MARCA } from "../movimento";
 
 type Props = {
   livros: Livro[];
-  abertoId: string | null;
   sagasValidas?: Set<string>;
-  onAbrir: (livro: Livro, origem: HTMLElement) => void;
 };
 
 /*
@@ -19,7 +19,7 @@ type Props = {
   Ao filtrar: quem fica desliza para o novo lugar (layout="position"), quem sai some em 0,12 s
   e quem entra aparece com fade. Com "reduzir movimento", o MotionConfig deixa só o fade.
 */
-export function GradeLivros({ livros, abertoId, sagasValidas, onAbrir }: Props) {
+export function GradeLivros({ livros, sagasValidas }: Props) {
   return (
     <ul className="relative grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 md:gap-x-6 md:gap-y-10 xl:grid-cols-5 min-[87.5rem]:grid-cols-6">
       <AnimatePresence mode="popLayout" initial={false}>
@@ -33,7 +33,7 @@ export function GradeLivros({ livros, abertoId, sagasValidas, onAbrir }: Props) 
             transition={{ layout: { duration: 0.24, ease: EASE_MARCA }, opacity: { duration: 0.18, ease: EASE_MARCA } }}
             className="flex min-w-0"
           >
-            <LivroNaGrade livro={livro} indice={i} oculto={abertoId === livro.id} sagasValidas={sagasValidas} onAbrir={onAbrir} />
+            <LivroNaGrade livro={livro} indice={i} sagasValidas={sagasValidas} />
           </motion.li>
         ))}
       </AnimatePresence>
@@ -41,26 +41,13 @@ export function GradeLivros({ livros, abertoId, sagasValidas, onAbrir }: Props) 
   );
 }
 
-function LivroNaGrade({
-  livro,
-  indice,
-  oculto,
-  sagasValidas,
-  onAbrir,
-}: {
-  livro: Livro;
-  indice: number;
-  oculto: boolean;
-  sagasValidas?: Set<string>;
-  onAbrir: Props["onAbrir"];
-}) {
+function LivroNaGrade({ livro, indice, sagasValidas }: { livro: Livro; indice: number; sagasValidas?: Set<string> }) {
   const mostrarSaga = Boolean(livro.saga && sagasValidas?.has(slugSaga(livro.saga)));
   return (
-    <button
-      type="button"
-      data-grade-livro={livro.id}
+    <Link
+      href={linkLivro(livro)}
+      data-livro={livro.id}
       data-indice={indice}
-      onClick={(e) => onAbrir(livro, e.currentTarget)}
       className="livro-grade group flex h-full w-full flex-col rounded-m text-left"
     >
       <span className="relative block w-full pt-4">
@@ -68,16 +55,12 @@ function LivroNaGrade({
           <span aria-hidden className="absolute top-1 left-1/2 size-1.5 -translate-x-1/2 rounded-pilula bg-cobre" />
         )}
         <span className="capa-grade block aspect-[472/684] w-full rounded-p">
-          {oculto ? (
-            <span aria-hidden className="block h-full w-full rounded-p border border-dashed border-borda-campo bg-superficie-2" />
-          ) : (
-            <Capa
-              livro={livro}
-              raio={6}
-              className="h-full w-full"
-              tamanhos="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 46vw"
-            />
-          )}
+          <Capa
+            livro={livro}
+            imediata={indice < 4}
+            className="h-full w-full"
+            tamanhos="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 46vw"
+          />
         </span>
       </span>
       <span className="mt-3 flex w-full flex-1 flex-col">
@@ -96,6 +79,6 @@ function LivroNaGrade({
           {formatarPrecoLivro(livro.preco)}
         </span>
       </span>
-    </button>
+    </Link>
   );
 }

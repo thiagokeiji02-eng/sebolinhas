@@ -1,5 +1,5 @@
 /*
- * Trava de rolagem da página com contador: cada modal (ficha do livro, folha de
+ * Trava de rolagem da página com contador: cada modal (sacola, folha de
  * filtros, chat em tela cheia, menu) chama travarRolagem() ao abrir e a função
  * devolvida ao fechar. A página só destrava quando o último soltar, então abrir
  * e fechar modais rápido, ou um em cima do outro, nunca deixa a rolagem presa.

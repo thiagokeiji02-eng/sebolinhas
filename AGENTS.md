@@ -17,7 +17,7 @@ Regras do projeto ficam **só aqui**. O bloco acima, entre `BEGIN/END:nextjs-age
 ## Visão geral
 **Seboreando** (*de sebo* + *saborear*) é um sebo online (livros usados) com duas partes no mesmo app Next.js:
 - **Site da loja** (`/`, `/acervo`): vitrine com a estante de novidades, acervo completo com filtros,
-  ficha do livro com prévia folheável, sacola e chat de atendimento (SAC).
+  página própria de cada livro com fotos e ampliação, sacola e chat de atendimento (SAC).
 - **Dashboard de gestão** (`/dashboard/**`): visão geral, acervo, pedidos, clientes, relatórios,
   conteúdo das redes sociais (estilo Notion) e caixa de atendimento do SAC.
 
@@ -44,7 +44,6 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
 | lenis (rolagem suave do site) | 1.3 |
 | lucide-react (ícones) | 1.92 |
 | @dnd-kit/core (arrastar e soltar no dashboard) | 6.3 |
-| react-pageflip (prévia folheável) | 2.0 |
 
 ## Comandos
 | Para | Comando |
@@ -63,7 +62,7 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
 | `src/app/` | Rotas do App Router: site (`page.tsx`, `acervo/`) e dashboard (`dashboard/**`, com layout próprio). |
 | `src/app/globals.css` | Tokens da marca (cores, raios, sombras, fontes) e estilos globais do site. |
 | `src/app/dashboard/dashboard.css` | Estilos do dashboard, todos escopados em `.painel`. |
-| `src/components/` | Componentes do site (estante, ficha do livro, cabeçalho, seções da home). |
+| `src/components/` | Componentes do site (estante, página do livro, galeria de fotos, cabeçalho, seções da home). |
 | `src/components/acervo/` | Grade, filtros e sugestões da página `/acervo`. |
 | `src/components/categorias/` | Seção "Escolha por onde começar" (CSS próprio com prefixo `cat-`). |
 | `src/components/sac/` | Chat de atendimento do site. |
@@ -288,7 +287,7 @@ O andamento de cada parte está em `docs/STATUS.md`; em caso de diferença, o ST
   rota, busca, cache ou Suspense. Com `cacheComponents`, hooks de URL (`usePathname`,
   `useSearchParams`) em Client Components precisam de `<Suspense>`.
 - TypeScript estrito, componentes funcionais, nomes de arquivos, componentes e variáveis **em
-  português** (`LivroAberto`, `useAutoEsconder`, `linkAcervo`).
+  português** (`PaginaLivro`, `useAutoEsconder`, `linkAcervo`).
 - Contratos compartilhados ficam em `src/data/` (ex.: `categorias.ts` com `linkAcervo()`); não
   duplique listas de categorias, gêneros ou etapas em componentes.
 - **CSS Modules não funcionam** neste projeto: a regra de turbopack em `next.config.ts` trata todo

@@ -57,7 +57,7 @@ export function EstanteVazia({ idTitulo }: PropsAviso) {
   // O acervo abriu e está vazio: a sacola precisa saber disso (e não achar que o catálogo não chegou),
   // para dizer que os livros dela não estão mais à venda em vez de "Não deu para carregar agora".
   const { registrarCatalogo } = useSacolaUi();
-  useEffect(() => registrarCatalogo([], () => {}), [registrarCatalogo]);
+  useEffect(() => registrarCatalogo([]), [registrarCatalogo]);
 
   return (
     <Aviso

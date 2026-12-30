@@ -103,12 +103,12 @@ export function escreverFiltros(filtros: Filtros) {
   return texto ? `?${texto}` : "";
 }
 
-/** Parâmetros da URL que são filtros; os outros (como ?livro= da ficha) ficam intactos. */
+/** Parâmetros da URL que são filtros; os outros (como utm_source) ficam intactos. */
 const CHAVES_FILTRO = ["q", "genero", "idade", "estado", "preco", "saga", "ordem"];
 
 /**
- * Troca só os filtros numa busca de URL, preservando o resto (ex.: "?livro=dom-casmurro"):
- * trocarFiltros("?livro=x&genero=romance", { ...f, genero: ["poesia"] }) → "?livro=x&genero=poesia".
+ * Troca só os filtros numa busca de URL, preservando o resto:
+ * trocarFiltros("?utm_source=x&genero=romance", { ...f, genero: ["poesia"] }) → "?genero=poesia&utm_source=x".
  */
 export function trocarFiltros(busca: string, f: Filtros) {
   const outros = new URLSearchParams(busca);

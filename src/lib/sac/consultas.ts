@@ -7,6 +7,7 @@ import type { Livro } from "@/data/livros";
 import { autorConhecido } from "@/lib/autor";
 import { livroCombina, normalizar as normalizarBusca, quisDizer, semAspas } from "@/lib/busca";
 import { escreverFiltros, FILTROS_VAZIOS } from "@/lib/filtrosAcervo";
+import { linkLivro } from "@/lib/linkLivro";
 import { livrosDoCatalogo } from "./catalogo";
 import { bate, cortar, normalizar, palavras } from "./texto";
 import type { ResultadoLivro } from "./tipos";
@@ -192,9 +193,6 @@ function acharPrateleira(texto: string, termos: string[]) {
   return { genero, idade, usadas };
 }
 
-/** Link que abre a ficha do próprio livro no acervo. */
-const linkDoLivro = (id: string) => `/acervo?livro=${encodeURIComponent(id)}`;
-
 export type AchadosLivro = {
   livros: ResultadoLivro[];
   /** Não é bem o que a pessoa escreveu: nome com erro, só parte das palavras ou a prateleira do assunto. */
@@ -229,7 +227,7 @@ export function buscarLivros(texto: string, insistir: boolean): AchadosLivro | n
       autor: l.autor,
       preco: l.preco,
       reservado: l.reservado,
-      href: linkDoLivro(l.id),
+      href: linkLivro(l),
     })),
     parecidos,
     link: link ?? { rotulo: "Ver o acervo completo", href: linkAcervo() },

@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { LIVROS_POR_PAGINA, livrosDaSaga, parecidos, sagasDisponiveis, type Livro } from "@/data/livros";
+import { LIVROS_POR_PAGINA, sagasDisponiveis, type Livro } from "@/data/livros";
 import { procuradosAgora, type Procurado } from "@/data/procurados";
 import { quisDizer, semAspas } from "@/lib/busca";
 import {
@@ -21,9 +21,7 @@ import {
   type Filtros,
   type Ordem,
 } from "@/lib/filtrosAcervo";
-import { useSacola } from "@/lib/sacola";
 import { IconeFechar } from "../Icones";
-import { LivroAberto } from "../LivroAberto";
 import { Simbolo } from "../Logo";
 import { EASE_MARCA } from "../movimento";
 import { useSacolaUi } from "../SacolaGaveta";
@@ -32,24 +30,21 @@ import { FolhaFiltros } from "./FolhaFiltros";
 import { GradeLivros } from "./GradeLivros";
 import { PainelFiltros } from "./PainelFiltros";
 import { PecaProcura } from "./PecaProcura";
-import { useFicha } from "./useFicha";
+import { useLugarNaLista } from "./useLugarNaLista";
 
 /** Espera para levar o texto digitado ao endereço (sem encher o histórico). */
 const ATRASO_URL_MS = 400;
 
 /**
  * Muda o endereço sem recarregar (o Next sincroniza useSearchParams com o histórico).
- * Troca só os filtros: outros parâmetros, como o ?livro= da ficha, ficam. Devolve
- * false se o endereço já era esse.
+ * Troca só os filtros: outros parâmetros (utm_source…) ficam. Devolve false se o endereço já era esse.
  */
 function irPara(f: Filtros, modo: "push" | "replace") {
   const { pathname, search, hash } = window.location;
   const url = `${pathname}${trocarFiltros(search, f)}${hash}`;
   if (`${pathname}${search}${hash}` === url) return false;
   if (modo === "push") window.history.pushState(null, "", url);
-  // replace mantém o history.state da entrada atual (useFicha marca nele a entrada que
-  // empurrou ao abrir o livro; sem isso, fechar a ficha não saberia voltar).
-  else window.history.replaceState(window.history.state, "", url);
+  else window.history.replaceState(null, "", url);
   return true;
 }
 
@@ -70,7 +65,7 @@ type AlvoFoco = { tipo: "chip"; chave: string } | { tipo: "limpar" } | { tipo: "
 
 /**
  * O acervo completo (/acervo): busca com sugestões, "Procurados agora", filtros
- * (coluna no computador, folha no celular), grade de 24 em 24 e a ficha do livro.
+ * (coluna no computador, folha no celular) e a grade, de 24 em 24.
  *
  * Os filtros da TELA são a verdade: cada clique parte do estado mais novo (não de um
  * useSearchParams que ainda não acompanhou o pushState) e o endereço é atualizado
@@ -86,16 +81,8 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const uid = useId();
   const daUrl = useMemo(() => lerFiltros(params), [params]);
   const assinaturaUrl = escreverFiltros(daUrl);
-  const { ficha, abrir, trocar, fechar, abertoId, voar } = useFicha(livros);
-  const { ids: sacola, adicionar, remover } = useSacola();
-  const { abrirSacola, registrarCatalogo } = useSacolaUi();
-  const abrirRef = useRef(abrir);
-  useLayoutEffect(() => {
-    abrirRef.current = abrir;
-  }, [abrir]);
-  useEffect(() => {
-    registrarCatalogo(livros, (livro) => abrirRef.current(livro, null, null));
-  }, [livros, registrarCatalogo]);
+  const { registrarCatalogo } = useSacolaUi();
+  useEffect(() => registrarCatalogo(livros), [livros, registrarCatalogo]);
 
   // Estado da tela: filtros (tela) + texto do campo (texto, responde a cada tecla).
   const [tela, setTela] = useState<Filtros>(daUrl);
@@ -133,23 +120,23 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const filtros = useMemo(() => ({ ...tela, q: textoAdiado }), [tela, textoAdiado]);
 
   // O texto digitado chega ao endereço com atraso (replace: não enche o histórico).
-  // Com a ficha aberta, espera ela fechar: a entrada de cima do histórico é a da ficha
-  // (?livro=), e o texto gravado nela se perderia no history.back() de fechar.
-  const fichaAberta = ficha !== null;
   // Só o que a pessoa DIGITOU vai para o endereço por aqui. Sem isso, uma cópia da
   // página que o Next reexibe (voltar do navegador com Cache Components) regravaria
   // o estado dela por cima do endereço restaurado.
   const digitou = useRef(false);
+  const levarTextoAoEndereco = () => {
+    if (!digitou.current) return;
+    digitou.current = false;
+    escrever({ ...atual.current }, "replace");
+  };
+  const levarTexto = useRef(levarTextoAoEndereco);
+  useLayoutEffect(() => {
+    levarTexto.current = levarTextoAoEndereco;
+  });
   useEffect(() => {
-    if (fichaAberta) return;
-    const t = window.setTimeout(() => {
-      if (!digitou.current) return;
-      digitou.current = false;
-      const f = { ...atual.current };
-      if (irPara(f, "replace")) setPendentes((p) => [...p.slice(-19), escreverFiltros(f)]);
-    }, ATRASO_URL_MS);
+    const t = window.setTimeout(() => levarTexto.current(), ATRASO_URL_MS);
     return () => window.clearTimeout(t);
-  }, [texto, fichaAberta]);
+  }, [texto]);
 
   const focoDepois = useRef<AlvoFoco | null>(null);
 
@@ -195,6 +182,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
     setAssinaturaVista(assinatura);
     setLimite(LIVROS_POR_PAGINA);
   }
+  useLugarNaLista({ raiz, caminho: "/acervo", limite, onLimite: setLimite });
   const visiveis = resultado.slice(0, limite);
   const temMais = visiveis.length < resultado.length;
   const sentinela = useRef<HTMLDivElement>(null);
@@ -243,17 +231,11 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const foraDosFiltros = termo !== "" && semOsFiltros > 0;
   const mostrarFormVazio = !foraDosFiltros && (avisar ?? termo !== "");
 
-  const aberto = ficha?.livro ?? null;
   // Só os atalhos que trazem livro do acervo de agora: nenhum leva a uma lista vazia.
   const procurados = useMemo(
     () => procuradosAgora().filter((p) => filtrar(livros, filtrosDoProcurado(p, "recentes")).length > 0),
     [livros],
   );
-
-  const abrirPelaBusca = (livro: Livro) => {
-    const naGrade = raiz.current?.querySelector<HTMLElement>(`[data-grade-livro="${livro.id}"]`);
-    abrir(livro, naGrade);
-  };
 
   return (
     <div ref={raiz}>
@@ -277,7 +259,8 @@ export function Acervo({ livros }: { livros: Livro[] }) {
               aplicar((f) => ({ ...f, q: t }));
               if (window.matchMedia("(pointer: coarse)").matches) (document.activeElement as HTMLElement | null)?.blur();
             }}
-            onEscolherLivro={abrirPelaBusca}
+            // Abriu um livro no meio da digitação: a busca já fica no endereço, para o voltar encontrar.
+            onEscolherLivro={levarTextoAoEndereco}
             onEscolherAutor={(autor) => aplicar((f) => ({ ...f, q: autor }))}
             onEscolherCategoria={(c) =>
               aplicar((f) =>
@@ -458,7 +441,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
 
           <div className="mt-6 md:mt-8">
             {resultado.length > 0 ? (
-              <GradeLivros livros={visiveis} abertoId={abertoId} sagasValidas={sagasValidas} onAbrir={abrir} />
+              <GradeLivros livros={visiveis} sagasValidas={sagasValidas} />
             ) : (
               <div className="flex flex-col items-center py-10 text-center md:py-14">
                 <Simbolo className="h-16 w-auto" />
@@ -616,29 +599,6 @@ export function Acervo({ livros }: { livros: Livro[] }) {
               setFolhaAberta(false);
               requestAnimationFrame(() => botaoFolha.current?.focus({ preventScroll: true }));
             }}
-          />
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {aberto && ficha && (
-          <LivroAberto
-            key={ficha.chave}
-            livro={aberto}
-            voar={voar}
-            naSacola={sacola.includes(aberto.id)}
-            onAdicionar={() => adicionar(aberto.id)}
-            onRemover={() => remover(aberto.id)}
-            onVerSacola={() => {
-              fechar();
-              window.setTimeout(() => abrirSacola(), 60);
-            }}
-            onFechar={fechar}
-            sugestoes={parecidos(aberto, livros)}
-            onEscolherSugestao={trocar}
-            volumesSaga={livrosDaSaga(aberto, livros)}
-            idsSacola={sacola}
-            onAdicionarVarios={(ids) => ids.forEach((id) => adicionar(id))}
           />
         )}
       </AnimatePresence>

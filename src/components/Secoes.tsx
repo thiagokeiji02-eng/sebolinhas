@@ -5,6 +5,7 @@ import { Revelar, RevelarGrupo, RevelarItem } from "./Revelar";
 import { SeletorCategorias } from "./categorias/SeletorCategorias";
 import { GENEROS, IDADES } from "@/data/categorias";
 import type { Livro } from "@/data/livros";
+import { capaRecortada } from "@/lib/fotos";
 
 /* Seções fixas da página inicial — visual oficial Seboreando (docs/marca-seboreando/previas/site.png). */
 
@@ -66,7 +67,7 @@ export function Abertura() {
 export function Categorias({ livros }: { livros: Livro[] }) {
   const generos = GENEROS.map((g, ordem) => {
     const doGenero = livros.filter((l) => l.genero === g.slug);
-    return { ...g, ordem, total: doGenero.length, capas: doGenero.slice(0, 3).map((l) => l.capa) };
+    return { ...g, ordem, total: doGenero.length, capas: doGenero.slice(0, 3).map(capaRecortada) };
   }).sort((a, b) => b.total - a.total || a.ordem - b.ordem);
 
   const idades = IDADES.map((i) => ({ ...i, total: livros.filter((l) => l.idade === i.slug).length }));
@@ -231,7 +232,7 @@ export function Rodape() {
         </ul>
       </div>
       <div className="border-t border-papel/15">
-        <p className={`${CONTEUDO} py-5 text-sm text-papel/85`}>© 2026 Seboreando. Livros usados, escolhidos um a um.</p>
+        <p className={`${CONTEUDO} pt-5 pb-24 text-sm text-papel/85 md:pb-5`}>© 2026 Seboreando. Livros usados, escolhidos um a um.</p>
       </div>
     </footer>
   );
