@@ -11,7 +11,7 @@ import { buscaExata, livroCombina, semAspas } from "./busca";
  */
 
 export type FaixaPreco = "ate-20" | "20-40" | "40-60" | "acima-60";
-export type Ordem = "recentes" | "menor-preco" | "maior-preco" | "titulo";
+export type Ordem = "com-foto" | "recentes" | "menor-preco" | "maior-preco" | "titulo";
 
 /** Livro ainda sem preço (0, "A combinar") não entra em nenhuma faixa. */
 export const FAIXAS_PRECO: { slug: FaixaPreco; nome: string; cabe: (preco: number) => boolean }[] = [
@@ -21,7 +21,11 @@ export const FAIXAS_PRECO: { slug: FaixaPreco; nome: string; cabe: (preco: numbe
   { slug: "acima-60", nome: "Acima de R$ 60", cabe: (p) => p > 60 },
 ];
 
+/** Como a lista abre. Não aparece no endereço. */
+export const ORDEM_PADRAO: Ordem = "com-foto";
+
 export const ORDENS: { slug: Ordem; nome: string }[] = [
+  { slug: "com-foto", nome: "Com foto primeiro" },
   { slug: "recentes", nome: "Chegaram por último" },
   { slug: "menor-preco", nome: "Menor preço" },
   { slug: "maior-preco", nome: "Maior preço" },
@@ -45,7 +49,7 @@ export const FILTROS_VAZIOS: Filtros = {
   estado: [],
   preco: null,
   saga: null,
-  ordem: "recentes",
+  ordem: ORDEM_PADRAO,
 };
 
 type Leitor = { get(nome: string): string | null; getAll(nome: string): string[] };
@@ -70,7 +74,7 @@ export function lerFiltros(params: Leitor): Filtros {
     estado: lista(params, "estado", CONSERVACOES.map((c) => c.slug)),
     preco: FAIXAS_PRECO.find((f) => f.slug === preco)?.slug ?? null,
     saga: sagaRaw ? slugSaga(sagaRaw) || null : null,
-    ordem: ORDENS.find((o) => o.slug === ordem)?.slug ?? "recentes",
+    ordem: ORDENS.find((o) => o.slug === ordem)?.slug ?? ORDEM_PADRAO,
   };
 }
 
@@ -97,7 +101,7 @@ export function escreverFiltros(filtros: Filtros) {
   if (f.estado.length) p.set("estado", f.estado.join(","));
   if (f.preco) p.set("preco", f.preco);
   if (f.saga) p.set("saga", f.saga);
-  if (f.ordem !== "recentes") p.set("ordem", f.ordem);
+  if (f.ordem !== ORDEM_PADRAO) p.set("ordem", f.ordem);
   // Vírgulas legíveis no endereço.
   const texto = p.toString().replace(/%2C/g, ",");
   return texto ? `?${texto}` : "";
@@ -160,8 +164,11 @@ export function ordenar(livros: Livro[], ordem: Ordem) {
       return copia.sort((a, b) => b.preco - a.preco || porChegada(a, b));
     case "titulo":
       return copia.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
-    default:
+    case "recentes":
       return copia.sort(porChegada);
+    default:
+      // Primeiro os que têm foto do exemplar; em cada grupo, os que chegaram por último.
+      return copia.sort((a, b) => Number(b.capaReal) - Number(a.capaReal) || porChegada(a, b));
   }
 }
 

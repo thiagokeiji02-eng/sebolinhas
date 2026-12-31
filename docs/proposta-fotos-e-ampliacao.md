@@ -132,3 +132,13 @@ recebe cai direto na página do livro. Acaba a janela por cima da tela.
 - Livro vendido ou código errado: "este livro não está mais na estante", com um botão para o acervo.
 - Acervo fora do ar: o aviso "voltamos já", o mesmo das outras páginas.
 - Se o aparelho não deixar copiar, o endereço aparece selecionado para a pessoa copiar.
+
+## 10. Livros com foto primeiro no acervo (aprovado pelo Thiago em 30/12/2026)
+
+- O acervo passa a abrir na ordem **"Com foto primeiro"**: antes os livros com foto do exemplar e, depois, os que ainda
+  têm capa provisória. Em cada grupo, os que chegaram por último vêm na frente.
+- Vale também com filtro e busca. "Chegaram por último", "Menor preço", "Maior preço" e "Título A–Z" continuam no menu
+  "Ordenar por" (no celular, em "Filtrar e ordenar") e não mudam.
+- A ordem inicial não aparece no endereço. As outras aparecem (`?ordem=recentes`), então o link guarda a escolha.
+- Livro que ganhar foto pelo Dashboard sobe sozinho.
+- A estante "chegaram agora" da página inicial continua mostrando as novidades por data.
