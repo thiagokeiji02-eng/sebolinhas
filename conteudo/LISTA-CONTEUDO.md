@@ -1,6 +1,6 @@
 # Lista de conteúdo e passagem de bastão — Seboreando
 
-Última atualização: **30/12/2026**, por **Claude Code (nuvem)**.
+Última atualização: **31/12/2026**, por **Claude Code (nuvem)**.
 
 **Regra (AGENTS.md, regra 8):** leia este arquivo ao começar e atualize-o ao assumir ou encerrar qualquer trabalho de conteúdo. Este é o **único** arquivo de fila e controle de conteúdo entre todos os agentes e computadores.
 
@@ -40,7 +40,7 @@
 | *(sem ID no Dashboard)* | Apresentação do Seboreando: "não siga este perfil." (carrossel, 7 lâminas) — `[A]` **aprovado pelo Thiago, publicar hoje, 29/12, às 19h**; legenda pronta; o Thiago publica | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-29_apresentacao-seboreando-carrossel/` | 29/12/2026 |
 | *(sem ID no Dashboard)* | "abri um sebo." (carrossel de 6 lâminas para o **perfil pessoal** da dona do sebo) — `[~]` **pronto, aguardando aprovação**; legenda junto | — | Claude Code (nuvem) | `conteudo/producoes/2026-12-29_perfil-pessoal-abri-um-sebo/` | 29/12/2026 |
 | `p-2026-12-30-como-funciona` | "o que é um sebo e como o nosso funciona" (**carrossel-guia**, 7 lâminas, para fixar no perfil) — `[~]` **ajustes feitos (sem sombra nas legendas, bichos pequenos); capa B escolhida; lâminas finais entregues, aguardando a confirmação da publicação**, para 30/12 às 19h | sem livro específico | Claude Code (nuvem) | `conteudo/producoes/2026-12-30_como-funciona-o-sebo-carrossel/` | 30/12/2026 |
-| `p-2026-12-31-saga-2027` | "você conhece essa saga?": O Guia do Mochileiro das Galáxias, resumo para se situar antes de ler (**vídeo animado** em papel, 50 s, cores das lombadas da saga; troca de carrossel para animação pedida em 30/12) — `[~]` **áudio do ElevenLabs recebido; vídeo pronto com a voz aprovada (84 s); aguardando aprovação do Thiago**, para 31/12 às 19h | `L061`–`L065` | Claude Code (nuvem) | `conteudo/producoes/2026-12-31_mochileiro-voce-conhece_reels/` | 30/12/2026 |
+| `p-2026-12-31-saga-2027` | "você conhece essa saga?": O Guia do Mochileiro das Galáxias, resumo para se situar antes de ler (**vídeo animado** em papel, 50 s, cores das lombadas da saga; troca de carrossel para animação pedida em 30/12) — `[x]` **publicado** (vídeo de 84 s; informado em 31/12/2026) | `L061`–`L065` | Claude Code (nuvem) | `conteudo/producoes/2026-12-31_mochileiro-voce-conhece_reels/` | 30/12/2026 |
 
 ---
 
@@ -306,3 +306,4 @@ Fonte ao vivo: tabelas `public.postagens` e `public.livros` do Dashboard (`/dash
 | 30/12/2026 | Claude Code (nuvem) | **Postagens com o nome antigo (sebolinhas) retiradas do Instagram**, informado pelo usuário. Os `[x]` anteriores contam como "já publicado e depois retirado". **Não republicar nenhuma peça com o nome, o `@` ou o logo antigo**; aguardando a escolha de quais voltam com a marca nova. |
 | 30/12/2026 | Claude Code (nuvem) | Mochileiro (31/12): narração contínua e com humor, storyboard de 17 quadros e texto com entonação para o ElevenLabs. **Regra nova de vídeo:** roteiro com storyboard aprovado, depois a voz, depois a animação (Regra 11 do `AGENTS.md`). |
 | 30/12/2026 | Claude Code (nuvem) | `p-2026-12-30-como-funciona`: carrossel "o que é um sebo e como o nosso funciona" pronto, a pedido, para fixar no perfil (capa ajustada para avisar que é um guia). Aguardando aprovação. Retirada: dizer só que existe a opção, **sem citar cidade**. |
+| 31/12/2026 | Claude Code (nuvem) | `p-2026-12-31-saga-2027` (Mochileiro): `[x]` publicado, informado por quem postou. No Dashboard, falta mudar a etapa para publicado. |
