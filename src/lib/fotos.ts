@@ -31,9 +31,20 @@ export function capaRecortada(livro: Livro): string {
   return recorteDaCapa(livro) ?? livro.capa;
 }
 
+/** Aumente ao refazer as imagens (scripts/gerar-imagens-link.mjs): o WhatsApp guarda a antiga pelo endereço. */
+const VERSAO_DO_LINK = 2;
+
+/** Imagem dos links sem livro com foto: página inicial, acervo e livros ainda sem foto. */
+export const IMAGEM_DA_MARCA = {
+  url: "/marca/link.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Logo do Seboreando",
+};
+
 /** Imagem do link compartilhado, ou null quando o livro ainda não tem foto. */
 export function imagemParaCompartilhar(livro: Livro): string | null {
-  return temConjunto(livro) ? `/livros/${livro.id}/compartilhar.jpg` : null;
+  return temConjunto(livro) ? `/livros/${livro.id}/compartilhar.jpg?v=${VERSAO_DO_LINK}` : null;
 }
 
 /**

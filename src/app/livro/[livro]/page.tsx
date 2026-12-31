@@ -11,13 +11,10 @@ import { VoltamosJa } from "@/components/VoltamosJa";
 import { formatarPrecoLivro, separarEstado } from "@/data/livros";
 import { carregarLivrosSiteServidor } from "@/lib/acervo/servidor";
 import { autorConhecido } from "@/lib/autor";
-import { imagemParaCompartilhar } from "@/lib/fotos";
+import { IMAGEM_DA_MARCA, imagemParaCompartilhar } from "@/lib/fotos";
 import { acharLivro, linkLivro } from "@/lib/linkLivro";
 
 type Props = { params: Promise<{ livro: string }> };
-
-/** Livro ainda sem foto: o link compartilhado mostra a marca. */
-const IMAGEM_DA_MARCA = { url: "/marca/compartilhar.png", width: 1080, height: 1080, alt: "Seboreando" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { livro: pedaco } = await params;
@@ -55,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [imagem],
     },
-    twitter: { card: foto ? "summary_large_image" : "summary", title: nome, description, images: [imagem] },
+    twitter: { card: "summary_large_image", title: nome, description, images: [imagem] },
   };
 }
 
