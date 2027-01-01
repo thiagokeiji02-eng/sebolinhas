@@ -1,6 +1,6 @@
 -- 31/12/2026, pedido do Thiago.
 -- 1) Preços: Marvels partes 1 a 3 a R$ 25, Especial Justiceiro 2099 a R$ 20, Clube da Luta a R$ 45.
--- 2) Livros com "Venda proibida" na capa saem da venda: ficam como Reservado, sem prazo, até haver destino.
+-- 2) Livros com selo "Venda proibida" (7) ou "Distribuição gratuita" (11) ficam como Reservado, sem prazo, por enquanto.
 --    L144 é o segundo exemplar do L143 e ainda não tem foto: conferir o selo no livro.
 -- Não toca em livro vendido, já reservado ou de pedido. Rodar de novo não muda nada.
 -- Para voltar atrás: no Dashboard, trocar a situação do livro para Disponível.
@@ -16,7 +16,18 @@ with nova (id, preco, fora) as (values
   ('L143',  null,  true),
   ('L144',  null,  true),
   ('L148',  null,  true),
-  ('L156',  null,  true)
+  ('L156',  null,  true),
+  ('L055',  null,  true),
+  ('L056',  null,  true),
+  ('L072',  null,  true),
+  ('L078',  null,  true),
+  ('L134',  null,  true),
+  ('L137',  null,  true),
+  ('L140',  null,  true),
+  ('L147',  null,  true),
+  ('L149',  null,  true),
+  ('L153',  null,  true),
+  ('L159',  null,  true)
 ), mudou as (
   update public.livros l
      set preco          = case when nova.fora then l.preco else nova.preco end,
