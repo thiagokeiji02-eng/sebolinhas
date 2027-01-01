@@ -86,6 +86,13 @@ O dashboard em `src/data/conteudo.ts` usa 7 etapas fixas (`ORDEM_ETAPAS`). A tab
 1. **A intenção do livro para o leitor: despertar sentimentos e sensações.** Mostrar o que o livro faz a pessoa sentir (o arrepio, a saudade, a risada, o frio na barriga, o coração apertado), e não só resumir a história. Perguntas que ajudam: o que o leitor vai sentir na primeira página? Qual cena ele não esquece?
 2. **Por que a leitura é importante, não só para aprender, mas como diversão.** Ler também é entretenimento, como uma série ou um filme. O tom convida a ler por prazer: nada de cara de obrigação, de lição ou de "leitura obrigatória".
 
+**Formato de roteiro "uma história de dentro do livro" (pedido de 31/12/2026; opção para reels futuros, não obrigatória em todos):** em vez de apresentar o livro, a narração pega **um assunto dele** (a história de um personagem, um objeto, uma relação) e conta do começo ao fim. Vale o **jeito de narrar**; o visual continua sendo o de recortes de papel (Regra 10).
+- **Abertura:** uma contradição ou pergunta que só a história responde; a segunda frase já volta para onde tudo começou.
+- **Meio:** ordem do tempo, frases curtas, um fato por frase, detalhes que dá para ver (a roupa, a rua, o gesto). Cada fato causa o próximo ("um dia", "anos depois", "quando entendeu").
+- **Virada e fim:** uma frase seca na hora mais forte; o fim responde a abertura; convite curto, ligado à história.
+- **Sem adjetivo nem opinião do narrador:** a emoção vem do que acontece.
+- **No Seboreando:** parar antes da virada que estraga a leitura (sem spoiler do fim) e deixar o livro como resposta. Fatos conferidos no livro; texto sempre próprio.
+
 **Como aplicar em cada peça (checklist antes de mandar para aprovação):**
 - O gancho ou a legenda citam uma sensação que o livro provoca?
 - A peça trata a leitura como diversão (e não como dever)?
