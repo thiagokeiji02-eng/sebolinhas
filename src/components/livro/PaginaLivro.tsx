@@ -10,6 +10,7 @@ import {
   slugSaga,
   type Livro,
 } from "@/data/livros";
+import type { Sinopse } from "@/data/sinopses";
 import { autorConhecido } from "@/lib/autor";
 import { linkLivro } from "@/lib/linkLivro";
 import { useSacola } from "@/lib/sacola";
@@ -27,10 +28,13 @@ import { COLUNA_FOTOS, GRADE_LIVRO } from "./medidas";
 export function PaginaLivro({
   livro,
   livros,
+  sinopse,
 }: {
   livro: Livro;
   /** O acervo inteiro (saga, parecidos e o catálogo da sacola). */
   livros: Livro[];
+  /** Vem do servidor só a deste livro, para não carregar o texto dos outros. */
+  sinopse: Sinopse | null;
 }) {
   const pagina = useRef<HTMLElement>(null);
   useFocoAoChegar(pagina);
@@ -78,7 +82,7 @@ export function PaginaLivro({
             </>
           )}
         </div>
-        <Detalhes livro={livro} totalSaga={volumes.length} />
+        <Detalhes livro={livro} totalSaga={volumes.length} sinopse={sinopse} />
       </div>
       {livro.saga && volumes.length >= 2 && <FaixaSaga livroAtual={livro} saga={livro.saga} volumes={volumes} />}
       {sugestoes.length > 0 && <TambemPodeGostar livros={sugestoes} />}
@@ -88,7 +92,7 @@ export function PaginaLivro({
 
 const ehColecao = (saga: string) => /^cole[çc][ãa]o\s/i.test(saga);
 
-function Detalhes({ livro, totalSaga }: { livro: Livro; totalSaga: number }) {
+function Detalhes({ livro, totalSaga, sinopse }: { livro: Livro; totalSaga: number; sinopse: Sinopse | null }) {
   const { ids, adicionar, remover } = useSacola();
   const { abrirSacola } = useSacolaUi();
   const { descricao } = separarEstado(livro.estado);
@@ -123,6 +127,14 @@ function Detalhes({ livro, totalSaga }: { livro: Livro; totalSaga: number }) {
         {livro.titulo}
       </h1>
       {autor && <p data-sac-livre className="mt-1 w-fit text-lg text-texto-2 md:mt-1.5">{autor}</p>}
+
+      {/* Antes do preço e do botão: a pessoa lê e, logo abaixo, põe na sacola. */}
+      {sinopse && (
+        <section aria-label="Sinopse" className="mt-4 md:mt-5">
+          <p className="text-lg leading-7 font-medium text-pretty">{sinopse.gancho}</p>
+          <p className="mt-2 leading-7 text-pretty text-texto-2">{sinopse.texto}</p>
+        </section>
+      )}
 
       <p data-sac-livre className="mt-3 w-fit text-[28px] leading-9 font-semibold tabular-nums md:mt-5">
         {formatarPrecoLivro(livro.preco)}

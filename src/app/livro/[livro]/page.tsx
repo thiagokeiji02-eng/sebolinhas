@@ -9,6 +9,7 @@ import { VoltarParaLista } from "@/components/livro/VoltarParaLista";
 import { Rodape } from "@/components/Secoes";
 import { VoltamosJa } from "@/components/VoltamosJa";
 import { formatarPrecoLivro, separarEstado } from "@/data/livros";
+import { sinopseDoLivro } from "@/data/sinopses";
 import { carregarLivrosSiteServidor } from "@/lib/acervo/servidor";
 import { autorConhecido } from "@/lib/autor";
 import { IMAGEM_DA_MARCA, imagemParaCompartilhar } from "@/lib/fotos";
@@ -82,5 +83,5 @@ async function Conteudo({ params }: Props) {
   }
   const livro = acharLivro(livros, pedaco);
   if (!livro) return <LivroForaDaEstante livros={livros} />;
-  return <PaginaLivro livro={livro} livros={livros} />;
+  return <PaginaLivro livro={livro} livros={livros} sinopse={sinopseDoLivro(livro.id)} />;
 }
