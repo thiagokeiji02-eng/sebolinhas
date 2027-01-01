@@ -1,6 +1,6 @@
 {
-  "sincronizadoEm": "2027-01-01T01:41:06.829Z",
-  "sincronizadoEmBr": "31/12/2026, 21:41",
+  "sincronizadoEm": "2027-01-01T02:36:20.937Z",
+  "sincronizadoEmBr": "31/12/2026, 22:36",
   "origem": "site no ar + observações do cadastro",
   "postagensDe": "2026-12-17T17:04:38.831Z",
   "resumo": {
@@ -8,8 +8,8 @@
     "postagensPublicadas": 1,
     "postagensAtivas": 15,
     "totalLivros": 321,
-    "livrosDisponiveis": 321,
-    "livrosReservados": 0,
+    "livrosDisponiveis": 303,
+    "livrosReservados": 18,
     "livrosVendidos": 0
   },
   "postagens": [
@@ -236,7 +236,7 @@
           "id": "L049",
           "titulo": "A Menina que Roubava Livros",
           "autor": "Markus Zusak",
-          "situacao": "Disponível",
+          "situacao": "Reservado",
           "preco": 25,
           "estado": "Bom",
           "saga": null
@@ -254,7 +254,7 @@
           "id": "L052",
           "titulo": "A Invenção de Hugo Cabret",
           "autor": "Brian Selznick",
-          "situacao": "Disponível",
+          "situacao": "Reservado",
           "preco": 20,
           "estado": "Bom",
           "saga": null
@@ -1636,7 +1636,7 @@
           "id": "L077",
           "titulo": "S. Bernardo",
           "autor": "Graciliano Ramos",
-          "situacao": "Disponível",
+          "situacao": "Reservado",
           "preco": 12,
           "estado": "Bom",
           "saga": null
@@ -3383,7 +3383,7 @@
       "idade": "juvenil",
       "estado": "Bom",
       "conservacao": "bom",
-      "preco": 15,
+      "preco": 25,
       "situacao": "Disponível",
       "entrada": "2026-12-30",
       "capa_url": "/livros/HQ070/capa.webp",
@@ -3407,7 +3407,7 @@
       "idade": "juvenil",
       "estado": "Bom",
       "conservacao": "bom",
-      "preco": 15,
+      "preco": 25,
       "situacao": "Disponível",
       "entrada": "2026-12-30",
       "capa_url": null,
@@ -3429,7 +3429,7 @@
       "idade": "juvenil",
       "estado": "Bom",
       "conservacao": "bom",
-      "preco": 15,
+      "preco": 25,
       "situacao": "Disponível",
       "entrada": "2026-12-30",
       "capa_url": "/livros/HQ072/capa.webp",
@@ -5583,7 +5583,7 @@
       "idade": "juvenil",
       "estado": "Bom",
       "conservacao": "bom",
-      "preco": 15,
+      "preco": 20,
       "situacao": "Disponível",
       "entrada": "2026-12-31",
       "capa_url": "/livros/HQ165/capa.webp",
@@ -5887,7 +5887,7 @@
       "idade": "adulto",
       "estado": "Bom",
       "conservacao": "bom",
-      "preco": 60,
+      "preco": 45,
       "situacao": "Disponível",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L012/capa.webp",
@@ -6714,7 +6714,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 25,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L049/capa.webp",
       "paginas": [
@@ -6783,7 +6783,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 20,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L052/capa.webp",
       "paginas": [
@@ -6855,7 +6855,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L055/capa.webp",
       "paginas": [
@@ -6879,7 +6879,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L056/capa.webp",
       "paginas": [
@@ -7256,7 +7256,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 20,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L072/capa.webp",
       "paginas": [
@@ -7379,7 +7379,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 12,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L077/capa.webp",
       "paginas": [
@@ -7403,7 +7403,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 12,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-16",
       "capa_url": "/livros/L078/capa.webp",
       "paginas": [
@@ -8707,7 +8707,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L134/capa.webp",
       "paginas": [
@@ -8783,7 +8783,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 30,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L137/capa.webp",
       "paginas": [
@@ -8858,7 +8858,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 25,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L140/capa.webp",
       "paginas": [
@@ -8926,7 +8926,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L143/capa.webp",
       "paginas": [
@@ -8950,7 +8950,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": null,
       "paginas": [],
@@ -9019,7 +9019,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L147/capa.webp",
       "paginas": [
@@ -9043,7 +9043,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 25,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L148/capa.webp",
       "paginas": [
@@ -9067,7 +9067,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L149/capa.webp",
       "paginas": [
@@ -9165,7 +9165,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 20,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L153/capa.webp",
       "paginas": [
@@ -9239,7 +9239,7 @@
       "estado": "Bom",
       "conservacao": "bom",
       "preco": 30,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-30",
       "capa_url": "/livros/L156/capa.webp",
       "paginas": [
@@ -9315,7 +9315,7 @@
       "estado": "Ótimo",
       "conservacao": "otimo",
       "preco": 15,
-      "situacao": "Disponível",
+      "situacao": "Reservado",
       "entrada": "2026-12-31",
       "capa_url": "/livros/L159/capa.webp",
       "paginas": [

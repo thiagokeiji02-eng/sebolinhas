@@ -1,6 +1,6 @@
 # Acervo do Seboreando
 
-Espelho do **Dashboard**, atualizado em **31/12/2026, 21:41** (`site no ar + observações do cadastro`). Não edite aqui: mude no Dashboard e rode `npm run conteudo:sincronizar`.
+Espelho do **Dashboard**, atualizado em **31/12/2026, 22:36** (`site no ar + observações do cadastro`). Não edite aqui: mude no Dashboard e rode `npm run conteudo:sincronizar`.
 
 - **Estado**, **preço** e **condição** vêm do cadastro. A condição é a parte "Condição: ..." das Observações internas.
 - **Descrição** é o gancho; a sinopse inteira está na página do livro (clique no título) e em `disponiveis.json`.
@@ -9,15 +9,34 @@ Espelho do **Dashboard**, atualizado em **31/12/2026, 21:41** (`site no ar + obs
 
 |  | Cadastrados | Com foto | Falta fotografar | Disponíveis | Reservados | Vendidos | Soma dos disponíveis |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Livros** | 158 | 137 | 21 | 158 | 0 | 0 | R$ 4.293,00 |
-| **HQs** | 163 | 118 | 45 | 163 | 0 | 0 | R$ 2.270,00 |
-| **Total** | 321 | 255 | 66 | 321 | 0 | 0 | R$ 6.563,00 |
+| **Livros** | 158 | 137 | 21 | 140 | 18 | 0 | R$ 3.939,00 |
+| **HQs** | 163 | 118 | 45 | 163 | 0 | 0 | R$ 2.305,00 |
+| **Total** | 321 | 255 | 66 | 303 | 18 | 0 | R$ 6.244,00 |
 
 ## 2. Reservados e Vendidos — NÃO produzir conteúdo
 
-_Nenhum item encontrado._
+| Situação | Código | Título | Autor | Postagens |
+| --- | --- | --- | --- | --- |
+| Reservado | `L049` | A Menina que Roubava Livros | Markus Zusak | `p-2026-12-19-presentes-natal` (ideia) |
+| Reservado | `L052` | A Invenção de Hugo Cabret | Brian Selznick | `p-2026-12-19-presentes-natal` (ideia) |
+| Reservado | `L055` | Antologia poética — Manuel Bandeira | Manuel Bandeira | — |
+| Reservado | `L056` | Melhores Poemas: Paulo Leminski | Paulo Leminski | — |
+| Reservado | `L072` | O Pagador de Promessas | Dias Gomes | — |
+| Reservado | `L077` | S. Bernardo | Graciliano Ramos | `p-2027-01-10-carrossel-vestibular` (ideia) |
+| Reservado | `L078` | O Diário de Anne Frank | Anne Frank | — |
+| Reservado | `L134` | Pra Você Eu Conto | Moacyr Scliar | — |
+| Reservado | `L137` | Contos Clássicos de Vampiro | Byron, Stoker e outros | — |
+| Reservado | `L140` | Poemas para Ler na Escola | João Cabral de Melo Neto | — |
+| Reservado | `L143` | A Princesa que Enganou a Morte e Outros Contos | Sonia Salerno Forjaz | — |
+| Reservado | `L144` | A Princesa que Enganou a Morte e Outros Contos | Sonia Salerno Forjaz | — |
+| Reservado | `L147` | Antologia Poética | Cecília Meireles | — |
+| Reservado | `L148` | Poemas Antológicos | Solano Trindade | — |
+| Reservado | `L149` | Quem Tem Medo de Vampiro? | Dalton Trevisan | — |
+| Reservado | `L153` | O Coruja | Aluísio Azevedo | — |
+| Reservado | `L156` | Eu Sou Malala | Malala Yousafzai com Patricia McCormick | — |
+| Reservado | `L159` | O Fantasma de Canterville | Oscar Wilde | — |
 
-## 3. Cadastro incompleto (21)
+## 3. Cadastro incompleto (19)
 
 Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na folha da ficha catalográfica.
 
@@ -38,16 +57,14 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `L100` | Coração de Vidro e O Palácio Japonês | editora |
 | `L101` | Rua Descalça | editora |
 | `L133` | Você Não Consegue Dormir, Ursinho? | conferir título, editora |
-| `L143` | A Princesa que Enganou a Morte e Outros Contos | editora |
-| `L144` | A Princesa que Enganou a Morte e Outros Contos | editora |
 | `L146` | A Crise Contemporânea da Educação | editora |
 | `L150` | Asas Partidas | editora |
 | `L155` | How the Dead Live (em inglês) | editora |
 | `L158` | Rapunzel | autor |
 
-## 4. Livros disponíveis (158)
+## 4. Livros disponíveis (140)
 
-### Com foto (137)
+### Com foto (120)
 
 | Código | Título | Autor | Editora | Estado | Preço | Foto | Condição | Descrição | Postagens |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +76,7 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `L009` | [O Milagre](https://seboreando.com.br/livro/L009) | Nicholas Sparks | Agir | Ótimo | R$ 30,00 | Sim | Vinco no pé da capa | Ele ganha a vida provando que milagres não existem. Até chegar a Boone Creek. | `p-2026-12-29-tier-list-sparks` (ideia) |
 | `L010` | [Cidades de Papel](https://seboreando.com.br/livro/L010) | John Green | Intrínseca | Ótimo | R$ 25,00 | Sim | — | Margo entra pela janela, apronta a noite inteira e some no dia seguinte. | — |
 | `L011` | [A Última Música](https://seboreando.com.br/livro/L011) | Nicholas Sparks | Novo Conceito | Ótimo | R$ 10,00 | Sim | Vincos e canto de baixo gasto; vincos e canto de cima gasto; vincos e rasgo no alto | Ronnie jurou que odiaria aquele verão. Foi o verão que mudou tudo. | `p-2026-12-29-tier-list-sparks` (ideia) |
-| `L012` | [Clube da Luta](https://seboreando.com.br/livro/L012) | Chuck Palahniuk | LeYa | Bom | R$ 60,00 | Sim | Vincos perto da lombada, riscos escuros na capa e canto de cima gasto | Ele tem emprego, apartamento montado por catálogo e não consegue dormir há meses. | — |
+| `L012` | [Clube da Luta](https://seboreando.com.br/livro/L012) | Chuck Palahniuk | LeYa | Bom | R$ 45,00 | Sim | Vincos perto da lombada, riscos escuros na capa e canto de cima gasto | Ele tem emprego, apartamento montado por catálogo e não consegue dormir há meses. | — |
 | `L013` | [Quem é Você, Alasca?](https://seboreando.com.br/livro/L013) | John Green | WMF Martins Fontes | Ótimo | R$ 25,00 | Sim | — | Miles decora últimas palavras de gente famosa. Agora sai de casa atrás de algo maior. | — |
 | `L014` | [Diário de uma Paixão](https://seboreando.com.br/livro/L014) | Nicholas Sparks | Novo Conceito | Ótimo | R$ 25,00 | Sim | Borda gasta perto da lombada; canto de baixo gasto | Todos os dias, ele lê para ela a mesma história de amor. E espera por um milagre. | `p-2026-12-26-livro-x-filme-sparks` (ideia), `p-2026-12-29-tier-list-sparks` (ideia) |
 | `L017` | [O Teorema Katherine](https://seboreando.com.br/livro/L017) | John Green | Intrínseca | Ótimo | R$ 25,00 | Sim | — | Dezenove namoradas, todas chamadas Katherine, e todas terminaram com ele. Colin quer uma explicação matemática. | — |
@@ -86,14 +103,10 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `L045` | [A Escolha](https://seboreando.com.br/livro/L045) | Kiera Cass | Seguinte | Bom | R$ 25,00 | Sim | — | Ela enfim sabe o que quer. Falta convencer um rei, um país e o próprio Maxon. | — |
 | `L046` | [Dezesseis Luas](https://seboreando.com.br/livro/L046) | Kami Garcia e Margaret Stohl | Galera Record | Bom | R$ 25,00 | Sim | Vincos no canto de baixo; dobra marcada perto da lombada | Ele sonhava com ela havia meses. Então ela entrou na sala de aula. | `p-2026-12-22-nostalgia-2012` (ideia) |
 | `L047` | [O Beijo das Sombras (Academia de Vampiros 1)](https://seboreando.com.br/livro/L047) | Richelle Mead | Agir / Nova Fronteira | Bom | R$ 25,00 | Sim | — | Rose está aprendendo a proteger vampiros. Quem mais precisa dela é a melhor amiga. | — |
-| `L049` | [A Menina que Roubava Livros](https://seboreando.com.br/livro/L049) | Markus Zusak | Intrínseca | Bom | R$ 25,00 | Sim | Etiqueta do programa Apoio ao Saber na capa, canto de cima gasto e pontinhos escuros | Quem conta esta história é a Morte, e até ela anda cansada de tanto trabalho. | `p-2026-12-19-presentes-natal` (ideia) |
 | `L050` | [Amy Winehouse: Biografia](https://seboreando.com.br/livro/L050) | Chas Newkey-Burden | Globo | Bom | R$ 10,00 | Sim | — | Antes do delineado e do coque, havia uma menina de Londres que cantava jazz. | — |
 | `L051` | [Morte Súbita](https://seboreando.com.br/livro/L051) | J. K. Rowling | Nova Fronteira | Bom | R$ 25,00 | Sim | — | Uma morte repentina abre uma vaga no conselho, e o vilarejo perde a compostura. | `p-2027-01-05-encontro-cegas-morte-subita` (ideia) |
-| `L052` | [A Invenção de Hugo Cabret](https://seboreando.com.br/livro/L052) | Brian Selznick | SM | Bom | R$ 20,00 | Sim | Etiqueta do programa Apoio ao Saber na capa e cantos gastos | Um órfão cuida dos relógios de uma estação e esconde um homem mecânico quebrado. | `p-2026-12-19-presentes-natal` (ideia) |
 | `L053` | [A Casa de Hades](https://seboreando.com.br/livro/L053) | Rick Riordan | Intrínseca | Bom | R$ 35,00 | Sim | Canto de baixo amassado; borda gasta no alto da capa | Dois heróis caíram no pior lugar que existe. O único jeito de sair é atravessá-lo. | `p-2027-01-12-kit-herois-olimpo-kane` (ideia) |
 | `L054` | [Precisamos Falar Sobre o Kevin](https://seboreando.com.br/livro/L054) | Lionel Shriver | Intrínseca | Bom | R$ 35,00 | Sim | — | Uma mãe tenta entender o filho. E se pergunta quando foi que começou a ter medo dele. | — |
-| `L055` | [Antologia poética — Manuel Bandeira](https://seboreando.com.br/livro/L055) | Manuel Bandeira | Nova Fronteira | Bom | R$ 15,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Manuel Bandeira escolheu os próprios poemas e deixou aberta a porta de Pasárgada. | — |
-| `L056` | [Melhores Poemas: Paulo Leminski](https://seboreando.com.br/livro/L056) | Paulo Leminski | Global | Bom | R$ 15,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Poemas que cabem numa mensagem e continuam na cabeça muito depois. | — |
 | `L057` | [Rangers: Ordem dos Arqueiros, Livro 1, Ruínas de Gorlan](https://seboreando.com.br/livro/L057) | John Flanagan | Fundamento | Bom | R$ 35,00 | Sim | Dobra marcada no canto de cima | Will queria ser cavaleiro. Foi escolhido por quem ninguém vê chegar. | — |
 | `L058` | [Jogos Vorazes](https://seboreando.com.br/livro/L058) | Suzanne Collins | Rocco | Bom | R$ 40,00 | Sim | Canto de cima e borda gastos; borda gasta no pé da capa | Vinte e quatro jovens entram na arena. A televisão transmite. Só um volta para casa. | `p-2026-12-31-saga-2027` (ideia) |
 | `L059` | [Em Chamas](https://seboreando.com.br/livro/L059) | Suzanne Collins | Rocco | Bom | R$ 40,00 | Sim | — | Katniss sobreviveu à arena. O governo não perdoou o jeito como ela conseguiu. | `p-2026-12-31-saga-2027` (ideia) |
@@ -107,13 +120,10 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `L069` | [Vidas Secas](https://seboreando.com.br/livro/L069) | Graciliano Ramos | Record | Bom | R$ 10,00 | Sim | Vincos no meio da capa; borda gasta perto da lombada; canto de baixo gasto | Uma família caminha pela seca. Até a cachorra tem sonhos. | `p-2027-01-10-carrossel-vestibular` (ideia) |
 | `L070` | [O Menino Maluquinho](https://seboreando.com.br/livro/L070) | Ziraldo | — | Bom | R$ 15,00 | Sim | Lombada e cantos gastos e manchas perto da borda direita | Panela na cabeça, pernas mais rápidas que o vento e uma coleção de namoradas. | — |
 | `L071` | [Onze Minutos](https://seboreando.com.br/livro/L071) | Paulo Coelho | — | Regular | R$ 25,00 | Sim | Capa com riscos, vincos perto da lombada, uma marca no alto e cantos gastos | Maria deixou o Brasil para ser artista na Suíça. O que a esperava era outra profissão. | `p-2026-12-27-carrossel-praia` (ideia) |
-| `L072` | [O Pagador de Promessas](https://seboreando.com.br/livro/L072) | Dias Gomes | Bertrand Brasil | Bom | R$ 20,00 | Sim | Etiqueta do programa Apoio ao Saber na capa e borda de baixo gasta | Zé do Burro cumpriu quase toda a promessa. Faltou o padre abrir a porta. | — |
 | `L073` | [Triste Fim de Policarpo Quaresma](https://seboreando.com.br/livro/L073) | Lima Barreto | Paulus | Bom | R$ 10,00 | Sim | Cantos gastos | Policarpo Quaresma ama tanto o Brasil que quer trocar de idioma. | — |
 | `L074` | [Lira dos Vinte Anos](https://seboreando.com.br/livro/L074) | Álvares de Azevedo | Paulus | Bom | R$ 15,00 | Sim | Etiqueta numerada no canto de baixo e riscos no alto da capa | Primeiro ele suspira pela musa perfeita. Depois debocha dos próprios suspiros. | — |
 | `L075` | [A Rosa do Povo](https://seboreando.com.br/livro/L075) | Carlos Drummond de Andrade | Record | Regular | R$ 35,00 | Sim | Falta um pedaço no canto de cima, canto de baixo rasgado e com vincos, e riscos e escrita de caneta azul na capa | Em plena guerra, Drummond achou uma flor furando o asfalto. | — |
 | `L076` | [Édipo Rei / Antígona](https://seboreando.com.br/livro/L076) | Sófocles | Martin Claret | Bom | R$ 15,00 | Sim | — | O rei Édipo jura achar um assassino. Cada testemunha aperta o cerco. | — |
-| `L077` | [S. Bernardo](https://seboreando.com.br/livro/L077) | Graciliano Ramos | BestBolso | Bom | R$ 12,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Paulo Honório conseguiu a fazenda que queria. Com a esposa, a conta não fechou. | `p-2027-01-10-carrossel-vestibular` (ideia) |
-| `L078` | [O Diário de Anne Frank](https://seboreando.com.br/livro/L078) | Anne Frank | BestBolso | Bom | R$ 12,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa e marca rosada pequena acima do título | Ela ganhou um diário aos 13 anos. Semanas depois, precisou sumir do mundo. | — |
 | `L079` | [Hannibal](https://seboreando.com.br/livro/L079) | Thomas Harris | BestBolso | Novo | R$ 25,00 | Sim | Ainda no plástico | O doutor Lecter agora mora em Florença, com outro nome. Alguém quer pegá-lo vivo. | — |
 | `L080` | [O Silêncio dos Inocentes](https://seboreando.com.br/livro/L080) | Thomas Harris | BestBolso | Bom | R$ 25,00 | Sim | Borda da lombada gasta e riscos finos na borda direita | Para achar um assassino, Clarice precisa conversar com outro. E ele cobra caro. | — |
 | `L081` | [Sushi](https://seboreando.com.br/livro/L081) | Marian Keyes | BestBolso | Bom | R$ 25,00 | Sim | Vincos no canto de baixo e pontas gastas | Três mulheres, três vidas, e cada uma de olho na grama da vizinha. | `p-2026-12-27-carrossel-praia` (ideia) |
@@ -164,32 +174,22 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `L130` | [Harry Potter e a Ordem da Fênix](https://seboreando.com.br/livro/L130) | J. K. Rowling | Rocco | Bom | R$ 40,00 | Sim | — | Harry disse a verdade. O mundo bruxo inteiro resolveu chamá-lo de mentiroso. | — |
 | `L131` | [Harry Potter e o Enigma do Príncipe](https://seboreando.com.br/livro/L131) | J. K. Rowling | Rocco | Bom | R$ 40,00 | Sim | — | Um livro usado, cheio de anotações de um dono misterioso. A gente entende o fascínio. | — |
 | `L132` | [Harry Potter e as Relíquias da Morte](https://seboreando.com.br/livro/L132) | J. K. Rowling | Rocco | Bom | R$ 40,00 | Sim | — | Sem escola, sem professores, sem lugar seguro. Só os três amigos e uma missão. | — |
-| `L134` | [Pra Você Eu Conto](https://seboreando.com.br/livro/L134) | Moacyr Scliar | Atual | Bom | R$ 15,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | O avô resolve contar ao neto que, quando menino, se apaixonou pela professora. | — |
 | `L135` | [A Moreninha](https://seboreando.com.br/livro/L135) | Joaquim Manuel de Macedo | Ática | Bom | R$ 10,00 | Sim | Bordas, cantos e lombada gastos, com perda de tinta | Augusto jura que nenhuma paixão dele passa de quinze dias. Os amigos apostam o contrário. | — |
 | `L136` | [Negrinha](https://seboreando.com.br/livro/L136) | Monteiro Lobato | Brasiliense | Regular | R$ 10,00 | Sim | Vincos no canto de cima e no meio da capa, cantos gastos e mancha no alto | A senhora é elogiada pela caridade. Dentro de casa, a menina conhece outra pessoa. | — |
-| `L137` | [Contos Clássicos de Vampiro](https://seboreando.com.br/livro/L137) | Byron, Stoker e outros | Hedra | Bom | R$ 30,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Antes de Drácula e ao redor dele, os vampiros já tiravam o sono de muita gente. | — |
 | `L138` | [Dom Casmurro](https://seboreando.com.br/livro/L138) | Machado de Assis | Edições de Ouro | Regular | R$ 10,00 | Sim | Cantos rasgados, vincos perto da lombada e capa amarelada | Bento amou a vizinha. Décadas depois, ainda está montando a acusação. | — |
 | `L139` | [É Agora… ou Nunca](https://seboreando.com.br/livro/L139) | Marian Keyes | Bertrand Brasil | Bom | R$ 30,00 | Sim | Manchas no canto de baixo; vinco perto da lombada | Três amigos, trinta e poucos anos e a sensação de que a vida ficou para depois. | — |
-| `L140` | [Poemas para Ler na Escola](https://seboreando.com.br/livro/L140) | João Cabral de Melo Neto | Objetiva | Bom | R$ 25,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Pedra, faca, rio e cana. João Cabral faz poesia com coisas que dá para pegar. | — |
 | `L141` | [O Conto da Aia](https://seboreando.com.br/livro/L141) | Margaret Atwood | Rocco | Bom | R$ 35,00 | Sim | — | Em Gilead, até ler é proibido para as mulheres. E Offred se lembra de quando podia. | — |
 | `L142` | [365 Dias do Ano](https://seboreando.com.br/livro/L142) | Demi Lovato | BestSeller | Bom | R$ 20,00 | Sim | — | Nasceu em tuítes sinceros e virou companhia para cada dia do ano. | — |
-| `L143` | [A Princesa que Enganou a Morte e Outros Contos](https://seboreando.com.br/livro/L143) | Sonia Salerno Forjaz | — | Bom | R$ 15,00 | Sim | Etiqueta colada na capa | Quando a Morte veio buscar seu marido, a princesa puxou conversa. | — |
 | `L145` | [Charlie St. Cloud](https://seboreando.com.br/livro/L145) | Ben Sherwood | Novo Conceito | Bom | R$ 20,00 | Sim | Riscos no meio da capa; dobra marcada perto da lombada | Todo fim de tarde, Charlie joga beisebol com o irmão. O irmão morreu há treze anos. | — |
-| `L147` | [Antologia Poética](https://seboreando.com.br/livro/L147) | Cecília Meireles | Nova Fronteira | Bom | R$ 15,00 | Sim | Etiqueta colada na capa | Para abrir em qualquer página e ficar um pouco em silêncio. | — |
-| `L148` | [Poemas Antológicos](https://seboreando.com.br/livro/L148) | Solano Trindade | Nova Alexandria | Bom | R$ 25,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Tem poema que pede voz alta. Os de Solano Trindade pedem quase todos. | — |
-| `L149` | [Quem Tem Medo de Vampiro?](https://seboreando.com.br/livro/L149) | Dalton Trevisan | Ática | Bom | R$ 15,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | Nada de capa nem dentes afiados. Estes vampiros são maridos, esposas e velhos solitários. | — |
 | `L150` | [Asas Partidas](https://seboreando.com.br/livro/L150) | Gibran Khalil Gibran | — | Bom | R$ 15,00 | Sim | Mancha amarelada e vincos no alto da capa, com bordas envelhecidas | Tem gente demais de olho na fortuna de Salma para deixá-la escolher o marido. | — |
 | `L151` | [Romeu e Julieta](https://seboreando.com.br/livro/L151) | William Shakespeare | Objetivo | Bom | R$ 10,00 | Sim | Canto de baixo gasto | Ele entra de penetra na festa dos inimigos. A noite sai bem diferente do planejado. | — |
 | `L152` | [Os Pensadores: Descartes](https://seboreando.com.br/livro/L152) | René Descartes | Nova Cultural | Bom | R$ 30,00 | Sim | Etiqueta de biblioteca presa com fita junto da lombada e cantos gastos | Descartes resolveu duvidar de tudo, até do próprio corpo. Alguma coisa precisava sobrar. | — |
-| `L153` | [O Coruja](https://seboreando.com.br/livro/L153) | Aluísio Azevedo | Global | Bom | R$ 20,00 | Sim | Vincos no canto de cima e junto da lombada, riscos avermelhados, bordas gastas e etiqueta na capa | Na amizade entre André e Teobaldo, um só dá e o outro só recebe. | — |
 | `L154` | [Senhora](https://seboreando.com.br/livro/L154) | José de Alencar | Estadão | Bom | R$ 15,00 | Sim | Canto de cima amassado e canto de baixo gasto | Abandonada por falta de dote, Aurélia fica rica e resolve comprar o antigo noivo. | — |
 | `L155` | [How the Dead Live (em inglês)](https://seboreando.com.br/livro/L155) | Will Self | — | Bom | R$ 20,00 | Sim | Risco rosa no alto da capa e papel encardido | Lily Bloom morreu e descobriu que, do outro lado, ainda se paga aluguel. | — |
-| `L156` | [Eu Sou Malala](https://seboreando.com.br/livro/L156) | Malala Yousafzai com Patricia McCormick | Seguinte | Bom | R$ 30,00 | Sim | Vincos no canto de baixo e perto da lombada, e selo do PNLD/FNDE na capa | Ela queria as melhores notas da turma. O Talibã queria as meninas fora da escola. | — |
 | `L157` | [O Capitão de Longo Curso](https://seboreando.com.br/livro/L157) | Jorge Amado | Record | Bom | R$ 30,00 | Sim | Capa dura sem título na frente; o título está na lombada | O comandante tem mil histórias de alto-mar. Um vizinho acha que não viveu nenhuma. | — |
 | `L158` | [Rapunzel](https://seboreando.com.br/livro/L158) | — | Melhoramentos | Regular | R$ 20,00 | Sim | Capa dura com cantos, bordas e lombada muito gastos | Uma torre sem porta, sem escada e com uma trança muito comprida. | — |
-| `L159` | [O Fantasma de Canterville](https://seboreando.com.br/livro/L159) | Oscar Wilde | Scipione | Ótimo | R$ 15,00 | Sim | Etiqueta do programa Apoio ao Saber colada na capa | O castelo veio com fantasma incluído. Os novos donos não ficaram nem um pouco impressionados. | — |
 
-### Falta fotografar (21)
+### Falta fotografar (20)
 
 | Código | Título | Autor | Editora | Estado | Preço | Foto | Condição | Descrição | Postagens |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -212,7 +212,6 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `L086` | [Harry Potter e o Cálice de Fogo](https://seboreando.com.br/livro/L086) | J. K. Rowling | Rocco | Bom | R$ 40,00 | **Não** | — | — | — |
 | `L091` | [Água para Elefantes](https://seboreando.com.br/livro/L091) | Sara Gruen | — | Bom | R$ 20,00 | **Não** | — | — | — |
 | `L133` | [Você Não Consegue Dormir, Ursinho?](https://seboreando.com.br/livro/L133) | Martin Waddell | — | Bom | R$ 20,00 | **Não** | — | — | — |
-| `L144` | [A Princesa que Enganou a Morte e Outros Contos](https://seboreando.com.br/livro/L144) | Sonia Salerno Forjaz | — | Bom | R$ 15,00 | **Não** | — | — | — |
 | `L146` | [A Crise Contemporânea da Educação](https://seboreando.com.br/livro/L146) | Sólon Borges dos Reis | — | Bom | R$ 15,00 | **Não** | — | — | — |
 
 ## 5. HQs disponíveis (163)
@@ -249,8 +248,8 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `HQ067` | [Homem-Aranha: Anos Perdidos nº 3 de 3](https://seboreando.com.br/livro/HQ067) | DeMatteis, Romita Jr. e Janson | Abril Jovem | Bom | R$ 25,00 | Sim | Vinco vertical no pé da capa e bordas gastas | Dois clones de Peter Parker e um menino refém no meio do caminho. | — |
 | `HQ068` | [O Homem-Aranha: Vingança, parte 1 de 2](https://seboreando.com.br/livro/HQ068) | — | Abril Jovem | Bom | R$ 20,00 | Sim | Vincos no canto de baixo | Há um Homem-Aranha matando traficantes, e Peter Parker estava em casa. | — |
 | `HQ069` | [O Homem-Aranha: Vingança, parte 2 de 2](https://seboreando.com.br/livro/HQ069) | — | Abril Jovem | Bom | R$ 20,00 | Sim | Canto de baixo gasto e vincos perto da lombada | Dois Homens-Aranha diante do Justiceiro. Ele não perde tempo escolhendo. | — |
-| `HQ070` | [Marvels, parte 1 de 4](https://seboreando.com.br/livro/HQ070) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Riscos na sobrecapa transparente, no alto da capa | Nova York, 1939: um fotógrafo vê o impossível andando pela calçada. | — |
-| `HQ072` | [Marvels, parte 3 de 4](https://seboreando.com.br/livro/HQ072) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Com a sobrecapa transparente | Como é ver o fim do mundo chegando, parado na calçada? | — |
+| `HQ070` | [Marvels, parte 1 de 4](https://seboreando.com.br/livro/HQ070) | — | Abril Jovem | Bom | R$ 25,00 | Sim | Riscos na sobrecapa transparente, no alto da capa | Nova York, 1939: um fotógrafo vê o impossível andando pela calçada. | — |
+| `HQ072` | [Marvels, parte 3 de 4](https://seboreando.com.br/livro/HQ072) | — | Abril Jovem | Bom | R$ 25,00 | Sim | Com a sobrecapa transparente | Como é ver o fim do mundo chegando, parado na calçada? | — |
 | `HQ073` | [O Incrível Hulk: Futuro Imperfeito nº 1 de 2](https://seboreando.com.br/livro/HQ073) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Vincos perto da lombada | O único capaz de vencer o tirano do futuro é o próprio tirano. | — |
 | `HQ074` | [O Incrível Hulk: Futuro Imperfeito nº 2 de 2](https://seboreando.com.br/livro/HQ074) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Canto de baixo gasto, perto da lombada | Brigar consigo mesmo é duro quando o outro já sabe seus golpes. | — |
 | `HQ075` | [Grandes Heróis Marvel nº 7 (Super-Heróis Premium)](https://seboreando.com.br/livro/HQ075) | — | Abril | Bom | R$ 15,00 | Sim | — | Tony Stark leva um fora e vai esfriar a cabeça de armadura. | — |
@@ -337,7 +336,7 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `HQ162` | [Homem-Aranha 2099 nº 3 (2º exemplar)](https://seboreando.com.br/livro/HQ162) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Etiqueta colada na capa e vincos perto da lombada | Salvar a namorada do irmão já é difícil. Debaixo de tiros, então, nem se fala. | — |
 | `HQ163` | [Homem-Aranha 2099 nº 13 (2º exemplar)](https://seboreando.com.br/livro/HQ163) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Marcas pequenas perto da lombada | Tem herói que sonha com aplausos. Miguel fica sem graça quando o chamam de santo. | — |
 | `HQ164` | [X-Men 2099 nº 6 (2º exemplar)](https://seboreando.com.br/livro/HQ164) | — | Abril Jovem | Bom | R$ 10,00 | Sim | Marcas pequenas perto da lombada | No meio da pancadaria, alguém grita para parar. O barulho pode chamar coisa pior. | — |
-| `HQ165` | [Especial Justiceiro 2099 nº 1](https://seboreando.com.br/livro/HQ165) | — | Abril Jovem | Bom | R$ 15,00 | Sim | Manchas amareladas no alto da capa | No Dia dos Heróis, o bairro se fantasia. A máfia aparece de trator. | — |
+| `HQ165` | [Especial Justiceiro 2099 nº 1](https://seboreando.com.br/livro/HQ165) | — | Abril Jovem | Bom | R$ 20,00 | Sim | Manchas amareladas no alto da capa | No Dia dos Heróis, o bairro se fantasia. A máfia aparece de trator. | — |
 | `HQ166` | [Grandes Encontros Marvel & DC nº 2: X-Men e Novos Titãs](https://seboreando.com.br/livro/HQ166) | — | Abril Jovem | Regular | R$ 20,00 | Sim | Falta um pedaço da capa no alto, à esquerda; borda rasgada perto da lombada e canto de baixo dobrado | X-Men e Novos Titãs dividindo a mesma história? Em 1982, aconteceu. | — |
 
 ### Falta fotografar (45)
@@ -385,7 +384,7 @@ Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na fol
 | `HQ058` | [X-Men Extra nº 59](https://seboreando.com.br/livro/HQ058) | — | Panini | Bom | R$ 10,00 | **Não** | — | — | — |
 | `HQ059` | [X-Men: De Volta à Era do Apocalipse](https://seboreando.com.br/livro/HQ059) | — | Abril | Bom | R$ 15,00 | **Não** | — | — | — |
 | `HQ060` | [Wolverine: Feitiços da Terra](https://seboreando.com.br/livro/HQ060) | Peter David e Andy Kubert | Abril Jovem | Bom | R$ 25,00 | **Não** | — | — | — |
-| `HQ071` | [Marvels, parte 2 de 4](https://seboreando.com.br/livro/HQ071) | — | Abril Jovem | Bom | R$ 15,00 | **Não** | — | — | — |
+| `HQ071` | [Marvels, parte 2 de 4](https://seboreando.com.br/livro/HQ071) | — | Abril Jovem | Bom | R$ 25,00 | **Não** | — | — | — |
 | `HQ086` | [Universo Marvel Anual nº 1](https://seboreando.com.br/livro/HQ086) | — | Panini | Bom | R$ 25,00 | **Não** | — | — | — |
 | `HQ087` | [Marvel Apresenta nº 17: Quarteto Fantástico](https://seboreando.com.br/livro/HQ087) | — | Panini | Bom | R$ 10,00 | **Não** | — | — | — |
 | `HQ088` | [Marvel MAX nº 44](https://seboreando.com.br/livro/HQ088) | — | Panini | Bom | R$ 10,00 | **Não** | — | — | — |
