@@ -125,13 +125,18 @@ ela. Se a de 20/12 ou a de 21/12 for rodada de novo, rode esta logo em seguida.
   (`autorNaVitrine()`).
 - **Livros e HQs:** não há coluna nova. É HQ quem tem gênero `hq` (`tipoDe()` em `src/data/categorias.ts`); no endereço,
   `?tipo=livros` ou `?tipo=hq`, e o antigo `?genero=hq` continua valendo. Gênero sem livro não aparece na loja.
+- **Marca das HQs:** coluna `livros.marcas` (texto, várias por HQ), publicada na view `livros_vitrine`. Não é editora nem autor.
+  No endereço, `?tipo=hq&marca=marvel,dc`. A linha embaixo do título vem de `creditoNaVitrine()` (marca e, se conhecido, autor).
+- **Saga no acervo:** com uma saga escolhida, a lista abre em "Número do volume" (`ordemDaLista()`). Na página do livro, o botão
+  da saga leva um exemplar de cada número (`umDeCadaVolume()`); o repetido aparece na fileira, mas fica fora da conta.
 - **Acervo:** 50 por vez (`LIVROS_POR_PAGINA`), e os seguintes só com o clique em "Carregar mais".
 
 ## Modelo de dados
 | Tipo | Arquivo | Campos principais |
 |---|---|---|
-| `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, **ano (`null` = não conferido; a loja esconde)**, estado, conservacao, genero, idade, chegouEm, **preco (0 = "A combinar", via `formatarPrecoLivro`)**, **reservado**, capa + **capaReal**, **fotos** (`FotoLivro`: src, largura, altura, legenda; vazio = sem foto do exemplar), novidade (até 15 dias), saga |
+| `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, **ano (`null` = não conferido; a loja esconde)**, estado, conservacao, genero, idade, chegouEm, **preco (0 = "A combinar", via `formatarPrecoLivro`)**, **reservado**, capa + **capaReal**, **fotos** (`FotoLivro`: src, largura, altura, legenda; vazio = sem foto do exemplar), novidade (até 15 dias), **marcas** (só HQ; vazia nos livros), saga |
 | `Genero`, `Idade` | `src/data/categorias.ts` | livros ou HQs, gêneros e faixas de idade; `linkAcervo()` monta os links filtrados e `contarItens()`, as contagens |
+| `Marca` | `src/data/marcas.ts` | marcas das HQs (Marvel, DC, Vertigo, Image, Dark Horse), iguais às da coluna `livros.marcas`; `escreverMarcas()` monta "DC (Vertigo)", "DC e Image". Enquanto o banco não tem a coluna, o site mostra só o que havia antes e o painel esconde o campo |
 | `Livro`, `Pedido` (gestão) | `src/data/dashboard.ts` | acervo do painel (ano também pode ser `null`) e pedidos de exemplo |
 | `Postagem`, `Etapa`, `Bloco` | `src/data/conteudo.ts` | postagens das redes, etapas, blocos do editor, checklist, prazos |
 | `Conversa`, `Mensagem` | `src/lib/sac/tipos.ts` | conversas do chat da loja |
