@@ -1,6 +1,6 @@
 # Segundo lote de fotos: livros e HQs (31/12/2026)
 
-Preparado por Claude Code (PC Thiago). **Código publicado em 31/12/2026 com o ok do Thiago. SQL ainda não rodado.**
+Preparado por Claude Code (PC Thiago). **Código publicado em 31/12/2026 com o ok do Thiago. Os dois SQL foram rodados pelo Thiago no mesmo dia e conferidos no site no ar.**
 
 ## Ordem
 1. Publicar o código (fotos, sinopses e script do espelho). **Feito.**
