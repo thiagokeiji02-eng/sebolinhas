@@ -3,6 +3,7 @@
  * (seção de categorias), o acervo completo (/acervo, filtros) e o SAC.
  *
  * Links para o acervo filtrado usam a busca da URL:
+ *   /acervo?tipo=hq
  *   /acervo?genero=romance
  *   /acervo?idade=infantil
  *   /acervo?genero=classicos&idade=juvenil
@@ -26,6 +27,29 @@ export type Genero =
   | "arte";
 
 export type Idade = "primeiros-livros" | "infantil" | "juvenil" | "adulto";
+
+/** O acervo tem duas partes: livros e HQs. Quem é de gênero "hq" é HQ; o resto é livro. */
+export type Tipo = "livros" | "hq";
+
+export const TIPOS: { slug: Tipo; nome: string }[] = [
+  { slug: "livros", nome: "Livros" },
+  { slug: "hq", nome: "HQs" },
+];
+
+export const tipoDe = (item: { genero: Genero }): Tipo => (item.genero === "hq" ? "hq" : "livros");
+
+/** O tipo de tudo que está na lista, ou null se ela mistura livros e HQs (ou está vazia). */
+export function tipoDaLista(itens: { genero: Genero }[]): Tipo | null {
+  const primeiro = itens.length > 0 ? tipoDe(itens[0]) : null;
+  return itens.every((i) => tipoDe(i) === primeiro) ? primeiro : null;
+}
+
+/** "1 HQ", "158 livros" ou, misturado, "321 livros e HQs". */
+export function contarItens(total: number, tipo: Tipo | null): string {
+  if (tipo === "hq") return total === 1 ? "1 HQ" : `${total} HQs`;
+  if (tipo === "livros") return total === 1 ? "1 livro" : `${total} livros`;
+  return total === 1 ? "1 item" : `${total} livros e HQs`;
+}
 
 export const GENEROS: { slug: Genero; nome: string; texto: string }[] = [
   { slug: "romance", nome: "Romance", texto: "Histórias para atravessar a madrugada." },
@@ -51,9 +75,12 @@ export const IDADES: { slug: Idade; nome: string; texto: string; faixa: string }
   { slug: "adulto", nome: "Adulto", texto: "Para quem já é de casa.", faixa: "18 anos ou mais" },
 ];
 
-export function linkAcervo(filtros: { genero?: Genero; idade?: Idade } = {}): string {
+export function linkAcervo(filtros: { tipo?: Tipo; genero?: Genero; idade?: Idade } = {}): string {
   const busca = new URLSearchParams();
-  if (filtros.genero) busca.set("genero", filtros.genero);
+  // HQ é um tipo, não mais um gênero entre os dos livros.
+  const tipo = filtros.genero === "hq" ? "hq" : filtros.tipo;
+  if (tipo) busca.set("tipo", tipo);
+  if (filtros.genero && filtros.genero !== "hq") busca.set("genero", filtros.genero);
   if (filtros.idade) busca.set("idade", filtros.idade);
   const texto = busca.toString();
   return texto ? `/acervo?${texto}` : "/acervo";

@@ -219,7 +219,13 @@ export function bancoParaLivroSite(r: RegistroLivroBanco, hojeRef: string = HOJE
     ? r.capa_url === fotoGrande(r.id)
       ? fotoPequena(r.id)
       : r.capa_url!
-    : urlCapaGenerica({ id: r.id, titulo: r.titulo, autor: r.autor, categoria: r.categoria });
+    : urlCapaGenerica({
+        id: r.id,
+        titulo: r.titulo,
+        autor: r.autor,
+        // No cadastro, a categoria das HQs é "Romance": na capa provisória vale o gênero.
+        categoria: r.genero === "hq" ? "HQ" : r.categoria,
+      });
 
   return {
     id: r.id,

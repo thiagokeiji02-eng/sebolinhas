@@ -72,7 +72,7 @@ export function MensagemChat({
               <Link className="sac-livro" href={l.href}>
                 <span>
                   <span className="sac-livro__titulo">{l.titulo}</span>
-                  <span className="sac-livro__autor">{l.autor}</span>
+                  {l.autor && <span className="sac-livro__autor">{l.autor}</span>}
                 </span>
                 <span className="sac-livro__lado">
                   <span className="sac-livro__preco">{formatarPrecoLivro(l.preco)}</span>

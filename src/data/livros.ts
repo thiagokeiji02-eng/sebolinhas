@@ -1,5 +1,5 @@
 import { autorConhecido } from "@/lib/autor";
-import type { Genero, Idade } from "./categorias";
+import { tipoDe, type Genero, type Idade, type Tipo } from "./categorias";
 
 /** Estado de conservação resumido, usado nos filtros e no selo da grade. */
 export type Conservacao = "otimo" | "bom" | "regular";
@@ -70,8 +70,8 @@ export const HOJE_LOJA = "2026-12-15";
 /** Por quantos dias um livro recém-cadastrado continua como novidade (decidido em 15/12/2026). */
 export const DIAS_NOVIDADE = 15;
 
-/** Livros por página no acervo completo. */
-export const LIVROS_POR_PAGINA = 24;
+/** Quantos livros o acervo mostra de cada vez; os próximos só vêm no botão (decidido em 31/12/2026). */
+export const LIVROS_POR_PAGINA = 50;
 
 const DIA_MS = 24 * 60 * 60 * 1000;
 
@@ -209,6 +209,7 @@ export function livrosDaEstante(lista: Livro[] = livros, maximo = 12) {
 export type InfoSaga = {
   slug: string;
   nome: string;
+  tipo: Tipo;
   quantidade: number;
 };
 
@@ -222,8 +223,10 @@ export function slugSaga(nome: string): string {
     .replace(/^-|-$/g, "");
 }
 
-function compararIdLivro(a: Livro, b: Livro) {
-  return a.id.localeCompare(b.id, "pt-BR", { numeric: true });
+/** Livros na ordem do cadastro, que segue a da saga; HQs pelo número na capa ("nº 3" antes de "nº 12"). */
+function compararVolumes(a: Livro, b: Livro) {
+  const campo = tipoDe(a) === "hq" && tipoDe(b) === "hq" ? "titulo" : "id";
+  return a[campo].localeCompare(b[campo], "pt-BR", { numeric: true });
 }
 
 /** Sagas e coleções com pelo menos 2 volumes na lista (os reservados contam: também aparecem na grade). */
@@ -235,7 +238,7 @@ export function sagasDisponiveis(lista: Livro[] = livros): InfoSaga[] {
     if (!slug) continue;
     const atual = mapa.get(slug);
     if (atual) atual.quantidade += 1;
-    else mapa.set(slug, { slug, nome: l.saga, quantidade: 1 });
+    else mapa.set(slug, { slug, nome: l.saga, tipo: tipoDe(l), quantidade: 1 });
   }
   return Array.from(mapa.values())
     .filter((s) => s.quantidade >= 2)
@@ -247,7 +250,7 @@ export function livrosDaSaga(livro: Livro, lista: Livro[] = livros): Livro[] {
   if (!livro.saga) return [];
   const alvo = slugSaga(livro.saga);
   if (!alvo) return [];
-  const volumes = lista.filter((l) => l.saga && slugSaga(l.saga) === alvo).sort(compararIdLivro);
+  const volumes = lista.filter((l) => l.saga && slugSaga(l.saga) === alvo).sort(compararVolumes);
   return volumes.length >= 2 ? volumes : [];
 }
 

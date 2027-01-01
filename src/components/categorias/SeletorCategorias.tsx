@@ -3,26 +3,31 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { linkAcervo, type Genero, type Idade } from "@/data/categorias";
+import { contarItens, TIPOS, type Tipo } from "@/data/categorias";
 import type Lenis from "lenis";
 import { IconeSeta } from "../Icones";
 import { EASE_MARCA } from "../movimento";
 import { ouvirLenis } from "../RolagemSuave";
-import { Broto } from "./Broto";
 import { PilhaCapas } from "./PilhaCapas";
 import "./categorias.css";
 
-export type ItemGenero = { slug: Genero; nome: string; texto: string; total: number; capas: string[] };
-export type ItemIdade = { slug: Idade; nome: string; texto: string; faixa: string; total: number };
+/** Um cartão: a parte inteira, um gênero ou uma série. `tipo` é null só quando ele mistura livros e HQs. */
+export type ItemCartao = { href: string; nome: string; texto?: string; total: number; tipo: Tipo | null; capas: string[] };
 
-/** Quantos gêneros aparecem antes do "Ver todos". */
+/** Quantos cartões aparecem antes do "Ver todos". */
 const VISIVEIS = 8;
 
-const ABAS = [
-  { chave: "genero", rotulo: "Tipo de história" },
-  { chave: "idade", rotulo: "Idade do leitor" },
-] as const;
-type Aba = (typeof ABAS)[number]["chave"];
+export type Aba = "todos" | Tipo;
+const ABAS: { chave: Aba; rotulo: string }[] = [
+  { chave: "todos", rotulo: "Todos" },
+  ...TIPOS.map((t) => ({ chave: t.slug, rotulo: t.nome })),
+];
+
+const TEXTOS: Record<Aba, { verTodos: string; verMenos: string; resto: string }> = {
+  todos: { verTodos: "Ver todos os gêneros e séries", verMenos: "Mostrar menos", resto: "Mais gêneros e séries" },
+  livros: { verTodos: "Ver todos os gêneros", verMenos: "Mostrar menos gêneros", resto: "Mais gêneros" },
+  hq: { verTodos: "Ver todas as séries", verMenos: "Mostrar menos séries", resto: "Mais séries" },
+};
 
 /** Pílula que desliza entre as abas: mola sem quique. */
 const MOLA = { type: "spring", bounce: 0, duration: 0.4 } as const;
@@ -37,25 +42,24 @@ const item: Variants = {
   visivel: { opacity: 1, y: 0, transition: { duration: 0.28, ease: EASE_MARCA } },
 };
 
-function livrosTexto(total: number) {
-  return total === 1 ? "1 livro" : `${total} livros`;
-}
-
-export function SeletorCategorias({ generos, idades }: { generos: ItemGenero[]; idades: ItemIdade[] }) {
-  const [aba, setAba] = useState<Aba>("genero");
+export function SeletorCategorias({ cartoes }: { cartoes: Record<Aba, ItemCartao[]> }) {
+  // Sem nenhum item de um tipo (só livros no acervo, por exemplo), a aba dele não aparece.
+  const abas = ABAS.filter((a) => a.chave === "todos" || cartoes[a.chave].length > 0);
+  const [escolhida, setEscolhida] = useState<Aba>("todos");
+  const aba = (abas.find((a) => a.chave === escolhida) ?? abas[0]).chave;
   const base = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function teclado(e: KeyboardEvent<HTMLDivElement>) {
-    const atual = ABAS.findIndex((a) => a.chave === aba);
+    const atual = abas.findIndex((a) => a.chave === aba);
     let prox = atual;
-    if (e.key === "ArrowRight") prox = (atual + 1) % ABAS.length;
-    else if (e.key === "ArrowLeft") prox = (atual - 1 + ABAS.length) % ABAS.length;
+    if (e.key === "ArrowRight") prox = (atual + 1) % abas.length;
+    else if (e.key === "ArrowLeft") prox = (atual - 1 + abas.length) % abas.length;
     else if (e.key === "Home") prox = 0;
-    else if (e.key === "End") prox = ABAS.length - 1;
+    else if (e.key === "End") prox = abas.length - 1;
     else return;
     e.preventDefault();
-    setAba(ABAS[prox].chave);
+    setEscolhida(abas[prox].chave);
     refs.current[prox]?.focus();
   }
 
@@ -63,11 +67,11 @@ export function SeletorCategorias({ generos, idades }: { generos: ItemGenero[]; 
     <div className="mt-8">
       <div
         role="tablist"
-        aria-label="Escolher categorias por"
+        aria-label="Escolher categorias"
         onKeyDown={teclado}
         className="flex w-full rounded-pilula border border-borda bg-superficie p-1 sm:inline-flex sm:w-auto"
       >
-        {ABAS.map((a, i) => {
+        {abas.map((a, i) => {
           const ativa = a.chave === aba;
           return (
             <button
@@ -81,8 +85,8 @@ export function SeletorCategorias({ generos, idades }: { generos: ItemGenero[]; 
               aria-selected={ativa}
               aria-controls={`${base}-painel-${a.chave}`}
               tabIndex={ativa ? 0 : -1}
-              onClick={() => setAba(a.chave)}
-              className={`relative h-[52px] flex-1 rounded-pilula px-3 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ease-marca sm:h-12 sm:flex-none sm:px-7 sm:text-base ${
+              onClick={() => setEscolhida(a.chave)}
+              className={`relative h-[52px] flex-1 rounded-pilula px-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ease-marca sm:h-12 sm:flex-none sm:px-7 sm:text-base ${
                 ativa ? "text-superficie" : "text-texto-2 hover:text-texto"
               }`}
             >
@@ -112,26 +116,29 @@ export function SeletorCategorias({ generos, idades }: { generos: ItemGenero[]; 
           exit="saida"
           className="mt-6 md:mt-8"
         >
-          {aba === "genero" ? <PainelGeneros generos={generos} /> : <PainelIdades idades={idades} />}
+          <PainelCartoes aba={aba} cartoes={cartoes[aba]} />
         </motion.div>
       </AnimatePresence>
     </div>
   );
 }
 
-/* ---------- Tipo de história ---------- */
+/* ---------- Cartões: gêneros dos livros e séries das HQs ---------- */
 
-const GRADE_GENEROS = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-6";
+const GRADE_CARTOES = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-6";
 
-function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
+function PainelCartoes({ aba, cartoes }: { aba: Aba; cartoes: ItemCartao[] }) {
   const [todos, setTodos] = useState(false);
   const reduzir = useReducedMotion();
   const idResto = useId();
   const listaResto = useRef<HTMLUListElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  // Ao abrir "Ver todos", o foco vai para o primeiro gênero novo (que vem antes do
+  // Ao abrir "Ver todos", o foco vai para o primeiro cartão novo (que vem antes do
   // botão no DOM e na tela), e ele é trazido para a área visível.
   const focarNovo = useRef(false);
+  // Ao recolher, o botão sobe junto com o fim da lista: a tela vai atrás dele.
+  const botao = useRef<HTMLButtonElement>(null);
+  const recolheu = useRef(false);
 
   useEffect(
     () =>
@@ -141,14 +148,14 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
     [],
   );
 
-  /** Depois que a lista terminou de abrir, mostra o primeiro gênero novo na tela. */
-  const mostrarNovo = () => {
-    const alvo = listaResto.current?.querySelector<HTMLElement>("li");
+  /** Traz para a tela, se estiver fora dela: no alto, logo abaixo do cabeçalho, ou no meio. */
+  const mostrar = (alvo: HTMLElement | null | undefined, onde: "alto" | "meio") => {
     if (!alvo) return;
     const caixa = alvo.getBoundingClientRect();
     const topoLivre = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--altura-cabecalho")) || 72;
     if (caixa.top >= topoLivre && caixa.bottom <= window.innerHeight) return;
-    const destino = window.scrollY + caixa.top - topoLivre - 16;
+    const folga = onde === "alto" ? topoLivre + 16 : (window.innerHeight - caixa.height) / 2;
+    const destino = window.scrollY + caixa.top - folga;
     if (lenisRef.current) {
       lenisRef.current.scrollTo(destino, { immediate: !!reduzir });
     } else {
@@ -159,8 +166,19 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
     }
   };
 
+  /** Depois que a lista terminou de abrir ou de recolher: o primeiro cartão novo, ou o botão. */
+  const mostrarNovo = () => mostrar(listaResto.current?.querySelector<HTMLElement>("li"), "alto");
+  const mostrarBotao = () => {
+    if (!recolheu.current) return;
+    recolheu.current = false;
+    mostrar(botao.current, "meio");
+  };
+
   useEffect(() => {
-    if (!todos) return;
+    if (!todos) {
+      if (reduzir) mostrarBotao();
+      return;
+    }
     if (focarNovo.current) {
       focarNovo.current = false;
       const lista = listaResto.current;
@@ -170,15 +188,16 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
     if (reduzir) mostrarNovo();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todos, reduzir]);
-  const primeiros = generos.slice(0, VISIVEIS);
-  const resto = generos.slice(VISIVEIS);
+  const primeiros = cartoes.slice(0, VISIVEIS);
+  const resto = cartoes.slice(VISIVEIS);
+  const textos = TEXTOS[aba];
 
   return (
     <>
-      <ul className={GRADE_GENEROS}>
-        {primeiros.map((g) => (
-          <motion.li key={g.slug} variants={item}>
-            <CartaoGenero genero={g} />
+      <ul className={GRADE_CARTOES}>
+        {primeiros.map((c) => (
+          <motion.li key={c.href} variants={item}>
+            <Cartao cartao={c} />
           </motion.li>
         ))}
       </ul>
@@ -190,9 +209,9 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
           inert={!todos || undefined}
           aria-hidden={!todos || undefined}
           onTransitionEnd={(e) => {
-            if (e.target === e.currentTarget && e.propertyName === "grid-template-rows" && todos) {
-              mostrarNovo();
-            }
+            if (e.target !== e.currentTarget || e.propertyName !== "grid-template-rows") return;
+            if (todos) mostrarNovo();
+            else mostrarBotao();
           }}
           className="cat-expansivel"
         >
@@ -200,15 +219,15 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
             <motion.ul
               ref={listaResto}
               tabIndex={-1}
-              aria-label="Mais gêneros"
-              className={`${GRADE_GENEROS} pt-3 pb-1 outline-none md:pt-4 lg:pt-6`}
+              aria-label={textos.resto}
+              className={`${GRADE_CARTOES} pt-3 pb-1 outline-none md:pt-4 lg:pt-6`}
               initial={false}
               animate={todos ? "visivel" : "oculto"}
               variants={{ oculto: {}, visivel: { transition: { staggerChildren: 0.03 } } }}
             >
-              {resto.map((g) => (
-                <motion.li key={g.slug} variants={item}>
-                  <CartaoGenero genero={g} />
+              {resto.map((c) => (
+                <motion.li key={c.href} variants={item}>
+                  <Cartao cartao={c} />
                 </motion.li>
               ))}
             </motion.ul>
@@ -219,16 +238,18 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
       {resto.length > 0 && (
         <div className="mt-6 flex justify-center">
           <button
+            ref={botao}
             type="button"
             aria-expanded={todos}
             aria-controls={idResto}
             onClick={() => {
               focarNovo.current = !todos;
+              recolheu.current = todos;
               setTodos(!todos);
             }}
-            className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m border border-borda-campo bg-superficie px-5 font-semibold text-verde-acao tabular-nums hover:border-verde-acao sm:w-auto"
+            className="pressionavel inline-flex h-12 w-full items-center justify-center gap-2 rounded-m border border-borda-campo bg-superficie px-5 font-semibold text-verde-acao hover:border-verde-acao sm:w-auto"
           >
-            {todos ? "Mostrar menos gêneros" : `Ver todos os ${generos.length} gêneros`}
+            {todos ? textos.verMenos : textos.verTodos}
             <svg
               viewBox="0 0 24 24"
               width={20}
@@ -250,84 +271,22 @@ function PainelGeneros({ generos }: { generos: ItemGenero[] }) {
   );
 }
 
-function CartaoGenero({ genero: g }: { genero: ItemGenero }) {
-  const conteudo = (
-    <>
-      <PilhaCapas capas={g.capas} tamanhos="(min-width: 1024px) 110px, (min-width: 768px) 100px, 70px" />
-      <span className="mt-3 block text-lg leading-6 font-medium text-texto lg:mt-4 lg:text-xl lg:leading-7">{g.nome}</span>
-      <span className="mt-1 hidden text-sm text-texto-2 md:block">{g.texto}</span>
-      {g.total > 0 ? (
-        <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-semibold text-verde-acao tabular-nums md:pt-3">
-          <span className="hidden md:inline">Ver&nbsp;</span>
-          {livrosTexto(g.total)}
-          <IconeSeta width={16} height={16} className="cat-seta" />
-        </span>
-      ) : (
-        <span className="mt-auto pt-2 text-sm font-semibold text-texto-3 md:pt-3">Em breve</span>
-      )}
-    </>
-  );
-
-  const caixa = "flex h-full flex-col rounded-g border border-borda bg-superficie p-3 md:p-4 lg:p-5";
-
-  if (g.total === 0) return <div className={caixa}>{conteudo}</div>;
-  return (
-    <Link href={linkAcervo({ genero: g.slug })} className={`elevavel cat-cartao ${caixa}`}>
-      {conteudo}
-    </Link>
-  );
-}
-
-/* ---------- Idade do leitor ---------- */
-
-function PainelIdades({ idades }: { idades: ItemIdade[] }) {
-  return (
-    <ul className="overflow-hidden rounded-g border border-borda bg-superficie lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent">
-      {idades.map((faixa, i) => (
-        <motion.li key={faixa.slug} variants={item} className="border-borda not-last:border-b lg:border-0">
-          <CartaoIdade faixa={faixa} fase={i as 0 | 1 | 2 | 3} />
-        </motion.li>
-      ))}
-    </ul>
-  );
-}
-
-function CartaoIdade({ faixa, fase }: { faixa: ItemIdade; fase: 0 | 1 | 2 | 3 }) {
-  const conteudo = (
-    <>
-      {/* Celular: o broto à esquerda, crescendo degrau a degrau. Computador: no alto do cartão, numa régua. */}
-      <span className="flex w-11 flex-none items-end justify-center lg:h-40 lg:w-full lg:rounded-m lg:bg-superficie-2 lg:pb-3">
-        <Broto fase={fase} className="h-16 w-auto lg:h-32" />
-      </span>
-
-      <span className="flex min-w-0 flex-1 flex-col lg:mt-4">
-        <span className="text-xl leading-7 font-medium">{faixa.nome}</span>
-        <span className="text-sm text-texto-3 tabular-nums lg:mt-0.5">{faixa.faixa}</span>
-        <span className="mt-1 hidden text-sm text-texto-2 lg:block">{faixa.texto}</span>
-      </span>
-
-      {faixa.total > 0 ? (
-        <span className="flex flex-none items-center gap-1 text-sm font-semibold text-verde-acao tabular-nums lg:mt-auto lg:pt-3">
-          <span className="hidden lg:inline">Ver&nbsp;</span>
-          {livrosTexto(faixa.total)}
-          <IconeSeta width={16} height={16} className="cat-seta" />
-        </span>
-      ) : (
-        <span className="flex-none text-sm font-semibold text-texto-3 lg:mt-auto lg:pt-3">Em breve</span>
-      )}
-    </>
-  );
-
-  const caixa =
-    "flex min-h-[88px] items-center gap-4 px-4 py-3 lg:h-full lg:flex-col lg:items-start lg:gap-0 lg:rounded-g lg:border lg:border-borda lg:bg-superficie lg:p-5";
-
-  if (faixa.total === 0) return <div className={caixa}>{conteudo}</div>;
+function Cartao({ cartao: c }: { cartao: ItemCartao }) {
   return (
     <Link
-      href={linkAcervo({ idade: faixa.slug })}
-      className={`cat-cartao ${caixa} focus-visible:-outline-offset-2 lg:focus-visible:outline-offset-2 transition-colors duration-150 ease-marca hover:bg-superficie-2 lg:hover:bg-superficie lg:elevavel`}
+      href={c.href}
+      className="elevavel cat-cartao flex h-full flex-col rounded-g border border-borda bg-superficie p-3 md:p-4 lg:p-5"
     >
-      {conteudo}
+      <PilhaCapas capas={c.capas} tamanhos="(min-width: 1024px) 110px, (min-width: 768px) 100px, 70px" />
+      <span className="mt-3 block text-lg leading-6 font-medium wrap-break-word text-texto lg:mt-4 lg:text-xl lg:leading-7">
+        {c.nome}
+      </span>
+      {c.texto && <span className="mt-1 hidden text-sm text-texto-2 md:block">{c.texto}</span>}
+      <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-semibold text-verde-acao tabular-nums md:pt-3">
+        <span className="hidden md:inline">Ver&nbsp;</span>
+        {contarItens(c.total, c.tipo)}
+        <IconeSeta width={16} height={16} className="cat-seta" />
+      </span>
     </Link>
   );
 }

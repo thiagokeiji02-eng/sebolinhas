@@ -121,14 +121,17 @@ ela. Se a de 20/12 ou a de 21/12 for rodada de novo, rode esta logo em seguida.
 - **Edição por duas pessoas:** acervo e conteúdo gravam só o que mudou, comparando `atualizado_em`. Se os dois
   mudaram o mesmo campo, a tela mostra as duas versões.
 - **Livro sem autor** grava "A definir" (`src/lib/autor.ts`); "A confirmar", de antes, aparece igual. Nenhum dos
-  dois entra na busca por autor, na capa ou nos e-mails.
+  dois entra na busca por autor, na capa ou nos e-mails. Na loja, HQ sem autor não mostra essa linha
+  (`autorNaVitrine()`).
+- **Livros e HQs:** não há coluna nova. É HQ quem tem gênero `hq` (`tipoDe()` em `src/data/categorias.ts`); no endereço,
+  `?tipo=livros` ou `?tipo=hq`, e o antigo `?genero=hq` continua valendo. Gênero sem livro não aparece na loja.
+- **Acervo:** 50 por vez (`LIVROS_POR_PAGINA`), e os seguintes só com o clique em "Carregar mais".
 
 ## Modelo de dados
 | Tipo | Arquivo | Campos principais |
 |---|---|---|
 | `Livro` (loja) | `src/data/livros.ts` | id, titulo, autor, editora, **ano (`null` = não conferido; a loja esconde)**, estado, conservacao, genero, idade, chegouEm, **preco (0 = "A combinar", via `formatarPrecoLivro`)**, **reservado**, capa + **capaReal**, **fotos** (`FotoLivro`: src, largura, altura, legenda; vazio = sem foto do exemplar), novidade (até 15 dias), saga |
-| `Genero`, `Idade` | `src/data/categorias.ts` | gêneros e faixas de idade; `linkAcervo()` monta os links filtrados |
-| `Procurado` | `src/data/procurados.ts` | atalhos de "Procurados agora"; os que não trazem livro somem sozinhos |
+| `Genero`, `Idade` | `src/data/categorias.ts` | livros ou HQs, gêneros e faixas de idade; `linkAcervo()` monta os links filtrados e `contarItens()`, as contagens |
 | `Livro`, `Pedido` (gestão) | `src/data/dashboard.ts` | acervo do painel (ano também pode ser `null`) e pedidos de exemplo |
 | `Postagem`, `Etapa`, `Bloco` | `src/data/conteudo.ts` | postagens das redes, etapas, blocos do editor, checklist, prazos |
 | `Conversa`, `Mensagem` | `src/lib/sac/tipos.ts` | conversas do chat da loja |

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { formatarPrecoLivro, slugSaga, type Livro } from "@/data/livros";
+import { autorNaVitrine } from "@/lib/autor";
 import { linkLivro } from "@/lib/linkLivro";
 import { Capa } from "../Capa";
 import { SeloEstado, SeloReservado } from "../SeloEstado";
@@ -42,6 +43,7 @@ export function GradeLivros({ livros, sagasValidas }: Props) {
 }
 
 function LivroNaGrade({ livro, indice, sagasValidas }: { livro: Livro; indice: number; sagasValidas?: Set<string> }) {
+  const autor = autorNaVitrine(livro);
   const mostrarSaga = Boolean(livro.saga && sagasValidas?.has(slugSaga(livro.saga)));
   return (
     <Link
@@ -65,7 +67,7 @@ function LivroNaGrade({ livro, indice, sagasValidas }: { livro: Livro; indice: n
       </span>
       <span className="mt-3 flex w-full flex-1 flex-col">
         <span className="line-clamp-2 text-[15px] leading-5 font-medium text-texto">{livro.titulo}</span>
-        <span className="mt-1 truncate text-sm text-texto-2">{livro.autor}</span>
+        {autor && <span className="mt-1 truncate text-sm text-texto-2">{autor}</span>}
         {mostrarSaga && (
           <span className="mt-1 truncate text-xs font-medium text-verde-acao">{livro.saga}</span>
         )}

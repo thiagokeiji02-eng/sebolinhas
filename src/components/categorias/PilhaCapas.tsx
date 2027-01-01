@@ -3,8 +3,8 @@ import { imagemPronta } from "@/lib/fotos";
 import "./categorias.css";
 
 /**
- * Pilha de 3 capas em leque leve. Faltando capas, o lugar fica com um livro liso
- * em verde-suave, para a pilha nunca parecer quebrada. O leque abre no hover do
+ * Pilha de 3 capas em leque leve. Com menos de 3 itens no gênero ou na série, o lugar que
+ * sobra fica com um livro liso em verde-suave, para a pilha nunca parecer quebrada. O leque abre no hover do
  * elemento pai que tiver a classe `cat-cartao` (categorias.css).
  */
 export function PilhaCapas({ capas, tamanhos }: { capas: string[]; tamanhos: string }) {

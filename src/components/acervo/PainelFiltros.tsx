@@ -1,11 +1,20 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
-import { GENEROS, IDADES } from "@/data/categorias";
-import { CONSERVACOES, type InfoSaga } from "@/data/livros";
-import { alternar, FAIXAS_PRECO, ORDENS, type Contagens, type Filtros } from "@/lib/filtrosAcervo";
+import { useId, useMemo, type ReactNode } from "react";
+import { GENEROS, IDADES, TIPOS } from "@/data/categorias";
+import { CONSERVACOES, type InfoSaga, type Livro } from "@/data/livros";
+import {
+  alternar,
+  FAIXAS_PRECO,
+  generosComLivro,
+  trocarTipo,
+  type Contagens,
+  type Filtros,
+} from "@/lib/filtrosAcervo";
 
 type Props = {
+  /** O acervo inteiro: gênero sem nenhum livro nem aparece. */
+  livros: Livro[];
   filtros: Filtros;
   contagens: Contagens;
   /** Sagas e coleções com 2+ volumes disponíveis no acervo. */
@@ -15,8 +24,6 @@ type Props = {
    * rápidos em sequência partem sempre do estado mais novo, nunca de um render velho.
    */
   onMudar: (mudar: (filtros: Filtros) => Filtros) => void;
-  /** Mostra "Ordenar" como mais um grupo (na folha do celular). */
-  comOrdem?: boolean;
 };
 
 /**
@@ -24,57 +31,78 @@ type Props = {
  * Caixas e botões de opção nativos (teclado e leitor de tela de graça), na cor da marca,
  * com a linha inteira clicável (44 px) e a contagem de livros de cada opção.
  */
-export function PainelFiltros({ filtros, contagens, sagas = [], onMudar, comOrdem = false }: Props) {
+export function PainelFiltros({ livros, filtros, contagens, sagas = [], onMudar }: Props) {
   // Nomes únicos: a coluna e a folha podem estar no documento ao mesmo tempo.
   const uid = useId();
+  const comLivro = useMemo(() => new Set(generosComLivro(livros).map((g) => g.slug)), [livros]);
+  // O gênero que veio marcado num link antigo continua à vista, para dar para desmarcar.
+  const generos = GENEROS.filter((g) => comLivro.has(g.slug) || filtros.genero.includes(g.slug));
+  const temHq = livros.some((l) => l.genero === "hq");
+  const sagasDoTipo = filtros.tipo ? sagas.filter((s) => s.tipo === filtros.tipo) : sagas;
+  // Só HQs na lista, mesmo sem escolher "HQs" (saga ou busca): gênero de livro não teria o que mostrar.
+  const soHqs =
+    filtros.tipo === "hq" ||
+    (filtros.genero.length === 0 && (contagens.tipo.get("livros") ?? 0) === 0 && (contagens.tipo.get("hq") ?? 0) > 0);
+  const totalDosTipos = TIPOS.reduce((soma, t) => soma + (contagens.tipo.get(t.slug) ?? 0), 0);
   return (
     <div className="flex flex-col gap-7">
-      {comOrdem && (
-        <Grupo titulo="Ordenar">
-          {ORDENS.map((o) => (
+      {temHq && comLivro.size > 0 && (
+        <Grupo titulo="Livros ou HQs">
+          <Opcao
+            tipo="radio"
+            nome={`${uid}-tipo`}
+            rotulo="Todos"
+            quantidade={totalDosTipos}
+            marcado={filtros.tipo === null}
+            onMudar={() => onMudar((f) => trocarTipo(f, null, sagas))}
+          />
+          {TIPOS.map((t) => (
             <Opcao
-              key={o.slug}
+              key={t.slug}
               tipo="radio"
-              nome={`${uid}-ordem`}
-              rotulo={o.nome}
-              marcado={filtros.ordem === o.slug}
-              onMudar={() => onMudar((f) => ({ ...f, ordem: o.slug }))}
+              nome={`${uid}-tipo`}
+              rotulo={t.nome}
+              quantidade={contagens.tipo.get(t.slug) ?? 0}
+              marcado={filtros.tipo === t.slug}
+              onMudar={() => onMudar((f) => trocarTipo(f, t.slug, sagas))}
             />
           ))}
         </Grupo>
       )}
 
-      <Grupo titulo="Gênero">
-        {GENEROS.map((g) => (
-          <Opcao
-            key={g.slug}
-            tipo="checkbox"
-            rotulo={g.nome}
-            quantidade={contagens.genero.get(g.slug) ?? 0}
-            marcado={filtros.genero.includes(g.slug)}
-            onMudar={() => onMudar((f) => ({ ...f, genero: alternar(f.genero, g.slug) }))}
-          />
-        ))}
-      </Grupo>
+      {!soHqs && generos.length > 0 && (
+        <Grupo titulo="Gênero dos livros">
+          {generos.map((g) => (
+            <Opcao
+              key={g.slug}
+              tipo="checkbox"
+              rotulo={g.nome}
+              quantidade={contagens.genero.get(g.slug) ?? 0}
+              marcado={filtros.genero.includes(g.slug)}
+              onMudar={() => onMudar((f) => ({ ...f, genero: alternar(f.genero, g.slug) }))}
+            />
+          ))}
+        </Grupo>
+      )}
 
-      {sagas.length > 0 && (
+      {sagasDoTipo.length > 0 && (
         <Grupo titulo="Sagas e coleções">
           <Opcao
             tipo="radio"
             nome={`${uid}-saga`}
-            rotulo="Qualquer livro"
+            rotulo={filtros.tipo === "hq" ? "Qualquer HQ" : "Qualquer livro"}
             marcado={filtros.saga === null}
             onMudar={() => onMudar((f) => ({ ...f, saga: null }))}
           />
           <Opcao
             tipo="radio"
             nome={`${uid}-saga`}
-            rotulo="Só livros de sagas e coleções"
+            rotulo="Só sagas e coleções"
             quantidade={contagens.saga.get("todas") ?? 0}
             marcado={filtros.saga === "todas"}
             onMudar={() => onMudar((f) => ({ ...f, saga: "todas" }))}
           />
-          {sagas.map((s) => (
+          {sagasDoTipo.map((s) => (
             <Opcao
               key={s.slug}
               tipo="radio"
@@ -194,7 +222,7 @@ function Opcao({
       {quantidade !== undefined && (
         <span className="shrink-0 text-sm text-texto-3 tabular-nums">
           <span aria-hidden>({quantidade})</span>
-          <span className="sr-only">{quantidade === 0 ? "nenhum livro" : quantidade === 1 ? "1 livro" : `${quantidade} livros`}</span>
+          <span className="sr-only">{quantidade === 0 ? "nenhum" : quantidade === 1 ? "1 item" : `${quantidade} itens`}</span>
         </span>
       )}
     </label>

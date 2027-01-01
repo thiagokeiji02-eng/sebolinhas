@@ -4,7 +4,7 @@
 
 import { GENEROS, IDADES, linkAcervo, type Idade } from "@/data/categorias";
 import type { Livro } from "@/data/livros";
-import { autorConhecido } from "@/lib/autor";
+import { autorConhecido, autorNaVitrine } from "@/lib/autor";
 import { livroCombina, normalizar as normalizarBusca, quisDizer, semAspas } from "@/lib/busca";
 import { escreverFiltros, FILTROS_VAZIOS } from "@/lib/filtrosAcervo";
 import { linkLivro } from "@/lib/linkLivro";
@@ -224,7 +224,7 @@ export function buscarLivros(texto: string, insistir: boolean): AchadosLivro | n
     livros: emOrdem(achados, nome).slice(0, 3).map((l) => ({
       id: l.id,
       titulo: l.titulo,
-      autor: l.autor,
+      autor: autorNaVitrine(l) ?? "",
       preco: l.preco,
       reservado: l.reservado,
       href: linkLivro(l),

@@ -1,9 +1,10 @@
-import { GENEROS, IDADES, type Genero, type Idade } from "@/data/categorias";
+import { GENEROS, IDADES, tipoDe, TIPOS, type Genero, type Idade, type Tipo } from "@/data/categorias";
 import { CONSERVACOES, porChegada, sagasDisponiveis, slugSaga, type Conservacao, type InfoSaga, type Livro } from "@/data/livros";
 import { buscaExata, livroCombina, semAspas } from "./busca";
 
 /*
  * Filtros do acervo completo, guardados no endereço da página:
+ *   /acervo?tipo=hq
  *   /acervo?q=machado&genero=romance,poesia&idade=juvenil&estado=otimo,bom&preco=ate-20&ordem=menor-preco
  * Vários valores no mesmo filtro vão separados por vírgula (também aceita o parâmetro
  * repetido, como linkAcervo() de categorias.ts monta para um valor só).
@@ -11,7 +12,15 @@ import { buscaExata, livroCombina, semAspas } from "./busca";
  */
 
 export type FaixaPreco = "ate-20" | "20-40" | "40-60" | "acima-60";
-export type Ordem = "com-foto" | "recentes" | "menor-preco" | "maior-preco" | "titulo";
+export type Ordem =
+  | "com-foto"
+  | "titulo"
+  | "titulo-za"
+  | "menor-preco"
+  | "maior-preco"
+  | "recentes"
+  | "antigos"
+  | "melhor-estado";
 
 /** Livro ainda sem preço (0, "A combinar") não entra em nenhuma faixa. */
 export const FAIXAS_PRECO: { slug: FaixaPreco; nome: string; cabe: (preco: number) => boolean }[] = [
@@ -26,14 +35,21 @@ export const ORDEM_PADRAO: Ordem = "com-foto";
 
 export const ORDENS: { slug: Ordem; nome: string }[] = [
   { slug: "com-foto", nome: "Com foto primeiro" },
-  { slug: "recentes", nome: "Chegaram por último" },
-  { slug: "menor-preco", nome: "Menor preço" },
-  { slug: "maior-preco", nome: "Maior preço" },
-  { slug: "titulo", nome: "Título A–Z" },
+  { slug: "titulo", nome: "Título de A a Z" },
+  { slug: "titulo-za", nome: "Título de Z a A" },
+  { slug: "menor-preco", nome: "Mais barato primeiro" },
+  { slug: "maior-preco", nome: "Mais caro primeiro" },
+  // Data em que entrou no site. O ano da edição não serve: quase nenhum exemplar tem.
+  { slug: "recentes", nome: "Mais recentes no site" },
+  { slug: "antigos", nome: "Mais antigos no site" },
+  { slug: "melhor-estado", nome: "Melhor estado primeiro" },
 ];
 
 export type Filtros = {
   q: string;
+  /** Só livros, só HQs ou, com null, tudo. */
+  tipo: Tipo | null;
+  /** Gêneros dos livros. HQ não entra aqui: é um tipo. */
   genero: Genero[];
   idade: Idade[];
   estado: Conservacao[];
@@ -44,6 +60,7 @@ export type Filtros = {
 
 export const FILTROS_VAZIOS: Filtros = {
   q: "",
+  tipo: null,
   genero: [],
   idade: [],
   estado: [],
@@ -67,9 +84,14 @@ export function lerFiltros(params: Leitor): Filtros {
   const preco = params.get("preco");
   const ordem = params.get("ordem");
   const sagaRaw = params.get("saga")?.trim() ?? "";
+  const generos = lista(params, "genero", GENEROS.map((g) => g.slug));
+  const genero = generos.filter((g) => g !== "hq");
+  // Link antigo "?genero=hq": hoje é o tipo HQs.
+  const tipo = generos.length > 0 && genero.length === 0 ? "hq" : TIPOS.find((t) => t.slug === params.get("tipo"))?.slug ?? null;
   return {
     q: (params.get("q") ?? "").slice(0, 120),
-    genero: lista(params, "genero", GENEROS.map((g) => g.slug)),
+    tipo,
+    genero: tipo === "hq" ? [] : genero,
     idade: lista(params, "idade", IDADES.map((i) => i.slug)),
     estado: lista(params, "estado", CONSERVACOES.map((c) => c.slug)),
     preco: FAIXAS_PRECO.find((f) => f.slug === preco)?.slug ?? null,
@@ -85,7 +107,7 @@ export function lerFiltros(params: Leitor): Filtros {
 export function canonizar(f: Filtros): Filtros {
   return {
     ...f,
-    genero: GENEROS.map((g) => g.slug).filter((v) => f.genero.includes(v)),
+    genero: f.tipo === "hq" ? [] : GENEROS.map((g) => g.slug).filter((v) => f.genero.includes(v)),
     idade: IDADES.map((i) => i.slug).filter((v) => f.idade.includes(v)),
     estado: CONSERVACOES.map((c) => c.slug).filter((v) => f.estado.includes(v)),
   };
@@ -96,6 +118,7 @@ export function escreverFiltros(filtros: Filtros) {
   const f = canonizar(filtros);
   const p = new URLSearchParams();
   if (f.q.trim()) p.set("q", f.q.trim());
+  if (f.tipo) p.set("tipo", f.tipo);
   if (f.genero.length) p.set("genero", f.genero.join(","));
   if (f.idade.length) p.set("idade", f.idade.join(","));
   if (f.estado.length) p.set("estado", f.estado.join(","));
@@ -108,7 +131,7 @@ export function escreverFiltros(filtros: Filtros) {
 }
 
 /** Parâmetros da URL que são filtros; os outros (como utm_source) ficam intactos. */
-const CHAVES_FILTRO = ["q", "genero", "idade", "estado", "preco", "saga", "ordem"];
+const CHAVES_FILTRO = ["q", "tipo", "genero", "idade", "estado", "preco", "saga", "ordem"];
 
 /**
  * Troca só os filtros numa busca de URL, preservando o resto:
@@ -124,10 +147,10 @@ export function trocarFiltros(busca: string, f: Filtros) {
 }
 
 export function temFiltro(f: Filtros) {
-  return Boolean(f.q.trim() || f.genero.length || f.idade.length || f.estado.length || f.preco || f.saga);
+  return Boolean(f.q.trim() || f.tipo || f.genero.length || f.idade.length || f.estado.length || f.preco || f.saga);
 }
 
-type Faceta = "genero" | "idade" | "estado" | "preco" | "saga";
+type Faceta = "tipo" | "genero" | "idade" | "estado" | "preco" | "saga";
 
 /** Aplica todos os filtros, menos `ignorar` (usado para contar as opções de uma faceta). */
 export function filtrar(livros: Livro[], f: Filtros, ignorar?: Faceta) {
@@ -144,7 +167,9 @@ export function filtrar(livros: Livro[], f: Filtros, ignorar?: Faceta) {
         ? Boolean(slugLivro && sagasValidas.has(slugLivro))
         : slugLivro === f.saga && sagasValidas.has(f.saga));
     return (
-      (ignorar === "genero" || f.genero.length === 0 || f.genero.includes(l.genero)) &&
+      (ignorar === "tipo" || !f.tipo || tipoDe(l) === f.tipo) &&
+      // Trocar de tipo solta os gêneros: a conta de cada tipo também não os considera.
+      (ignorar === "tipo" || ignorar === "genero" || f.genero.length === 0 || f.genero.includes(l.genero)) &&
       (ignorar === "idade" || f.idade.length === 0 || f.idade.includes(l.idade)) &&
       (ignorar === "estado" || f.estado.length === 0 || f.estado.includes(l.conservacao)) &&
       (ignorar === "preco" || !faixa || faixa.cabe(l.preco)) &&
@@ -154,18 +179,33 @@ export function filtrar(livros: Livro[], f: Filtros, ignorar?: Faceta) {
   });
 }
 
+/** Com os números na ordem certa: "nº 2" antes de "nº 10". */
+const alfabeto = new Intl.Collator("pt-BR", { numeric: true });
+const porTitulo = (a: Livro, b: Livro) => alfabeto.compare(a.titulo, b.titulo);
+
+/** Do melhor para o pior. "Novo" conta como ótimo no filtro, mas aqui vem antes dele. */
+const notaDoEstado = (l: Livro) =>
+  /^novo/i.test(l.estado) ? -1 : CONSERVACOES.findIndex((c) => c.slug === l.conservacao);
+
+/** Nos empates (mesmo preço, mesmo dia, mesmo estado), vale o título de A a Z. */
 export function ordenar(livros: Livro[], ordem: Ordem) {
   const copia = [...livros];
   switch (ordem) {
     case "menor-preco":
       // Sem preço ("A combinar") vai para o fim: não é o mais barato.
-      return copia.sort((a, b) => (a.preco || Infinity) - (b.preco || Infinity) || porChegada(a, b));
+      return copia.sort((a, b) => (a.preco || Infinity) - (b.preco || Infinity) || porTitulo(a, b));
     case "maior-preco":
-      return copia.sort((a, b) => b.preco - a.preco || porChegada(a, b));
+      return copia.sort((a, b) => b.preco - a.preco || porTitulo(a, b));
     case "titulo":
-      return copia.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+      return copia.sort(porTitulo);
+    case "titulo-za":
+      return copia.sort((a, b) => porTitulo(b, a));
     case "recentes":
-      return copia.sort(porChegada);
+      return copia.sort((a, b) => porChegada(a, b) || porTitulo(a, b));
+    case "antigos":
+      return copia.sort((a, b) => porChegada(b, a) || porTitulo(a, b));
+    case "melhor-estado":
+      return copia.sort((a, b) => notaDoEstado(a) - notaDoEstado(b) || porTitulo(a, b));
     default:
       // Primeiro os que têm foto do exemplar; em cada grupo, os que chegaram por último.
       return copia.sort((a, b) => Number(b.capaReal) - Number(a.capaReal) || porChegada(a, b));
@@ -174,12 +214,14 @@ export function ordenar(livros: Livro[], ordem: Ordem) {
 
 /** Quantos livros cada opção teria, mantendo os outros filtros: "Romance (24)". */
 export function contagens(livros: Livro[], f: Filtros) {
+  const porTipo = new Map<string, number>();
   const porGenero = new Map<string, number>();
   const porIdade = new Map<string, number>();
   const porEstado = new Map<string, number>();
   const porPreco = new Map<string, number>();
   const porSaga = new Map<string, number>();
   const sagasValidas = new Set(sagasDisponiveis(livros).map((s) => s.slug));
+  for (const l of filtrar(livros, f, "tipo")) porTipo.set(tipoDe(l), (porTipo.get(tipoDe(l)) ?? 0) + 1);
   for (const l of filtrar(livros, f, "genero")) porGenero.set(l.genero, (porGenero.get(l.genero) ?? 0) + 1);
   for (const l of filtrar(livros, f, "idade")) porIdade.set(l.idade, (porIdade.get(l.idade) ?? 0) + 1);
   for (const l of filtrar(livros, f, "estado")) porEstado.set(l.conservacao, (porEstado.get(l.conservacao) ?? 0) + 1);
@@ -194,7 +236,7 @@ export function contagens(livros: Livro[], f: Filtros) {
     porSaga.set("todas", (porSaga.get("todas") ?? 0) + 1);
     porSaga.set(slug, (porSaga.get(slug) ?? 0) + 1);
   }
-  return { genero: porGenero, idade: porIdade, estado: porEstado, preco: porPreco, saga: porSaga };
+  return { tipo: porTipo, genero: porGenero, idade: porIdade, estado: porEstado, preco: porPreco, saga: porSaga };
 }
 
 export type Contagens = ReturnType<typeof contagens>;
@@ -209,6 +251,10 @@ export function chipsAtivos(
     // Sem aspas duplicadas quando a própria busca veio entre aspas ("dom casmurro").
     const termo = semAspas(f.q) || f.q.trim();
     chips.push({ chave: "q", rotulo: `“${termo}”`, remover: (x) => ({ ...x, q: "" }) });
+  }
+  if (f.tipo) {
+    const nome = TIPOS.find((t) => t.slug === f.tipo)?.nome ?? f.tipo;
+    chips.push({ chave: "tipo", rotulo: nome, remover: (x) => ({ ...x, tipo: null }) });
   }
   for (const g of f.genero) {
     const nome = GENEROS.find((x) => x.slug === g)?.nome ?? g;
@@ -238,6 +284,17 @@ export function chipsAtivos(
     chips.push({ chave: "saga", rotulo: nome, remover: (x) => ({ ...x, saga: null }) });
   }
   return chips;
+}
+
+/** Os gêneros que têm livro no acervo de agora, na ordem da tela. Sem HQ, que é um tipo. */
+export function generosComLivro(livros: Livro[]) {
+  return GENEROS.filter((g) => g.slug !== "hq" && livros.some((l) => l.genero === g.slug));
+}
+
+/** Troca entre livros e HQs: solta os gêneros e a saga que não é do tipo escolhido. */
+export function trocarTipo(f: Filtros, tipo: Tipo | null, sagas: InfoSaga[]): Filtros {
+  const outraSaga = tipo && f.saga && f.saga !== "todas" && sagas.find((s) => s.slug === f.saga)?.tipo !== tipo;
+  return { ...f, tipo, genero: [], saga: outraSaga ? null : f.saga };
 }
 
 /** Liga/desliga um valor numa lista de opções. */

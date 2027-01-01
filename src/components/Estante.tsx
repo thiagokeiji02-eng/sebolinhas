@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { formatarPrecoLivro, type Livro } from "@/data/livros";
+import { autorNaVitrine } from "@/lib/autor";
 import { linkLivro } from "@/lib/linkLivro";
 import { Capa } from "./Capa";
 import { SeloEstado, SeloNovidade, SeloReservado } from "./SeloEstado";
@@ -351,7 +352,7 @@ function LivroNaEstante({ livro, onDestaque, onFoco, onSaida, ...volume }: ItemP
     <LinkMovel
       href={linkLivro(livro)}
       data-livro={livro.id}
-      aria-label={`${livro.titulo}, ${livro.autor}, ${formatarPrecoLivro(livro.preco)}${livro.novidade ? ", chegou agora" : ""}${livro.reservado ? ", reservado" : ""}`}
+      aria-label={`${[livro.titulo, autorNaVitrine(livro)].filter(Boolean).join(", ")}, ${formatarPrecoLivro(livro.preco)}${livro.novidade ? ", chegou agora" : ""}${livro.reservado ? ", reservado" : ""}`}
       onMouseEnter={() => onDestaque(livro)}
       onFocus={() => {
         onDestaque(livro);
@@ -417,12 +418,7 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
         >
           <p className="text-[20px] leading-7 font-medium md:text-[22px] md:leading-7">{livro.titulo}</p>
           <p className="mt-1 text-sm text-texto-2">
-            {livro.autor}
-            {livro.ano && (
-              <>
-                , <span className="tabular-nums">{livro.ano}</span>
-              </>
-            )}
+            <span className="tabular-nums">{[autorNaVitrine(livro), livro.ano].filter(Boolean).join(", ")}</span>
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
             {/* Um dos dois, para tudo caber numa linha no celular: aqui a novidade já é o título da seção. */}
@@ -441,7 +437,7 @@ function Etiqueta({ destaque, total }: { destaque: Destaque; total: number }) {
         >
           <p className="text-[20px] leading-7 font-medium md:text-[22px] md:leading-7">O acervo completo</p>
           <p className="mt-1 text-sm text-texto-2 tabular-nums">
-            {total} livros, com filtros por gênero, idade do leitor, estado e preço.
+            {total} livros e HQs, com filtros por gênero, idade do leitor, estado e preço.
           </p>
         </motion.div>
       ) : (

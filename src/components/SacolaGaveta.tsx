@@ -17,6 +17,7 @@ import {
 } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Copy, Trash2, Undo2 } from "lucide-react";
+import { contarItens, tipoDaLista } from "@/data/categorias";
 import { separarEstado, type Livro } from "@/data/livros";
 import {
   esquecerPedidoAberto,
@@ -31,6 +32,7 @@ import {
   type PedidoAberto,
 } from "@/lib/sacola";
 import { formatarPreco, formatarPrecoLivro } from "@/data/livros";
+import { autorNaVitrine } from "@/lib/autor";
 import { capaRecortada, imagemPronta } from "@/lib/fotos";
 import { linkLivro } from "@/lib/linkLivro";
 import { useModal } from "@/lib/useModal";
@@ -370,6 +372,8 @@ function SacolaGaveta({
     () => ids.map((id) => porId.get(id)).filter((l): l is Livro => Boolean(l)),
     [ids, porId],
   );
+  /** "39 HQs", "2 livros" ou "3 livros e HQs". Enquanto o catálogo não chega, "livros". */
+  const tipoDaSacola = itens.length > 0 ? tipoDaLista(itens) : "livros";
   const carregandoCatalogo = ids.length > 0 && catalogo.length === 0 && !acervoVazio;
   // Sem livro à venda, os da sacola também não estão. A sacola não se apaga sozinha: a pessoa decide.
   const foraDeVenda = ids.length > 0 && acervoVazio;
@@ -527,7 +531,7 @@ function SacolaGaveta({
             </h2>
             {!emPagamento && (
               <span className="text-sm font-medium text-texto-3 tabular-nums">
-                {ids.length === 0 ? "vazia" : ids.length === 1 ? "1 livro" : `${ids.length} livros`}
+                {ids.length === 0 ? "vazia" : contarItens(ids.length, tipoDaSacola)}
               </span>
             )}
           </div>
@@ -600,7 +604,10 @@ function SacolaGaveta({
                     </>
                   ) : (
                     <>
-                      Removidos: <strong className="font-medium text-texto">{removidos.length} livros</strong>
+                      Removidos: {" "}
+                      <strong className="font-medium text-texto">
+                        {contarItens(removidos.length, tipoDaLista(removidos.map((r) => r.livro)))}
+                      </strong>
                     </>
                   )}
                 </span>
@@ -720,7 +727,9 @@ function SacolaGaveta({
                       >
                         <span className="line-clamp-2">{livro.titulo}</span>
                       </Link>
-                      <p className="mt-0.5 truncate text-sm text-texto-2">{livro.autor}</p>
+                      {autorNaVitrine(livro) && (
+                        <p className="mt-0.5 truncate text-sm text-texto-2">{autorNaVitrine(livro)}</p>
+                      )}
                       <p className="mt-1 text-xs text-texto-3 tabular-nums">
                         {livro.id} · {categoria}
                       </p>
@@ -787,7 +796,7 @@ function SacolaGaveta({
                     </p>
                     {comPreco > 0 && semPreco > 0 && (
                       <p className="text-xs text-texto-3 tabular-nums">
-                        + {semPreco === 1 ? "1 livro a combinar" : `${semPreco} livros a combinar`}
+                        + {contarItens(semPreco, tipoDaSacola)} a combinar
                       </p>
                     )}
                   </div>

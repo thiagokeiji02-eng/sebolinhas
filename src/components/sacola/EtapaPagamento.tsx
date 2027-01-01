@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, LockKeyhole, MapPin } from "lucide-react";
+import { contarItens, tipoDaLista } from "@/data/categorias";
 import { formatarPreco, type Livro } from "@/data/livros";
 import { MINUTOS_RESERVA, PARCELAS_MAXIMAS, RETIRADA } from "@/data/loja";
 import { cpfValido, digitosCpf, mascaraCpf } from "@/lib/cpf";
@@ -667,7 +668,7 @@ export function EtapaPagamento({
             Voltar para a sacola
           </button>
           <p className="mt-1 text-sm leading-6 text-texto-2">
-            {itens.length === 1 ? "1 livro" : `${itens.length} livros`} · {formatarPreco(subtotal)}
+            {contarItens(itens.length, tipoDaLista(itens))} · {formatarPreco(subtotal)}
           </p>
         </div>
 

@@ -180,7 +180,8 @@ export function sugerir(lista: Livro[], termo: string): Sugestoes {
   }
 
   const categorias: CategoriaSugerida[] = [
-    ...GENEROS.filter((g) => nomeCombina(g.nome, t)).map((g) => ({ tipo: "genero", slug: g.slug, nome: g.nome }) as const),
+    // Só gêneros que têm livro agora: nenhuma sugestão leva a uma lista vazia.
+    ...GENEROS.filter((g) => nomeCombina(g.nome, t) && lista.some((l) => l.genero === g.slug)).map((g) => ({ tipo: "genero", slug: g.slug, nome: g.nome }) as const),
     ...IDADES.filter((i) => nomeCombina(`${i.nome} ${i.faixa}`, t)).map(
       (i) => ({ tipo: "idade", slug: i.slug, nome: `${i.nome} (${i.faixa})` }) as const,
     ),
@@ -236,7 +237,7 @@ export function quisDizer(lista: Livro[], termo: string): string | null {
     if (autor) nomes.add(autor);
     if (l.saga) nomes.add(l.saga);
   }
-  GENEROS.forEach((g) => nomes.add(g.nome));
+  GENEROS.forEach((g) => lista.some((l) => l.genero === g.slug) && nomes.add(g.nome));
   IDADES.forEach((i) => nomes.add(i.nome));
 
   let melhor: string | null = null;

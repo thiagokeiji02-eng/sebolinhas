@@ -5,13 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useId, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { tipoDaLista } from "@/data/categorias";
 import { formatarPrecoLivro, type Livro } from "@/data/livros";
+import { autorNaVitrine } from "@/lib/autor";
 import { sugerir, type CategoriaSugerida } from "@/lib/busca";
 import { capaRecortada, imagemPronta } from "@/lib/fotos";
 import { linkLivro } from "@/lib/linkLivro";
 import { IconeLupa } from "../Icones";
 import { SeloReservado } from "../SeloEstado";
 import { EASE_MARCA } from "../movimento";
+
+/** Nome do primeiro grupo das sugestões, conforme o que foi achado. */
+const ROTULO_ACHADOS = { livros: "Livros", hq: "HQs", ambos: "Livros e HQs" };
 
 type Opcao =
   | { tipo: "livro"; livro: Livro }
@@ -222,7 +227,7 @@ export function CampoBusca({
           >
             {sugestoes.livros.length > 0 &&
               grupo(
-                "Livros",
+                ROTULO_ACHADOS[tipoDaLista(sugestoes.livros) ?? "ambos"],
                 sugestoes.livros.map((livro) =>
                   item(
                     { tipo: "livro", livro },
@@ -238,8 +243,8 @@ export function CampoBusca({
                         />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium text-texto">{livro.titulo}</span>
-                        <span className="block truncate text-sm text-texto-2">{livro.autor}</span>
+                        <span className="line-clamp-2 leading-5 font-medium text-texto">{livro.titulo}</span>
+                        <span className="block truncate text-sm text-texto-2">{autorNaVitrine(livro) ?? livro.editora}</span>
                       </span>
                       <span className="flex shrink-0 flex-col items-end">
                         <span className="font-semibold tabular-nums">{formatarPrecoLivro(livro.preco)}</span>

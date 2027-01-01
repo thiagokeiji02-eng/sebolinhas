@@ -2,9 +2,10 @@ import Link from "next/link";
 import { Logo, Simbolo } from "./Logo";
 import { IconeInstagram, IconeSeta } from "./Icones";
 import { Revelar, RevelarGrupo, RevelarItem } from "./Revelar";
-import { SeletorCategorias } from "./categorias/SeletorCategorias";
-import { GENEROS, IDADES } from "@/data/categorias";
-import type { Livro } from "@/data/livros";
+import { SeletorCategorias, type ItemCartao } from "./categorias/SeletorCategorias";
+import { linkAcervo, tipoDaLista, tipoDe } from "@/data/categorias";
+import { sagasDisponiveis, slugSaga, type Livro } from "@/data/livros";
+import { generosComLivro } from "@/lib/filtrosAcervo";
 import { capaRecortada } from "@/lib/fotos";
 
 /* Seções fixas da página inicial — visual oficial Seboreando (docs/marca-seboreando/previas/site.png). */
@@ -59,18 +60,71 @@ export function Abertura() {
   );
 }
 
-/**
- * 4. Categorias: seletor [Tipo de história | Idade do leitor] com cartões que levam
- * ao acervo já filtrado. Contagens e capas saem do acervo carregado do banco; os gêneros
- * aparecem do que tem mais livros para o que tem menos (empate: ordem de GENEROS).
- */
-export function Categorias({ livros }: { livros: Livro[] }) {
-  const generos = GENEROS.map((g, ordem) => {
-    const doGenero = livros.filter((l) => l.genero === g.slug);
-    return { ...g, ordem, total: doGenero.length, capas: doGenero.slice(0, 3).map(capaRecortada) };
-  }).sort((a, b) => b.total - a.total || a.ordem - b.ordem);
+type TextosCartao = Pick<ItemCartao, "href" | "nome" | "texto">;
 
-  const idades = IDADES.map((i) => ({ ...i, total: livros.filter((l) => l.idade === i.slug).length }));
+/** Os que têm foto de verdade vêm antes; no resto, a ordem da lista. */
+const fotoPrimeiro = (itens: Livro[]) => [...itens].sort((a, b) => Number(b.capaReal) - Number(a.capaReal));
+const capasDaPilha = (itens: Livro[]) => fotoPrimeiro(itens).slice(0, 3).map(capaRecortada);
+
+/** Cartões de uma aba: a parte inteira primeiro e depois os grupos dela. Parte vazia não tem cartão nenhum. */
+function montarCartoes(inteira: TextosCartao, itens: Livro[], grupos: (TextosCartao & { itens: Livro[] })[]): ItemCartao[] {
+  if (itens.length === 0) return [];
+  // A pilha da parte inteira mostra um de cada grupo, e não três edições da mesma série.
+  const umDeCada = grupos.map((g) => fotoPrimeiro(g.itens)[0]);
+  return [
+    { ...inteira, total: itens.length, tipo: tipoDaLista(itens), capas: capasDaPilha([...new Set([...umDeCada, ...itens])]) },
+    ...grupos.map(({ itens: doGrupo, ...g }) => ({
+      ...g,
+      total: doGrupo.length,
+      tipo: tipoDaLista(doGrupo),
+      capas: capasDaPilha(doGrupo),
+    })),
+  ];
+}
+
+/**
+ * 4. Categorias: seletor [Todos | Livros | HQs] com cartões que levam ao acervo já
+ * filtrado. Contagens e capas saem do acervo carregado do banco. Os livros se dividem por
+ * gênero (só os que têm livro) e as HQs por série (2 edições ou mais); "Todos" junta os
+ * dois. Sempre do que tem mais para o que tem menos.
+ */
+export function Categorias({ livros: acervo }: { livros: Livro[] }) {
+  const livros = acervo.filter((l) => tipoDe(l) === "livros");
+  const hqs = acervo.filter((l) => tipoDe(l) === "hq");
+
+  // generosComLivro() vem na ordem de GENEROS, que o sort mantém nos empates.
+  const generos = generosComLivro(livros)
+    .map(({ slug, nome, texto }) => ({
+      href: linkAcervo({ genero: slug }),
+      nome,
+      texto,
+      itens: livros.filter((l) => l.genero === slug),
+    }))
+    .sort((a, b) => b.itens.length - a.itens.length);
+
+  const series = sagasDisponiveis(hqs).map(({ slug, nome }) => ({
+    href: `/acervo?saga=${slug}`,
+    nome,
+    itens: hqs.filter((l) => l.saga && slugSaga(l.saga) === slug),
+  }));
+
+  const cartoes = {
+    todos: montarCartoes(
+      { href: linkAcervo(), nome: "Todo o acervo", texto: "Livros e HQs, tudo junto." },
+      acervo,
+      [...generos, ...series].sort((a, b) => b.itens.length - a.itens.length),
+    ),
+    livros: montarCartoes(
+      { href: linkAcervo({ tipo: "livros" }), nome: "Todos os livros", texto: "A estante inteira, sem as HQs." },
+      livros,
+      generos,
+    ),
+    hq: montarCartoes(
+      { href: linkAcervo({ tipo: "hq" }), nome: "Todas as HQs", texto: "Revistas, minisséries e edições especiais." },
+      hqs,
+      series,
+    ),
+  };
 
   return (
     <section aria-labelledby="titulo-categorias" className={`${CONTEUDO} py-12 md:py-16`}>
@@ -80,7 +134,7 @@ export function Categorias({ livros }: { livros: Livro[] }) {
           escolha por onde começar.
         </h2>
       </Revelar>
-      <SeletorCategorias generos={generos} idades={idades} />
+      <SeletorCategorias cartoes={cartoes} />
     </section>
   );
 }

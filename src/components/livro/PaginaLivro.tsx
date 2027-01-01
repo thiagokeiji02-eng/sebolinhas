@@ -1,7 +1,8 @@
 "use client";
 
+import type Lenis from "lenis";
 import Link from "next/link";
-import { Fragment, useEffect, useMemo, useRef } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, type RefObject } from "react";
 import {
   formatarPrecoLivro,
   livrosDaSaga,
@@ -11,13 +12,14 @@ import {
   type Livro,
 } from "@/data/livros";
 import type { Sinopse } from "@/data/sinopses";
-import { autorConhecido } from "@/lib/autor";
+import { autorConhecido, autorNaVitrine } from "@/lib/autor";
 import { linkLivro } from "@/lib/linkLivro";
 import { useSacola } from "@/lib/sacola";
 import { BotaoSacola } from "../BotaoSacola";
 import { Capa } from "../Capa";
 import { GaleriaFotos } from "../GaleriaFotos";
 import { IconeCheck, IconeSacola } from "../Icones";
+import { ouvirLenis } from "../RolagemSuave";
 import { useSacolaUi } from "../SacolaGaveta";
 import { SeloEstado, SeloNovidade, SeloReservado } from "../SeloEstado";
 import { BotaoCompartilhar } from "./BotaoCompartilhar";
@@ -55,6 +57,12 @@ export function PaginaLivro({
 
   const volumes = useMemo(() => livrosDaSaga(livro, livros), [livro, livros]);
   const sugestoes = useMemo(() => parecidos(livro, livros), [livro, livros]);
+  // livrosDaSaga só devolve volumes quando há 2 ou mais; fora disso, a página não fala em saga.
+  const saga = livro.saga && volumes.length >= 2 ? livro.saga : null;
+
+  const secaoSaga = useRef<HTMLElement>(null);
+  const tituloSaga = useRef<HTMLHeadingElement>(null);
+  const irParaSaga = useRolarAte(secaoSaga, tituloSaga);
 
   return (
     <article
@@ -82,17 +90,62 @@ export function PaginaLivro({
             </>
           )}
         </div>
-        <Detalhes livro={livro} totalSaga={volumes.length} sinopse={sinopse} />
+        <Detalhes livro={livro} saga={saga} totalSaga={volumes.length} onVerSaga={irParaSaga} sinopse={sinopse} />
       </div>
-      {livro.saga && volumes.length >= 2 && <FaixaSaga livroAtual={livro} saga={livro.saga} volumes={volumes} />}
-      {sugestoes.length > 0 && <TambemPodeGostar livros={sugestoes} />}
+      {saga && (
+        <FaixaSaga livroAtual={livro} saga={saga} volumes={volumes} refSecao={secaoSaga} refTitulo={tituloSaga} />
+      )}
+      {sugestoes.length > 0 && <TambemPodeGostar livros={sugestoes} saga={saga} />}
     </article>
   );
 }
 
+/**
+ * Rola até a seção, parando abaixo do cabeçalho, e leva o foco ao título dela. Vai por ref, e não por id: o
+ * Next deixa as páginas anteriores escondidas no documento, com os mesmos ids. Sem "#" no endereço, o "voltar"
+ * continua saindo do livro com um toque só.
+ */
+function useRolarAte(secao: RefObject<HTMLElement | null>, titulo: RefObject<HTMLElement | null>) {
+  const lenis = useRef<Lenis | null>(null);
+  useEffect(
+    () =>
+      ouvirLenis((l) => {
+        lenis.current = l;
+      }),
+    [],
+  );
+
+  return () => {
+    if (!secao.current) return;
+    titulo.current?.focus({ preventScroll: true });
+    // Os dois jeitos descontam o scroll-padding-top do <html>, que é a altura do cabeçalho (globals.css).
+    if (lenis.current) {
+      lenis.current.scrollTo(secao.current);
+      return;
+    }
+    // Sem Lenis: tela de toque ou "reduzir movimento".
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    secao.current.scrollIntoView({ block: "start", behavior: reduzir ? "instant" : "smooth" });
+  };
+}
+
+/** "Coleção Jorge Amado" já diz o que é; as outras ganham a palavra "saga" antes do nome. */
 const ehColecao = (saga: string) => /^cole[çc][ãa]o\s/i.test(saga);
 
-function Detalhes({ livro, totalSaga, sinopse }: { livro: Livro; totalSaga: number; sinopse: Sinopse | null }) {
+function Detalhes({
+  livro,
+  saga,
+  totalSaga,
+  onVerSaga,
+  sinopse,
+}: {
+  livro: Livro;
+  /** Só quando há 2 volumes ou mais no acervo. */
+  saga: string | null;
+  totalSaga: number;
+  onVerSaga: () => void;
+  sinopse: Sinopse | null;
+}) {
   const { ids, adicionar, remover } = useSacola();
   const { abrirSacola } = useSacolaUi();
   const { descricao } = separarEstado(livro.estado);
@@ -103,11 +156,10 @@ function Detalhes({ livro, totalSaga, sinopse }: { livro: Livro; totalSaga: numb
     { nome: "Editora", valor: /^a (definir|confirmar)$/i.test(livro.editora.trim()) ? null : livro.editora },
     { nome: "Ano", valor: livro.ano },
   ].filter((d) => d.valor);
-  const temSeloSaga = Boolean(livro.saga && totalSaga >= 2);
 
   return (
     <div className="w-full max-w-[36rem] md:pt-2">
-      {(livro.reservado || livro.novidade || temSeloSaga) && (
+      {(livro.reservado || livro.novidade) && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
           {/* O botão já diz "Reservado" e o motivo: o selo fica só para quem vê. */}
           {livro.reservado && (
@@ -116,13 +168,9 @@ function Detalhes({ livro, totalSaga, sinopse }: { livro: Livro; totalSaga: numb
             </span>
           )}
           {livro.novidade && <SeloNovidade />}
-          {livro.saga && temSeloSaga && (
-            <span className="inline-flex items-center rounded-pilula bg-verde-suave px-2.5 py-1 text-xs font-semibold text-verde-acao tabular-nums">
-              {ehColecao(livro.saga) ? livro.saga : `Saga · ${livro.saga}`} · {totalSaga} volumes
-            </span>
-          )}
         </div>
       )}
+      {saga && <BotaoSaga saga={saga} total={totalSaga} onClick={onVerSaga} />}
       <h1 id="titulo-livro" data-sac-livre className="w-fit text-[28px] leading-9 font-medium [overflow-wrap:anywhere] md:text-[34px] md:leading-[42px]">
         {livro.titulo}
       </h1>
@@ -175,6 +223,42 @@ function Detalhes({ livro, totalSaga, sinopse }: { livro: Livro; totalSaga: numb
   );
 }
 
+/** O nome da saga, logo acima do título: leva até "Todos os volumes", mais embaixo na página. */
+function BotaoSaga({ saga, total, onClick }: { saga: string; total: number; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      data-sac-livre
+      onClick={onClick}
+      className="pressionavel mb-4 flex min-h-14 w-full items-center justify-between gap-4 rounded-m border border-borda-campo bg-superficie-2 py-2.5 pr-3 pl-4 text-left hover:border-verde-acao sm:w-fit"
+    >
+      <span className="min-w-0">
+        <span className="block leading-5 font-semibold [overflow-wrap:anywhere]">
+          {ehColecao(saga) ? saga : `Saga ${saga}`}
+        </span>{" "}
+        <span className="mt-0.5 block text-sm leading-5 text-texto-2 tabular-nums">ver os {total} volumes</span>
+      </span>
+      <span
+        aria-hidden
+        className="flex size-8 flex-none items-center justify-center rounded-pilula bg-mostarda text-vinho"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width={18}
+          height={18}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.75}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 5v14m-6-6 6 6 6-6" />
+        </svg>
+      </span>
+    </button>
+  );
+}
+
 /** "4 volumes disponíveis no acervo e 1 reservado". A faixa só existe com 2 volumes ou mais. */
 function contagemDaSaga(disponiveis: number, reservados: number) {
   if (disponiveis === 0) return `Os ${reservados} volumes estão reservados`;
@@ -183,7 +267,21 @@ function contagemDaSaga(disponiveis: number, reservados: number) {
   return `${livres} e ${reservados} ${reservados === 1 ? "reservado" : "reservados"}`;
 }
 
-function FaixaSaga({ livroAtual, saga, volumes }: { livroAtual: Livro; saga: string; volumes: Livro[] }) {
+/** Todos os volumes da saga, na ordem, com o livro aberto no lugar dele. O BotaoSaga traz a pessoa até aqui. */
+function FaixaSaga({
+  livroAtual,
+  saga,
+  volumes,
+  refSecao,
+  refTitulo,
+}: {
+  livroAtual: Livro;
+  saga: string;
+  volumes: Livro[];
+  refSecao: RefObject<HTMLElement | null>;
+  refTitulo: RefObject<HTMLHeadingElement | null>;
+}) {
+  const idTitulo = useId();
   const { ids, adicionar } = useSacola();
   const { abrirSacola } = useSacolaUi();
   const adicionou = useRef(false);
@@ -192,7 +290,6 @@ function FaixaSaga({ livroAtual, saga, volumes }: { livroAtual: Livro; saga: str
   // Reservado aparece na fileira, mas não entra na conta nem no "Adicionar os N volumes".
   const disponiveis = volumes.filter((v) => !v.reservado);
   const faltantes = disponiveis.filter((v) => !naSacola.has(v.id));
-  const outros = volumes.filter((v) => v.id !== livroAtual.id);
 
   // O botão some depois do clique: o foco vai para o aviso que entra no lugar dele.
   useEffect(() => {
@@ -202,11 +299,20 @@ function FaixaSaga({ livroAtual, saga, volumes }: { livroAtual: Livro; saga: str
   }, [faltantes.length]);
 
   return (
-    <section aria-labelledby="titulo-saga" className="mt-12 border-t border-borda pt-8 md:mt-16 md:pt-10">
+    <section
+      ref={refSecao}
+      aria-labelledby={idTitulo}
+      className="mt-12 rounded-g bg-superficie-2 px-4 pt-6 pb-8 md:mt-16 md:px-8 md:pt-8 md:pb-10"
+    >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="titulo-saga" className="text-[22px] leading-7 font-medium">
-            {ehColecao(saga) ? `Faz parte de ${saga}` : `Faz parte da saga ${saga}`}
+          <h2
+            ref={refTitulo}
+            id={idTitulo}
+            tabIndex={-1}
+            className="w-fit rounded-p text-[22px] leading-7 font-medium [overflow-wrap:anywhere]"
+          >
+            Todos os volumes da {ehColecao(saga) ? saga : `saga ${saga}`}
           </h2>
           <p className="mt-1 text-sm text-texto-2 tabular-nums">
             {contagemDaSaga(disponiveis.length, volumes.length - disponiveis.length)}
@@ -237,7 +343,7 @@ function FaixaSaga({ livroAtual, saga, volumes }: { livroAtual: Livro; saga: str
               <span
                 ref={todosNaSacola}
                 tabIndex={-1}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-m bg-verde-suave px-4 text-sm font-semibold text-verde-acao tabular-nums"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-m bg-superficie px-4 text-sm font-semibold text-verde-acao tabular-nums"
               >
                 <IconeCheck width={18} height={18} />
                 {disponiveis.length === volumes.length
@@ -249,7 +355,7 @@ function FaixaSaga({ livroAtual, saga, volumes }: { livroAtual: Livro; saga: str
               <button
                 type="button"
                 onClick={() => abrirSacola()}
-                className="pressionavel inline-flex min-h-11 items-center rounded-m border border-borda bg-superficie px-4 text-sm font-semibold text-texto hover:bg-superficie-2"
+                className="pressionavel inline-flex min-h-11 items-center rounded-m border border-borda-campo bg-superficie px-4 text-sm font-semibold text-texto hover:border-verde-acao"
               >
                 Ver sacola
               </button>
@@ -265,35 +371,71 @@ function FaixaSaga({ livroAtual, saga, volumes }: { livroAtual: Livro; saga: str
         </div>
       </div>
 
-      <FileiraLivros livros={outros} naSacola={naSacola} />
+      <FileiraLivros
+        livros={volumes}
+        naSacola={naSacola}
+        saga={{ idAberto: livroAtual.id, etiqueta: ehColecao(saga) ? "Mesma coleção" : "Mesma saga" }}
+      />
     </section>
   );
 }
 
-/** "Você também pode gostar": até 4 livros da mesma idade, sem repetir autor. */
-function TambemPodeGostar({ livros }: { livros: Livro[] }) {
+/**
+ * "Você também pode gostar": até 4 livros da mesma idade, sem repetir autor e sem volumes da saga do livro
+ * aberto. Quando há faixa da saga logo acima, uma linha avisa que estes são de fora dela.
+ */
+function TambemPodeGostar({ livros, saga }: { livros: Livro[]; saga: string | null }) {
   return (
     <section aria-labelledby="titulo-parecidos" className="mt-12 border-t border-borda pt-8 md:mt-16 md:pt-10">
       <h2 id="titulo-parecidos" className="text-[22px] leading-7 font-medium">
         Você também pode gostar
       </h2>
+      {saga && (
+        <p className="mt-1 text-sm text-texto-2">Outros títulos, de fora desta {ehColecao(saga) ? "coleção" : "saga"}.</p>
+      )}
       <FileiraLivros livros={livros} />
     </section>
   );
 }
 
-function FileiraLivros({ livros, naSacola }: { livros: Livro[]; naSacola?: Set<string> }) {
+function FileiraLivros({
+  livros,
+  naSacola,
+  saga,
+}: {
+  livros: Livro[];
+  naSacola?: Set<string>;
+  /** Só na faixa da saga: cada cartão ganha a etiqueta, e o livro aberto aparece marcado e sem link. */
+  saga?: { idAberto: string; etiqueta: string };
+}) {
   if (livros.length === 0) return null;
   return (
     <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 md:gap-x-6 xl:grid-cols-6">
-      {livros.map((l) => (
-        <li key={l.id} className="flex min-w-0">
-          <Link href={linkLivro(l)} className="livro-grade flex w-full flex-col rounded-m text-left">
+      {livros.map((l) => {
+        const aberto = l.id === saga?.idAberto;
+        const autor = autorNaVitrine(l);
+        const cartao = (
+          <>
             <span className="capa-grade block aspect-[472/684] w-full rounded-p">
               <Capa livro={l} className="h-full w-full" tamanhos="(min-width: 640px) 200px, 45vw" />
             </span>
-            <span className="mt-3 line-clamp-2 text-[0.9375rem] leading-5 font-medium text-texto">{l.titulo}</span>
-            <span className="mt-1 truncate text-sm text-texto-2">{l.autor}</span>
+            {saga && (
+              // "Mesma saga" é só para quem vê: o título da seção já diz isso, e o leitor de tela repetiria em cada link.
+              <span
+                aria-hidden={!aberto || undefined}
+                className={`mt-3 inline-flex h-6 items-center self-start rounded-pilula px-2 text-xs whitespace-nowrap ${
+                  aberto ? "bg-vinho font-semibold text-papel" : "bg-superficie font-medium text-texto-2"
+                }`}
+              >
+                {aberto ? "Você está aqui" : saga.etiqueta}
+              </span>
+            )}
+            <span
+              className={`${saga ? "mt-1.5" : "mt-3"} line-clamp-2 text-[0.9375rem] leading-5 font-medium text-texto`}
+            >
+              {l.titulo}
+            </span>
+            {autor && <span className="mt-1 truncate text-sm text-texto-2">{autor}</span>}
             <span className="mt-1.5 flex flex-wrap items-center gap-2">
               <span className="font-semibold tabular-nums">{formatarPrecoLivro(l.preco)}</span>
               {l.reservado && <SeloReservado />}
@@ -303,9 +445,23 @@ function FileiraLivros({ livros, naSacola }: { livros: Livro[]; naSacola?: Set<s
                 </span>
               )}
             </span>
-          </Link>
-        </li>
-      ))}
+          </>
+        );
+        return (
+          <li key={l.id} className="flex min-w-0">
+            {aberto ? (
+              // O contorno é sombra, que não ocupa espaço: a capa fica do tamanho das outras.
+              <div className="flex w-full flex-col rounded-p bg-superficie shadow-[0_0_0_6px_var(--color-superficie),0_0_0_8px_var(--color-vinho)]">
+                {cartao}
+              </div>
+            ) : (
+              <Link href={linkLivro(l)} className="livro-grade flex w-full flex-col rounded-m text-left">
+                {cartao}
+              </Link>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

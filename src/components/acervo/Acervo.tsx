@@ -1,10 +1,10 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { contarItens, tipoDaLista, TIPOS } from "@/data/categorias";
 import { LIVROS_POR_PAGINA, sagasDisponiveis, type Livro } from "@/data/livros";
-import { procuradosAgora, type Procurado } from "@/data/procurados";
 import { quisDizer, semAspas } from "@/lib/busca";
 import {
   canonizar,
@@ -15,9 +15,11 @@ import {
   FILTROS_VAZIOS,
   lerFiltros,
   ordenar,
+  ORDEM_PADRAO,
   ORDENS,
   temFiltro,
   trocarFiltros,
+  trocarTipo,
   type Filtros,
   type Ordem,
 } from "@/lib/filtrosAcervo";
@@ -27,6 +29,7 @@ import { EASE_MARCA } from "../movimento";
 import { useSacolaUi } from "../SacolaGaveta";
 import { CampoBusca } from "./CampoBusca";
 import { FolhaFiltros } from "./FolhaFiltros";
+import { FolhaOrdem } from "./FolhaOrdem";
 import { GradeLivros } from "./GradeLivros";
 import { PainelFiltros } from "./PainelFiltros";
 import { PecaProcura } from "./PecaProcura";
@@ -48,24 +51,12 @@ function irPara(f: Filtros, modo: "push" | "replace") {
   return true;
 }
 
-function filtrosDoProcurado(p: Procurado, ordem: Ordem): Filtros {
-  return {
-    ...FILTROS_VAZIOS,
-    q: p.busca ?? "",
-    genero: p.genero ?? [],
-    idade: p.idade ?? [],
-    estado: p.estado ?? [],
-    preco: p.preco ?? null,
-    ordem,
-  };
-}
-
 /** Para onde o foco vai depois do próximo render (remover chip, limpar, carregar mais). */
 type AlvoFoco = { tipo: "chip"; chave: string } | { tipo: "limpar" } | { tipo: "contagem" } | { tipo: "livro"; indice: number };
 
 /**
- * O acervo completo (/acervo): busca com sugestões, "Procurados agora", filtros
- * (coluna no computador, folha no celular) e a grade, de 24 em 24.
+ * O acervo completo (/acervo): busca com sugestões, atalho das sagas, filtros
+ * (coluna no computador, folha no celular) e a grade, de 50 em 50, pelo botão no fim.
  *
  * Os filtros da TELA são a verdade: cada clique parte do estado mais novo (não de um
  * useSearchParams que ainda não acompanhou o pushState) e o endereço é atualizado
@@ -75,6 +66,9 @@ type AlvoFoco = { tipo: "chip"; chave: string } | { tipo: "limpar" } | { tipo: "
  */
 export function Acervo({ livros }: { livros: Livro[] }) {
   const params = useSearchParams();
+  // Com um livro aberto, esta página fica escondida, mas continua lendo o endereço, que então é o do livro, sem
+  // filtros. Se ela o adotasse, a grade ganharia os 50 primeiros do acervo e, na volta, eles sobrariam invisíveis.
+  const naTela = usePathname() === "/acervo";
   // Com Cache Components o Next guarda páginas anteriores escondidas (Activity) no
   // documento: toda busca no DOM parte desta raiz, e os ids vêm de useId.
   const raiz = useRef<HTMLDivElement>(null);
@@ -90,7 +84,10 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   // Endereços que esta página escreveu e o useSearchParams ainda não mostrou.
   const [pendentes, setPendentes] = useState<string[]>([]);
   const [urlVista, setUrlVista] = useState(assinaturaUrl);
-  if (assinaturaUrl !== urlVista) {
+  // Muda quando a lista vem do endereço (voltar, link): a grade nasce de novo, sem animar a saída dos cartões velhos.
+  // Com 300 deles num celular lento, essa animação segurava a lista nova por uns 6 segundos; assim, são 3.
+  const [versaoGrade, setVersaoGrade] = useState(0);
+  if (naTela && assinaturaUrl !== urlVista) {
     setUrlVista(assinaturaUrl);
     const i = pendentes.indexOf(assinaturaUrl);
     if (i >= 0) {
@@ -101,6 +98,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
       setPendentes([]);
       setTela(daUrl);
       setTexto(daUrl.q);
+      setVersaoGrade((v) => v + 1);
     }
   }
 
@@ -140,6 +138,18 @@ export function Acervo({ livros }: { livros: Livro[] }) {
 
   const focoDepois = useRef<AlvoFoco | null>(null);
 
+  // Os cartões novos entram embaixo do dedo de quem tocou em "Carregar mais" ou "Limpar": um segundo toque seguido
+  // abriria um livro sem querer. Por isso, a grade ignora o toque até a pessoa parar por 0,6 s.
+  const mexeuEm = useRef(Number.NEGATIVE_INFINITY);
+  const segurarToque = (e: MouseEvent<HTMLElement>) => {
+    // detail 0 é teclado: Enter no livro que recebeu o foco continua valendo.
+    if (e.detail === 0 || e.timeStamp - mexeuEm.current > 600) return;
+    if (!(e.target as Element).closest("[data-livro]")) return;
+    mexeuEm.current = e.timeStamp;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   /**
    * Aplica filtros de uma vez (um passo no histórico). Aceita uma função
    * (filtros mais novos → novos filtros) para cliques rápidos em sequência.
@@ -158,6 +168,12 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const sagasValidas = useMemo(() => new Set(sagas.map((s) => s.slug)), [sagas]);
   const resultado = useMemo(() => ordenar(filtrar(livros, filtros), filtros.ordem), [livros, filtros]);
   const numeros = useMemo(() => contagens(livros, filtros), [livros, filtros]);
+  const totalHqs = useMemo(() => livros.filter((l) => l.genero === "hq").length, [livros]);
+  const totalLivros = livros.length - totalHqs;
+  // Acervo só de livros (ou só de HQs): não há o que separar.
+  const temOsDois = totalHqs > 0 && totalLivros > 0;
+  /** O que está na lista de agora: decide entre "65 livros", "39 HQs" e "321 livros e HQs". */
+  const tipoNaTela = filtros.tipo ?? tipoDaLista(resultado);
   const chips = chipsAtivos(filtros, sagas);
   const filtrado = temFiltro(filtros);
 
@@ -166,15 +182,15 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   const temOutroFiltro = temFiltro({ ...filtros, q: "" });
   const vazio = resultado.length === 0;
   const semOsFiltros = useMemo(
-    () => (vazio && termo ? filtrar(livros, { ...FILTROS_VAZIOS, q: termo }).length : 0),
+    () => (vazio && termo ? filtrar(livros, { ...FILTROS_VAZIOS, q: termo }) : []),
     [vazio, termo, livros],
   );
   const aproximacao = useMemo(
-    () => (vazio && termo && semOsFiltros === 0 ? quisDizer(livros, termo) : null),
+    () => (vazio && termo && semOsFiltros.length === 0 ? quisDizer(livros, termo) : null),
     [vazio, termo, semOsFiltros, livros],
   );
 
-  // 24 por vez. Volta para 24 quando os filtros mudam.
+  // 50 por vez, só quando a pessoa pede: a página tem fim. Volta para 50 quando os filtros mudam.
   const assinatura = escreverFiltros(filtros);
   const [limite, setLimite] = useState(LIVROS_POR_PAGINA);
   const [assinaturaVista, setAssinaturaVista] = useState(assinatura);
@@ -185,21 +201,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
   useLugarNaLista({ raiz, caminho: "/acervo", limite, onLimite: setLimite });
   const visiveis = resultado.slice(0, limite);
   const temMais = visiveis.length < resultado.length;
-  const sentinela = useRef<HTMLDivElement>(null);
   const contagem = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    const el = sentinela.current;
-    if (!el || !temMais) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) setLimite((l) => l + LIVROS_POR_PAGINA);
-      },
-      { rootMargin: "0px 0px 600px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [temMais, limite]);
 
   // Foco previsível depois de remover um chip, limpar ou carregar mais (nunca no <body>).
   useEffect(() => {
@@ -222,28 +224,30 @@ export function Acervo({ livros }: { livros: Livro[] }) {
     return proximo ? { tipo: "chip", chave: proximo.chave } : { tipo: "limpar" };
   };
 
-  const [folhaAberta, setFolhaAberta] = useState(false);
+  const [folha, setFolha] = useState<"filtros" | "ordem" | null>(null);
   const botaoFolha = useRef<HTMLButtonElement>(null);
+  const botaoOrdem = useRef<HTMLButtonElement>(null);
+  /** Fecha a folha e devolve o foco ao botão que a abriu. */
+  const fecharFolha = (botao: RefObject<HTMLButtonElement | null>) => {
+    setFolha(null);
+    requestAnimationFrame(() => botao.current?.focus({ preventScroll: true }));
+  };
   const [avisar, setAvisar] = useState<boolean | null>(null);
   const [avisarNoFim, setAvisarNoFim] = useState(false);
   // O "me avise" já vem aberto quando a busca não acha nada nem fora dos filtros. Se o
   // livro está no acervo, só fora destes filtros, ele não aparece: a saída é tirar os filtros.
-  const foraDosFiltros = termo !== "" && semOsFiltros > 0;
+  const foraDosFiltros = termo !== "" && semOsFiltros.length > 0;
   const mostrarFormVazio = !foraDosFiltros && (avisar ?? termo !== "");
-
-  // Só os atalhos que trazem livro do acervo de agora: nenhum leva a uma lista vazia.
-  const procurados = useMemo(
-    () => procuradosAgora().filter((p) => filtrar(livros, filtrosDoProcurado(p, "recentes")).length > 0),
-    [livros],
-  );
 
   return (
     <div ref={raiz}>
       <div className="mx-auto w-full max-w-[1400px] px-4 pt-8 md:px-8 md:pt-12 lg:px-12">
         <h1 className="titulo text-[48px] leading-[0.98] md:text-[60px]">acervo completo</h1>
         <p className="mt-2 max-w-[640px] text-lg leading-7 text-texto-2 tabular-nums">
-          {livros.length} livros usados, cada um com o estado do exemplar informado. Use a busca ou os filtros para
-          achar o seu.
+          {temOsDois
+            ? `${contarItens(totalLivros, "livros")} e ${contarItens(totalHqs, "hq")} de segunda mão`
+            : contarItens(livros.length, totalHqs > 0 ? "hq" : "livros")}
+          , com o estado de cada exemplar informado. Use a busca ou os filtros para achar o seu.
         </p>
 
         <div className="mt-6 max-w-[640px]">
@@ -264,62 +268,30 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             onEscolherAutor={(autor) => aplicar((f) => ({ ...f, q: autor }))}
             onEscolherCategoria={(c) =>
               aplicar((f) =>
-                c.tipo === "genero"
-                  ? { ...f, q: "", genero: f.genero.includes(c.slug) ? f.genero : [...f.genero, c.slug] }
+                c.tipo === "genero" && c.slug === "hq"
+                  ? { ...trocarTipo(f, "hq", sagas), q: "" }
+                  : c.tipo === "genero"
+                  ? { ...f, q: "", tipo: f.tipo === "hq" ? null : f.tipo, genero: f.genero.includes(c.slug) ? f.genero : [...f.genero, c.slug] }
                   : { ...f, q: "", idade: f.idade.includes(c.slug) ? f.idade : [...f.idade, c.slug] },
               )
             }
           />
         </div>
 
-        {(procurados.length > 0 || sagas.length > 0) && (
-          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2.5">
-            {sagas.length > 0 && (
-              <button
-                type="button"
-                aria-pressed={filtros.saga === "todas"}
-                onClick={() =>
-                  aplicar((f) => ({ ...f, saga: f.saga === "todas" ? null : "todas" }))
-                }
-                className={`alvo-toque pressionavel inline-flex h-9 items-center rounded-pilula border px-3.5 text-sm font-semibold tabular-nums ${
-                  filtros.saga === "todas"
-                    ? "border-verde-acao bg-verde-acao text-superficie"
-                    : "border-verde-acao/50 bg-verde-suave text-verde-acao hover:border-verde-acao"
-                }`}
-              >
-                Sagas e kits ({sagas.length})
-              </button>
-            )}
-            {procurados.length > 0 && (
-              <>
-                <p className="mr-1 ml-1 text-sm font-medium text-texto-3">Procurados agora:</p>
-                <ul className="contents">
-                  {procurados.map((p) => {
-                    const alvo = filtrosDoProcurado(p, tela.ordem);
-                    const ativo = escreverFiltros(alvo) === escreverFiltros({ ...tela, q: texto });
-                    return (
-                      <li key={p.rotulo}>
-                        <button
-                          type="button"
-                          aria-pressed={ativo}
-                          onClick={() =>
-                            aplicar((f) => (ativo ? { ...FILTROS_VAZIOS, ordem: f.ordem } : { ...alvo, ordem: f.ordem }))
-                          }
-                          className={`alvo-toque pressionavel inline-flex h-9 items-center rounded-pilula border px-3.5 text-sm font-medium ${
-                            ativo
-                              ? "border-verde-acao bg-verde-suave text-verde-acao"
-                              : "border-borda bg-superficie text-texto hover:border-verde-acao"
-                          }`}
-                        >
-                          {p.rotulo}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </>
-            )}
-          </div>
+        {/* Desligado, o botão é neutro: pintado, parecia que a pessoa já estava dentro das sagas. */}
+        {sagas.length > 0 && (
+          <button
+            type="button"
+            aria-pressed={filtros.saga === "todas"}
+            onClick={() => aplicar((f) => ({ ...f, saga: f.saga === "todas" ? null : "todas" }))}
+            className={`alvo-toque pressionavel mt-4 inline-flex h-9 items-center rounded-pilula border px-3.5 text-sm font-medium tabular-nums ${
+              filtros.saga === "todas"
+                ? "border-verde-acao bg-verde-acao text-superficie"
+                : "border-borda bg-superficie text-texto-2 hover:border-verde-acao hover:text-texto"
+            }`}
+          >
+            Sagas e kits ({sagas.length})
+          </button>
         )}
       </div>
 
@@ -332,7 +304,7 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             <h2 id={`${uid}-filtros`} className="sr-only">
               Filtros
             </h2>
-            <PainelFiltros filtros={filtros} contagens={numeros} sagas={sagas} onMudar={aplicar} />
+            <PainelFiltros livros={livros} filtros={filtros} contagens={numeros} sagas={sagas} onMudar={aplicar} />
           </div>
         </aside>
 
@@ -340,24 +312,58 @@ export function Acervo({ livros }: { livros: Livro[] }) {
           <h2 id={`${uid}-resultados`} className="sr-only">
             Livros
           </h2>
+          {/* No computador, a mesma escolha é o primeiro grupo da coluna de filtros, sempre à vista. */}
+          {temOsDois && (
+            <div role="group" aria-label="Mostrar livros ou HQs" className="mb-4 flex rounded-pilula border border-borda bg-superficie p-1 lg:hidden">
+              {[{ slug: null, nome: "Todos" }, ...TIPOS].map((t) => {
+                const ativo = filtros.tipo === t.slug;
+                return (
+                  <button
+                    key={t.nome}
+                    type="button"
+                    aria-pressed={ativo}
+                    onClick={() => aplicar((f) => trocarTipo(f, t.slug, sagas))}
+                    className={`pressionavel h-11 min-w-0 flex-1 rounded-pilula px-2 text-[15px] font-semibold whitespace-nowrap ${
+                      ativo ? "bg-verde-acao text-superficie" : "text-texto-2 hover:text-texto"
+                    }`}
+                  >
+                    {t.nome}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-            <button
-              ref={botaoFolha}
-              type="button"
-              onClick={() => setFolhaAberta(true)}
-              aria-haspopup="dialog"
-              className="pressionavel inline-flex h-11 items-center gap-2 rounded-m border-[1.5px] border-verde-acao bg-superficie px-4 font-semibold text-verde-acao hover:bg-verde-suave lg:hidden"
-            >
-              <IconeFiltro />
-              Filtrar e ordenar
-              {chips.length > 0 && (
-                <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-pilula bg-verde-acao px-1.5 text-[13px] text-superficie tabular-nums">
-                  <span className="sr-only">(</span>
-                  {chips.length}
-                  <span className="sr-only">{chips.length === 1 ? " ativo)" : " ativos)"}</span>
-                </span>
-              )}
-            </button>
+            {/* No computador não há botões: os filtros são a coluna ao lado e a ordem é a caixa à direita. */}
+            <div className="flex w-full gap-2 sm:w-auto lg:hidden">
+              <button
+                ref={botaoFolha}
+                type="button"
+                onClick={() => setFolha("filtros")}
+                aria-haspopup="dialog"
+                className={BOTAO_FOLHA}
+              >
+                <IconeFiltro />
+                Filtrar
+                {chips.length > 0 && (
+                  <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-pilula bg-verde-acao px-1.5 text-[13px] text-superficie tabular-nums">
+                    <span className="sr-only">(</span>
+                    {chips.length}
+                    <span className="sr-only">{chips.length === 1 ? " ativo)" : " ativos)"}</span>
+                  </span>
+                )}
+              </button>
+              <button
+                ref={botaoOrdem}
+                type="button"
+                onClick={() => setFolha("ordem")}
+                aria-haspopup="dialog"
+                className={BOTAO_FOLHA}
+              >
+                <IconeOrdem />
+                Ordenar
+              </button>
+            </div>
             <p
               ref={contagem}
               tabIndex={-1}
@@ -366,9 +372,15 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             >
               {filtrado
                 ? resultado.length === 0
-                  ? "Nenhum livro encontrado"
-                  : `Mostrando ${resultado.length} de ${livros.length} ${livros.length === 1 ? "livro" : "livros"}`
-                : `${livros.length} ${livros.length === 1 ? "livro" : "livros"} no acervo`}
+                  ? tipoNaTela === "hq"
+                    ? "Nenhuma HQ encontrada"
+                    : "Nenhum livro encontrado"
+                  : `Mostrando ${contarItens(resultado.length, tipoNaTela)}`
+                : `${contarItens(livros.length, tipoNaTela)} no acervo`}
+              {/* O botão "Ordenar" não diz a ordem escolhida; no computador, a caixa diz. */}
+              {tela.ordem !== ORDEM_PADRAO && resultado.length > 0 && (
+                <span className="lg:hidden"> · {ORDENS.find((o) => o.slug === tela.ordem)?.nome}</span>
+              )}
             </p>
             <label className="hidden items-center gap-2 text-texto-2 lg:flex">
               Ordenar por
@@ -439,18 +451,18 @@ export function Acervo({ livros }: { livros: Livro[] }) {
             )}
           </AnimatePresence>
 
-          <div className="mt-6 md:mt-8">
+          <div className="mt-6 md:mt-8" onClickCapture={segurarToque}>
             {resultado.length > 0 ? (
-              <GradeLivros livros={visiveis} sagasValidas={sagasValidas} />
+              <GradeLivros key={versaoGrade} livros={visiveis} sagasValidas={sagasValidas} />
             ) : (
               <div className="flex flex-col items-center py-10 text-center md:py-14">
                 <Simbolo className="h-16 w-auto" />
                 <p role="status" className="mt-4 max-w-full text-lg [overflow-wrap:anywhere]">
                   {!termo
-                    ? "Nenhum livro com esses filtros por enquanto."
-                    : semOsFiltros > 0
+                    ? `${filtros.tipo === "hq" ? "Nenhuma HQ" : "Nenhum livro"} com esses filtros por enquanto.`
+                    : semOsFiltros.length > 0
                       ? `“${semAspas(termo)}” está no acervo, mas não com esses filtros.`
-                      : `Nenhum livro encontrado para “${semAspas(termo)}”.`}
+                      : `${filtros.tipo === "hq" ? "Nenhuma HQ encontrada" : "Nenhum livro encontrado"} para “${semAspas(termo)}”.`}
                 </p>
                 {aproximacao && (
                   <p className="mt-2 text-lg">
@@ -476,18 +488,21 @@ export function Acervo({ livros }: { livros: Livro[] }) {
                   </p>
                 )}
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  {termo && semOsFiltros > 0 ? (
+                  {termo && semOsFiltros.length > 0 ? (
                     <button
                       type="button"
                       onClick={() => aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem, q: f.q }), { tipo: "contagem" })}
                       className="pressionavel inline-flex h-12 items-center rounded-m bg-verde-acao px-5 font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
                     >
-                      {semOsFiltros === 1 ? "Ver 1 livro sem os filtros" : `Ver ${semOsFiltros} livros sem os filtros`}
+                      Ver {contarItens(semOsFiltros.length, tipoDaLista(semOsFiltros))} sem os filtros
                     </button>
                   ) : null}
                   <button
                     type="button"
-                    onClick={() => aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem }), { tipo: "contagem" })}
+                    onClick={(e) => {
+                      mexeuEm.current = e.timeStamp;
+                      aplicar((f) => ({ ...FILTROS_VAZIOS, ordem: f.ordem }), { tipo: "contagem" });
+                    }}
                     className="pressionavel inline-flex h-12 items-center rounded-m border-[1.5px] border-verde-acao bg-superficie px-5 font-semibold text-verde-acao hover:bg-verde-suave"
                   >
                     {!termo ? "Limpar filtros" : temOutroFiltro ? "Limpar tudo" : "Limpar busca"}
@@ -523,23 +538,34 @@ export function Acervo({ livros }: { livros: Livro[] }) {
               </div>
             )}
 
+            {/* Só para leitor de tela: quantos há na lista depois de carregar mais. */}
+            <p role="status" className="sr-only">
+              {limite > LIVROS_POR_PAGINA && resultado.length > LIVROS_POR_PAGINA
+                ? `Mostrando ${visiveis.length} de ${contarItens(resultado.length, tipoNaTela)}`
+                : ""}
+            </p>
+
             {temMais && (
-              <div className="mt-12 flex flex-col items-center gap-3">
-                <p className="text-sm text-texto-2 tabular-nums">
-                  Você viu {visiveis.length} de {resultado.length} livros
+              <div className="mt-12 flex flex-col items-center gap-3 border-t border-borda pt-8">
+                <p className="text-texto-2 tabular-nums">
+                  Você viu {visiveis.length} de {contarItens(resultado.length, tipoNaTela)}
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(e) => {
+                    mexeuEm.current = e.timeStamp;
                     // Mouse, toque ou teclado: o foco vai para o primeiro livro novo.
                     focoDepois.current = { tipo: "livro", indice: visiveis.length };
                     setLimite((l) => l + LIVROS_POR_PAGINA);
                   }}
-                  className="pressionavel inline-flex h-12 items-center rounded-m border-[1.5px] border-verde-acao bg-superficie px-6 font-semibold text-verde-acao hover:bg-verde-suave"
+                  className="pressionavel inline-flex h-12 w-full items-center justify-center rounded-m bg-verde-acao px-6 font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover sm:w-auto"
                 >
-                  Carregar mais
+                  {resultado.length - visiveis.length > LIVROS_POR_PAGINA
+                    ? `Carregar mais ${LIVROS_POR_PAGINA}`
+                    : resultado.length - visiveis.length === 1
+                      ? "Carregar o último"
+                      : `Carregar os últimos ${resultado.length - visiveis.length}`}
                 </button>
-                <div ref={sentinela} aria-hidden className="h-px w-full" />
               </div>
             )}
 
@@ -584,25 +610,49 @@ export function Acervo({ livros }: { livros: Livro[] }) {
       </div>
 
       <AnimatePresence>
-        {folhaAberta && (
+        {folha === "filtros" && (
           <FolhaFiltros
+            key="filtros"
             livros={livros}
             filtros={{ ...tela, q: texto }}
             sagas={sagas}
             onAplicar={(f, porLayout) => {
-              setFolhaAberta(false);
               // Virou computador: o botão da folha some, então o foco vai para a contagem.
               aplicar(f, porLayout ? { tipo: "contagem" } : undefined);
-              if (!porLayout) requestAnimationFrame(() => botaoFolha.current?.focus({ preventScroll: true }));
+              if (porLayout) setFolha(null);
+              else fecharFolha(botaoFolha);
             }}
-            onFechar={() => {
-              setFolhaAberta(false);
-              requestAnimationFrame(() => botaoFolha.current?.focus({ preventScroll: true }));
+            onFechar={() => fecharFolha(botaoFolha)}
+          />
+        )}
+        {folha === "ordem" && (
+          <FolhaOrdem
+            key="ordem"
+            ordem={tela.ordem}
+            onEscolher={(ordem) => {
+              aplicar((f) => ({ ...f, ordem }));
+              fecharFolha(botaoOrdem);
+            }}
+            onFechar={(porLayout) => {
+              if (!porLayout) return fecharFolha(botaoOrdem);
+              setFolha(null);
+              focoDepois.current = { tipo: "contagem" };
             }}
           />
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+const BOTAO_FOLHA =
+  "pressionavel inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-m border-[1.5px] border-verde-acao bg-superficie px-3 font-semibold text-verde-acao hover:bg-verde-suave sm:flex-none sm:px-4";
+
+function IconeOrdem() {
+  return (
+    <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M8 5v14M4.5 15.5 8 19l3.5-3.5M16 19V5M12.5 8.5 16 5l3.5 3.5" />
+    </svg>
   );
 }
 

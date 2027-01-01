@@ -110,7 +110,7 @@ function VitrineConteudo({ livros, abertura, children, rodape }: Props) {
                   href="/acervo"
                   className="pressionavel inline-flex min-h-14 items-center gap-2 rounded-m bg-verde-acao px-6 py-3 text-center text-lg font-semibold text-superficie tabular-nums hover:bg-verde-acao-hover"
                 >
-                  Ver o acervo completo ({acervo.length} livros)
+                  Ver o acervo completo ({acervo.length})
                   <IconeSeta />
                 </Link>
               </Revelar>

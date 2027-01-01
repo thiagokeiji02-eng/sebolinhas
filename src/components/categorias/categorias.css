@@ -1,7 +1,7 @@
 /*
-  Seção de categorias: pilha de 3 capas em leque e o broto que cresce.
+  Seção de categorias: pilha de 3 capas em leque.
   Só transform e opacidade animam, na curva da marca. Com prefers-reduced-motion
-  as capas e o broto não se mexem.
+  as capas não se mexem.
 */
 
 /* Bandeja onde a pilha de capas repousa. A altura acompanha a largura do cartão. */
@@ -25,7 +25,7 @@
   transform-origin: 50% 100%;
 }
 
-/* Capa que ainda não existe (gênero com poucos livros ou nenhum). */
+/* Lugar sem capa (gênero ou série com menos de 3 itens). */
 .cat-capa-vazia {
   background: var(--color-verde-suave);
   box-shadow: none;
@@ -92,23 +92,7 @@
   }
 }
 
-/* O broto balança de leve, a partir da base, no hover do cartão de idade. */
-.cat-folhas {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cat-folhas {
-    transition: transform 400ms var(--ease-marca);
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cat-cartao:hover .cat-folhas {
-    transform: rotate(-4deg);
-  }
-}
-
-/* Expansão suave dos gêneros extras sem animar height (CSS Grid 0fr -> 1fr). */
+/* Expansão suave dos cartões extras sem animar height (CSS Grid 0fr -> 1fr). */
 .cat-expansivel {
   display: grid;
   grid-template-rows: 0fr;

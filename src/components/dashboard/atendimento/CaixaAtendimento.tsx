@@ -567,7 +567,7 @@ function MensagemHistorico({ m }: { m: Mensagem }) {
           <ul className="atd-msg__livros">
             {m.livros.map((l) => (
               <li key={l.id}>
-                {l.titulo}, {l.autor}
+                {[l.titulo, l.autor].filter(Boolean).join(", ")}
               </li>
             ))}
           </ul>
