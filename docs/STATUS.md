@@ -5,6 +5,11 @@
 
 **Equipe de agentes:** por decisão do Thiago em 19/12/2026, o Codex também passa a fazer parte do time que trabalha neste projeto, junto com Claude Code e Antigravity. O Codex leu as regras e a documentação principal e revisou o commit `734b15f`; nesta tarefa, não alterou código de produto.
 
+## Ajustes no acervo e na página do livro (pedido do Thiago em 31/12/2026)
+
+- `[~]` **Em andamento por Claude Code (PC Thiago):** separar Livros e HQs na home e nos filtros, esconder gêneros sem livro, 50 por vez com botão (sem carregar sozinho), saga mais evidente na página do livro com botão que rola até os volumes, e "A definir" fora das HQs. Como identificar Marvel, DC e os autores das HQs vai em proposta (`docs/proposta-autores-hqs.md`).
+  - **Arquivos:** `src/data/categorias.ts`, `src/data/livros.ts`, `src/lib/filtrosAcervo.ts`, `src/lib/busca.ts`, `src/lib/autor.ts`, `src/components/acervo/`, `src/components/categorias/`, `src/components/Secoes.tsx`, `src/components/livro/PaginaLivro.tsx`, e as linhas de autor em `Estante.tsx`, `SacolaGaveta.tsx` e `sac/`. **Nada publicado:** código só sobe com o ok do Thiago.
+
 ## Estilo dos posts e vídeos: recortes de papel (Regra 10) e assinatura (Regra 12)
 
 - `[x]` **Decidido pelo Thiago em 29/12/2026 (por Claude Code (nuvem)):** o estilo de recortes de papel vale também para posts e carrosséis, com as letras e cores atuais. Todo conteúdo leva `@seboreando` (canto inferior esquerdo das lâminas; discreto no Reels, com logo e arroba no final) e o carrossel leva a xícara na primeira ou na última lâmina.
