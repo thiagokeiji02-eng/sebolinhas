@@ -35,6 +35,25 @@ Os livros de Crepúsculo do acervo são o box **A Saga Crepúsculo — Coleção
 - **Sugestão (para o Thiago decidir):** como o box está como novo (nunca lido), algo entre **R$ 420 e R$ 480**, acima dos usados comuns e bem abaixo dos novos lacrados. Se quiser vender rápido, R$ 399.
 - **A confirmar:** quais são os 5 volumes do box (o acervo tem Crepúsculo, Lua Nova, Eclipse, Amanhecer e A Breve Segunda Vida de Bree Tanner) e se eles serão vendidos só juntos.
 
+## Itens de maior valor (31/12/2026)
+
+Feita por Claude Code (PC Thiago), a pedido do Thiago: existe algum livro ou HQ de valor elevado? Foram pesquisados só os candidatos (edições especiais, antigas, séries quase completas), não os 321 itens. Tudo é **preço pedido**, nenhum é venda confirmada. Fontes: Enjoei e, para as séries 2099, a busca da Estante Virtual. O Mercado Livre recusou o acesso.
+
+| Item | Nosso preço | Anúncios vistos | Leitura |
+|---|---|---|---|
+| Crepúsculo, Coleção Branca, 5 livros (`L028` a `L032`) | R$ 90 cada, R$ 450 | conjunto: R$ 282, 335, 380, 400, 476, 485 e 500 (Enjoei) | O item mais valioso. Vale como conjunto. |
+| Homem-Aranha 2099, 37 de 39 números (faltam 10 e 11; nº 1 com a capa solta, nº 16 sem capa) | R$ 575 somando um de cada | 39 números: R$ 569,90 e R$ 755 (Estante Virtual); 1 a 20: R$ 116; 21 primeiros: R$ 199 (Enjoei) | Preço já no alto. Completar a série ajuda. |
+| X-Men 2099, 28 de 29 números (falta o 3; um sem capa) | R$ 290 somando um de cada | 29 números: R$ 249,90 e R$ 302 (Estante Virtual), R$ 310 (Enjoei) | Preço já no alto. |
+| Marvels, partes 1 a 3 de 4 (`HQ070` a `HQ072`) | R$ 15 cada, R$ 45 | completa: R$ 150; lote de 3: R$ 82 (Enjoei, só 2 anúncios) | Está barato. |
+| Especial Justiceiro 2099 (`HQ165`) | R$ 15 | R$ 20 a R$ 50, comum de R$ 20 a R$ 30 (Estante Virtual) | Está barato. |
+| Grandes Encontros Marvel & DC nº 2 (`HQ166`) | R$ 20 | nenhum do nº 2; outros números: R$ 80 a R$ 110 (Estante Virtual); lote de 7: R$ 170 (Enjoei) | Sem referência direta; a nossa está rasgada. |
+| Jorge Amado, capa dura, 9 volumes | R$ 10 a R$ 40, R$ 270 | 18 volumes: R$ 599; 21 volumes: R$ 1.299; avulsos comuns: R$ 14 a R$ 35 (Enjoei, edição não conferida) | No preço. |
+| Odisséia Cósmica encadernada (`HQ043`) | R$ 50 | encadernada: R$ 56; 4 edições da Abril: R$ 70 e R$ 89 (Enjoei) | No preço. |
+| Clube da Luta, LeYa, brochura (`L012`) | R$ 60 | comum: R$ 18 a R$ 100, meio em R$ 36; capa dura de colecionador: R$ 170 a R$ 200 (Enjoei) | Acima do comum: os R$ 200 são de outra edição. |
+| A Rosa do Povo, 6ª edição (`L075`) | R$ 35 | R$ 14 a R$ 45 (Enjoei, edições variadas) | No preço. |
+| Negrinha, Brasiliense (`L136`) | R$ 10 | R$ 10 a R$ 45 (Enjoei, edições variadas) | Ver o ano na ficha. |
+| Rapunzel com figura 3D (`L158`) | R$ 20 | nenhum anúncio da mesma edição | Sem referência. |
+
 ## Coleção O Guia do Mochileiro das Galáxias (5 volumes, embalada)
 
 O Thiago informou que os 5 livros do Mochileiro do acervo (`L061` a `L065`) são a **coleção inteira, ainda embalada**. Deve ser precificada como coleção nova, não como volumes usados.
