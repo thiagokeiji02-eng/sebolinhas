@@ -1,6 +1,6 @@
 # Proposta: quem assina as HQs (Marvel, DC e autores)
 
-31/12/2026, por Claude Code (PC Thiago), a pedido do Thiago. **Aguardando aprovação.** A única parte já pronta, à espera do ok para publicar, é a linha do autor sumir nas HQs sem autor. O resto só começa depois da aprovação.
+31/12/2026, por Claude Code (PC Thiago), a pedido do Thiago. **Aprovada pelo Thiago em 01/01/2027, as 5 decisões da seção 8.** A linha do autor que some nas HQs sem autor já está no ar desde 01/01/2027.
 
 ## 1. O problema
 - Das 163 HQs, 145 estavam com o autor "A definir". As outras 18 têm os autores lidos na capa.
