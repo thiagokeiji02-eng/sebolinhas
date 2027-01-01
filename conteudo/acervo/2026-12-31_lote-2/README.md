@@ -1,9 +1,9 @@
 # Segundo lote de fotos: livros e HQs (31/12/2026)
 
-Preparado por Claude Code (PC Thiago). **Aguardando o ok do Thiago para publicar e rodar o SQL.**
+Preparado por Claude Code (PC Thiago). **Código publicado em 31/12/2026 com o ok do Thiago. SQL ainda não rodado.**
 
 ## Ordem
-1. Publicar o código (fotos, sinopses e script do espelho).
+1. Publicar o código (fotos, sinopses e script do espelho). **Feito.**
 2. Rodar `01-cadastros-e-fotos.sql` no Supabase. Deve responder 321 itens, 255 com foto, 66 sem foto e 0 a R$ 2,00.
 3. Se o Thiago aprovar os estados, rodar `02-estados-opcional.sql` (22 exemplares).
 4. Atualizar o espelho `conteudo/acervo/DISPONIVEIS.md` com `scripts/sincronizar-dashboard-conteudo.mjs`.
