@@ -72,7 +72,7 @@ Na Wikipédia em inglês, foram confirmados os autores de três séries originai
 | **Marca e autores juntos (recomendado)** | Resolve as 163 agora e melhora com o tempo | Precisa de um campo novo no banco de dados (a lista onde ficam os livros) |
 
 ## 7. Três dúvidas pequenas
-- **Idade sem livro.** Os gêneros sem livro já saíram da página inicial e do filtro. Isso está pronto e também espera o seu ok para publicar. A faixa "Primeiros livros (0 a 6 anos)" também está vazia e hoje aparece como "Em breve" na página inicial. **Recomendo** esconder do mesmo jeito até chegar o primeiro livro.
+- **Idade sem livro.** Os gêneros sem livro já saíram da página inicial e do filtro. Isso está pronto e também espera o seu ok para publicar. A faixa "Primeiros livros (0 a 6 anos)" também está vazia e ainda aparece, com zero, no filtro de idade do acervo. **Recomendo** esconder do mesmo jeito até chegar o primeiro livro.
 - **Ordem dentro da saga.** No acervo, quem escolhe uma saga vê primeiro os volumes com foto (a ordem que você escolheu para o acervo). Com isso, Homem-Aranha 2099 não começa pelo nº 1. **Recomendo** que, só quando a pessoa escolhe uma saga, a lista siga o número do volume. No resto do acervo, continua "Com foto primeiro". Na página da HQ, a lista da saga já segue os números.
 - **Exemplares repetidos.** O botão "Adicionar os 39 volumes à sacola" do Homem-Aranha 2099 leva também o segundo exemplar dos nº 3 e 13. Em X-Men 2099, leva o segundo do nº 6. A pessoa pode pagar duas vezes pela mesma revista sem perceber. **Recomendo** que o botão leve um exemplar de cada número. O segundo exemplar continua à venda, para quem quiser escolher.
 
