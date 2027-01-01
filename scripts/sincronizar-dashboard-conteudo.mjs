@@ -7,6 +7,8 @@
 //   npm run conteudo:vigiar                         -> sincroniza e fica ouvindo alterações em tempo real
 //   node scripts/sincronizar-dashboard-conteudo.mjs --entrada arquivo.json
 //                                                   -> aplica a partir de JSON exportado (ex.: via supabase_mcp)
+//   ... --entrada arquivo.json --so-acervo          -> só o acervo (livros); não mexe nas postagens, na
+//                                                      LISTA-CONTEUDO nem no CALENDARIO
 
 import fs from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -17,6 +19,7 @@ import { createClient } from "@supabase/supabase-js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, "..");
 
+const SITE = "https://seboreando.com.br";
 const MARCADOR_INICIO = "<!-- BEGIN:DASHBOARD_POSTAGENS -->";
 const MARCADOR_FIM = "<!-- END:DASHBOARD_POSTAGENS -->";
 
@@ -96,11 +99,21 @@ function extrairSaga(observacoes) {
   return /^cole[çc][ãa]o\s/i.test(primeiraParte) ? primeiraParte : null;
 }
 
-/** Das observações, que são internas, saem só a saga e se falta conferir algo no exemplar. */
+/** "Condição: ..." das observações: o que a foto mostra de gasto, rasgado ou faltando no exemplar. */
+function extrairCondicao(observacoes) {
+  const parte = String(observacoes ?? "")
+    .split(/[·\r\n]/)
+    .map((p) => p.trim())
+    .find((p) => /^condi[çc][ãa]o\s*:/i.test(p));
+  return parte ? parte.replace(/^condi[çc][ãa]o\s*:\s*/i, "") || null : null;
+}
+
+/** Das observações, que são internas, saem só a saga, a condição e se falta conferir algo no exemplar. */
 function filtrarLivro(livro) {
   return {
     ...soColunas(livro, COLUNAS_LIVRO),
     saga: extrairSaga(livro.observacoes),
+    condicao: extrairCondicao(livro.observacoes),
     conferir: String(livro.observacoes ?? "").toLowerCase().includes("conferir"),
   };
 }
@@ -192,7 +205,7 @@ function tabelaMarkdown(cabecalhos, linhas) {
 
 function formatarReais(valor) {
   if (typeof valor !== "number" || Number.isNaN(valor) || valor <= 0) return "A definir";
-  return `R$ ${valor.toFixed(2).replace(".", ",")}`;
+  return `R$ ${valor.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+,)/g, ".")}`;
 }
 
 function formatarDataHoraBr(isoLocal) {
@@ -408,7 +421,18 @@ function gerarBlocoCalendario({ postagensResolvidas, sincronizadoEmBr }) {
   ].join("\n");
 }
 
-function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoEmIso, sincronizadoEmBr, origem }) {
+/** Gancho e sinopse da página de cada livro (src/data/sinopses.ts). Node antigo não lê .ts: fica sem. */
+async function carregarSinopses() {
+  try {
+    const { sinopseDoLivro } = await import("../src/data/sinopses.ts");
+    return sinopseDoLivro;
+  } catch {
+    console.warn("Aviso: não deu para ler src/data/sinopses.ts (precisa do Node 22.18 ou mais novo). A coluna Descrição sai vazia.");
+    return () => null;
+  }
+}
+
+function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoEmIso, sincronizadoEmBr, origem, sinopseDoLivro }) {
   const postagensPorLivro = new Map();
   for (const p of postagensResolvidas) {
     for (const idLivro of p.livros ?? []) {
@@ -435,9 +459,11 @@ function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoE
     tem_foto: Boolean(l.tem_foto),
     capa_url: l.capa_url,
     saga: l.saga,
+    condicao: l.condicao ?? null,
     conferir: l.conferir,
-    linkSite: `/?livro=${l.id}`,
-    linkAcervo: `/acervo?livro=${l.id}`,
+    descricao: sinopseDoLivro(l.id),
+    linkSite: `/livro/${l.id}`,
+    linkAcervo: `/livro/${l.id}`,
     postagensVinculadas: postagensPorLivro.get(l.id) ?? [],
   });
 
@@ -445,12 +471,19 @@ function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoE
   const disponiveis = todos.filter((l) => l.situacao === "Disponível");
   const reservados = todos.filter((l) => l.situacao === "Reservado");
   const vendidos = todos.filter((l) => l.situacao === "Vendido");
-  const comPendencia = disponiveis.filter(
-    (l) =>
-      String(l.autor).toLowerCase().includes("confirmar") ||
-      String(l.titulo).toLowerCase().includes("confirmar") ||
-      l.conferir,
-  );
+  const falta = (texto) => /a (confirmar|definir)/i.test(String(texto ?? "a definir"));
+  const pendencias = (l) =>
+    [
+      l.conferir && "conferir título",
+      falta(l.titulo) && "título",
+      falta(l.autor) && "autor",
+      falta(l.editora) && "editora",
+      !(l.preco > 0) && "preço",
+    ].filter(Boolean);
+  // HQ quase nunca traz o autor na capa: sem autor, ela não conta como pendente.
+  const ehHq = (l) => l.genero === "hq";
+  const pendentes = (l) => pendencias(l).filter((p) => !(ehHq(l) && p === "autor"));
+  const comPendencia = disponiveis.filter((l) => pendentes(l).length > 0);
 
   const resumo = {
     totalLivros: todos.length,
@@ -476,65 +509,88 @@ function gerarDocumentosDisponiveis({ livros, postagensResolvidas, sincronizadoE
       ? l.postagensVinculadas.map((p) => `\`${p.id}\` (${p.etapa})`).join(", ")
       : "—";
 
+  const grupos = [
+    ["Livros", todos.filter((l) => !ehHq(l))],
+    ["HQs", todos.filter(ehHq)],
+    ["Total", todos],
+  ];
+  const soma = (lista) => lista.reduce((total, l) => total + l.preco, 0);
+  const colunas = ["Código", "Título", "Autor", "Editora", "Estado", "Preço", "Foto", "Condição", "Descrição", "Postagens"];
+  const linhaDoAcervo = (l) => [
+    `\`${l.id}\``,
+    `[${l.titulo}](${SITE}${l.linkSite})`,
+    falta(l.autor) ? "—" : l.autor,
+    falta(l.editora) ? "—" : l.editora,
+    l.estado,
+    formatarReais(l.preco),
+    l.tem_foto ? "Sim" : "**Não**",
+    l.condicao ?? "—",
+    l.descricao?.gancho ?? "—",
+    formatarVinculos(l),
+  ];
+  const secao = (numero, nome, lista) => {
+    const comFoto = lista.filter((l) => l.tem_foto);
+    const semFoto = lista.filter((l) => !l.tem_foto);
+    return [
+      `## ${numero}. ${nome} disponíveis (${lista.length})`,
+      "",
+      `### Com foto (${comFoto.length})`,
+      "",
+      tabelaMarkdown(colunas, comFoto.map(linhaDoAcervo)),
+      `### Falta fotografar (${semFoto.length})`,
+      "",
+      tabelaMarkdown(colunas, semFoto.map(linhaDoAcervo)),
+    ];
+  };
+
   const md = [
-    "# Acervo ao vivo para conteúdo — sebolinhas",
+    "# Acervo do Seboreando",
     "",
-    `Sincronizado automaticamente com o **Dashboard (Supabase)** em **${sincronizadoEmBr}** (\`${origem}\`).`,
-    "Para atualizar manualmente: `npm run conteudo:sincronizar` (ou `npm run conteudo:vigiar` para tempo real).",
+    `Espelho do **Dashboard**, atualizado em **${sincronizadoEmBr}** (\`${origem}\`). Não edite aqui: mude no Dashboard e rode \`npm run conteudo:sincronizar\`.`,
     "",
-    `- **Resumo do estoque real:** ${resumo.totalLivros} exemplares no total · **${resumo.disponiveis} disponíveis** · ${resumo.reservados} reservados · ${resumo.vendidos} vendidos · ${resumo.comFotoReal} com foto real · ${resumo.comPendenciaCadastro} com título/autor a conferir`,
-    `- **Postagens no dashboard:** ${resumo.postagensDashboard}`,
+    "- **Estado**, **preço** e **condição** vêm do cadastro. A condição é a parte \"Condição: ...\" das Observações internas.",
+    "- **Descrição** é o gancho; a sinopse inteira está na página do livro (clique no título) e em `disponiveis.json`.",
     "",
-    "## 1. Reservados e Vendidos — NÃO produzir conteúdo",
-    "",
-    tabelaMarkdown(
-      ["Situação", "ID", "Título", "Autor", "Reserva até", "Postagens vinculadas"],
-      [...reservados, ...vendidos].map((l) => [
-        l.situacao,
-        `\`${l.id}\``,
-        l.titulo,
-        l.autor,
-        "—",
-        formatarVinculos(l),
-      ]),
-    ),
-    "## 2. Disponíveis com conferência física pendente (título ou autor)",
+    "## 1. Balanço",
     "",
     tabelaMarkdown(
-      ["ID", "Título", "Autor", "Saga", "Observação", "Postagens vinculadas"],
-      comPendencia.map((l) => [
-        `\`${l.id}\``,
-        l.titulo,
-        l.autor,
-        l.saga ?? "—",
-        l.conferir ? "Conferir no painel" : "—",
-        formatarVinculos(l),
-      ]),
+      ["", "Cadastrados", "Com foto", "Falta fotografar", "Disponíveis", "Reservados", "Vendidos", "Soma dos disponíveis"],
+      grupos.map(([nome, lista]) => {
+        const aVenda = lista.filter((l) => l.situacao === "Disponível");
+        return [
+          `**${nome}**`,
+          lista.length,
+          lista.filter((l) => l.tem_foto).length,
+          lista.filter((l) => !l.tem_foto).length,
+          aVenda.length,
+          lista.filter((l) => l.situacao === "Reservado").length,
+          lista.filter((l) => l.situacao === "Vendido").length,
+          formatarReais(soma(aVenda)),
+        ];
+      }),
     ),
-    "## 3. Disponíveis prontos no acervo (ordem do catálogo)",
+    "## 2. Reservados e Vendidos — NÃO produzir conteúdo",
     "",
     tabelaMarkdown(
-      ["ID", "Título", "Autor", "Categoria", "Estado", "Preço", "Foto real", "Link no site", "Postagens vinculadas"],
-      disponiveis
-        .filter((l) => !comPendencia.some((p) => p.id === l.id))
-        .map((l) => [
-          `\`${l.id}\``,
-          l.titulo,
-          l.autor,
-          l.categoria,
-          l.estado,
-          formatarReais(l.preco),
-          l.tem_foto ? "Sim" : "Não",
-          l.linkSite,
-          formatarVinculos(l),
-        ]),
+      ["Situação", "Código", "Título", "Autor", "Postagens"],
+      [...reservados, ...vendidos].map((l) => [l.situacao, `\`${l.id}\``, l.titulo, l.autor, formatarVinculos(l)]),
     ),
+    `## 3. Cadastro incompleto (${comPendencia.length})`,
+    "",
+    "Também aparecem nas listas abaixo. A editora costuma estar na lombada ou na folha da ficha catalográfica.",
+    "",
+    tabelaMarkdown(
+      ["Código", "Título", "Falta"],
+      comPendencia.map((l) => [`\`${l.id}\``, l.titulo, pendentes(l).join(", ")]),
+    ),
+    ...secao(4, "Livros", disponiveis.filter((l) => !ehHq(l))),
+    ...secao(5, "HQs", disponiveis.filter(ehHq)),
   ].join("\n");
 
   return { jsonDisponiveis, mdDisponiveis: md, resumo };
 }
 
-export async function aplicarSincronizacao({ postagens, livros, origem = "supabase" }) {
+export async function aplicarSincronizacao({ postagens, livros, origem = "supabase", soAcervo = false, postagensDe = null }) {
   const agora = new Date();
   const sincronizadoEmIso = agora.toISOString();
   const sincronizadoEmBr = formatarAgoraBr(agora);
@@ -580,6 +636,7 @@ export async function aplicarSincronizacao({ postagens, livros, origem = "supaba
     sincronizadoEmIso,
     sincronizadoEmBr,
     origem,
+    sinopseDoLivro: await carregarSinopses(),
   });
 
   const resumo = {
@@ -602,6 +659,8 @@ export async function aplicarSincronizacao({ postagens, livros, origem = "supaba
         sincronizadoEm: sincronizadoEmIso,
         sincronizadoEmBr,
         origem,
+        // Só o acervo foi atualizado: as postagens são as da sincronização anterior.
+        ...(postagensDe ? { postagensDe } : {}),
         resumo,
         postagens: postagensResolvidas,
         livros: livrosOrdenados,
@@ -618,6 +677,8 @@ export async function aplicarSincronizacao({ postagens, livros, origem = "supaba
     "utf8",
   );
   await writeFile(path.join(pastaAcervo, "DISPONIVEIS.md"), mdDisponiveis, "utf8");
+
+  if (soAcervo) return resumo;
 
   // Atualizar LISTA-CONTEUDO.md entre os marcadores
   const caminhoLista = path.join(RAIZ, "conteudo", "LISTA-CONTEUDO.md");
@@ -729,32 +790,45 @@ function lerArgs() {
   const args = process.argv.slice(2);
   let entrada = null;
   let vigiar = false;
+  let soAcervo = false;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === "--entrada" && args[i + 1]) {
       entrada = args[i + 1];
       i += 1;
     } else if (args[i] === "--vigiar") {
       vigiar = true;
+    } else if (args[i] === "--so-acervo") {
+      soAcervo = true;
     }
   }
-  return { entrada, vigiar };
+  return { entrada, vigiar, soAcervo };
 }
 
 async function main() {
   carregarEnvLocal();
-  const { entrada, vigiar } = lerArgs();
+  const { entrada, vigiar, soAcervo } = lerArgs();
+
+  if (soAcervo && !entrada) throw new Error("--so-acervo precisa de --entrada <arquivo.json>.");
 
   if (entrada) {
     const caminhoEntrada = path.isAbsolute(entrada) ? entrada : path.join(RAIZ, entrada);
     const bruto = await readFile(caminhoEntrada, "utf8");
     const dados = JSON.parse(bruto.replace(/^\uFEFF/, ""));
+    let postagensDe = null;
+    if (soAcervo) {
+      const anterior = JSON.parse(await readFile(path.join(RAIZ, "conteudo", "acervo", "dashboard-ao-vivo.json"), "utf8"));
+      dados.postagens = anterior.postagens;
+      postagensDe = anterior.postagensDe ?? anterior.sincronizadoEm;
+    }
     if (!Array.isArray(dados.postagens) || !Array.isArray(dados.livros)) {
       throw new Error("O arquivo --entrada precisa conter os arrays 'postagens' e 'livros'.");
     }
     const resumo = await aplicarSincronizacao({
       postagens: dados.postagens,
       livros: dados.livros,
-      origem: "supabase-exportado",
+      origem: soAcervo ? (dados.origem ?? "acervo-exportado") : "supabase-exportado",
+      soAcervo,
+      postagensDe,
     });
     console.log(
       `Sincronização concluída (${resumo.totalPostagens} postagens, ${resumo.totalLivros} livros reais).`,
